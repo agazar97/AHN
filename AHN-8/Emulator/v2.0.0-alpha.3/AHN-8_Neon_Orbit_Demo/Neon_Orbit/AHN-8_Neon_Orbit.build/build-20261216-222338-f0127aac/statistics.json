@@ -1,0 +1,13 @@
+{
+  "imageBytes": 26101,
+  "vectorBytes": 2,
+  "codeBytes": 778,
+  "dataBytes": 21227,
+  "programBytes": 22005,
+  "romSpanBytes": 22005,
+  "bssBytes": 0,
+  "instructions": 259,
+  "optimizations": 0,
+  "optimization": "ASM",
+  "modules": []
+}

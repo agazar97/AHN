@@ -1,0 +1,13 @@
+{
+  "format": "AHN8-PROJECT-1",
+  "sources": [
+    {
+      "name": "start.asm",
+      "text": ".global start\n.extern twice, answer\n.section .text\nstart:\n    LDI16 RP0,21\n    CALL twice\n    ST16 [answer],RP0\n    HALT\n"
+    },
+    {
+      "name": "twice.asm",
+      "text": ".global twice, answer\n.bss\nanswer:\n    .space 2\n.text\ntwice:\n    ADD16 RP0,RP0\n    RET\n"
+    }
+  ]
+}

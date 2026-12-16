@@ -1,0 +1,36 @@
+AHN-8 linked memory map
+ROM  1000–1267  (616 bytes)
+BSS  8000–8019 (end exclusive, 25 bytes)
+Entry  116A
+
+telemetry.c    TEXT 1020 +248    BSS 8000 +19    42 relocations
+  8000  global  c_73616D706C6573
+  8009  global  c_686973746F7279
+  8015  global  c_746F74616C73
+  1020  local   __module_init
+  108A  global  c_6469737061746368
+  10A7  local   L_2
+  10CE  local   L_5
+  1105  local   L_6
+  1139  local   L_7
+  115C  local   L_8
+  115F  local   L_4
+  115F  local   L_3
+  1163  local   L_1
+  116A  global  c_6D61696E
+  117B  local   L_10
+  1182  local   L_13
+  1182  local   L_14
+  11BC  local   L_17
+  11BC  local   L_15
+  11CD  local   L_16
+  11CD  local   L_12
+  11DA  local   L_18
+  1200  local   L_19
+  1210  local   L_20
+  1241  local   L_11
+  1245  local   L_9
+  124C  local   __frame_fault
+  124F  local   __mul
+  1253  local   __mul_loop
+  125B  local   __mul_next

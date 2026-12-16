@@ -1,0 +1,11 @@
+Optimization    ASM   (0 code selections)
+Binary image      26,101 B  (includes address padding)
+Instructions         259
+
+SECTION                 USED       CAPACITY
+.vectors                  2 B
+.text (code)            778 B
+.rodata / data       21,227 B
+ROM span             22,005 B / 28,672 B   76.7%
+.bss (static RAM)         0 B / 8,192 B   0.0%
+
