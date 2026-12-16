@@ -1,0 +1,33 @@
+AHN-8 Studio v0.4.0
+ISA v1.0 | .NET 10 | Linux build and headless GUI tests
+
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.40
+
+PASS  86 opcode definitions, 170 reserved, 1220 legal and 13372 invalid selectors
+PASS  344 instruction vectors including disassembly, state, RAM and bus trace, 412 illegal prefixes
+PASS  671520 byte and word arithmetic cases
+PASS  3584 shift and rotate cases
+PASS  131072 conditional branch cases across PC wrap
+PASS  both manual programs, stack frames, interrupt arbitration, HALT, reset, aliasing and MMIO
+PASS  344 assembly fixtures, 1249 disassembly round trips, 27 rejection cases and both original binaries
+All AHN-8 checks passed.
+PASS  Five C examples, reassembly, reset, full 130-byte maze match, shortcut and unreachable goal
+PASS  Recursion, prototypes, scopes, loops, short circuit, conversions, pointers, local arrays and strings
+PASS  38016 generated signed and unsigned 16-bit arithmetic, comparison and bit-operation results
+PASS  27 invalid programs rejected, divide-by-zero and recursive frame exhaustion traps
+PASS  A8O round-trip, both placements, ABS8/16 and REL8, local labels, exports/imports, BSS, map and flat listing, malformed and overflowing objects
+PASS  independently compiled C objects, module order, extern data and calls, static symbols, type-contract mismatch, project persistence, mixed C/ASM ABI, debug mapping, relocated traps and maze
+PASS  clickable gutter, F9, two-file C project, cross-file source breakpoint/follow, relocated variables, link map, two-module ASM project
+PASS  desktop load, breakpoint, step, bus, memory, reset, examples, NMI, IRQ, invalid source, reassembly and run/pause
+PASS  C startup, F9 line breakpoint, Step C, Fibonacci, live variables, assembly, symbols, maze and New C
+PASS  C edit, diagnostic line, recovery, run after edit and arithmetic trap
+PASS  adjacent source breakpoints rebase after line insertion and bind again at build
+
+PASS  CLI separately compiled A8O objects and linked image match direct project build byte-for-byte; squares returned 30, twice returned 42.
+PASS  Windows x64 self-contained desktop and CLI cross-publish from Linux.
+Native Windows launch and file dialogs not verified.

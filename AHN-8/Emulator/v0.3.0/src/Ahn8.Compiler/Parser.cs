@@ -1,0 +1,315 @@
+namespace Ahn8.Compiler;
+
+internal sealed partial class Parser(string source)
+{
+    private readonly List<Token> tokens = Lexer.Read(source);
+    private int pos, depth, loops, frame;
+    private readonly Unit unit = new();
+    private readonly List<Dictionary<string, Variable>> scopes = [new()];
+    private readonly Dictionary<string, CType> aliases = new()
+    {
+        ["int8_t"]=CType.SByte, ["uint8_t"]=CType.Byte, ["int16_t"]=CType.I, ["uint16_t"]=CType.U,
+        ["size_t"]=CType.U, ["ptrdiff_t"]=CType.I, ["uintptr_t"]=CType.U, ["intptr_t"]=CType.I,
+        ["bool"]=CType.Bool, ["_Bool"]=CType.Bool, ["void"]=CType.Void
+    };
+    private Function? function;
+    private Token Here => tokens[pos];
+    private bool Is(string s) => Here.Text == s;
+    private Token Advance()
+    {
+        if (Is("<end>")) throw Here.Error("Unexpected end of input.");
+        return tokens[pos++];
+    }
+    private bool Take(string s)
+    {
+        if (!Is(s)) return false;
+        Advance();
+        return true;
+    }
+    private Token Need(string s) => Is(s) ? Advance() : throw Here.Error($"Expected '{s}', got '{Here.Text}'.");
+    private void Enter()
+    {
+        if (++depth > 100) throw Here.Error("Nesting limit reached.");
+    }
+    private bool IsType(string s) => aliases.ContainsKey(s) ||
+        s is "int" or "char" or "short" or "unsigned" or "signed" or "const" or "volatile";
+    private Token Name()
+    {
+        if (!Here.Identifier || IsType(Here.Text) || Here.Text is "if" or "else" or "for" or "while" or "do"
+            or "return" or "continue" or "break" or "sizeof" or "switch" or "case" or "default" or "goto"
+            or "static" or "auto" or "extern" or "register" or "typedef" or "float" or "double" or "long"
+            or "enum" or "struct" or "union" or "true" or "false" or "NULL")
+            throw Here.Error("Expected an identifier.");
+        return Advance();
+    }
+
+    private CType BaseType()
+    {
+        bool constant = false, signed = false, unsigned = false, small = false, word = false, character = false;
+        CType? named = null;
+        while (IsType(Here.Text))
+        {
+            Token t = Advance();
+            switch (t.Text)
+            {
+                case "const": constant = true; break;
+                case "volatile": break; // All object accesses are emitted.
+                case "unsigned" when !unsigned: unsigned = true; break;
+                case "signed" when !signed: signed = true; break;
+                case "int" when !word: word = true; break;
+                case "short" when !small: small = true; break;
+                case "char" when !character: character = true; break;
+                default:
+                    if (named != null || !aliases.TryGetValue(t.Text, out named))
+                        throw t.Error("Invalid type specifiers.");
+                    break;
+            }
+        }
+        bool standard = signed || unsigned || small || word || character;
+        if (signed && unsigned || character && (word || small) || standard == (named != null))
+            throw Here.Error("Expected one supported C type.");
+        CType type = named ?? (character ? (signed ? CType.SByte : CType.Byte) : unsigned ? CType.U : CType.I);
+        return constant ? type with { ReadOnly = true } : type;
+    }
+    private CType Pointer(CType type)
+    {
+        while (Take("*"))
+        {
+            type = type.Ptr();
+            while (Here.Text is "const" or "volatile")
+                if (Advance().Text == "const") type = type with { ReadOnly = true };
+        }
+        return type;
+    }
+
+    internal Unit Parse()
+    {
+        while (!Is("<end>"))
+        {
+            bool alias = Take("typedef");
+            if (!alias) Take("static");
+            if (!IsType(Here.Text)) throw Here.Error($"Expected a supported type, got '{Here.Text}'.");
+            CType basis = BaseType(), type = Pointer(basis);
+            Token name = Name();
+            if (alias)
+            {
+                if (unit.Functions.ContainsKey(name.Text) || scopes[0].ContainsKey(name.Text)) throw name.Error("Name already used.");
+                aliases.Add(name.Text, type);
+                Need(";");
+            }
+            else if (Take("(")) ParseFunction(name, type);
+            else foreach (var st in Variables(basis, type, name)) unit.Globals.Add((Init)st);
+        }
+        if (!unit.Functions.TryGetValue("main", out var entry) || entry.Body == null)
+            throw Here.Error("Define int main(void) or void main(void).");
+        if (entry.Parameters.Count != 0 || entry.Result.Kind is not ("int" or "void"))
+            throw entry.Name.Error("Use int main(void) or void main(void).");
+        foreach (var f in unit.Functions.Values)
+            if (f.Referenced && f.Body == null) throw f.Name.Error($"No definition of '{f.Name.Text}'.");
+        return unit;
+    }
+
+    private void ParseFunction(Token name, CType result)
+    {
+        List<Variable> pars = [];
+        frame = 0;
+        if (Is("void") && tokens[pos+1].Text == ")") Advance();
+        if (!Is(")"))
+        {
+            do
+            {
+                CType type = Pointer(BaseType());
+                Token id = Is(",") || Is(")") || Is("[") ? Here with { Text = "" } : Name();
+                if (Take("["))
+                {
+                    if (!Is("]")) ArraySize();
+                    Need("]");
+                    type = type.Ptr();
+                }
+                if (type.Size == 0) throw id.Error("Invalid void parameter.");
+                if (pars.Count == 63) throw id.Error("Maximum of 63 parameters.");
+                pars.Add(new(id, type, frame, 0));
+                frame += type.Size;
+            } while (Take(","));
+        }
+        Need(")");
+        if (scopes[0].ContainsKey(name.Text)) throw name.Error("Name already used by an object.");
+        if (!unit.Functions.TryGetValue(name.Text, out var f))
+        {
+            f = new(name, result, pars, $"fn_{name.Text}_{unit.Functions.Count}");
+            unit.Functions.Add(name.Text, f);
+        }
+        if (f.Result != result || !pars.Select(p=>p.Type).SequenceEqual(f.Parameters.Select(p=>p.Type)))
+            throw name.Error("Conflicting function declaration.");
+        if (Take(";")) return;
+        if (f.Body != null) throw name.Error("Duplicate function definition.");
+        f.Parameters = pars;
+        function = f;
+        scopes.Add(new());
+        foreach (var p in pars)
+            if (p.Name.Text == "" || !scopes[^1].TryAdd(p.Name.Text, p))
+                throw p.Name.Error("Function definition needs unique parameter names.");
+        f.Body = Compound(false);
+        f.Frame = Math.Max(frame, 8);
+        scopes.RemoveAt(scopes.Count-1);
+        function = null;
+    }
+
+    private int ArraySize()
+    {
+        Expr e = Expression(2);
+        if (!e.Literal || e.Value is < 1 or > 8192) throw e.At.Error("Array bound must be constant, from 1 to 8192.");
+        return e.Value;
+    }
+
+    private List<Statement> Variables(CType basis, CType type, Token name)
+    {
+        List<Statement> list = [];
+        while (true)
+        {
+            bool global = function == null;
+            if (type.Size == 0) throw name.Error("Cannot declare a void object.");
+            if (scopes[^1].ContainsKey(name.Text) || global && unit.Functions.ContainsKey(name.Text))
+                throw name.Error($"Duplicate name '{name.Text}'.");
+            int count = 0;
+            if (Take("["))
+            {
+                count = Is("]") ? -1 : ArraySize();
+                Need("]");
+                if (Is("[")) throw Here.Error("Only one-dimensional arrays are supported.");
+            }
+            List<Expr>? values = null;
+            if (Take("="))
+            {
+                values = [];
+                if (count != 0 && Here.Text.StartsWith('"') && type.Size == 1)
+                {
+                    Token literal = Advance();
+                    var bytes = Lexer.Decode(literal);
+                    if (count != bytes.Count) bytes.Add(0);
+                    foreach (int b in bytes) values.Add(Expr.Num(literal,b));
+                }
+                else if (Take("{"))
+                {
+                    if (!Is("}")) do { values.Add(Expression(2)); } while (Take(",") && !Is("}"));
+                    Need("}");
+                }
+                else if (count == 0) values.Add(Expression(2));
+                else throw Here.Error("Use an initializer list for this array.");
+                if (values.Count == 0) throw name.Error("Empty initializer.");
+                foreach (var e in values) CheckConversion(type,e);
+            }
+            if (count < 0) count = values?.Count ?? throw name.Error("Specify the array size or an initializer.");
+            if (values?.Count > Math.Max(1, count)) throw name.Error("Too many initializers.");
+            var v = new Variable(name, type, global ? 0x8000 + unit.GlobalBytes : frame, count,
+                global ? $"g_{name.Text}_{unit.GlobalBytes}" : null);
+            if (global) unit.GlobalBytes += v.Size;
+            else frame += v.Size;
+            if (unit.GlobalBytes > 8192 || frame > 8192) throw name.Error("Globals or one function frame exceed 8 KiB.");
+            scopes[^1].Add(name.Text,v);
+            list.Add(new Init(name,v,values));
+            if (!Take(",")) break;
+            type = Pointer(basis);
+            name = Name();
+        }
+        Need(";");
+        return list;
+    }
+
+    private Block Compound(bool scope = true)
+    {
+        Token t = Need("{");
+        if (scope) scopes.Add(new());
+        List<Statement> items = [];
+        while (!Take("}"))
+        {
+            if (Is("<end>")) throw Here.Error("Missing '}' at the end of a block.");
+            if (IsType(Here.Text))
+            {
+                CType type = BaseType();
+                items.AddRange(Variables(type, Pointer(type), Name()));
+            }
+            else items.Add(ParseStatement());
+        }
+        if (scope) scopes.RemoveAt(scopes.Count-1);
+        return new(t,items);
+    }
+    private Expr Condition()
+    {
+        Need("(");
+        Expr test = Expression();
+        RequireValue(test);
+        Need(")");
+        return test;
+    }
+    private Statement ParseStatement()
+    {
+        Enter();
+        Statement result = ReadStatement();
+        depth--;
+        return result;
+    }
+    private Statement ReadStatement()
+    {
+        Token t = Here;
+        if (Is("{")) return Compound();
+        if (Take("if"))
+        {
+            Expr cond = Condition();
+            var yes = ParseStatement();
+            return new Branch(t,cond,yes, Take("else") ? ParseStatement() : null);
+        }
+        if (Take("while") || Take("do") || Take("for"))
+        {
+            bool post = t.Text == "do";
+            Expr? test = null, next = null;
+            List<Statement> items = [];
+            scopes.Add(new());
+            if (t.Text == "for")
+            {
+                Need("(");
+                if (IsType(Here.Text))
+                {
+                    CType type = BaseType();
+                    items.AddRange(Variables(type,Pointer(type),Name()));
+                }
+                else if (!Take(";"))
+                {
+                    items.Add(new ActionStmt(t,"expr",Expression()));
+                    Need(";");
+                }
+                if (!Is(";")) { test = Expression(); RequireValue(test); }
+                Need(";");
+                if (!Is(")")) next = Expression();
+                Need(")");
+            }
+            else if (!post) test = Condition();
+            loops++;
+            var body = ParseStatement();
+            loops--;
+            if (post) { Need("while"); test = Condition(); Need(";"); }
+            items.Add(new Loop(t,test,body,next,post));
+            scopes.RemoveAt(scopes.Count-1);
+            return new Block(t,items);
+        }
+        if (Take("break") || Take("continue"))
+        {
+            if (loops == 0) throw t.Error($"'{t.Text}' requires a loop.");
+            Need(";");
+            return new ActionStmt(t,t.Text);
+        }
+        if (Take("return"))
+        {
+            Expr? value = Is(";") ? null : Expression();
+            if ((value == null) != (function!.Result.Size == 0)) throw t.Error("Return value does not match the function type.");
+            if (value != null) CheckConversion(function.Result,value);
+            Need(";");
+            return new ActionStmt(t,"return",value);
+        }
+        if (t.Text is "switch" or "goto" or "static" or "struct" or "enum" or "union" or "float" or "long" or "double")
+            throw t.Error($"Unsupported in this C subset: {t.Text}.");
+        Expr? effect = Is(";") ? null : Expression();
+        Need(";");
+        return new ActionStmt(t,"expr",effect);
+    }
+}

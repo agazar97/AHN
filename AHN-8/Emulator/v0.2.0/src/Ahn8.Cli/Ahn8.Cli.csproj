@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Ahn8.Core/Ahn8.Core.csproj" />
+    <ProjectReference Include="../../src/Ahn8.Assembler/Ahn8.Assembler.csproj" />
+  </ItemGroup>
+</Project>

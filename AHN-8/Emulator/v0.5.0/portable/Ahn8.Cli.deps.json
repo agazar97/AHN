@@ -1,0 +1,73 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Ahn8.Cli/0.5.0": {
+        "dependencies": {
+          "Ahn8.Assembler": "0.5.0",
+          "Ahn8.Compiler": "0.5.0",
+          "Ahn8.Core": "0.5.0"
+        },
+        "runtime": {
+          "Ahn8.Cli.dll": {}
+        }
+      },
+      "Ahn8.Assembler/0.5.0": {
+        "dependencies": {
+          "Ahn8.Core": "0.5.0"
+        },
+        "runtime": {
+          "Ahn8.Assembler.dll": {
+            "assemblyVersion": "0.5.0.0",
+            "fileVersion": "0.5.0.0"
+          }
+        }
+      },
+      "Ahn8.Compiler/0.5.0": {
+        "dependencies": {
+          "Ahn8.Assembler": "0.5.0"
+        },
+        "runtime": {
+          "Ahn8.Compiler.dll": {
+            "assemblyVersion": "0.5.0.0",
+            "fileVersion": "0.5.0.0"
+          }
+        }
+      },
+      "Ahn8.Core/0.5.0": {
+        "runtime": {
+          "Ahn8.Core.dll": {
+            "assemblyVersion": "0.5.0.0",
+            "fileVersion": "0.5.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ahn8.Cli/0.5.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ahn8.Assembler/0.5.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ahn8.Compiler/0.5.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ahn8.Core/0.5.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

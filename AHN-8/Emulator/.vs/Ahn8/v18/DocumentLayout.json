@@ -1,0 +1,142 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{61FB4E88-EFA2-4017-811C-4DBCA5C7E944}|tests\\Ahn8.Tests\\Ahn8.Tests.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\tests\\ahn8.tests\\ahn-8_isa_test_vectors_v1.0.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{61FB4E88-EFA2-4017-811C-4DBCA5C7E944}|tests\\Ahn8.Tests\\Ahn8.Tests.csproj|solutionrelative:tests\\ahn8.tests\\ahn-8_isa_test_vectors_v1.0.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{61FB4E88-EFA2-4017-811C-4DBCA5C7E944}|tests\\Ahn8.Tests\\Ahn8.Tests.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\tests\\ahn8.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{61FB4E88-EFA2-4017-811C-4DBCA5C7E944}|tests\\Ahn8.Tests\\Ahn8.Tests.csproj|solutionrelative:tests\\ahn8.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\src\\ahn8.cli\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|solutionrelative:src\\ahn8.cli\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\examples\\service.bin||{25834150-CD7E-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|solutionrelative:examples\\service.bin||{25834150-CD7E-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\examples\\countdown.bin||{25834150-CD7E-11D0-92DF-00A0C9138C45}",
+      "RelativeMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|solutionrelative:examples\\countdown.bin||{25834150-CD7E-11D0-92DF-00A0C9138C45}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\src\\ahn8.cli\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|solutionrelative:src\\ahn8.cli\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|c:\\users\\gabor\\documents\\github\\ahn\\ahn-8\\emulator\\src\\ahn8.cli\\ahn8.cli.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{FBA36C4C-B7B7-4C04-B4E0-85AC93AA5834}|src\\Ahn8.Cli\\Ahn8.Cli.csproj|solutionrelative:src\\ahn8.cli\\ahn8.cli.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AHN-8_ISA_Test_Vectors_v1.0.json",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\tests\\Ahn8.Tests\\AHN-8_ISA_Test_Vectors_v1.0.json",
+              "RelativeDocumentMoniker": "tests\\Ahn8.Tests\\AHN-8_ISA_Test_Vectors_v1.0.json",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\tests\\Ahn8.Tests\\AHN-8_ISA_Test_Vectors_v1.0.json",
+              "RelativeToolTip": "tests\\Ahn8.Tests\\AHN-8_ISA_Test_Vectors_v1.0.json",
+              "ViewState": "AgIAAF9MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-16T16:35:23.88Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\tests\\Ahn8.Tests\\Program.cs",
+              "RelativeDocumentMoniker": "tests\\Ahn8.Tests\\Program.cs",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\tests\\Ahn8.Tests\\Program.cs",
+              "RelativeToolTip": "tests\\Ahn8.Tests\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T16:35:20.851Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "countdown.bin",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\examples\\countdown.bin",
+              "RelativeDocumentMoniker": "examples\\countdown.bin",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\examples\\countdown.bin",
+              "RelativeToolTip": "examples\\countdown.bin",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-16T16:33:30.633Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "service.bin",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\examples\\service.bin",
+              "RelativeDocumentMoniker": "examples\\service.bin",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\examples\\service.bin",
+              "RelativeToolTip": "examples\\service.bin",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-16T16:33:28.506Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Session.cs",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Session.cs",
+              "RelativeDocumentMoniker": "src\\Ahn8.Cli\\Session.cs",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Session.cs",
+              "RelativeToolTip": "src\\Ahn8.Cli\\Session.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T16:32:46.008Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Program.cs",
+              "RelativeDocumentMoniker": "src\\Ahn8.Cli\\Program.cs",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Program.cs",
+              "RelativeToolTip": "src\\Ahn8.Cli\\Program.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T16:32:41.672Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Ahn8.Cli",
+              "DocumentMoniker": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Ahn8.Cli.csproj",
+              "RelativeDocumentMoniker": "src\\Ahn8.Cli\\Ahn8.Cli.csproj",
+              "ToolTip": "C:\\Users\\gabor\\Documents\\GitHub\\AHN\\AHN-8\\Emulator\\src\\Ahn8.Cli\\Ahn8.Cli.csproj",
+              "RelativeToolTip": "src\\Ahn8.Cli\\Ahn8.Cli.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-16T16:32:37.082Z",
+              "EditorCaption": "",
+              "OwnerCaption": "Ahn8.Cli"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

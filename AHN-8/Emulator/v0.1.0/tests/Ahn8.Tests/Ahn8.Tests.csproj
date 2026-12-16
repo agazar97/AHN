@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="AHN-8_ISA_Test_Vectors_v1.0.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Ahn8.Core/Ahn8.Core.csproj" />
+  </ItemGroup>
+</Project>

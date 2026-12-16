@@ -1,0 +1,7 @@
+PASS  86 opcode definitions, 170 reserved, 1220 legal and 13372 invalid selectors
+PASS  344 instruction vectors including disassembly, state, RAM and bus trace, 412 illegal prefixes
+PASS  671520 byte and word arithmetic cases
+PASS  3584 shift and rotate cases
+PASS  131072 conditional branch cases across PC wrap
+PASS  both manual programs, stack frames, interrupt arbitration, HALT, reset, aliasing and MMIO
+All AHN-8 checks passed.

@@ -1,0 +1,34 @@
+AHN-8 linked memory map
+ROM  1000–114F  (336 bytes)
+BSS  8000–800C (end exclusive, 12 bytes)
+Entry  1024
+
+main.c    TEXT 1023 +90    BSS 8000 +A    9 relocations
+  8000  global  c_726573756C74
+  1023  local   __module_init
+  1024  global  c_6D61696E
+  1035  local   L_2
+  103C  local   L_5
+  103C  local   L_6
+  107D  local   L_9
+  107D  local   L_7
+  1088  local   L_8
+  1088  local   L_4
+  10A5  local   L_3
+  10A9  local   L_1
+  10B0  local   __frame_fault
+math.c    TEXT 10B3 +9D    BSS 800A +2    13 relocations
+  800A  global  c_63616C6C73
+  10B3  local   __module_init
+  10BC  local   fn_multiply_0
+  10D9  local   L_2
+  10EB  local   L_3
+  10EF  local   L_1
+  10F6  global  c_737175617265
+  110D  local   L_5
+  1129  local   L_6
+  112D  local   L_4
+  1134  local   __frame_fault
+  1137  local   __mul
+  113B  local   __mul_loop
+  1143  local   __mul_next

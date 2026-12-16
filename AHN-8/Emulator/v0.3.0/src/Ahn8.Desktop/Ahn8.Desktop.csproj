@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AssemblyName>Ahn8.Studio</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ahn8.Compiler/Ahn8.Compiler.csproj" />
+    <ProjectReference Include="../Ahn8.Assembler/Ahn8.Assembler.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+    <PackageReference Include="Avalonia.AvaloniaEdit" Version="11.3.0" />
+    <AvaloniaResource Include="Assets/**" />
+    <EmbeddedResource Include="../../examples/*.asm;../../examples/*.c" />
+  </ItemGroup>
+</Project>
