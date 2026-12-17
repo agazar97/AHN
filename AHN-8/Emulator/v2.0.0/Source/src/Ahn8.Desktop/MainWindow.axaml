@@ -1,0 +1,279 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:edit="clr-namespace:AvaloniaEdit;assembly=AvaloniaEdit"
+        x:Class="Ahn8.Studio.MainWindow" Title="AHN-8 Studio 2.0.0"
+        Width="1330" Height="855" MinWidth="1050" MinHeight="685"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="56,54,*,30">
+    <Border Background="#131A25" BorderBrush="#2A3442" BorderThickness="0,0,0,1" Padding="18,0">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Border CornerRadius="7" Width="31" Height="31" Background="#56E2B6">
+            <PathIcon Width="22" Height="16" Foreground="#0D302A" Data="M0,8 L4,8 4,0 13,0 13,14 18,14 18,6 23,6 23,9 21,9 21,17 10,17 10,3 7,3 7,11 0,11 Z"/>
+          </Border>
+          <TextBlock Text="AHN-8" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+          <TextBlock Text="Studio" FontSize="20" Foreground="#A1B3C9" Margin="-5,0,0,0" VerticalAlignment="Center"/>
+          <Border Background="#343F50" Width="1" Height="24" Margin="10,0"/>
+          <Button x:Name="NewProjectButton" Classes="flat" Content="Project" ToolTip.Tip="Create a multi-file project"/>
+          <Button x:Name="NewC" Classes="flat" Content="New C"/>
+          <Button x:Name="NewFile" Classes="flat" Content="New ASM"/>
+          <Button x:Name="OpenFile" Classes="flat" ToolTip.Tip="Open C, assembly source or a flat .bin image  (Ctrl+O)">
+            <StackPanel Orientation="Horizontal" Spacing="7">
+              <PathIcon Data="M1 4 H9 L12 7 H23 V11 H21 V9 H3 V18 L6 11 H24 L20 21 H1 Z"/>
+              <TextBlock Text="Open"/>
+            </StackPanel>
+          </Button>
+          <Button x:Name="SaveFile" Classes="flat" Content="Save as…" ToolTip.Tip="Save source  (Ctrl+S)"/>
+          <Button x:Name="ExportObj" IsVisible="False" Classes="flat" Content="Objects" ToolTip.Tip="Export linked objects and map to a ZIP"/>
+          <Button x:Name="ExportAsm" Classes="flat" Content="Export ASM" ToolTip.Tip="Save the compiler's annotated assembly"/>
+          <Button x:Name="Export" Classes="flat" Content="Export BIN" ToolTip.Tip="Save the assembled image"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <TextBlock Text="Examples" Classes="small"/>
+          <ComboBox x:Name="Examples" Width="168" PlaceholderText="Choose example">
+            <ComboBoxItem>Countdown</ComboBoxItem>
+            <ComboBoxItem>Software service</ComboBoxItem>
+            <ComboBoxItem>IRQ and NMI</ComboBoxItem>
+            <ComboBoxItem>C · Fibonacci</ComboBoxItem>
+            <ComboBoxItem>C · Maze solver</ComboBoxItem>
+            <ComboBoxItem>C · Insertion sort</ComboBoxItem>
+            <ComboBoxItem>C · Recursion</ComboBoxItem>
+            <ComboBoxItem>C · RAM message</ComboBoxItem>
+            <ComboBoxItem>ASM · Maze solver</ComboBoxItem>
+            <ComboBoxItem>Project · C squares</ComboBoxItem>
+            <ComboBoxItem>Project · ASM call</ComboBoxItem>
+            <ComboBoxItem>C · Telemetry</ComboBoxItem>
+            <ComboBoxItem>Project · Runtime demo</ComboBoxItem>
+            <ComboBoxItem>C · Banked memory</ComboBoxItem>
+            <ComboBoxItem>ASM · Starport video</ComboBoxItem>
+            <ComboBoxItem>C · Bitmap colors</ComboBoxItem>
+            <ComboBoxItem>ASM · FM music</ComboBoxItem>
+            <ComboBoxItem>C · FM tone</ComboBoxItem>
+            <ComboBoxItem>ASM · Neon Orbit</ComboBoxItem>
+            <ComboBoxItem>ASM · Timer IRQ</ComboBoxItem>
+            <ComboBoxItem>ASM · Input Quest</ComboBoxItem>
+            <ComboBoxItem>ASM · Storage probe</ComboBoxItem>
+            <ComboBoxItem>C · Storage read</ComboBoxItem>
+            <ComboBoxItem>ASM · Ion Sentinel</ComboBoxItem>
+            <ComboBoxItem>ASM · GPIO panel</ComboBoxItem>
+            <ComboBoxItem>C · GPIO mirror</ComboBoxItem>
+            <ComboBoxItem>C · Aster Trail</ComboBoxItem>
+          </ComboBox>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" Margin="16,0" ColumnDefinitions="Auto,*,Auto">
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button x:Name="Assemble" Background="#274465" Foreground="#C5E2FF" ToolTip.Tip="Build and load  (Ctrl+Enter)">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <PathIcon Data="M1 7 L12 1 23 7 12 13 Z M1 11 L12 17 23 11 23 14 12 20 1 14 Z M1 17 L12 23 23 17 23 20 12 26 1 20 Z"/>
+            <TextBlock x:Name="BuildAction" Text="Assemble"/>
+          </StackPanel>
+        </Button>
+        <Border Background="#303C4D" Width="1" Height="21" Margin="4,0"/>
+        <Button x:Name="Run" Classes="run" MinWidth="86" ToolTip.Tip="Run or pause  (F5)">
+          <StackPanel Orientation="Horizontal" Spacing="7">
+            <PathIcon x:Name="PlayIcon" Foreground="#0D302A" Data="M3 0 L21 12 3 24 Z" Width="12" Height="13"/>
+            <TextBlock x:Name="RunLabel" Text="Run"/>
+          </StackPanel>
+        </Button>
+        <Button x:Name="Step" ToolTip.Tip="Step one instruction or interrupt  (F12)">
+          <StackPanel Orientation="Horizontal" Spacing="7"><PathIcon Data="M1 1 L17 12 1 23 Z M20 1 H23 V23 H20 Z"/><TextBlock Text="Step ASM"/></StackPanel>
+        </Button>
+        <Button x:Name="CStep" ToolTip.Tip="Step into the next C line  (F11)">
+          <StackPanel Orientation="Horizontal" Spacing="7"><PathIcon Data="M1 1 L17 12 1 23 Z M20 1 H23 V23 H20 Z"/><TextBlock Text="Into"/></StackPanel>
+        </Button>
+        <Button x:Name="COver" ToolTip.Tip="Step over a C source line  (F10)">
+          <StackPanel Orientation="Horizontal" Spacing="6"><PathIcon Data="M1 9 Q12 -3 23 9 L23 15 H20 L20 9 Q12 1 4 9 Z M5 16 H19 V19 H5 Z"/><TextBlock Text="Over"/></StackPanel>
+        </Button>
+        <Button x:Name="Reset" ToolTip.Tip="Reset the CPU and keep RAM  (Ctrl+R)">
+          <StackPanel Orientation="Horizontal" Spacing="7"><PathIcon Data="M2 2 L5 5 A10 10 0 1 1 2 15 L5 14 A7 7 0 1 0 7 7 L10 10 H2 Z"/><TextBlock Text="Reset"/></StackPanel>
+        </Button>
+        <ComboBox x:Name="Speed" Width="125" Margin="4,0,0,0" SelectedIndex="14" ToolTip.Tip="Target instruction or boundary-event pace">
+          <ComboBoxItem>1 step/s</ComboBoxItem>
+          <ComboBoxItem>5 steps/s</ComboBoxItem>
+          <ComboBoxItem>10 steps/s</ComboBoxItem>
+          <ComboBoxItem>25 steps/s</ComboBoxItem>
+          <ComboBoxItem>50 steps/s</ComboBoxItem>
+          <ComboBoxItem>100 steps/s</ComboBoxItem>
+          <ComboBoxItem>250 steps/s</ComboBoxItem>
+          <ComboBoxItem>500 steps/s</ComboBoxItem>
+          <ComboBoxItem>1,000 steps/s</ComboBoxItem>
+          <ComboBoxItem>2,500 steps/s</ComboBoxItem>
+          <ComboBoxItem>5,000 steps/s</ComboBoxItem>
+          <ComboBoxItem>10,000 steps/s</ComboBoxItem>
+          <ComboBoxItem>25,000 steps/s</ComboBoxItem>
+          <ComboBoxItem>50,000 steps/s</ComboBoxItem>
+          <ComboBoxItem>Full speed</ComboBoxItem>
+        </ComboBox>
+        <ComboBox x:Name="Optimizer" Width="78" SelectedIndex="1" ToolTip.Tip="C optimization level; changing it requires a new build">
+          <ComboBoxItem>O0</ComboBoxItem>
+          <ComboBoxItem>O1</ComboBoxItem>
+        </ComboBox>
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <TextBlock x:Name="Counter" Classes="small"/>
+        <Border Width="1" Height="20" Background="#324154"/>
+        <Ellipse x:Name="Led" Width="8" Height="8" Fill="#56E2B6"/>
+        <TextBlock x:Name="ModeLabel" FontWeight="SemiBold" VerticalAlignment="Center" Text="Ready"/>
+      </StackPanel>
+    </Grid>
+    <Grid Grid.Row="2" Margin="14,0" RowDefinitions="*,10,0.55*">
+      <Grid ColumnDefinitions="1.05*,10,1*,10,302">
+        <Border Classes="panel" MinWidth="260">
+          <Grid RowDefinitions="44,Auto,*">
+            <Border Classes="heading">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <TextBlock x:Name="SourceTitle" Classes="heading" Text="Source" ToolTip.Tip="Click the gutter next to a line or press F9 to set a breakpoint"/>
+                <TextBlock x:Name="FileLabel" Classes="small mono" Grid.Column="1" Margin="16,0,6,0" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="BuildLabel" Classes="small" Grid.Column="2"/>
+              </Grid>
+            </Border>
+            <Border Grid.Row="1" x:Name="ProjectBar" IsVisible="False" Background="#1B2330" Padding="8,4">
+              <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="3" ColumnSpacing="3">
+                <ComboBox x:Name="ProjectFiles" MinWidth="100" HorizontalAlignment="Stretch" ToolTip.Tip="Select project source or header"/>
+                <Button Grid.Column="1" x:Name="RenameSource" Classes="flat" Content="Rename" ToolTip.Tip="Rename the selected project file"/>
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="3">
+                  <Button x:Name="AddC" Classes="flat" Content="+C" ToolTip.Tip="Add a C source file"/>
+                  <Button x:Name="AddHeader" Classes="flat" Content="+H" ToolTip.Tip="Add a C header file"/>
+                  <Button x:Name="AddAsm" Classes="flat" Content="+ASM" ToolTip.Tip="Add an assembly module"/>
+                  <Button x:Name="ImportSources" Classes="flat" Content="Import" ToolTip.Tip="Import source and header files"/>
+                  <Button x:Name="RemoveSource" Classes="flat" Content="×" ToolTip.Tip="Remove the current source from this project"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <edit:TextEditor Grid.Row="2" x:Name="Editor" ShowLineNumbers="True" FontSize="14"
+              FontFamily="avares://Ahn8.Studio/Assets#DejaVu Sans Mono"
+              Background="#151C26" Foreground="#E0E9F7" LineNumbersForeground="#71849C"
+              Padding="9,10" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"/>
+          </Grid>
+        </Border>
+        <GridSplitter Grid.Column="1" Width="8" Background="Transparent" ResizeDirection="Columns"/>
+        <Border Classes="panel" Grid.Column="2" MinWidth="310">
+          <Grid RowDefinitions="44,30,*,30">
+            <Border Classes="heading">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="heading" Text="Disassembly"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                  <TextBox x:Name="CodeAddr" Width="82" Height="28" MinHeight="28" FontSize="12" Padding="6,4"
+                     Watermark="Address" ToolTip.Tip="Enter a hexadecimal address or symbol"/>
+                  <Button x:Name="Browse" Height="28" Content="Go" Padding="9,0"/>
+                  <Button Classes="flat" x:Name="GoPc" Content="PC" ToolTip.Tip="Go to the current program counter"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Grid Grid.Row="1" ColumnDefinitions="39,65,112,*">
+              <TextBlock Grid.Column="1" Classes="small" Text="Address"/>
+              <TextBlock Grid.Column="2" Classes="small" Text="Bytes"/>
+              <TextBlock Grid.Column="3" Classes="small" Text="Instruction"/>
+            </Grid>
+            <ScrollViewer Grid.Row="2" x:Name="ListingScroll" HorizontalScrollBarVisibility="Auto">
+              <StackPanel x:Name="ListingRows"/>
+            </ScrollViewer>
+            <Grid Grid.Row="3" Margin="12,0" ColumnDefinitions="*,Auto">
+              <TextBlock Classes="small" Text="Click a row or press F9 in source" TextTrimming="CharacterEllipsis"/>
+              <Button Grid.Column="1" Classes="flat" x:Name="ClearBreaks" FontSize="12" Height="26" Content="Clear all"/>
+            </Grid>
+          </Grid>
+        </Border>
+        <Border Grid.Column="4" Classes="panel">
+          <Grid RowDefinitions="44,*">
+            <Border Classes="heading">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="heading" Text="CPU state"/>
+                <TextBlock Classes="small mono" Grid.Column="1" Text="HEX"/>
+              </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1">
+              <StackPanel x:Name="Registers" Margin="14,10" Spacing="7"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+      <GridSplitter Grid.Row="1" Height="8" ResizeDirection="Rows" Background="Transparent"/>
+      <Grid Grid.Row="2" ColumnDefinitions="1.2*,10,1*">
+        <Border Classes="panel">
+          <Grid RowDefinitions="44,*">
+            <Border Classes="heading" Padding="7,0">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                  <Button x:Name="MemoryTab" Classes="tab selected" Content="Memory"/>
+                  <Button x:Name="VariableTab" Classes="tab" Content="Variables" ToolTip.Tip="Live C globals, arguments and locals"/>
+                  <Button x:Name="WatchTab" Classes="tab" Content="Watches" ToolTip.Tip="Read-only C expressions"/>
+                  <Button x:Name="StackTab" Classes="tab" Content="Stack"/>
+                  <Button x:Name="SymbolsTab" Classes="tab" Content="Symbols"/>
+                </StackPanel>
+                <StackPanel x:Name="AddressBar" Orientation="Horizontal" Grid.Column="2" Spacing="4" VerticalAlignment="Center">
+                  <Button Classes="flat" x:Name="Prev" Content="−" ToolTip.Tip="Previous 128 bytes"/>
+                  <TextBox x:Name="Address" Width="78" MinHeight="28" Height="28" Text="8000" FontSize="13" Padding="8,3"
+                     FontFamily="avares://Ahn8.Studio/Assets#DejaVu Sans Mono" ToolTip.Tip="Hexadecimal address, then Enter"/>
+                  <Button Classes="flat" x:Name="Next" Content="+" ToolTip.Tip="Next 128 bytes"/>
+                  <Button x:Name="Jump" Content="Go" Height="28"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*">
+              <StackPanel x:Name="SystemMemoryBar" IsVisible="False" Orientation="Horizontal" Spacing="6" Margin="9,4">
+                <ComboBox x:Name="MemorySource" SelectedIndex="0" Width="155" ToolTip.Tip="Inspect logical or physical memory without side effects">
+                  <ComboBoxItem>CPU addresses</ComboBoxItem><ComboBoxItem>ROM backing</ComboBoxItem>
+                  <ComboBoxItem>Fixed RAM backing</ComboBoxItem><ComboBoxItem>Expansion bank</ComboBoxItem>
+                </ComboBox>
+                <TextBlock Text="Bank" Classes="small" VerticalAlignment="Center"/>
+                <ComboBox x:Name="PhysicalBank" Width="70" SelectedIndex="0" ToolTip.Tip="Physical bank (hex) to inspect, independent of MEM_BANK"/>
+                <TextBlock x:Name="MemoryMapLabel" Classes="small" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+              </StackPanel>
+              <Grid Grid.Row="1" x:Name="WatchBar" IsVisible="False" ColumnDefinitions="*,Auto,Auto" Margin="9,5" ColumnSpacing="5">
+                <TextBox x:Name="WatchInput" Watermark="Expression, e.g. samples[1].reading" FontSize="13"/>
+                <Button Grid.Column="1" x:Name="AddWatch" Content="Add" ToolTip.Tip="Add expression (Enter)"/>
+                <Button Grid.Column="2" x:Name="RemoveWatch" Content="Remove" ToolTip.Tip="Remove selected expression"/>
+              </Grid>
+              <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" x:Name="MemoryScroll">
+              <StackPanel x:Name="MemoryRows" Margin="15,8,15,10"/>
+              </ScrollViewer>
+            </Grid>
+          </Grid>
+        </Border>
+        <GridSplitter Grid.Column="1" Width="8" Background="Transparent" ResizeDirection="Columns"/>
+        <Border Grid.Column="2" Classes="panel">
+          <Grid RowDefinitions="44,*">
+            <Border Classes="heading" Padding="7,0">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                  <Button Classes="tab selected" x:Name="TraceTab" Content="Trace"/>
+                  <Button Classes="tab" x:Name="BusTab" Content="Bus"/>
+                  <Button Classes="tab" x:Name="BreakTab" Content="Breakpoints"/>
+                  <Button Classes="tab" x:Name="BuildTab" Content="Build"/>
+                  <Button Classes="tab" x:Name="StatsTab" Content="Stats" ToolTip.Tip="Build sizes and live stack usage"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                  <Button Classes="flat" x:Name="ClearLog" Content="Clear" FontSize="12"/>
+                  <Button Classes="flat" x:Name="OutputFolder" Content="Outputs" IsVisible="False" FontSize="12" ToolTip.Tip="Open latest build folder"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <ScrollViewer x:Name="LogScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto">
+              <SelectableTextBlock x:Name="Log" FontFamily="avares://Ahn8.Studio/Assets#DejaVu Sans Mono"
+                FontSize="12.5" LineHeight="21" Margin="14,8" Foreground="#B6C7DB"/>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+    <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="18,0" >
+      <TextBlock x:Name="StatusLine" Classes="small" TextTrimming="CharacterEllipsis"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button x:Name="VideoButton" IsVisible="False" Content="Video" Height="28" ToolTip.Tip="Open display and AHN-VDP debugger"/>
+        <Button x:Name="AudioButton" IsVisible="False" Content="Audio" Height="28" ToolTip.Tip="Open AHN-APU debugger"/>
+        <Button x:Name="TimingButton" IsVisible="False" Content="Timers / PIC" Height="28" ToolTip.Tip="Open timer, interrupt and performance inspector"/>
+        <Button x:Name="InputButton" IsVisible="False" Content="Input" Height="28" ToolTip.Tip="Keyboard and two gamepad inspectors"/>
+        <Button x:Name="StorageButton" IsVisible="False" Content="Storage" Height="28" ToolTip.Tip="Virtual SD image and sector buffer inspector"/>
+        <Button x:Name="GpioButton" IsVisible="False" Content="GPIO" Height="28" ToolTip.Tip="Eight virtual digital pins and edge interrupts"/>
+        <Button x:Name="MonitorButton" IsVisible="False" Content="System" Height="28" ToolTip.Tip="System monitor and memory configuration"/>
+        <TextBlock x:Name="SystemSummary" Classes="small" VerticalAlignment="Center"/>
+        <ComboBox x:Name="MachineProfile" Width="140" Height="28" MinHeight="28" SelectedIndex="0"
+                  ToolTip.Tip="Change execution profile. Reloads the current image and clears memory.">
+          <ComboBoxItem>CPU only</ComboBoxItem><ComboBoxItem>Computer</ComboBoxItem>
+        </ComboBox>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>
