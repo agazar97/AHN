@@ -1,0 +1,29 @@
+Changes from alpha.2 source (compiled alpha.3 release)
+ADDED    Build-Alpha3.ps1
+MODIFIED Directory.Build.props
+ADDED    M8B3-README.md
+ADDED    M8B3-VALIDATION.txt
+MODIFIED README.md
+ADDED    examples/fm-music.asm
+ADDED    examples/fm-tone.c
+ADDED    examples/night-signal-reference.wav
+MODIFIED src/Ahn8.Cli/Program.cs
+MODIFIED src/Ahn8.Cli/Session.cs
+ADDED    src/Ahn8.Core/AudioDevice.cs
+MODIFIED src/Ahn8.Core/SystemBus.cs
+MODIFIED src/Ahn8.Core/VirtualClock.cs
+ADDED    src/Ahn8.Core/WavRecorder.cs
+ADDED    src/Ahn8.Desktop/AudioOutput.cs
+ADDED    src/Ahn8.Desktop/AudioWindow.cs
+MODIFIED src/Ahn8.Desktop/MainWindow.axaml
+MODIFIED src/Ahn8.Desktop/MainWindow.axaml.cs
+MODIFIED src/Ahn8.Desktop/SystemProfile.cs
+MODIFIED src/Ahn8.Desktop/VideoWindow.cs
+MODIFIED tests/Ahn8.Desktop.Tests/Program.cs
+ADDED    tests/Ahn8.Tests/AudioTests.cs
+MODIFIED tests/Ahn8.Tests/Program.cs
+MODIFIED tests/Ahn8.Tests/SystemMemoryTests.cs
+ADDED    tools/apu_reference.py
+ADDED    tools/Ahn8.AudioCapture/ (end-to-end guest WAV verification)
+ADDED    examples/night-signal-guest.wav
+ADDED    examples/fm-tone-guest.wav

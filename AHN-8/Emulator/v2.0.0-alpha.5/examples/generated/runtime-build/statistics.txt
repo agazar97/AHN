@@ -1,0 +1,18 @@
+Optimization    O1   (45 code selections)
+Binary image      10,494 B  (includes address padding)
+Instructions       2,372
+
+SECTION                 USED       CAPACITY
+.vectors                  2 B
+.text (code)          6,389 B
+.rodata / data            9 B
+ROM span              6,398 B / 28,672 B   22.3%
+.bss (static RAM)     2,071 B / 8,192 B   25.3%
+
+MODULE                 ROM     CODE    DATA     BSS   RELOCS
+main.c                    282     278       4      20     20
+packet.c                  250     245       5       0     13
+ahn8_string.c           2,155   2,155       0       0     97
+ahn8_ctype.c            1,360   1,360       0       0     76
+ahn8_stdlib.c             556     556       0       2     34
+ahn8_heap.c             1,748   1,748       0   2,049    109
