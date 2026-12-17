@@ -1,0 +1,72 @@
+AHN-8 Studio v2.0.0-alpha.3 — managed release verification
+Environment: Linux x64; .NET SDK 10.0.405; Avalonia 11.3.24.
+Release build: 10 projects; 0 warnings, 0 errors.
+All 4 managed test executables exited 0.
+Windows x64 desktop and CLI self-contained publishes succeeded.
+Shared Ahn8.Core, Ahn8.Assembler and Ahn8.Compiler DLLs byte-identical across desktop, CLI and managed test builds.
+Both apphosts checked as Windows x64 PE executables.
+Native Windows launch, WinMM playback, GUI real-time throughput, and Windows dialogs require manual acceptance.
+Installer is intentionally left at stable v1.0.0; this is a portable alpha release.
+
+Independent Python reference (prior candidate validation, distinct from compiled guest):
+PASS independent Python reference: LUT, APU-01/02/03, ADSR, noise, additive and FM.
+PASS independent scheduler batching calculation: 1200 randomized domain/rate/phase cases, exact tick order.
+Reference preview: 397194 frames, 8.275 s.
+
+Actual executed C# guest audio verification:
+PASS fm-tone.c: 4675 ROM bytes, 1261039 instructions, 4665746 virtual cycles, 55988 stereo frames, 1.166417s virtual audio, peak 2051, nonzero frames 53648, clean HALT and return 0; host capture 0.51s.
+PASS fm-music.asm: 9329 ROM bytes, 7637113 instructions, 33093817 virtual cycles, 397125 stereo frames, 8.273438s virtual audio, peak 6403, nonzero frames 389736, clean HALT and return 0; host capture 1.40s.
+
+=== Ahn8.Tests ===
+PASS  86 opcode definitions, 170 reserved, 1220 legal and 13372 invalid selectors
+PASS  344 instruction vectors including disassembly, state, RAM and bus trace, 412 illegal prefixes
+PASS  671520 byte and word arithmetic cases
+PASS  3584 shift and rotate cases
+PASS  131072 conditional branch cases across PC wrap
+PASS  both manual programs, stack frames, interrupt arbitration, HALT, reset, aliasing and MMIO
+PASS  M8B.1 MEM-01..04, BUS-01, stub BUS-02, RESET-01, 128/256 banks, CPU boundary/wrap transfers, cycle accounting, MMIO hooks
+PASS  M8B.2 VDP-01..06, real BUS-02, masks, increments, palette, 8/16 sprites, clipping, priority, scroll, reset, rational timing, chronological tie order and CPU MMIO
+PASS M8B.3 APU-01..03, register masks, sample commands, envelopes, noise, FM/additive, monitor isolation, WAV and system timing
+PASS  344 assembly fixtures, 1249 disassembly round trips, 27 rejection cases and both original binaries
+All AHN-8 checks passed.
+
+=== Ahn8.Compiler.Tests ===
+PASS  Five C examples, reassembly, reset, full 130-byte maze match, shortcut and unreachable goal
+PASS  Recursion, prototypes, scopes, loops, short circuit, conversions, pointers, local arrays and strings
+PASS  38016 generated signed and unsigned 16-bit arithmetic, comparison and bit-operation results
+PASS  27 invalid programs rejected, divide-by-zero and recursive frame exhaustion traps
+PASS  A8O round-trip, both placements, ABS8/16 and REL8, local labels, exports/imports, BSS, map and flat listing, malformed and overflowing objects
+PASS  independently compiled C objects, module order, extern data and calls, static symbols, type-contract mismatch, project persistence, mixed C/ASM ABI, debug mapping, relocated traps and maze
+PASS  extended C: packed structs, nested records, pointers, aggregate copy and initialization, multidimensional arrays, enums, switch/fallthrough, scoped typedefs, linked type contracts/debug fields and 17 invalid cases
+PASS  target libc string/memory operations, overlap, ASCII classification, deterministic rand/atoi/abs, heap exhaustion, calloc overflow/zeroing, realloc preservation, free coalescing
+PASS  headers/guards/nested includes, conditional preprocessing, file rename/include rewrite, project persistence, header source maps and diagnostics, automatic library linking only on demand
+BENCH fibonacci.c: ROM span 192 -> 168 B; retired 479 -> 367; stack peak 4 -> 4 B
+BENCH maze.c: ROM span 1143 -> 984 B; retired 28527 -> 23669; stack peak 12 -> 12 B
+BENCH sort.c: ROM span 442 -> 380 B; retired 2599 -> 2059; stack peak 12 -> 12 B
+BENCH recursion.c: ROM span 205 -> 189 B; retired 372 -> 344; stack peak 36 -> 36 B
+BENCH message.c: ROM span 245 -> 239 B; retired 699 -> 697; stack peak 10 -> 10 B
+BENCH telemetry.c: ROM span 674 -> 612 B; retired 798 -> 637; stack peak 12 -> 12 B
+PASS  O0/O1 machine-code equivalence and benchmark, recursive typed metadata, read-only watches, bounds and errors, artifact reconstruction, statistics and latest generation
+
+=== Ahn8.Desktop.Tests ===
+PASS  Step and Step C share matching visible toolbar icons
+PASS  clickable gutter, F9, two-file C project, cross-file source breakpoint/follow, relocated variables, link map, two-module ASM project
+PASS  telemetry example, source breakpoint on aggregate expression, struct member and multidimensional array watches
+PASS  desktop load, breakpoint, step, bus, memory, reset, examples, NMI, IRQ, invalid source, reassembly and run/pause
+PASS  C startup, F9 line breakpoint, Step C, Fibonacci, live variables, assembly, symbols, maze and New C
+PASS  C edit, diagnostic line, recovery, run after edit and arithmetic trap
+PASS  adjacent source breakpoints rebase after line insertion and bind again at build
+PASS  intermediate timing credits, enum/record/member colors, header source breakpoint/follow, rename and automatic include rewrite, add header and rebuild
+PASS  expandable structs, typed watches, read-only errors, watch removal, build statistics, peak reset and optimization selector
+PASS  project writes build files beside saved project, F10 cross-module step over, F11 step into, F12 one instruction, step over honors inner breakpoint
+PASS  M8B.1 Studio profile toggle, compiled C bank test, physical bank inspection, warm reset, CPU-only fallback
+PASS  M8B.2 Starport demo, automatic Computer mode, live display, VRAM/palette/pattern/sprite views, HALT continuation and pause
+PASS M8B.3 audio examples, Computer profile, voice inspectors, pause and window lifetime (native playback excluded)
+
+=== Ahn8.Setup.Tests ===
+PASS  setup envelope integrity, extraction, manifest, clean install/reinstall/uninstall, preservation, failed upgrade, traversal, reserved names, duplicate and junction refusal
+
+=== Windows x64 published shared assemblies ===
+6219927fb56e56cac4a23005085132995ce84e24364489b57ebee0b315389e72  Ahn8.Core.dll
+598d4ee9ff15b30d96cc1d2f194c8c972aab1edd19df579fa48e5a21fff934aa  Ahn8.Assembler.dll
+3ec7e5f2ebc75058817288ad7deded28978853ae6d36fc1a6442bf00e5e8199e  Ahn8.Compiler.dll

@@ -1,0 +1,118 @@
+AHN-8 Studio 2.0.0-alpha.6 — managed verification and Windows publish
+Build environment: Linux x64, .NET SDK 10.0.100, Avalonia headless for UI tests.
+The Windows x64 self-contained desktop and CLI were cross-published from Linux; native Windows launch, file-picker, WinMM/XInput and physical hardware acceptance remain outstanding.
+
+Release solution build: succeeded, 0 warnings, 0 errors.
+PASS  86 opcode definitions, 170 reserved, 1220 legal and 13372 invalid selectors
+PASS  344 instruction vectors including disassembly, state, RAM and bus trace, 412 illegal prefixes
+PASS  671520 byte and word arithmetic cases
+PASS  3584 shift and rotate cases
+PASS  131072 conditional branch cases across PC wrap
+PASS  both manual programs, stack frames, interrupt arbitration, HALT, reset, aliasing and MMIO
+PASS  M8B.1 MEM-01..04, BUS-01, stub BUS-02, RESET-01, 128/256 banks, CPU boundary/wrap transfers, cycle accounting, MMIO hooks
+PASS  M8B.2 VDP-01..06, real BUS-02, masks, increments, palette, 8/16 sprites, clipping, priority, scroll, reset, rational timing, chronological tie order and CPU MMIO
+PASS M8B.3 APU-01..03, register masks, sample commands, envelopes, noise, FM/additive, monitor isolation, WAV and system timing
+PASS M8B.4 TIM-01..03, PIC-01, CPU-IRQ-01, timer staging, prescalers, snapshots, uptime rollover, ties, VDP routing, HALT wake, warm reset, bulk equivalence
+PASS M8B.5 INPUT-01/02, FIFO masks/overflow/peek, 250 Hz sampling/snapshots/ties, commands/timeout, HID mapping, framed link CRC/resync, PIC and HALT wake
+PASS  M8B.6 storage: validation order, 32-bit LBA, 512-byte buffer, virtual deadlines, IRQ6/HALT, RO/writable protection, persistence, error injection, reset/eject, safe image creation
+PASS  Ion Sentinel real C# CPU/VDP/APU/input: score=70, wave=1, hull=3, frames=424, audible samples=334644
+PASS  344 assembly fixtures, 1249 disassembly round trips, 27 rejection cases and both original binaries
+All AHN-8 checks passed.
+
+COMPILER REGRESSION
+PASS  Five C examples, reassembly, reset, full 130-byte maze match, shortcut and unreachable goal
+PASS  Recursion, prototypes, scopes, loops, short circuit, conversions, pointers, local arrays and strings
+PASS  38016 generated signed and unsigned 16-bit arithmetic, comparison and bit-operation results
+PASS  27 invalid programs rejected, divide-by-zero and recursive frame exhaustion traps
+PASS  A8O round-trip, both placements, ABS8/16 and REL8, local labels, exports/imports, BSS, map and flat listing, malformed and overflowing objects
+PASS  independently compiled C objects, module order, extern data and calls, static symbols, type-contract mismatch, project persistence, mixed C/ASM ABI, debug mapping, relocated traps and maze
+PASS  extended C: packed structs, nested records, pointers, aggregate copy and initialization, multidimensional arrays, enums, switch/fallthrough, scoped typedefs, linked type contracts/debug fields and 17 invalid cases
+PASS  target libc string/memory operations, overlap, ASCII classification, deterministic rand/atoi/abs, heap exhaustion, calloc overflow/zeroing, realloc preservation, free coalescing
+PASS  headers/guards/nested includes, conditional preprocessing, file rename/include rewrite, project persistence, header source maps and diagnostics, automatic library linking only on demand
+BENCH fibonacci.c: ROM span 192 -> 168 B; retired 479 -> 367; stack peak 4 -> 4 B
+BENCH maze.c: ROM span 1143 -> 984 B; retired 28527 -> 23669; stack peak 12 -> 12 B
+BENCH sort.c: ROM span 442 -> 380 B; retired 2599 -> 2059; stack peak 12 -> 12 B
+BENCH recursion.c: ROM span 205 -> 189 B; retired 372 -> 344; stack peak 36 -> 36 B
+BENCH message.c: ROM span 245 -> 239 B; retired 699 -> 697; stack peak 10 -> 10 B
+BENCH telemetry.c: ROM span 674 -> 612 B; retired 798 -> 637; stack peak 12 -> 12 B
+PASS  O0/O1 machine-code equivalence and benchmark, recursive typed metadata, read-only watches, bounds and errors, artifact reconstruction, statistics and latest generation
+
+DESKTOP HEADLESS REGRESSION
+PASS  Step and Step C share matching visible toolbar icons
+PASS  clickable gutter, F9, two-file C project, cross-file source breakpoint/follow, relocated variables, link map, two-module ASM project
+PASS  telemetry example, source breakpoint on aggregate expression, struct member and multidimensional array watches
+PASS  desktop load, breakpoint, step, bus, memory, reset, examples, NMI, IRQ, invalid source, reassembly and run/pause
+PASS  C startup, F9 line breakpoint, Step C, Fibonacci, live variables, assembly, symbols, maze and New C
+PASS  C edit, diagnostic line, recovery, run after edit and arithmetic trap
+PASS  adjacent source breakpoints rebase after line insertion and bind again at build
+PASS  intermediate timing credits, enum/record/member colors, header source breakpoint/follow, rename and automatic include rewrite, add header and rebuild
+PASS  expandable structs, typed watches, read-only errors, watch removal, build statistics, peak reset and optimization selector
+PASS  project writes build files beside saved project, F10 cross-module step over, F11 step into, F12 one instruction, step over honors inner breakpoint
+PASS  M8B.1 Studio profile toggle, compiled C bank test, physical bank inspection, warm reset, CPU-only fallback
+PASS  M8B.2 Starport demo, automatic Computer mode, live display, VRAM/palette/pattern/sprite views, HALT continuation and pause
+PASS M8B.3 audio examples, Computer profile, voice inspectors, pause and window lifetime (native playback excluded)
+PASS  M8B.4 timer/PIC inspector, IRQ demo completion, pause freeze and combined audio/graphics sample
+PASS  bounded audio monitor FIFO, overflow, clear, concurrent sample integrity and accounting
+PASS  worker breakpoint, independent execution, coherent snapshot and joined pause
+NEON: cycles=66193315 stereo_frames=794319 elapsed=16.634s, effective=3.979 MHz, WAV_SHA256=731ca82da892a5fe25519efb20ae8ed8d3c9a70dbf200418e53f1db7aabeaa8a
+PASS  mixed graphics/audio real-time execution preserves alpha.3 guest PCM exactly
+PASS  host physical keyboard mapping, XInput normalization, simultaneous virtual pad, focus release and reset
+PASS  actual Input Quest guest: keyboard bytes=5, P1 score=1, P2 moved, frame=15, clean HALT
+PASS  M8B.5 headless Input Quest UI, raw keyboard injection, physical preview events, virtual pad controls, live polling, terminal HALT and CPU-only cleanup
+PASS  M8B.6 headless storage UI, media display, INIT, safe mount default, latency/injection, eject, C/ASM demos, Ion Sentinel and profile cleanup
+
+SETUP REGRESSION
+PASS  setup envelope integrity, extraction, manifest, clean install/reinstall/uninstall, preservation, failed upgrade, traversal, reserved names, duplicate and junction refusal
+
+CLI / EXAMPLE SMOKE TESTS
+AHN-8  |  storage-probe.asm  |  4238 bytes
+s | step             One boundary event (including interrupt entry)
+c | run [N]          Continue to halt, fault, breakpoint or step limit
+r | regs             All registers and interrupt state
+m | mem HEX [N]      Display N bytes from logical memory (default 32)
+d | dis [HEX] [N]    Disassemble N instructions (default 8 from PC)
+b | break [HEX]      List breakpoints or toggle an address
+irq on|off           Set the external IRQ level
+nmi                  Queue one NMI edge for the next step
+trace on|off         Trace continued execution
+bus on|off           Include ordered fetch, read and write transactions
+map                  Show computer memory mapping and provisional cycles
+bank HEX [OFFSET]    Inspect 32 physical bank bytes (offset default 000)
+key HEX [HEX...]     Inject raw keyboard bytes (Computer mode)
+keyboard on|off      Report keyboard connection
+pad 1|2 HEX|off      Inject latest normalized pad report (12 bits)
+input                Show input device state and FIFO without consuming
+storage              Inspect storage state and sector buffer
+eject                Eject mounted disk image
+storagefault timeout|io|off  Inject failure into next valid command
+reset                Warm reset, retaining RAM and breakpoints
+q | quit             Exit
+Addresses are hex. Counts are decimal.
+PC=1000  SP=E000  FLAGS=00 [None]  Run  retired=0
+R0..R7  00 00 00 00 00 00 00 00
+RP0..3  0000 0000 0000 0000
+TIM: 0 ms; PIC RAW=0000 MASK=0000 ACTIVE=0000 PRIORITY=FF
+INPUT: KBD=10 FIFO=0 PAD1=0000 PAD2=0000 PAD_STATUS=00
+STORAGE: StorageState { Image = /workspace/scratch/f48b1dc68033/work/AHN-8/examples/storage-demo.img, Writable = False, MediaSectors = 32, Status = 0, Control = 0, Error = None, Lba = 0, Capacity = 0, Command = 0, ActiveLba = 0, RemainingMicroseconds = 0 }
+APU: samples=0, active=00, PCM=StereoSample { Left = 0, Right = 0 }
+VDP: frame=0, line=0, dot=18, IRQ=False
+Computer: 1000-7FFF=ROM, E000-EFFF bank=00 (valid), banks=128, cycles*=3
+Last bus: R0001=10 Rom; wait=0
+IRQ=False  NMI queued=False  active=False  nested=0
+1000> PC=1075  SP=E000  FLAGS=01 [Z]  Halt  retired=14647
+R0..R7  00 F8 10 82 00 00 E6 F5
+RP0..3  F800 8210 0000 F5E6
+TIM: 14 ms; PIC RAW=0000 MASK=0000 ACTIVE=0000 PRIORITY=FF
+INPUT: KBD=10 FIFO=0 PAD1=0000 PAD2=0000 PAD_STATUS=00
+STORAGE: StorageState { Image = /workspace/scratch/f48b1dc68033/work/AHN-8/examples/storage-demo.img, Writable = False, MediaSectors = 32, Status = 6, Control = 0, Error = None, Lba = 0, Capacity = 32, Command = 2, ActiveLba = 0, RemainingMicroseconds = 0 }
+APU: samples=672, active=00, PCM=StereoSample { Left = 0, Right = 0 }
+VDP: frame=0, line=440, dot=714, IRQ=False
+Computer: 1000-7FFF=ROM, E000-EFFF bank=00 (valid), banks=128, cycles*=56042
+Last bus: R1074=01 Rom; wait=0
+IRQ=False  NMI queued=False  active=False  nested=0
+1075> 8000  00 06 20 00 00 00 F5 00 00 00 00 00 00 00 00 00
+8010  41 48 4E 2D 38 20 53 54
+1075> 
+C storage-read returned 245 (0x00F5), mounted read-only, status 06, capacity 32 sectors.
+Official C# assembler produced 27673-byte Ion Sentinel ROM, byte-for-byte identical to earlier binary.
+Self-contained Windows x64 desktop and CLI publish succeeded.

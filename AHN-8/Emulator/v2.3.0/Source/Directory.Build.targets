@@ -1,0 +1,6 @@
+<Project>
+  <ItemGroup Condition="'$(OutputType)' == 'Exe'">
+    <Content Include="$(MSBuildThisFileDirectory)examples/*.bin;$(MSBuildThisFileDirectory)examples/*.asm;$(MSBuildThisFileDirectory)examples/*.c;$(MSBuildThisFileDirectory)examples/*.a8proj;$(MSBuildThisFileDirectory)examples/*.img" Link="examples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+      <Content Include="$(MSBuildThisFileDirectory)examples/apps/*.A8X" Link="examples/apps/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

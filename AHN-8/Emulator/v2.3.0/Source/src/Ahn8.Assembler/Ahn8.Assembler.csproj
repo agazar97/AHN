@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Ahn8.Core/Ahn8.Core.csproj" />
+  </ItemGroup>
+</Project>
