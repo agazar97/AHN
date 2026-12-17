@@ -1,0 +1,8 @@
+2.0.0-alpha.6 (M8B.6 storage)
+- Core: StorageDevice register controller, buffer window, file mount/create/eject, virtual microsecond timing, IRQ6.
+- SystemBus: routes F500-F5FF and F600-F7FF, enables HALT wake from storage.
+- Desktop: Storage window, inspector, mount modes, image creation, error and latency controls; closes/ejects with CPU-only profile.
+- CLI: raw image mounting, explicit writable flag, status/buffer and eject/error commands.
+- Examples: storage-probe.asm/.bin, storage-read.c/.bin, storage-demo.img, ion-sentinel.asm/.bin.
+- Tests: direct block-device state, real guest IRQ6, persistent write and reset/eject cancellation, GUI and C/ASM sample coverage.
+- No changes to ISA v1.0, C ABI, video resolution, or audio synthesis.

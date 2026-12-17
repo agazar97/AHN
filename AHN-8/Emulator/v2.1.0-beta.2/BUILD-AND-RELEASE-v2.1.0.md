@@ -1,0 +1,3 @@
+# Building AHN-8 Studio 2.1.0
+Requires .NET 10 SDK. From the source root, dotnet restore Ahn8.sln, dotnet build Ahn8.sln -c Release. Run the four executable test projects Ahn8.Tests, Ahn8.Compiler.Tests, Ahn8.Desktop.Tests and Ahn8.Setup.Tests. Compiler tests accept --system-only for focused native system tests and --shell-only for shell regression. See M8C5-SYSTEM-SPEC.md for guest artifact rebuild commands.
+On Windows with Python 3 and NuGet access, run Build-v2.1.ps1 with a new output directory to publish the portable Windows x64 build and offline installer. The installer is not signed. Executable assets are prebuilt. PDFs are pre-generated; docs/generate_system_spec.py renders current sources with ReportLab, DejaVu fonts and guest screenshots.

@@ -1,0 +1,3 @@
+# AHN-8 Studio 2.1.0
+Release milestone M8C.5, completing emulated system software. Native boot ROM/BIOS 1.2/ABI 1.1, A8X loader, keyboard shell, text editor and C SDK. New: 4 KiB root file operations, copy-on-write replacement, paged root listing, root directory growth, shell COPY and EDIT, command recall, native text editor with F2 save and cursor navigation.
+This release includes the full Studio IDE and examples inherited from v2.0.0. No CPU ISA, MMIO, BIOS ABI or A8X format change. A constrained FAT32 write profile, not a full filesystem. Windows package cross-built and setup engine tested; native Windows install/upgrade/uninstall and FPGA acceptance remain to be done.

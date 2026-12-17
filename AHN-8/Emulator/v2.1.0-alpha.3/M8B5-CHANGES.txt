@@ -1,0 +1,14 @@
+ALPHA.5 CHANGE LOG
+Core: InputDevice with keyboard FIFO, TX readiness, commands, exact logical
+      gamepad sampling and independent read latches; HID scan-code table;
+      optional framed bridge protocol; IRQ source 5 and HALT wake.
+Desktop: keyboard capture in video/input views, two virtual gamepads, XInput
+         background polling and normalization, guest input inspection,
+         raw byte/error injection; source-5 display in timer/PIC inspector.
+CLI: input, key, keyboard, pad commands; system state summary.
+Example: Input Quest, an original two-player sprite collection game utilizing
+         actual VDP, APU, input registers and IRQs.
+Tests: INPUT-01/02, keyboard and transport/command behavior, bit mapping,
+       input IRQ and HALT, debugger input routes, independent pad state,
+       complete guest gameplay and unchanged Neon Orbit recording.
+No ISA, C ABI, or project format changes.

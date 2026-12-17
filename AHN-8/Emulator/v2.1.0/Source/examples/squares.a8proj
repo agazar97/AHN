@@ -1,0 +1,13 @@
+{
+  "format": "AHN8-PROJECT-1",
+  "sources": [
+    {
+      "name": "main.c",
+      "text": "#include <stdint.h>\n\nextern uint16_t calls;\nuint16_t square(uint16_t x);\n\nuint16_t result[5];\n\nint main(void)\n{\n    for (uint16_t i = 0; i < 5; ++i) {\n        result[i] = square(i + 1);\n    }\n    return result[4] + calls;\n}\n"
+    },
+    {
+      "name": "math.c",
+      "text": "#include <stdint.h>\n\nuint16_t calls = 0;\n\nstatic uint16_t multiply(uint16_t a, uint16_t b)\n{\n    return a * b;\n}\n\nuint16_t square(uint16_t x)\n{\n    ++calls;\n    return multiply(x, x);\n}\n"
+    }
+  ]
+}

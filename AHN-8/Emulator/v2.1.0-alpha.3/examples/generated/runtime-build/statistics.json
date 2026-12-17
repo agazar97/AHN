@@ -1,0 +1,80 @@
+{
+  "imageBytes": 10494,
+  "vectorBytes": 2,
+  "codeBytes": 6389,
+  "dataBytes": 9,
+  "programBytes": 6398,
+  "romSpanBytes": 6398,
+  "bssBytes": 2071,
+  "instructions": 2372,
+  "optimizations": 45,
+  "optimization": "O1",
+  "modules": [
+    {
+      "name": "main.c",
+      "romAddress": 4143,
+      "romBytes": 282,
+      "codeBytes": 278,
+      "dataBytes": 4,
+      "bssAddress": 32768,
+      "bssBytes": 20,
+      "relocations": 20,
+      "optimization": "O1"
+    },
+    {
+      "name": "packet.c",
+      "romAddress": 4425,
+      "romBytes": 250,
+      "codeBytes": 245,
+      "dataBytes": 5,
+      "bssAddress": 32788,
+      "bssBytes": 0,
+      "relocations": 13,
+      "optimization": "O1"
+    },
+    {
+      "name": "ahn8_string.c",
+      "romAddress": 4675,
+      "romBytes": 2155,
+      "codeBytes": 2155,
+      "dataBytes": 0,
+      "bssAddress": 32788,
+      "bssBytes": 0,
+      "relocations": 97,
+      "optimization": "O1"
+    },
+    {
+      "name": "ahn8_ctype.c",
+      "romAddress": 6830,
+      "romBytes": 1360,
+      "codeBytes": 1360,
+      "dataBytes": 0,
+      "bssAddress": 32788,
+      "bssBytes": 0,
+      "relocations": 76,
+      "optimization": "O1"
+    },
+    {
+      "name": "ahn8_stdlib.c",
+      "romAddress": 8190,
+      "romBytes": 556,
+      "codeBytes": 556,
+      "dataBytes": 0,
+      "bssAddress": 32788,
+      "bssBytes": 2,
+      "relocations": 34,
+      "optimization": "O1"
+    },
+    {
+      "name": "ahn8_heap.c",
+      "romAddress": 8746,
+      "romBytes": 1748,
+      "codeBytes": 1748,
+      "dataBytes": 0,
+      "bssAddress": 32790,
+      "bssBytes": 2049,
+      "relocations": 109,
+      "optimization": "O1"
+    }
+  ]
+}

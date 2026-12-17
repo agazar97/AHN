@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Ahn8.Assembler/Ahn8.Assembler.csproj" />
+    <EmbeddedResource Include="../../runtime/include/*.h" LogicalName="Ahn8.Runtime.Include.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../runtime/src/*.asm" LogicalName="Ahn8.Runtime.Source.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../runtime/src/*.c" LogicalName="Ahn8.Runtime.Source.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
