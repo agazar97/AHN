@@ -1,7 +1,0 @@
-Scenario,USB total A,Nano A,Pico A,Digital base 3.3V A,Audio 5V equivalent A,Expansion 5V A,Expansion 3.3V A,Buck efficiency,Other A,Estimated 5V input A,Margin to 3A target A,Margin to estimated low eFuse threshold A,Status
-Idle/no downstream loads,0,0.45,0.15,0.35,0.08,0,0,0.85,0.005,0.957,2.043,2.234,Provisional normal load estimate; test actual ports
-Keyboard+mouse+controller example,0.3,0.45,0.15,0.35,0.08,0,0,0.85,0.005,1.257,1.743,1.934,Provisional normal load estimate; test actual ports
-Four low-load HID example + max expansion,0.4,0.45,0.15,0.35,0.08,0.25,0.15,0.85,0.005,1.723,1.277,1.468,Provisional normal load estimate; test actual ports
-Four ports at 500mA; no expansion,2,0.45,0.15,0.35,0.08,0,0,0.85,0.005,2.957,0.043,0.234,Provisional normal load estimate; test actual ports
-Four ports at 500mA AND maximum expansion,2,0.45,0.15,0.35,0.08,0.25,0.15,0.85,0.005,3.323,-0.323,-0.132,EXCEEDS NORMAL TARGET; not guaranteed
-2A shared downstream equivalent budget; max expansion,1.634,0.45,0.15,0.35,0.08,0.25,0.15,0.85,0.005,2.957,0.043,0.234,Provisional normal load estimate; test actual ports

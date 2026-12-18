@@ -1,4 +1,0 @@
-(fp_lib_table
-  (version 7)
-  (lib (name "AHN8_RevA")(type "KiCad")(uri "${KIPRJMOD}/AHN8_RevA.pretty")(options "")(descr "AHN-8 local engineering-review footprints"))
-)
