@@ -1,0 +1,6 @@
+Group,From,To,Net,Widths attempted
+power controller local,R4.1,U1.2-edge,/Power architecture/OVLO,[0.18]
+power controller local,R7.2,U1.3-edge,/Power architecture/PWR_GOOD,[0.18]
+power controller local,U1.7-edge,C4.1,/Power architecture/DVDT,[0.18]
+power controller local,U1.9-edge,R8.1,/Power architecture/ILIM,[0.18]
+power controller local,U1.8-edge,C3.2,/GND,[0.18]

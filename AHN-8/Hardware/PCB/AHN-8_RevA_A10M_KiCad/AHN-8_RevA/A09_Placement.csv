@@ -1,0 +1,231 @@
+Ref,Sheet or function,Footprint,X mm (board left),Y mm (board top),Rotation degrees CCW,Side,Courtyard left,Courtyard top,Courtyard right,Courtyard bottom,Reference visible
+BT1,DS3231 and 24LC256,Battery:BatteryHolder_Keystone_3034_1x20mm,19.5,85,90,Top,8.977,73.105,30.021,96.895,True
+C1,Power architecture,Capacitor_SMD:C_1206_3216Metric,42.0,24.5,0,Top,39.675,23.325,44.325,25.675,True
+C2,Power architecture,Capacitor_THT:CP_Radial_D8.0mm_P5.00mm,33,8,0,Top,31.225,3.725,39.775,12.275,True
+C3,Power architecture,Capacitor_SMD:C_1206_3216Metric,38.0,18.5,90,Top,36.825,16.175,39.175,20.825,False
+C4,Power architecture,Capacitor_SMD:C_0805_2012Metric,36.0,22.0,0,Top,34.275,20.995,37.725,23.005,True
+C5,Power architecture,Capacitor_SMD:C_0805_2012Metric,35.5,15.5,90,Top,34.495,13.775,36.505,17.225,False
+C6,Power architecture,Capacitor_SMD:C_1206_3216Metric,20.5,29.5,90,Top,19.325,27.175,21.675,31.825,True
+C7,Power architecture,Capacitor_SMD:C_0805_2012Metric,25.0,26.0,180,Top,23.275,24.995,26.725,27.005,True
+C8,Power architecture,Capacitor_SMD:C_1206_3216Metric,41.0,28.5,90,Top,39.825,26.175,42.175,30.825,True
+C9,Power architecture,Capacitor_SMD:C_1206_3216Metric,42.0,32.5,0,Top,39.675,31.325,44.325,33.675,True
+C10,Power architecture,Capacitor_SMD:C_0805_2012Metric,80.5,72.0,180,Top,78.775,70.995,82.225,73.005,True
+C11,Power architecture,Capacitor_SMD:C_0805_2012Metric,84.5,72.0,0,Top,82.775,70.995,86.225,73.005,True
+C12,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,125.0,35.0,0,Top,123.495,34.245,126.505,35.755,True
+C13,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,130.0,42.5,90,Top,129.245,40.995,130.755,44.005,True
+C14,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,130.0,39.0,90,Top,129.245,37.495,130.755,40.505,True
+C15,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,127.5,34.5,90,Top,126.745,32.995,128.255,36.005,True
+C16,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,122.5,34.5,90,Top,121.745,32.995,123.255,36.005,True
+C17,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,120.0,40.0,90,Top,119.245,38.495,120.755,41.505,False
+C18,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,120.0,43.5,270,Top,119.245,41.995,120.755,45.005,False
+C19,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,130.0,46.0,270,Top,129.245,44.495,130.755,47.505,True
+C20,RP2040 and four-port hub,Capacitor_SMD:C_1206_3216Metric,118.5,37.0,180,Top,116.175,35.825,120.825,38.175,True
+C21,RP2040 and four-port hub,Capacitor_SMD:C_0805_2012Metric,122.0,46.5,270,Top,120.995,44.775,123.005,48.225,True
+C22,RP2040 and four-port hub,Capacitor_SMD:C_0805_2012Metric,128.0,46.0,270,Top,126.995,44.275,129.005,47.725,True
+C23,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,114.0,39.5,90,Top,113.245,37.995,114.755,41.005,False
+C24,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,79.5,49.0,90,Top,78.745,47.495,80.255,50.505,True
+C25,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,86.5,48.5,90,Top,85.745,46.995,87.255,50.005,True
+C26,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,113.5,30.0,90,Top,112.745,28.495,114.255,31.505,True
+C27,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,120.5,29.5,90,Top,119.745,27.995,121.255,31.005,True
+C28,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,135.0,14.0,270,Top,134.245,12.495,135.755,15.505,True
+C29,RP2040 and four-port hub,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,143.0,22.0,180,Top,139.225,19.225,144.775,24.775,True
+C30,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,141.0,14.0,270,Top,140.245,12.495,141.755,15.505,True
+C31,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,135.0,36.0,270,Top,134.245,34.495,135.755,37.505,True
+C32,RP2040 and four-port hub,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,143.0,44.0,180,Top,139.225,41.225,144.775,46.775,True
+C33,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,141.0,36.0,270,Top,140.245,34.495,141.755,37.505,True
+C34,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,135.0,58.0,270,Top,134.245,56.495,135.755,59.505,True
+C35,RP2040 and four-port hub,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,143.0,66.0,180,Top,139.225,63.225,144.775,68.775,True
+C36,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,141.0,58.0,270,Top,140.245,56.495,141.755,59.505,True
+C37,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,135.0,80.0,270,Top,134.245,78.495,135.755,81.505,True
+C38,RP2040 and four-port hub,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,143.0,88.0,180,Top,139.225,85.225,144.775,90.775,True
+C39,RP2040 and four-port hub,Capacitor_SMD:C_0603_1608Metric,141.0,80.0,270,Top,140.245,78.495,141.755,81.505,True
+C40,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,80.0,59.0,180,Top,78.495,58.245,81.505,59.755,True
+C41,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,93.5,78.5,180,Top,91.995,77.745,95.005,79.255,True
+C42,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,102.0,79.5,270,Top,101.245,77.995,102.755,81.005,False
+C43,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,96.5,66.0,0,Top,94.995,65.245,98.005,66.755,True
+C44,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,86.0,59.0,0,Top,84.495,58.245,87.505,59.755,True
+C45,PCM5102A DAC,Capacitor_SMD:C_1206_3216Metric,94.0,75.0,90,Top,92.825,72.675,95.175,77.325,True
+C46,PCM5102A DAC,Capacitor_SMD:C_1206_3216Metric,104.0,75.5,90,Top,102.825,73.175,105.175,77.825,True
+C47,PCM5102A DAC,Capacitor_SMD:C_1206_3216Metric,94.0,69.5,90,Top,92.825,67.175,95.175,71.825,True
+C48,PCM5102A DAC,Capacitor_SMD:C_0805_2012Metric,97.0,78.5,0,Top,95.275,77.495,98.725,79.505,False
+C49,PCM5102A DAC,Capacitor_SMD:C_0805_2012Metric,100.0,79.0,270,Top,98.995,77.275,101.005,80.725,False
+C50,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,97.5,68.0,0,Top,95.995,67.245,99.005,68.755,True
+C51,PCM5102A DAC,Capacitor_SMD:C_0805_2012Metric,118.0,72.5,90,Top,116.995,70.775,119.005,74.225,True
+C52,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,116.0,72.0,90,Top,115.245,70.495,116.755,73.505,True
+C53,PCM5102A DAC,Capacitor_SMD:C_0805_2012Metric,95.0,82.0,90,Top,93.995,80.275,96.005,83.725,True
+C54,PCM5102A DAC,Capacitor_SMD:C_0805_2012Metric,103.5,83.0,180,Top,101.775,81.995,105.225,84.005,True
+C55,PCM5102A DAC,Capacitor_SMD:C_0603_1608Metric,111.0,80.0,90,Top,110.245,78.495,111.755,81.505,True
+C56,DS3231 and 24LC256,Capacitor_SMD:C_0603_1608Metric,31.0,78.0,270,Top,30.245,76.495,31.755,79.505,False
+C57,DS3231 and 24LC256,Capacitor_SMD:C_0603_1608Metric,31.5,89.5,270,Top,30.745,87.995,32.255,91.005,False
+C58,Expansion header,Capacitor_SMD:C_0603_1608Metric,35.0,46.5,180,Top,33.495,45.745,36.505,47.255,True
+C59,Expansion header,Capacitor_SMD:C_0603_1608Metric,35.0,63.5,180,Top,33.495,62.745,36.505,64.255,True
+C60,Expansion header,Capacitor_SMD:C_0603_1608Metric,40.0,66.0,180,Top,38.495,65.245,41.505,66.755,True
+C61,Expansion header,Capacitor_SMD:C_0603_1608Metric,33.0,66.0,180,Top,31.495,65.245,34.505,66.755,True
+C62,Expansion header,Capacitor_SMD:C_1206_3216Metric,21.5,34.5,270,Top,20.325,32.175,22.675,36.825,False
+C63,Expansion header,Capacitor_SMD:C_1206_3216Metric,24.5,33.5,270,Top,23.325,31.175,25.675,35.825,True
+C64,Expansion header,Capacitor_SMD:C_1206_3216Metric,16.5,43.5,180,Top,14.175,42.325,18.825,44.675,True
+C65,Expansion header,Capacitor_SMD:C_1206_3216Metric,21.5,39.5,270,Top,20.325,37.175,22.675,41.825,False
+C66,Front panel,Capacitor_SMD:C_0603_1608Metric,85.0,31.0,90,Top,84.245,29.495,85.755,32.505,False
+C67,Front panel,Capacitor_SMD:C_0603_1608Metric,85.0,39.0,90,Top,84.245,37.495,85.755,40.505,True
+D1,Power architecture,Diode_SMD:D_SMB,16.5,27.5,270,Top,14.225,23.825,18.775,31.175,True
+D2,Power architecture,LED_SMD:LED_0805_2012Metric,44.5,15.5,180,Top,42.795,14.525,46.205,16.475,True
+D3,Power architecture,Diode_SMD:D_SMC,117.5,17.5,0,Top,112.575,14.125,122.425,20.875,True
+D4,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-553,143.5,17.5,90,Top,142.525,16.275,144.475,18.725,True
+D5,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-553,143.5,39.5,90,Top,142.525,38.275,144.475,40.725,True
+D6,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-553,143.5,61.5,90,Top,142.525,60.275,144.475,62.725,True
+D7,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-553,143.5,83.5,90,Top,142.525,82.275,144.475,84.725,True
+D8,PCM5102A DAC,Diode_SMD:D_SOD-323,103.5,95.0,270,Top,102.525,93.375,104.475,96.625,True
+D9,PCM5102A DAC,Diode_SMD:D_SOD-323,88.5,89.5,90,Top,87.525,87.875,89.475,91.125,True
+D10,Expansion header,Package_TO_SOT_SMD:SOT-553,15.0,46.0,180,Top,13.775,45.025,16.225,46.975,False
+D11,Expansion header,Package_TO_SOT_SMD:SOT-553,14.5,48.5,270,Top,13.525,47.275,15.475,49.725,True
+D12,Expansion header,Package_TO_SOT_SMD:SOT-553,17.0,48.5,270,Top,16.025,47.275,17.975,49.725,True
+D13,Expansion header,Package_TO_SOT_SMD:SOT-553,15.0,51.0,180,Top,13.775,50.025,16.225,51.975,True
+D14,Expansion header,Package_TO_SOT_SMD:SOT-553,14.5,54.0,270,Top,13.525,52.775,15.475,55.225,True
+D15,Expansion header,Package_TO_SOT_SMD:SOT-553,15.0,56.5,180,Top,13.775,55.525,16.225,57.475,True
+D16,Expansion header,Package_TO_SOT_SMD:SOT-553,14.5,62.5,270,Top,13.525,61.275,15.475,63.725,True
+D17,Expansion header,Package_TO_SOT_SMD:SOT-553,15.0,59.5,180,Top,13.775,58.525,16.225,60.475,True
+D18,Front panel,Package_TO_SOT_SMD:SOT-553,81.0,4.0,0,Top,79.775,3.025,82.225,4.975,True
+D19,Front panel,Package_TO_SOT_SMD:SOT-553,81.0,28.0,0,Top,79.775,27.025,82.225,28.975,True
+D20,Front panel,Package_TO_SOT_SMD:SOT-553,78.0,28.0,180,Top,76.775,27.025,79.225,28.975,False
+F1,Power architecture,Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal,6,20,0,Top,4.375,16.545,30.735,23.455,True
+H1,Mechanical,MountingHole:MountingHole_3.2mm_M3,4.5,4.5,0,Top,1.025,1.025,7.975,7.975,True
+H2,Mechanical,MountingHole:MountingHole_3.2mm_M3,155.5,4.5,0,Top,152.025,1.025,158.975,7.975,True
+H3,Mechanical,MountingHole:MountingHole_3.2mm_M3,4.5,95.5,0,Top,1.025,92.025,7.975,98.975,True
+H4,Mechanical,MountingHole:MountingHole_3.2mm_M3,155.5,95.5,0,Top,152.025,92.025,158.975,98.975,True
+J1,Power architecture,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",13,8,0,Top,9.935,2.265,21.155,13.125,True
+J2,Power architecture,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,24,7,90,Top,22.205,5.205,28.345,8.795,True
+J3,Tang Nano 9K,Connector_PinSocket_2.54mm:PinSocket_1x24_P2.54mm_Vertical,51,13.55,0,Top,49.205,11.755,52.795,73.765,True
+J4,Tang Nano 9K,Connector_PinSocket_2.54mm:PinSocket_1x24_P2.54mm_Vertical,73.8169,13.55,0,Top,72.022,11.755,75.612,73.765,True
+J5,RP2040 and four-port hub,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,91,5.8,0,Top,89.205,4.005,92.795,55.855,True
+J6,RP2040 and four-port hub,Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical,108.78,5.8,0,Top,106.985,4.005,110.575,55.855,True
+J7,RP2040 and four-port hub,Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,116,5,270,Top,112.675,2.525,118.225,13.475,True
+J8,RP2040 and four-port hub,Connector_USB:USB_A_Receptacle_GCT_USB1046,154.55,17,90,Top,145.275,9.225,161.805,24.775,True
+J9,RP2040 and four-port hub,Connector_USB:USB_A_Receptacle_GCT_USB1046,154.55,39,90,Top,145.275,31.225,161.805,46.775,True
+J10,RP2040 and four-port hub,Connector_USB:USB_A_Receptacle_GCT_USB1046,154.55,61,90,Top,145.275,53.225,161.805,68.775,True
+J11,RP2040 and four-port hub,Connector_USB:USB_A_Receptacle_GCT_USB1046,154.55,83,90,Top,145.275,75.225,161.805,90.775,True
+J12,PCM5102A DAC,Connector_Audio:Jack_3.5mm_CUI_SJ1-3513N_Horizontal,96,98.2,90,Top,89.725,85.475,102.275,104.025,True
+J13,Expansion header,Connector_IDC:IDC-Header_2x12_P2.54mm_Vertical,7,37,0,Top,3.295,31.375,13.245,70.565,True
+J14,Front panel,Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical,81,11,0,Top,77.295,5.375,87.245,26.785,True
+JP1,Power architecture,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,44,5,0,Top,42.205,3.205,45.795,9.345,True
+JP2,DS3231 and 24LC256,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,45.5,88.5,0,Top,43.705,86.705,47.295,92.845,True
+L1,Power architecture,Inductor_SMD:L_Bourns-SRU8043,34,29,0,Top,28.825,24.575,39.175,33.425,False
+R1,Power architecture,Resistor_SMD:R_0805_2012Metric,32.5,15.0,0,Top,30.795,14.025,34.205,15.975,False
+R2,Power architecture,Resistor_SMD:R_0805_2012Metric,29.5,14.5,90,Top,28.525,12.795,30.475,16.205,True
+R3,Power architecture,Resistor_SMD:R_0805_2012Metric,33.0,22.5,90,Top,32.025,20.795,33.975,24.205,False
+R4,Power architecture,Resistor_SMD:R_0805_2012Metric,40.0,22.0,0,Top,38.295,21.025,41.705,22.975,True
+R5,Power architecture,Resistor_SMD:R_0805_2012Metric,38.5,15.0,180,Top,36.795,14.025,40.205,15.975,False
+R6,Power architecture,Resistor_SMD:R_0805_2012Metric,41.5,14.5,90,Top,40.525,12.795,42.475,16.205,True
+R7,Power architecture,Resistor_SMD:R_0805_2012Metric,40.5,19.0,270,Top,39.525,17.295,41.475,20.705,True
+R8,Power architecture,Resistor_SMD:R_0805_2012Metric,32.0,18.5,90,Top,31.025,16.795,32.975,20.205,False
+R9,Power architecture,Resistor_SMD:R_0805_2012Metric,43.0,18.5,90,Top,42.025,16.795,43.975,20.205,False
+R10,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,117.0,40.0,180,Top,115.295,39.025,118.705,40.975,False
+R11,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,119.0,46.5,180,Top,117.295,45.525,120.705,47.475,True
+R12,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,125.0,48.5,0,Top,123.295,47.525,126.705,49.475,True
+R13,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,119.5,34.5,180,Top,117.795,33.525,121.205,35.475,True
+R14,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,132.0,42.5,90,Top,131.025,40.795,132.975,44.205,True
+R15,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,116.0,47.0,90,Top,115.025,45.295,116.975,48.705,True
+R16,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,84.0,51.5,0,Top,82.295,50.525,85.705,52.475,True
+R17,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,81.0,52.5,90,Top,80.025,50.795,81.975,54.205,True
+R18,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,82.5,46.5,180,Top,80.795,45.525,84.205,47.475,False
+R19,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,85.5,45.0,270,Top,84.525,43.295,86.475,46.705,True
+R20,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,116.5,33.5,270,Top,115.525,31.795,117.475,35.205,False
+R21,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,119.0,49.0,180,Top,117.295,48.025,120.705,49.975,True
+R22,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,114.0,33.5,270,Top,113.025,31.795,114.975,35.205,False
+R23,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,136.5,10.0,180,Top,134.795,9.025,138.205,10.975,True
+R24,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,136.5,32.0,180,Top,134.795,31.025,138.205,32.975,True
+R25,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,136.5,54.0,180,Top,134.795,53.025,138.205,54.975,True
+R26,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,136.5,76.0,180,Top,134.795,75.025,138.205,76.975,True
+R27,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,140.5,10.0,180,Top,138.795,9.025,142.205,10.975,True
+R28,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,140.5,32.0,180,Top,138.795,31.025,142.205,32.975,True
+R29,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,140.5,54.0,180,Top,138.795,53.025,142.205,54.975,True
+R30,RP2040 and four-port hub,Resistor_SMD:R_0805_2012Metric,140.5,76.0,180,Top,138.795,75.025,142.205,76.975,True
+R31,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,83.0,58.0,90,Top,82.025,56.295,83.975,59.705,False
+R32,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,80.5,67.0,0,Top,78.795,66.025,82.205,67.975,True
+R33,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,84.5,67.0,0,Top,82.795,66.025,86.205,67.975,True
+R34,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,88.5,62.0,270,Top,87.525,60.295,89.475,63.705,True
+R35,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,89.0,65.0,0,Top,87.295,64.025,90.705,65.975,False
+R36,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,88.5,67.5,0,Top,86.795,66.525,90.205,68.475,True
+R37,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,101.0,67.5,0,Top,99.295,66.525,102.705,68.475,True
+R38,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,104.0,70.5,270,Top,103.025,68.795,104.975,72.205,True
+R39,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,100.5,65.0,0,Top,98.795,64.025,102.205,65.975,True
+R40,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,111.5,70.0,0,Top,109.795,69.025,113.205,70.975,True
+R41,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,107.5,78.0,0,Top,105.795,77.025,109.205,78.975,False
+R42,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,114.5,76.0,180,Top,112.795,75.025,116.205,76.975,True
+R43,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,114.0,78.5,0,Top,112.295,77.525,115.705,79.475,True
+R44,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,97.5,81.5,270,Top,96.525,79.795,98.475,83.205,True
+R45,PCM5102A DAC,Resistor_SMD:R_0805_2012Metric,104.0,80.0,270,Top,103.025,78.295,104.975,81.705,False
+R46,DS3231 and 24LC256,Resistor_SMD:R_0805_2012Metric,45.5,77.5,270,Top,44.525,75.795,46.475,79.205,True
+R47,DS3231 and 24LC256,Resistor_SMD:R_0805_2012Metric,43.0,74.0,180,Top,41.295,73.025,44.705,74.975,True
+R48,DS3231 and 24LC256,Resistor_SMD:R_0805_2012Metric,44.5,95.0,270,Top,43.525,93.295,45.475,96.705,True
+R49,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,43.5,180,Top,30.295,42.525,33.705,44.475,True
+R50,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,41.0,180,Top,30.295,40.025,33.705,41.975,False
+R51,Expansion header,Resistor_SMD:R_0805_2012Metric,31.5,46.0,180,Top,29.795,45.025,33.205,46.975,True
+R52,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,38.5,180,Top,30.295,37.525,33.705,39.475,False
+R53,Expansion header,Resistor_SMD:R_0805_2012Metric,35.0,36.5,90,Top,34.025,34.795,35.975,38.205,True
+R54,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,36.0,180,Top,30.295,35.025,33.705,36.975,False
+R55,Expansion header,Resistor_SMD:R_0805_2012Metric,29.0,40.5,270,Top,28.025,38.795,29.975,42.205,False
+R56,Expansion header,Resistor_SMD:R_0805_2012Metric,29.0,36.5,90,Top,28.025,34.795,29.975,38.205,False
+R57,Expansion header,Resistor_SMD:R_0805_2012Metric,32.5,60.0,90,Top,31.525,58.295,33.475,61.705,True
+R58,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,57.0,180,Top,30.295,56.025,33.705,57.975,True
+R59,Expansion header,Resistor_SMD:R_0805_2012Metric,29.5,59.5,180,Top,27.795,58.525,31.205,60.475,True
+R60,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,54.5,180,Top,30.295,53.525,33.705,55.475,True
+R61,Expansion header,Resistor_SMD:R_0805_2012Metric,36.0,54.0,180,Top,34.295,53.025,37.705,54.975,True
+R62,Expansion header,Resistor_SMD:R_0805_2012Metric,29.0,56.5,270,Top,28.025,54.795,29.975,58.205,True
+R63,Expansion header,Resistor_SMD:R_0805_2012Metric,32.0,52.0,180,Top,30.295,51.025,33.705,52.975,True
+R64,Expansion header,Resistor_SMD:R_0805_2012Metric,36.0,51.5,180,Top,34.295,50.525,37.705,52.475,True
+R65,Expansion header,Resistor_SMD:R_0805_2012Metric,43.5,59.0,270,Top,42.525,57.295,44.475,60.705,True
+R66,Expansion header,Resistor_SMD:R_0805_2012Metric,44.0,56.0,180,Top,42.295,55.025,45.705,56.975,True
+R67,Expansion header,Resistor_SMD:R_0805_2012Metric,40.0,54.0,0,Top,38.295,53.025,41.705,54.975,True
+R68,Expansion header,Resistor_SMD:R_0805_2012Metric,18.0,37.0,180,Top,16.295,36.025,19.705,37.975,False
+R69,Expansion header,Resistor_SMD:R_0805_2012Metric,21.0,43.0,0,Top,19.295,42.025,22.705,43.975,True
+R70,Expansion header,Resistor_SMD:R_0805_2012Metric,14.5,34.5,270,Top,13.525,32.795,15.475,36.205,True
+R71,Expansion header,Resistor_SMD:R_0805_2012Metric,14.5,40.0,270,Top,13.525,38.295,15.475,41.705,False
+R72,Expansion header,Resistor_SMD:R_0805_2012Metric,36.5,66.0,0,Top,34.795,65.025,38.205,66.975,False
+R73,Expansion header,Resistor_SMD:R_0805_2012Metric,33.5,72.0,180,Top,31.795,71.025,35.205,72.975,True
+R74,Front panel,Resistor_SMD:R_0805_2012Metric,78.5,3.5,90,Top,77.525,1.795,79.475,5.205,True
+R75,Front panel,Resistor_SMD:R_0805_2012Metric,83.5,3.5,270,Top,82.525,1.795,84.475,5.205,True
+R76,Front panel,Resistor_SMD:R_0805_2012Metric,78.5,31.5,90,Top,77.525,29.795,79.475,33.205,True
+R77,Front panel,Resistor_SMD:R_0805_2012Metric,78.5,39.5,90,Top,77.525,37.795,79.475,41.205,True
+R78,Front panel,Resistor_SMD:R_0805_2012Metric,84.5,28.0,180,Top,82.795,27.025,86.205,28.975,False
+R79,Front panel,Resistor_SMD:R_0805_2012Metric,83.0,35.0,180,Top,81.295,34.025,84.705,35.975,True
+R80,Front panel,Resistor_SMD:R_0805_2012Metric,82.5,43.0,180,Top,80.795,42.025,84.205,43.975,True
+TP1,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,27.0,15.0,0,Top,25.725,13.725,28.275,16.275,True
+TP2,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,29.5,11.0,0,Top,28.225,9.725,30.775,12.275,False
+TP3,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,23.0,10.5,0,Top,21.725,9.225,24.275,11.775,True
+TP4,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,38.0,35.0,0,Top,36.725,33.725,39.275,36.275,True
+TP5,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,86.0,74.5,0,Top,84.725,73.225,87.275,75.775,True
+TP6,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,44.0,11.0,0,Top,42.725,9.725,45.275,12.275,True
+TP7,Power architecture,TestPoint:TestPoint_Pad_D1.5mm,114.0,22.5,0,Top,112.725,21.225,115.275,23.775,True
+TP8,PCM5102A DAC,TestPoint:TestPoint_Pad_D1.5mm,93.5,65.5,0,Top,92.225,64.225,94.775,66.775,True
+TP9,PCM5102A DAC,TestPoint:TestPoint_Pad_D1.5mm,100.0,82.5,0,Top,98.725,81.225,101.275,83.775,False
+TP10,PCM5102A DAC,TestPoint:TestPoint_Pad_D1.5mm,104.0,85.5,0,Top,102.725,84.225,105.275,86.775,True
+TP11,Expansion header,TestPoint:TestPoint_Pad_D1.5mm,24.5,37.5,0,Top,23.225,36.225,25.775,38.775,False
+TP12,Expansion header,TestPoint:TestPoint_Pad_D1.5mm,20.5,45.5,0,Top,19.225,44.225,21.775,46.775,True
+TP13,Expansion header,TestPoint:TestPoint_Pad_D1.5mm,38.0,72.5,0,Top,36.725,71.225,39.275,73.775,False
+TP14,Expansion header,TestPoint:TestPoint_Pad_D1.5mm,28.0,70.0,0,Top,26.725,68.725,29.275,71.275,True
+U1,Power architecture,AHN8_RevA:TPS25947_RPW0010A_Review,35,19,0,Top,33.475,17.475,36.525,20.525,False
+U2,Power architecture,Package_TO_SOT_SMD:TSOT-23-6,24,29,0,Top,21.925,27.275,26.075,30.725,True
+U3,Power architecture,Package_TO_SOT_SMD:SOT-23-5,82,75,0,Top,79.925,73.275,84.075,76.725,True
+U4,RP2040 and four-port hub,Package_DFN_QFN:QFN-36-1EP_6x6mm_P0.5mm_EP3.7x3.7mm,125,40,180,Top,121.375,36.375,128.625,43.625,True
+U5,RP2040 and four-port hub,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,83,49,0,Top,80.695,47.725,85.305,50.275,True
+U6,RP2040 and four-port hub,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,117,30,0,Top,114.695,28.725,119.305,31.275,True
+U7,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-23-6,116,43,0,Top,113.925,41.275,118.075,44.725,True
+U8,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-23-5,138,13,180,Top,135.925,11.275,140.075,14.725,True
+U9,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-23-5,138,35,180,Top,135.925,33.275,140.075,36.725,True
+U10,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-23-5,138,57,180,Top,135.925,55.275,140.075,58.725,True
+U11,RP2040 and four-port hub,Package_TO_SOT_SMD:SOT-23-5,138,79,180,Top,135.925,77.275,140.075,80.725,True
+U12,PCM5102A DAC,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,99,73,90,Top,95.475,69.125,102.525,76.875,True
+U13,PCM5102A DAC,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,83,63,0,Top,79.125,60.225,86.875,65.775,True
+U14,PCM5102A DAC,Package_TO_SOT_SMD:SOT-23-6,113,73,0,Top,110.925,71.275,115.075,74.725,True
+U15,PCM5102A DAC,Package_TO_SOT_SMD:SOT-23-5,108,81,0,Top,105.925,79.275,110.075,82.725,True
+U16,DS3231 and 24LC256,Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm,38,81,0,Top,32.045,75.575,43.955,86.425,True
+U17,DS3231 and 24LC256,Package_DIP:DIP-8_W7.62mm,34,97,90,Top,32.455,88.305,43.165,98.085,True
+U18,Expansion header,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,38,42,180,Top,34.125,38.475,41.875,45.525,True
+U19,Expansion header,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,38,59,180,Top,34.125,55.475,41.875,62.525,True
+U20,Expansion header,Package_TO_SOT_SMD:SOT-23-6,18,34,0,Top,15.925,32.275,20.075,35.725,False
+U21,Expansion header,Package_TO_SOT_SMD:SOT-23-6,18,40,0,Top,15.925,38.275,20.075,41.725,True
+U22,Expansion header,Package_TO_SOT_SMD:SOT-23-6,39,69,0,Top,36.925,67.275,41.075,70.725,True
+U23,Expansion header,Package_TO_SOT_SMD:SOT-23-5,32,69,0,Top,29.925,67.275,34.075,70.725,True
+U24,Front panel,Package_TO_SOT_SMD:SOT-23-5,82,32,0,Top,79.925,30.275,84.075,33.725,True
+U25,Front panel,Package_TO_SOT_SMD:SOT-23-5,82,40,0,Top,79.925,38.275,84.075,41.725,True
+Y1,RP2040 and four-port hub,Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm,125.0,45.5,0,Top,123.225,43.975,126.775,47.025,False

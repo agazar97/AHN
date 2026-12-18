@@ -1,0 +1,12 @@
+AHN-8 Rev A.0.8 — automated connectivity and footprint validation
+
+PASS: All 226 A.0.7 component references and all 802 component pin identities retained.
+PASS: Exactly one intentional connectivity change, U4 pin 11 TEST joins existing common GND. All other A.0.7 electrical pin groups retained.
+PASS: R15/R40/R72 value = 12k (1%); C20 = 10u / 16V. All other component values unchanged.
+PASS: 226 schematic instances each have a resolved and parseable footprint; 35 distinct footprint definitions.
+PASS: For every component, all netlist pins exactly match unique numbered footprint pads; unnumbered mechanical/paste items excluded.
+PASS: BOM covers all 226 instances plus 17 separate accessories; no duplicate ref; values, footprints and supplied metadata match CAD.
+PASS: Local RPW0010A candidate contains 10 distinct numbered pads, 14 copper lands, 4 paste-only apertures. Conservative minimum copper-land bounding-box spacing between different pin numbers: 0.200 mm (not a board DRC).
+PASS: KiCad 10.0.8 full eight-sheet ERC 0 errors, 0 warnings; project settings byte-identical to A.0.7, no added suppressions.
+
+Limitations: geometry dimensions not signed off; original project ignored checks remain visible in ERC_Report.txt; no placement, routing, board DRC, thermal, USB SI, power sequencing, measured voltage or functional validation.

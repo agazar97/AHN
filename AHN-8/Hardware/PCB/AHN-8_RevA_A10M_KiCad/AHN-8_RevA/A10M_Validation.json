@@ -1,0 +1,50 @@
+{
+  "board_mm": [
+    160,
+    100
+  ],
+  "layers": 2,
+  "footprints": 230,
+  "tracks": 2223,
+  "vias": 59,
+  "modified_component_positions": [
+    "BT1"
+  ],
+  "copper_unchanged_vs_A10": true,
+  "drc_violations": 0,
+  "unconnected_items": 406,
+  "schematic_parity": 0,
+  "local_STEP_files": 36,
+  "model_instances": 214,
+  "footprints_with_models": 212,
+  "intentional_no_model_refs": [
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "TP1",
+    "TP10",
+    "TP11",
+    "TP12",
+    "TP13",
+    "TP14",
+    "TP2",
+    "TP3",
+    "TP4",
+    "TP5",
+    "TP6",
+    "TP7",
+    "TP8",
+    "TP9"
+  ],
+  "battery_center_mm": [
+    19.5,
+    81.5
+  ],
+  "battery_orientation_degrees_CCW": 270,
+  "battery_nominal_slide_corridor_y_mm": [
+    71.5,
+    91.5
+  ],
+  "model_accuracy": "Independently generated mechanical approximations; not exact supplier STEP/qualified enclosure envelopes."
+}

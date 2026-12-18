@@ -1,0 +1,29 @@
+{
+  "schematic_components": 226,
+  "mechanical_holes": 4,
+  "total_footprints": 230,
+  "unique_numbered_pin_identities": 802,
+  "physical_pads_including_paste_NPTH": 838,
+  "nets_including_singleton_NC": 238,
+  "copper_layers": 2,
+  "thickness_mm": 1.6,
+  "outline_mm": [
+    160,
+    100
+  ],
+  "minimum_courtyard_bbox_gap_mm": 0.17,
+  "courtyard_collisions": 0,
+  "module_reservation_collisions": 0,
+  "inter_footprint_copper_clearance_violations": 0,
+  "schematic_parity_issues": 0,
+  "unconnected_items": 499,
+  "clearance_violations": 61,
+  "clearance_by_footprint": {
+    "Package_TO_SOT_SMD:SOT-553": 30,
+    "Package_SO:VSSOP-8_2.3x2mm_P0.5mm": 12,
+    "AHN8_RevA:TPS25947_RPW0010A_Review": 19
+  },
+  "other_drc_violations": 0,
+  "tracks": 0,
+  "zones": 0
+}

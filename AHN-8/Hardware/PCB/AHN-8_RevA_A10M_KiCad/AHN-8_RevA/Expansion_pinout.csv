@@ -1,0 +1,25 @@
+J13 pin,Connector net,FPGA net,Direction from AHN-8,Voltage / notes
+1,EXP_3V3,,power output,3.3 V / 150mA provisional
+2,EXP_5V,,power output,5 V / 250mA provisional
+3,GND,,ground,GND
+4,GND,,ground,GND
+5,PORT_GPIO0,GPIO0,bidirectional,3.3 V logic only
+6,PORT_GPIO1,GPIO1,bidirectional,3.3 V logic only
+7,PORT_GPIO2,GPIO2,bidirectional,3.3 V logic only
+8,PORT_GPIO3,GPIO3,bidirectional,3.3 V logic only
+9,PORT_GPIO4,GPIO4,bidirectional,3.3 V logic only
+10,PORT_GPIO5,GPIO5,bidirectional,3.3 V logic only
+11,PORT_GPIO6,GPIO6,bidirectional,3.3 V logic only
+12,PORT_GPIO7,GPIO7,bidirectional,3.3 V logic only
+13,GND,,ground,GND
+14,PORT_SPI_SCK,EXP_SPI_SCK,output,3.3 V logic only
+15,PORT_SPI_MOSI,EXP_SPI_MOSI,output,3.3 V logic only
+16,PORT_SPI_MISO,EXP_SPI_MISO,input,3.3 V logic only
+17,PORT_SPI_CSn,EXP_SPI_CSn,output,3.3 V logic only
+18,GND,,ground,GND
+19,PORT_I2C_SDA,I2C_SDA,bidirectional,3.3 V logic only
+20,PORT_I2C_SCL,I2C_SCL,bidirectional,3.3 V logic only
+21,PORT_UART_TX,EXP_UART_TX,output,3.3 V logic only
+22,PORT_UART_RX,EXP_UART_RX,input,3.3 V logic only
+23,GND,,ground,GND
+24,GND,,ground,GND

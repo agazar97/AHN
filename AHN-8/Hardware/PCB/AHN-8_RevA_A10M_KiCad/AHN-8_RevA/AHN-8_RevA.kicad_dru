@@ -1,0 +1,5 @@
+(version 1)
+# Local intra-package copper-spacing only; all normal routing remains 0.25 mm.
+(rule "TI fine pitch adjacent lands only"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == B.Reference && (A.Reference == 'D4' || A.Reference == 'D5' || A.Reference == 'D6' || A.Reference == 'D7' || A.Reference == 'D10' || A.Reference == 'D11' || A.Reference == 'D12' || A.Reference == 'D13' || A.Reference == 'D14' || A.Reference == 'D15' || A.Reference == 'D16' || A.Reference == 'D17' || A.Reference == 'D18' || A.Reference == 'D19' || A.Reference == 'D20' || A.Reference == 'U5' || A.Reference == 'U6' || A.Reference == 'U1')")
+  (constraint clearance (min 0.20mm)))
