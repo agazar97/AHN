@@ -1,0 +1,987 @@
+; AHN-8 C relocatable module
+.extern c_6672616D65
+.extern c_626576656C
+.extern c_6C6162656C
+.extern c_627574746F6E
+.extern c_636865636B
+.extern c_736C69646572
+.global c_7061696E745F636F6E74656E74
+.extern c_77696E
+.extern c_616374697665
+.extern c_666F637573
+.extern c_6461726B
+.extern c_736F756E64
+.extern c_766F6C756D65
+.extern c_7363726F6C6C
+.extern c_65646974696E67
+.extern c_6E616D65
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_7061696E745F636F6E74656E74:
+; C gui.h:38  void paint_content(uint8_t kind,int16_t x,int16_t y,int16_t w,int16_t h);
+    LDI16 RP1,18
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+10]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+8]
+    STXI16 [RP3+1],RP0
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+3],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+5],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+7],RP0
+L_2:
+L_4:
+L_5:
+; C ovl1_content.c:3  uint8_t f;char pos[8];f=active<8&&win[active].kind==kind?focus:255;
+    LD R0,[c_616374697665]
+    LDI R1,0
+    LDI16 RP1,0x0008
+    CMP16 RP0,RP1
+    BGE L_8
+; relaxed conditional jump
+    LDI16 RP0,c_77696E
+    LD R2,[c_616374697665]
+    LDI R3,0
+    PUSH16 RP0
+    MOV16 RP0,RP1
+    LDI16 RP1,19
+    CALL __mul
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    LDI16 RP1,16
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_9
+L_8:
+    LDI16 RP0,0
+L_9:
+    OR R0,R1
+    BEQ L_6
+; relaxed conditional jump
+    LD R0,[c_666F637573]
+    LDI R1,0
+    JR L_7
+L_6:
+    LDI16 RP0,0x00FF
+L_7:
+    LDI R1,0
+    STXI [RP3+9],R0
+; C ovl1_content.c:4  if(kind==WELCOME){
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    BEQ +3
+    JMP L_10
+; C ovl1_content.c:5  label(x+12,y+25,"AHN DESKTOP",BLUE,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0019
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:6  label(x+12,y+40,"Your 8-bit workspace.",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0028
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:7  label(x+12,y+54,"F1 Menu  Tab Focus",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0036
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:8  label(x+12,y+66,"Arrows + Enter: pointer",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0042
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:9  button(x+12,y+84,78,"About",0);return;
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0054
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x004E
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_627574746F6E
+    ADJSP +10
+    LDI16 RP0,0
+    JMP L_1
+L_12:
+L_10:
+; C ovl1_content.c:11  if(kind==DEMO){
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    BEQ +3
+    JMP L_13
+; C ovl1_content.c:12  label(x+10,y+23,"Name",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0017
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_5
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:13  bevel(x+50,y+20,w-64,15,1);label(x+54,y+24,name,INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0032
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0014
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+5]
+    LDI16 RP1,0x0040
+    SUB16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000F
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_626576656C
+    ADJSP +10
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0036
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0018
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6E616D65
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:14  if(f==0)frame(x+52,y+22,w-68,11,BLUE);
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    OR R0,R1
+    BNE L_16
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0034
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0016
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+5]
+    LDI16 RP1,0x0044
+    SUB16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6672616D65
+    ADJSP +10
+L_16:
+; C ovl1_content.c:15  check(x+12,y+42,"Sound enabled",sound,f==1,0);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x002A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_6
+    PUSH16 RP0
+    LD R0,[c_736F756E64]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_636865636B
+    ADJSP +12
+; C ovl1_content.c:16  label(x+12,y+62,"Theme",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x003E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_7
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:17  check(x+58,y+60,"Classic",!dark,f==2,1);check(x+130,y+60,"Dark",dark,f==3,1);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x003A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x003C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_8
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_636865636B
+    ADJSP +12
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0082
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x003C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_9
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0003
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_636865636B
+    ADJSP +12
+; C ovl1_content.c:18  label(x+12,y+82,"Volume",INK,FACE);slider(x+64,y+79,90,volume,f==4);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0052
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_10
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0040
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x004F
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x005A
+    PUSH16 RP0
+    LD R0,[c_766F6C756D65]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0004
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_736C69646572
+    ADJSP +10
+; C ovl1_content.c:19  label(x+162,y+82,volume==0?"Mute":"Level",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x00A2
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0052
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LD R0,[c_766F6C756D65]
+    LDI R1,0
+    OR R0,R1
+    BNE L_18
+; relaxed conditional jump
+    LDI16 RP0,str_11
+    JR L_19
+L_18:
+    LDI16 RP0,str_12
+L_19:
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:20  label(x+12,y+102,"Scroll",INK,FACE);slider(x+64,y+99,90,scroll,f==5);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0066
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_13
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0040
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0063
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x005A
+    PUSH16 RP0
+    LD R0,[c_7363726F6C6C]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0005
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_736C69646572
+    ADJSP +10
+; C ovl1_content.c:21  pos[0]='I';pos[1]='t';pos[2]='e';pos[3]='m';pos[4]=' ';pos[5]=scroll<9?'0':'1';pos[6]='0'+(scroll<9?scroll+1:scroll-9);p
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0049
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0074
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0065
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0003
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x006D
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0004
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0005
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LD R0,[c_7363726F6C6C]
+    LDI R1,0
+    LDI16 RP1,0x0009
+    CMP16 RP0,RP1
+    BGE L_20
+; relaxed conditional jump
+    LDI16 RP0,0x0030
+    JR L_21
+L_20:
+    LDI16 RP0,0x0031
+L_21:
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0006
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0030
+    PUSH16 RP0
+    LD R0,[c_7363726F6C6C]
+    LDI R1,0
+    LDI16 RP1,0x0009
+    CMP16 RP0,RP1
+    BGE L_22
+; relaxed conditional jump
+    LD R0,[c_7363726F6C6C]
+    LDI R1,0
+    INC16 RP0
+    JR L_23
+L_22:
+    LD R0,[c_7363726F6C6C]
+    LDI R1,0
+    LDI16 RP1,0x0009
+    SUB16 RP0,RP1
+L_23:
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0007
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x009E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0066
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:22  button(x+10,y+120,66,"Message",f==6);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0078
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0042
+    PUSH16 RP0
+    LDI16 RP0,str_14
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0006
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_627574746F6E
+    ADJSP +10
+; C ovl1_content.c:23  button(x+80,y+120,62,"Apply",f==7);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0050
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0078
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x003E
+    PUSH16 RP0
+    LDI16 RP0,str_15
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0007
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_627574746F6E
+    ADJSP +10
+; C ovl1_content.c:24  button(x+146,y+120,58,"Close",f==8);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x0092
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0078
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x003A
+    PUSH16 RP0
+    LDI16 RP0,str_16
+    PUSH16 RP0
+    LDXI R0,[RP3+9]
+    LDI R1,0
+    LDI16 RP1,0x0008
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_627574746F6E
+    ADJSP +10
+; C ovl1_content.c:25  label(x+12,y+145,editing?"Editing: Enter done":"Tab / Space: controls",INK,FACE);return;
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0091
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LD R0,[c_65646974696E67]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_24
+; relaxed conditional jump
+    LDI16 RP0,str_17
+    JR L_25
+L_24:
+    LDI16 RP0,str_18
+L_25:
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0
+    JMP L_1
+L_15:
+L_13:
+; C ovl1_content.c:27  if(kind==DISK){
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0003
+    CMP16 RP0,RP1
+    BEQ +3
+    JMP L_26
+; C ovl1_content.c:28  label(x+12,y+26,"SD disk workspace",BLUE,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x001A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_19
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:29  label(x+12,y+42,"File browser planned.",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x002A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_20
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:30  label(x+12,y+56,"Use AHN Commander",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0038
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_21
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:31  label(x+12,y+68,"for disk operations.",INK,FACE);return;
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0044
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_22
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0
+    JMP L_1
+L_28:
+L_26:
+; C ovl1_content.c:33  label(x+12,y+26,"AHN Desktop v0.3.0",BLUE,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x001A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_23
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:34  label(x+12,y+42,"Native A8X2 application",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x002A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_24
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:35  label(x+12,y+56,"320 x 240 / 16 colors",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0038
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_25
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl1_content.c:36  label(x+12,y+70,"AHN-8 GUI toolkit",INK,FACE);
+    LDXI16 RP0,[RP3+1]
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI16 RP1,0x0046
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,str_26
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,18
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+; 16-bit shift and add. Return low product in RP0.
+__mul:
+    LDI16 RP2,0
+__mul_loop:
+    SHR R3
+    RCR R2
+    BCC __mul_next
+    ADD16 RP2,RP0
+__mul_next:
+    ADD16 RP0,RP0
+    TEST R3,R3
+    BNE __mul_loop
+    TEST R2,R2
+    BNE __mul_loop
+    MOV16 RP0,RP2
+    RET
+str_0:
+    .byte 65,72,78,32,68,69,83,75,84,79,80,0
+str_1:
+    .byte 89,111,117,114,32,56,45,98,105,116,32,119,111,114,107,115
+    .byte 112,97,99,101,46,0
+str_2:
+    .byte 70,49,32,77,101,110,117,32,32,84,97,98,32,70,111,99
+    .byte 117,115,0
+str_3:
+    .byte 65,114,114,111,119,115,32,43,32,69,110,116,101,114,58,32
+    .byte 112,111,105,110,116,101,114,0
+str_4:
+    .byte 65,98,111,117,116,0
+str_5:
+    .byte 78,97,109,101,0
+str_6:
+    .byte 83,111,117,110,100,32,101,110,97,98,108,101,100,0
+str_7:
+    .byte 84,104,101,109,101,0
+str_8:
+    .byte 67,108,97,115,115,105,99,0
+str_9:
+    .byte 68,97,114,107,0
+str_10:
+    .byte 86,111,108,117,109,101,0
+str_11:
+    .byte 77,117,116,101,0
+str_12:
+    .byte 76,101,118,101,108,0
+str_13:
+    .byte 83,99,114,111,108,108,0
+str_14:
+    .byte 77,101,115,115,97,103,101,0
+str_15:
+    .byte 65,112,112,108,121,0
+str_16:
+    .byte 67,108,111,115,101,0
+str_17:
+    .byte 69,100,105,116,105,110,103,58,32,69,110,116,101,114,32,100
+    .byte 111,110,101,0
+str_18:
+    .byte 84,97,98,32,47,32,83,112,97,99,101,58,32,99,111,110
+    .byte 116,114,111,108,115,0
+str_19:
+    .byte 83,68,32,100,105,115,107,32,119,111,114,107,115,112,97,99
+    .byte 101,0
+str_20:
+    .byte 70,105,108,101,32,98,114,111,119,115,101,114,32,112,108,97
+    .byte 110,110,101,100,46,0
+str_21:
+    .byte 85,115,101,32,65,72,78,32,67,111,109,109,97,110,100,101
+    .byte 114,0
+str_22:
+    .byte 102,111,114,32,100,105,115,107,32,111,112,101,114,97,116,105
+    .byte 111,110,115,46,0
+str_23:
+    .byte 65,72,78,32,68,101,115,107,116,111,112,32,118,48,46,51
+    .byte 46,48,0
+str_24:
+    .byte 78,97,116,105,118,101,32,65,56,88,50,32,97,112,112,108
+    .byte 105,99,97,116,105,111,110,0
+str_25:
+    .byte 51,50,48,32,120,32,50,52,48,32,47,32,49,54,32,99
+    .byte 111,108,111,114,115,0
+str_26:
+    .byte 65,72,78,45,56,32,71,85,73,32,116,111,111,108,107,105
+    .byte 116,0

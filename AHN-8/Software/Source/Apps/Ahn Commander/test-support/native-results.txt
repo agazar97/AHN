@@ -1,3 +1,4 @@
+PASS exact free-space count
 PASS high-LBA fragmented 17,000-byte copy
 PASS overwrite retains valid replacement
 PASS rename/delete

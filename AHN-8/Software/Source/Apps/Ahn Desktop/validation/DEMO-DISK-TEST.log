@@ -1,0 +1,4 @@
+PASS demo disk boots shell
+PASS launch AHNDESK.A8X from production demo disk
+key 76: 0 virtual ms
+PASS return to shell

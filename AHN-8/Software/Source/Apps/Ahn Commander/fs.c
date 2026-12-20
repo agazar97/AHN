@@ -45,7 +45,7 @@ uint16_t write_sector(uint32_t lba){
  if(r)write_locked=1;
  return r;
 }
-static uint16_t fat_raw(uint32_t c,uint32_t *next){
+uint16_t fat_raw(uint32_t c,uint32_t *next){
  uint32_t lba,a,b;uint16_t pos,r;
  if(!legal(c))return ERR_CHAIN;
  lba=fat_start+(c>>7);pos=((uint16_t)c&127)<<2;

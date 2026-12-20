@@ -1,16 +1,16 @@
 #include "commander.h"
 static uint8_t letter(uint16_t k){
- // scan set 2, no overlay globals (embedded literals are in code).
- if(k==28)return 'A';if(k==50)return 'B';if(k==33)return 'C';if(k==35)return 'D';if(k==36)return 'E';if(k==43)return 'F';if(k==52)return 'G';if(k==51)return 'H';if(k==67)return 'I';if(k==59)return 'J';if(k==66)return 'K';if(k==75)return 'L';if(k==58)return 'M';if(k==49)return 'N';if(k==68)return 'O';if(k==77)return 'P';if(k==21)return 'Q';if(k==45)return 'R';if(k==27)return 'S';if(k==44)return 'T';if(k==60)return 'U';if(k==42)return 'V';if(k==29)return 'W';if(k==34)return 'X';if(k==53)return 'Y';if(k==26)return 'Z';
- if(k==69)return '0';if(k==22)return '1';if(k==30)return '2';if(k==38)return '3';if(k==37)return '4';if(k==46)return '5';if(k==54)return '6';if(k==61)return '7';if(k==62)return '8';if(k==70)return '9';if(k==78)return '-';return 0;
+ uint8_t c=key_char(k);if(c>=97 && c<=122)c-=32;
+ if((c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')return c;
+ return 0;
 }
 uint8_t askname(uint8_t rename,uint8_t *raw){
  char text[13];uint8_t n=0,i,j,base,ext,c;uint16_t k;
  for(i=0;i<11;++i)raw[i]=32;
  text[0]=0;
- if(rename){display_name(selected,text);while(text[n])++n;}
+ if(rename==1){display_name(selected,text);while(text[n])++n;}
  ahn8_text_write(3,10,1,"                                  ");
- ahn8_text_write(3,11,1,rename?"          RENAME ENTRY            ":"          MAKE DIRECTORY          ");
+ ahn8_text_write(3,11,1,rename==1?"          RENAME ENTRY            ":rename==2?"          NEW TEXT FILE            ":"          MAKE DIRECTORY          ");
  ahn8_text_write(3,12,1,"  Short name (8.3), ENTER/ESC     ");
  while(1){
   ahn8_text_write(6,13,0,"                ");ahn8_text_write(6,13,0,text);
@@ -33,4 +33,13 @@ uint8_t confirm(const char *title,const uint8_t *e){
  ahn8_text_write(3,13,1,"        Y Confirm  N/ESC Cancel   ");
  do{k=key_wait();}while(k!=53 && k!=49 && k!=118);
  return k==53;
+}
+uint8_t query(char *out,uint8_t max,const char *label){
+ uint8_t n=0,c;uint16_t k;out[0]=0;
+ ahn8_text_write(0,27,1,"                                        ");ahn8_text_write(0,27,1,label);
+ while(1){
+  ahn8_text_write(0,28,0,"                                        ");ahn8_text_write(0,28,0,out);
+  k=key_wait();if(k==118)return 0;if(k==90)return n!=0;
+  if(k==102){if(n)out[--n]=0;}else{c=key_char(k);if(c&&n<max){out[n++]=c;out[n]=0;}}
+ }
 }

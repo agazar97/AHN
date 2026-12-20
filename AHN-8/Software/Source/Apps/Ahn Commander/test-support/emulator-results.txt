@@ -1,8 +1,9 @@
-PASS launch, directory listing and viewer
-PASS mkdir
-PASS copy to other panel, 17000 bytes and mirror validation
-PASS rename
-PASS delete
-PASS two tagged files copied, including empty file
-PASS Ctrl+A and batch deletion
-ALL UI TESTS PASSED
+PASS manager load
+PASS viewer search and return
+PASS editor save, payload exact
+PASS editor returns to selected panel
+PASS help, menu, settings persistence write, mirrored FAT
+PASS new file creation and return
+PASS selected file information
+PASS user application menu and return
+ALL TESTS PASSED

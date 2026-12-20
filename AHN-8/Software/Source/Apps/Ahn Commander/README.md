@@ -1,56 +1,75 @@
-# AHN Commander v0.6.0
-Native dual-panel file manager for AHN-8. Combined v0.4.0, v0.5.0 and v0.6.0 development release.
+# AHN Commander v0.9.0
+Combined v0.8.0 and v0.9.0 development release. v0.7.0 (move and recursive operations) is intentionally deferred. For AHN-8 Studio v2.3.2, BIOS ABI 1.3, 128 or 256 banks.
 
-## Run
-Requires AHN-8 Studio v2.3.2 and an A8X2-capable BIOS 1.3 shell/launcher (128 or 256 banks). No Studio modification is required.
-- To build: open `commander.a8proj` in Studio; select A8X Application and Os. Build/Run with a disposable writable disk image.
-- To deploy: import `AHNCMD.A8X` (8.3 name) via Disk Image Manager into an upgraded v2.3.2 disk and enter `RUN AHNCMD.A8X` in the native shell.
-- To try without changing your disk: extract `COMMANDER_DEMO.img`, keep an unmodified backup, mount a copy with write enabled, boot the native shell and run `RUN AHNCMD.A8X`. Sample files are README.TXT, SAMPLE.BIN (17,000 bytes, fragmented, including a high cluster), EMPTY.TXT, and an empty DEST folder.
-- CLI: `ahn8 build --app -Os commander.a8proj -o AHNCMD.A8X`. Do not deploy the flat image.bin alone; it omits the overlays. All C/header modules are at the root and embedded in the project.
+## Install / run
+**Install both files in the root of the same writable upgraded SD disk:**
+- `AHNCMD.A8X` — dual-panel file manager
+- `AHNTOOLS.A8X` — integrated utility companion (viewer/editor, file info and application menu).
+
+Run `RUN AHNCMD.A8X` from the native shell. Do not start AHNTOOLS directly. The manager automatically validates and loads AHNTOOLS when needed; on closing a tool, it reloads AHNCMD and restores the panel paths, active panel, sort modes and cursor positions using a reserved data-bank mailbox (bank 30). Directory lists are refreshed on return, so tags are cleared and selection is restored by index, not identity. Other applications launched from Commander normally return to the shell after exit. The tool reloading takes time on the emulator and hardware; it is not instantaneous. Both binaries must retain their exact 8.3 names in root.
+
+The supplied `COMMANDER_DEMO.img` contains both binaries, updated v2.3.2 shell and disposable sample files (README.TXT, SAMPLE.BIN, EMPTY.TXT, DEST directory). Make a writable copy, mount it and launch from shell. Never test on your only valuable disk.
+
+## Source build
+- Open `commander.a8proj` and select A8X application, Os.
+- Open `tools-project/commander.a8proj` separately and select A8X application, Os.
+- Each project has flat C/header sources and embedded project source text. Both depend only on the current Studio SDK. Build both and import the compiled A8X files with exact names as above.
+- CLI: `ahn8 build --app -Os commander.a8proj -o AHNCMD.A8X`; from tools-project: `ahn8 build --app -Os commander.a8proj -o AHNTOOLS.A8X`.
+- Studio Build & Run with only the primary application can show the manager, but it does not install the companion automatically. Test the complete release on the included demo disk or import both binaries. The one-shot test harness uses MYAPP.A8X as the primary alias; normal use requires AHNCMD.A8X.
+- No changes to Studio, BIOS, ISA, or FPGA project are required.
 
 ## Controls
 | Key | Action |
 |--|--|
-| Tab | Switch panels |
-| Up / Down, Home / End, PgUp / PgDn | Move cursor |
-| Enter / Backspace | Enter folder / parent |
+| F1 | Help |
 | F2 | Cycle name, extension, size, date sort (ascending; directories first) |
-| F3 | View file (inside viewer F2 changes text/hex, PgUp/PgDn and Home/End, Esc closes) |
-| Insert | Toggle file tag and advance |
-| Ctrl+A | Tag all files; if any tags exist, clear tags |
-| Ctrl+R | Reload active panel |
+| F3 | View highlighted file |
+| F4 | Edit highlighted text file |
 | F5 | Copy highlighted file or tagged files to other panel |
 | F6 | Rename highlighted entry (same directory) |
 | F7 | Make directory |
-| F8 | Delete highlighted entry or tagged files |
+| F8 | Delete highlighted entry/selected files |
+| F9 | Menu: find, new text file, disk information, save settings, root application menu, file information |
 | F10 / Esc | Return to launcher/shell |
+| Ctrl+F | Find first short-name substring in active panel (case-insensitive) |
+| Ctrl+N | Make and edit a new text file |
+| Ctrl+A / Insert | Tag all or toggle file tag |
+| Ctrl+R | Reload active panel |
+| Tab | Switch panels |
+| Up / Down, Home / End, PgUp / PgDn | Move cursor |
+| Enter / Backspace | Open directory or view file / parent |
+| Enter on A8X | Confirm application launch (returns to shell on exit) |
 
-To test copy: enter DEST in the right panel, select SAMPLE.BIN on the left, F5, Y. Confirm replacement with Y when requested. ESC cancels a current copy between sectors; earlier completed files in a batch remain. F8 accepts files or a single empty, single-cluster directory. Filesystem mutations require writable media. Names are uppercase short names (letters, digits, hyphen; existing underscores can be retained when renaming). Directory names may have an extension. Tagging is for files, not folders; rename applies to the highlighted item. Kilobyte display rounds upward; status gives exact bytes. File timestamps shown are FAT modified dates. New directories use a fixed valid date because this version does not obtain the RTC time. Existing modification timestamp is preserved by copies.
+## Viewer
+- Text and hex mode; F2 toggles; arrow keys scroll by text line or 8 hex bytes; PgUp/PgDn scroll by pages; Home/End jump. Long lines wrap at 40 characters. Backward line discovery is bounded to 4096 bytes for very long unbroken lines.
+- F7 prompts for search; text search is byte-exact and case-sensitive, hex search accepts pairs of digits (spaces optional). F3 repeats from the last match. Escape cancels a running search or closes the viewer. Search query is limited to 24 typed characters.
+- 512 KiB file limit, banked cluster index in bank 24; full 32-bit disk cluster/LBA addressing retained.
+- Tabs display as a single space; printable ASCII is shown directly; other display bytes as dots. Text and hex use the same streaming sector cache, no entire-viewer file buffer required.
 
-## Architecture / limits
-The standard generated FAT32 layout (512-byte clusters, mirrored FAT, root cluster 2, valid FSInfo/backup and 65,525–65,536 data clusters) is validated from the MBR/BPB. 32-bit on-disk cluster/LBA addressing covers the full generated image including clusters above 65535. Not a generic FAT32 driver. The file viewer retains its original 512 KiB size limit; streaming copy is not limited by this viewer size. Each panel holds up to 256 cached entries in banks 16–19; a + indicates truncation, and batch operations are refused on a truncated list. Maximum path depth is 15. Viewer cluster index uses bank 24; resident two-sector FAT cache accelerates scanning. Sorting is independent per panel.
+## Integrated editor
+- F4 edits existing regular text files; Ctrl+N or menu option 2 creates a new 8.3 named file.
+- Supports printable ASCII, LF/CRLF and tabs, 4096 byte maximum. Preserves existing bytes, inserts LF on Enter, allows insertion, Backspace/Delete, arrows, Home/End. Up/down navigate visual line starts; this is a basic editor, not a full advanced word processor.
+- F2 or Ctrl+S saves to a newly allocated chain, then publishes (same verified filesystem writer used by file copy). Escape or F4 exits; unsaved changes prompt for discard confirmation. Binary, read-only and LFN-associated files are refused.
+- Bank 25 holds the editable text; 512-byte chunks handle shifts and save. Tool errors show status and existing file is kept on ordinary pre-publication errors. A failed/uncertain media write locks further mutations for the session.
 
-A8X2 uses eight 4 KiB overlays, physical banks 112–119. All data-bank transfers use SDK safe helpers that restore the caller's bank. See LINK-MAP.txt and BUILD-STATS.txt for measured sizes. Viewer controls and renderer are separate groups; the mutation group and viewer/status group are close to full and should be repartitioned before adding more functionality.
+## Utilities
+- File finder searches the current panel's cached names only (first substring match; no recursive search).
+- Disk information scans mirrored FAT for actual free bytes and displays capacity/bank count; Escape cancels scan. File information displays short name, bytes, first cluster, attributes and FAT modification date/time. Attributes are informational; no attribute editing.
+- User application menu lists up to 16 root A8X apps (excluding AHNTOOLS). Enter confirms launch. It is automatically generated, not a user-editable menu.
+- Direct A8X1/A8X2 loader checks size/header, validates the file chain and CRC of resident/overlay records before staging the program, then verifies each record again during staging. The resident loader reboots on failure after staging has begun. Other launched applications return to the normal shell, not Commander.
+- Save settings explicitly via F9 option 4: stores active panel and each panel's sort mode in root AHNCMD.CFG (6-byte signature/checksum), loaded at cold startup. A conflict with unrelated content is refused. No persistent paths, theme or user menu customization in this release.
 
-Copy validates source chain length, checks free clusters, allocates a new chain, streams and verifies sector writes, and publishes only after all data has been written. Replacement preserves the previous destination chain until the new directory entry is published. Deletion unlinks before freeing. FAT copies are checked and updated, FSInfo hints invalidated, and uncertain writes lock subsequent mutations in the session. This is not a journaled filesystem: sudden power loss or hardware errors may leave orphan clusters or inconsistent FAT mirrors, and cross-links with unrelated corrupt files are not comprehensively detected. Full recovery/fsck is not implemented. Mutation of entries with associated LFNs is refused (copy may use the short alias of a source); read-only attributes and active directory deletion are protected. Never test on your only copy of valuable disk contents.
+## Memory / filesystem
+Both foreground executables use eight code overlays in banks 112–119 and are **not resident simultaneously**. Main resident code: 27,903 bytes (97.3%); BSS 2,854 bytes (34.9%). Companion resident code: 26,760 bytes (93.3%); BSS 2,860 bytes (35.0%). Main container 60,703 bytes; companion 59,560 bytes. A8X2 loader validation scratch bank 60, directory caches banks 16–19, index bank 24, editor/settings buffer bank 25, return mailbox bank 30. Main panel border now uses ASCII line characters, keeping the prior palette/layout while reducing code size.
+
+Same standard FAT32 profile as v0.6.0 (512-byte clusters, mirrored FAT, root cluster 2, 65,525–65,536 data clusters, FSInfo/backup). Full generated volume cluster range, 256 cached entries/panel (truncation indicated), 15 nested folder levels, FAT 8.3 names. Copy is streaming; directory expansion and deleted-slot reuse remain. Deletion of a single empty, single-cluster directory only. Move and recursive folder copying/deletion are intentionally deferred. Directory metadata and copy safeguards are retained. The filesystem is not journaled; uncertain writes can leave orphaned allocations or mirror inconsistency. Do not use valuable originals.
 
 ## Verification
-- Actual Studio v2.3.2 compiler, Os, A8X2 container: 57,256 bytes, 24,456 resident ROM bytes (85.3%), 2,840 resident BSS bytes (34.7%).
-- AHN-8 emulator with real BIOS, writable FAT32 and auto launcher: see test-support/emulator-results.txt. It exercised the compiled guest, not a C simulation; copied bytes and FAT mirrors checked against disk.
-- Host-native logic tests on a disposable disk fixture: see test-support/native-results.txt. These cover large transfers, overwrite, cancellation, directory expansion, disk-full and simulated write failure. They do not measure emulator performance or prove fault tolerance on hardware.
-- Physical hardware was not available. No power-loss/journaling guarantee.
-- The demo image is generated from the v2.3.2 shell; the emulator regression itself uses an isolated one-shot launcher to exercise the same A8X2 loader.
+Build statistics/map in each project folder. Results are in test-support. Real guest emulator harness uses actual BIOS, A8X2 and disposable writable disk, with on-disk byte verification and overlay transfer tests. Host-native tests (GCC) exercise actual common filesystem code via a simulated storage/bank adapter, including 600,000-byte transfer, out-of-space, fault injection and free-space counting. These tests do not establish physical hardware compatibility or power-loss safety.
 
-## Deferred to later versions
-Cross-directory moves and recursive operations, editor, larger viewer, search, F1/F9 menus, persistent settings, general FAT32 profiles and long filenames. Both panels use the same mounted SD volume. Directory paging past 256 items and recursive deletion are not yet supported.
-
-## Test support
-The provided test sources are not part of the guest project. Native test uses the actual filesystem and directory C modules compiled with GCC and a mocked disk/bank adapter. From the project root:
+Test-support is not part of either guest project. Native test from project root:
 ```
-gcc -O2 -Itest-support -I. test-support/test.c fs.c ovl1_directory.c ovl2_slots.c ovl3_mutate.c ovl4_copy.c ovl8_create.c -o test-native
+gcc -O2 -Itest-support -I. test-support/test.c fs.c ovl1_directory.c ovl2_slots.c ovl3_mutate.c ovl4_copy.c ovl5_free.c ovl6_copy_entry.c ovl8_create.c -o test-native
 ./test-native test-support/fixture.img
 ```
-The C# emulator harness targets the local Studio source build. To reproduce, place this project in a workspace as commander060, the Studio source tree as src232 (Release net10.0 assemblies built), and copy Test.csproj/Program.cs into commander-test. Create commander-test/native first. Run `dotnet run --project commander-test/Test.csproj -- <absolute workspace path>`. It generates its own writable fixture and destroys its contents during regression.
-
-## Error codes shown in status line
-7201 unsupported/invalid layout; 7202 invalid/mismatched FAT chain; 7203 entry not found; 7204 collision; 7205 insufficient space; 7206 protected/unsupported operation; 7207 cancelled; 7208 failed verification; 7209 limit exceeded; 720A directory not empty/unsupported multi-cluster deletion. Low numeric codes are BIOS SD errors (e.g. 0005 write-protected). If mutation locks or verification fails, stop and inspect a backup copy of the disk.
+To reproduce C# tests, use workspace directories commander090 (this project), src232 (Studio v2.3.2 source build, Release net10.0 assemblies), and commander090-test (copy test-support/Test.csproj and Program.cs). Run `dotnet run --project commander090-test/Test.csproj -- <absolute workspace path>`. It generates its own writable disposable fixture. Test support fixture.img is intentionally separate from demo disk.

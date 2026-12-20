@@ -28,7 +28,7 @@ static uint32_t lookup(uint32_t parent,const char *name,uint8_t *e){uint32_t c;u
 static void check_data(uint32_t c,uint32_t size){uint32_t i=0,n,j;while(size){assert(c>=3&&legal(c));for(j=0;j<512&&size;++j,--size,++i)assert(at(c)[j]==(uint8_t)(i*17+2));assert(!fat_get(c,&n));c=n;}assert(c==EOC);}
 int main(int argc,char **argv){
  FILE *f=fopen(argv[1],"rb");assert(f);disk=malloc(66658*512UL);assert(fread(disk,512,66658,f)==66658);fclose(f);
- assert(!disk_mount());assert(last_cluster==65537);assert(!dir_read(0,2));assert(counts[0]==3);assert(!cache_read(0,0,entry));assert(!memcmp(entry,"DATA    TXT",11));mark_all(0);assert(marked[0]==3);mark_all(0);assert(!marked[0]);
+ assert(!disk_mount());assert(last_cluster==65537);uint32_t fb,expected_free=0;for(uint32_t fc=3;fc<=last_cluster;++fc)if(!get32(disk+96*512+fc*4))expected_free+=512;assert(!free_bytes(&fb)&&fb==expected_free);puts("PASS exact free-space count");assert(!dir_read(0,2));assert(counts[0]==3);assert(!cache_read(0,0,entry));assert(!memcmp(entry,"DATA    TXT",11));mark_all(0);assert(marked[0]==3);mark_all(0);assert(!marked[0]);
  assert(!dir_create(2,(const uint8_t *)"DEST       "));uint8_t old[32],out[32];uint32_t dst=lookup(2,"DEST       ",out);assert(dst>=3);
  assert(lookup(2,"DATA    TXT",old)==65537);assert(!copy_file(2,dst,old,0));uint32_t dest=lookup(dst,"DATA    TXT",out);check_data(dest,17000);mirror();puts("PASS high-LBA fragmented 17,000-byte copy");
  assert(copy_file(2,dst,old,0)==ERR_EXISTS);assert(!copy_file(2,dst,old,1));check_data(lookup(dst,"DATA    TXT",out),17000);mirror();puts("PASS overwrite retains valid replacement");

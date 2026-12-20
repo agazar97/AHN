@@ -1,0 +1,180 @@
+{
+  "imageBytes": 30856,
+  "vectorBytes": 2,
+  "codeBytes": 25923,
+  "dataBytes": 837,
+  "programBytes": 26760,
+  "romSpanBytes": 26760,
+  "bssBytes": 2860,
+  "instructions": 9607,
+  "optimizations": 1031,
+  "optimization": "Os",
+  "modules": [
+    {
+      "name": "dialog.c",
+      "romAddress": 4228,
+      "romBytes": 3396,
+      "codeBytes": 2791,
+      "dataBytes": 605,
+      "bssAddress": 32784,
+      "bssBytes": 0,
+      "relocations": 146,
+      "optimization": "Os"
+    },
+    {
+      "name": "doc.c",
+      "romAddress": 7624,
+      "romBytes": 690,
+      "codeBytes": 690,
+      "dataBytes": 0,
+      "bssAddress": 32784,
+      "bssBytes": 18,
+      "relocations": 55,
+      "optimization": "Os"
+    },
+    {
+      "name": "fs.c",
+      "romAddress": 8314,
+      "romBytes": 10843,
+      "codeBytes": 10843,
+      "dataBytes": 0,
+      "bssAddress": 32802,
+      "bssBytes": 2082,
+      "relocations": 763,
+      "optimization": "Os"
+    },
+    {
+      "name": "index.c",
+      "romAddress": 19157,
+      "romBytes": 1028,
+      "codeBytes": 1028,
+      "dataBytes": 0,
+      "bssAddress": 34884,
+      "bssBytes": 0,
+      "relocations": 62,
+      "optimization": "Os"
+    },
+    {
+      "name": "launch.c",
+      "romAddress": 20185,
+      "romBytes": 2625,
+      "codeBytes": 2621,
+      "dataBytes": 4,
+      "bssAddress": 34884,
+      "bssBytes": 0,
+      "relocations": 158,
+      "optimization": "Os"
+    },
+    {
+      "name": "mailbox.c",
+      "romAddress": 22810,
+      "romBytes": 1573,
+      "codeBytes": 1573,
+      "dataBytes": 0,
+      "bssAddress": 34884,
+      "bssBytes": 1,
+      "relocations": 91,
+      "optimization": "Os"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 24383,
+      "romBytes": 3372,
+      "codeBytes": 3160,
+      "dataBytes": 212,
+      "bssAddress": 34885,
+      "bssBytes": 694,
+      "relocations": 190,
+      "optimization": "Os"
+    },
+    {
+      "name": "screen.c",
+      "romAddress": 27755,
+      "romBytes": 214,
+      "codeBytes": 214,
+      "dataBytes": 0,
+      "bssAddress": 35579,
+      "bssBytes": 0,
+      "relocations": 11,
+      "optimization": "Os"
+    },
+    {
+      "name": "__overlay_dispatch.asm",
+      "romAddress": 27969,
+      "romBytes": 308,
+      "codeBytes": 308,
+      "dataBytes": 0,
+      "bssAddress": 35579,
+      "bssBytes": 65,
+      "relocations": 30,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_fs_copy.asm",
+      "romAddress": 28277,
+      "romBytes": 34,
+      "codeBytes": 34,
+      "dataBytes": 0,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 2,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_stage.asm",
+      "romAddress": 28311,
+      "romBytes": 65,
+      "codeBytes": 65,
+      "dataBytes": 0,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 3,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 28376,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_wmul.c",
+      "romAddress": 28376,
+      "romBytes": 380,
+      "codeBytes": 372,
+      "dataBytes": 8,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 14,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_wdiv.c",
+      "romAddress": 28756,
+      "romBytes": 1228,
+      "codeBytes": 1220,
+      "dataBytes": 8,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 43,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_bank.c",
+      "romAddress": 29984,
+      "romBytes": 872,
+      "codeBytes": 872,
+      "dataBytes": 0,
+      "bssAddress": 35644,
+      "bssBytes": 0,
+      "relocations": 52,
+      "optimization": "Os"
+    }
+  ],
+  "bootImage": true
+}
