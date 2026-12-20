@@ -1,0 +1,437 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F706164
+.extern c_61686E385F766964656F5F6D6F6465
+.extern c_61686E385F7363726F6C6C
+.extern c_61686E385F636F6E736F6C65325F6B6579
+.extern c_61646472657373
+.extern c_6C616E6473636170655F74696C65
+.extern c_74696C655F6174
+.extern c_737072697465
+.extern c_636C6561725F73707269746573
+.extern c_746578745F6174
+.global c_7469746C655F73637265656E
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_7469746C655F73637265656E:
+; C game.h:23  void title_screen(void);
+    LDI16 RP1,18
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+L_5:
+L_6:
+L_7:
+; C ovl4_title.c:2  void title_screen(void){uint8_t x,y;uint16_t p,k;ahn8_video_mode(0);ahn8_scroll(0,0);clear_sprites();for(y=0;y<30;y++)fo
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F766964656F5F6D6F6465
+    ADJSP +2
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F7363726F6C6C
+    ADJSP +4
+    CALL c_636C6561725F73707269746573
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+1],R0
+L_9:
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x001E
+    CMP16 RP0,RP1
+    BLT +3
+    JMP L_11
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+0],R0
+L_13:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0028
+    CMP16 RP0,RP1
+    BLT +3
+    JMP L_15
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x0019
+    CMP16 RP0,RP1
+    BLE L_17
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x001A
+    CMP16 RP0,RP1
+    BNE L_19
+; relaxed conditional jump
+    LDI16 RP0,0x0018
+    JR L_20
+L_19:
+    LDI16 RP0,0x0019
+L_20:
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_74696C655F6174
+    ADJSP +6
+    JMP L_18
+L_17:
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x0003
+    CMP16 RP0,RP1
+    BLE L_25
+; relaxed conditional jump
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x000B
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLT +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_26
+L_25:
+    LDI16 RP0,0
+L_26:
+    OR R0,R1
+    BNE L_23
+; relaxed conditional jump
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x0011
+    CMP16 RP0,RP1
+    BLE L_27
+; relaxed conditional jump
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI16 RP1,0x0018
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLT +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_28
+L_27:
+    LDI16 RP0,0
+L_28:
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_24
+L_23:
+    LDI16 RP0,1
+L_24:
+    OR R0,R1
+    BEQ L_21
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x001F
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_74696C655F6174
+    ADJSP +6
+    JR L_22
+L_21:
+    LDI16 RP0,0xD600
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R2,7
+L_30:
+    SHL R0
+    RCL R1
+    DEC R2
+    BNE L_30
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_61646472657373
+    ADJSP +2
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C616E6473636170655F74696C65
+    ADJSP +4
+L_29:
+L_22:
+L_18:
+L_16:
+L_14:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    MOV16 RP2,RP0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+0],R0
+    MOV16 RP0,RP2
+    JMP L_13
+L_15:
+L_12:
+L_10:
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    MOV16 RP2,RP0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+1],R0
+    MOV16 RP0,RP2
+    JMP L_9
+L_11:
+L_8:
+    LDI16 RP0,0x000D
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0007
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0008
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0008
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0013
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x000C
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0015
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x000E
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0017
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0098
+    PUSH16 RP0
+    LDI16 RP0,0x0068
+    PUSH16 RP0
+    LDI16 RP0,0x0008
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_737072697465
+    ADJSP +12
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0070
+    PUSH16 RP0
+    LDI16 RP0,0x006C
+    PUSH16 RP0
+    LDI16 RP0,0x0014
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_737072697465
+    ADJSP +12
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x00C8
+    PUSH16 RP0
+    LDI16 RP0,0x006C
+    PUSH16 RP0
+    LDI16 RP0,0x0015
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_737072697465
+    ADJSP +12
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    CALL c_61686E385F766964656F5F6D6F6465
+    ADJSP +2
+L_32:
+    LDI16 RP0,0x0001
+    OR R0,R1
+    BNE +3
+    JMP L_34
+    CALL c_61686E385F636F6E736F6C65325F6B6579
+    STXI16 [RP3+4],RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F706164
+    ADJSP +2
+    STXI16 [RP3+2],RP0
+    LDXI16 RP0,[RP3+4]
+    LDI16 RP1,0x000A
+    CMP16 RP0,RP1
+    BEQ L_42
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+4]
+    LDI16 RP1,0x000D
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_43
+L_42:
+    LDI16 RP0,1
+L_43:
+    OR R0,R1
+    BNE L_40
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+4]
+    LDI16 RP1,0x0020
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BEQ +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_41
+L_40:
+    LDI16 RP0,1
+L_41:
+    OR R0,R1
+    BNE L_38
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+2]
+    LDI16 RP1,0xFFFF
+    CMP16 RP0,RP1
+    BEQ L_44
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+2]
+    ANDI R0,8
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_45
+L_44:
+    LDI16 RP0,0
+L_45:
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_39
+L_38:
+    LDI16 RP0,1
+L_39:
+    OR R0,R1
+    BEQ L_36
+; relaxed conditional jump
+    JR L_34
+L_36:
+L_35:
+L_33:
+    JMP L_32
+L_34:
+L_31:
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,18
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+str_0:
+    .byte 83,85,80,69,82,32,65,76,70,82,69,68,79,0
+str_1:
+    .byte 80,65,83,84,65,32,80,65,78,73,67,32,73,78,32,84
+    .byte 72,69,32,75,73,84,67,72,69,78,0
+str_2:
+    .byte 65,82,82,79,87,83,32,77,79,86,69,32,83,80,65,67
+    .byte 69,32,74,85,77,80,0
+str_3:
+    .byte 88,32,82,85,78,32,32,80,32,80,65,85,83,69,0
+str_4:
+    .byte 80,82,69,83,83,32,69,78,84,69,82,0
