@@ -1,0 +1,4480 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F73645F696E6974
+.extern c_61686E385F73645F72656164
+.extern c_61686E385F73645F7772697465
+.extern c_61686E385F73645F6361706163697479
+.extern c_61686E385F62616E6B5F72656164
+.extern c_61686E385F62616E6B5F7772697465
+.global c_6469736B5F6D6F756E74
+.global c_6765743332
+.global c_656E7472795F636C7573746572
+.global c_7365745F636C7573746572
+.global c_6765743136
+.global c_7075743332
+.global c_7075743136
+.global c_62797465735F636F7079
+.global c_62797465735F7A65726F
+.global c_657175616C
+.global c_6C6567616C
+.global c_726561645F736563746F72
+.global c_77726974655F736563746F72
+.global c_726561645F636C7573746572
+.global c_6661745F676574
+.global c_6661745F736574
+.global c_616C6C6F63617465
+.global c_636865636B5F7370616365
+.global c_72656C656173655F636861696E
+.global c_696E76616C69646174655F696E666F
+.global c_63616368655F72656164
+.global c_63616368655F7772697465
+.extern c_61686E385F66735F636F7079
+.global c_736563746F72
+.global c_7472616E73666572
+.global c_77726974655F6C6F636B6564
+.global c_6C6173745F636C7573746572
+.global c_646174615F7374617274
+.global c_6661745F7374617274
+.global c_6661745F73697A65
+.global c_616C6C6F635F68696E74
+.section .bss
+c_736563746F72:
+.space 512
+c_7472616E73666572:
+.space 512
+c_77726974655F6C6F636B6564:
+.space 1
+c_6C6173745F636C7573746572:
+.space 4
+c_646174615F7374617274:
+.space 4
+c_6661745F7374617274:
+.space 4
+c_6661745F73697A65:
+.space 4
+c_616C6C6F635F68696E74:
+.space 4
+g_info_lba_1045:
+.space 4
+g_backup_info_1049:
+.space 4
+g_cache_at_1053:
+.space 4
+g_fat_a_1057:
+.space 512
+g_fat_b_1569:
+.space 512
+g_cache_valid_2081:
+.space 1
+.section .text
+__module_init:
+    LDI16 RP1,6
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDI16 RP1,6
+    ADD16 RP3,RP1
+    RET
+
+c_6469736B5F6D6F756E74:
+; C commander.h:25  uint16_t disk_mount(void);
+    LDI16 RP1,56
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+L_5:
+L_6:
+L_7:
+L_8:
+L_9:
+L_10:
+; C fs.c:18  write_locked=0;alloc_hint=3;cache_valid=0;
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [c_77726974655F6C6F636B6564+0],R0
+    LDI16 RP0,0x0003
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,c_616C6C6F635F68696E74+0
+    CALL __os_copy4
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [g_cache_valid_2081+0],R0
+; C fs.c:19  r=ahn8_sd_init();if(r)return r;
+    CALL c_61686E385F73645F696E6974
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_11
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JMP L_1
+L_11:
+; C fs.c:20  cap=(uint32_t)ahn8_sd_capacity(0)|((uint32_t)ahn8_sd_capacity(1)<<16);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F73645F6361706163697479
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    CALL c_61686E385F73645F6361706163697479
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    LDI R5,0
+    LDXI R4,[RP0+1]
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+0]
+    STXI [RP0+2],R4
+    STXI [RP0+1],R5
+    STXI [RP0+0],R5
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+; C fs.c:21  r=read_sector(0,sector);if(r)return r;
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_13
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JMP L_1
+L_13:
+; C fs.c:22  if(get16(sector+510)!=0xAA55 || (sector[450]!=11 && sector[450]!=12))return ERR_FORMAT;
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01FE
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    LDI16 RP1,0xAA55
+    CMP16 RP0,RP1
+    BNE L_17
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01C2
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x000B
+    CMP16 RP0,RP1
+    BEQ L_19
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01C2
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x000C
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_20
+L_19:
+    LDI16 RP0,0
+L_20:
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_18
+L_17:
+    LDI16 RP0,1
+L_18:
+    OR R0,R1
+    BEQ L_15
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_15:
+; C fs.c:23  part=get32(sector+454);ps=get32(sector+458);
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01C6
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    LDI16 RP1,4
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01CA
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+; C fs.c:24  if(part<64 || part>=cap || ps>cap-part)return ERR_FORMAT;
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0040
+    MOV16 RP2,RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_27
+    BNE L_28
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_27
+    BNE L_28
+    JR L_29
+L_27:
+    LDI16 RP0,1
+    JR L_30
+L_28:
+    LDI16 RP0,0
+    JR L_30
+L_29:
+    LDI16 RP0,0
+L_30:
+    POP16 RP3
+    OR R0,R1
+    BNE L_25
+; relaxed conditional jump
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,32
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    LDI16 RP1,36
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_31
+    BNE L_32
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_31
+    BNE L_32
+    JR L_33
+L_31:
+    LDI16 RP0,0
+    JR L_34
+L_32:
+    LDI16 RP0,1
+    JR L_34
+L_33:
+    LDI16 RP0,1
+L_34:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_26
+L_25:
+    LDI16 RP0,1
+L_26:
+    OR R0,R1
+    BEQ +3
+    JMP L_23
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,40
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    LDI16 RP1,44
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,48
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    SUB16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    SBC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_35
+    BNE L_36
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_35
+    BNE L_36
+    JR L_37
+L_35:
+    LDI16 RP0,0
+    JR L_38
+L_36:
+    LDI16 RP0,1
+    JR L_38
+L_37:
+    LDI16 RP0,0
+L_38:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_24
+L_23:
+    LDI16 RP0,1
+L_24:
+    OR R0,R1
+    BEQ L_21
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_21:
+; C fs.c:25  r=read_sector(part,sector);if(r)return r;
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_39
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JMP L_1
+L_39:
+; C fs.c:26  if(get16(sector+510)!=0xAA55 || get16(sector+11)!=512 || sector[13]!=1 || sector[16]!=2 || get16(sector+17) || get16(sec
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01FE
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    LDI16 RP1,0xAA55
+    CMP16 RP0,RP1
+    BNE L_59
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x000B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    LDI16 RP1,0x0200
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_60
+L_59:
+    LDI16 RP0,1
+L_60:
+    OR R0,R1
+    BNE L_57
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x000D
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_58
+L_57:
+    LDI16 RP0,1
+L_58:
+    OR R0,R1
+    BNE L_55
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0010
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_56
+L_55:
+    LDI16 RP0,1
+L_56:
+    OR R0,R1
+    BNE L_53
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0011
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_54
+L_53:
+    LDI16 RP0,1
+L_54:
+    OR R0,R1
+    BNE L_51
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0013
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_52
+L_51:
+    LDI16 RP0,1
+L_52:
+    OR R0,R1
+    BNE L_49
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0016
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_50
+L_49:
+    LDI16 RP0,1
+L_50:
+    OR R0,R1
+    BNE L_47
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x002A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_48
+L_47:
+    LDI16 RP0,1
+L_48:
+    OR R0,R1
+    BNE L_45
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0028
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    ANDI R0,128
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_46
+L_45:
+    LDI16 RP0,1
+L_46:
+    OR R0,R1
+    BEQ +3
+    JMP L_43
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x002C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    MOV16 RP2,RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_61
+    BNE L_62
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_61
+    BNE L_62
+    JR L_63
+L_61:
+    LDI16 RP0,1
+    JR L_64
+L_62:
+    LDI16 RP0,1
+    JR L_64
+L_63:
+    LDI16 RP0,0
+L_64:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_44
+L_43:
+    LDI16 RP0,1
+L_44:
+    OR R0,R1
+    BEQ L_41
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_41:
+; C fs.c:27  reserved=get16(sector+14);fat_size=get32(sector+36);total=get32(sector+32);
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x000E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    STXI16 [RP3+2],RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0024
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    LDI16 RP1,c_6661745F73697A65+0
+    CALL __os_copy4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0020
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+; C fs.c:28  if(reserved<8 || !fat_size || fat_size>32768 || total>ps)return ERR_FORMAT;
+    LDXI16 RP0,[RP3+2]
+    LDI16 RP1,0x0008
+    CMP16 RP0,RP1
+    BLO L_71
+; relaxed conditional jump
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_72
+L_71:
+    LDI16 RP0,1
+L_72:
+    OR R0,R1
+    BNE L_69
+; relaxed conditional jump
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x8000
+    MOV16 RP2,RP0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_73
+    BNE L_74
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_73
+    BNE L_74
+    JR L_75
+L_73:
+    LDI16 RP0,0
+    JR L_76
+L_74:
+    LDI16 RP0,1
+    JR L_76
+L_75:
+    LDI16 RP0,0
+L_76:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_70
+L_69:
+    LDI16 RP0,1
+L_70:
+    OR R0,R1
+    BNE L_67
+; relaxed conditional jump
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,36
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,40
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_77
+    BNE L_78
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_77
+    BNE L_78
+    JR L_79
+L_77:
+    LDI16 RP0,0
+    JR L_80
+L_78:
+    LDI16 RP0,1
+    JR L_80
+L_79:
+    LDI16 RP0,0
+L_80:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_68
+L_67:
+    LDI16 RP0,1
+L_68:
+    OR R0,R1
+    BEQ L_65
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_65:
+; C fs.c:29  overhead=(uint32_t)reserved+fat_size+fat_size;
+    LDXI16 RP0,[RP3+2]
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    PUSH16 RP0
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,32
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+; C fs.c:30  if(total<=overhead || total-overhead<65525 || total-overhead>65536)return ERR_FORMAT;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_87
+    BNE L_88
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_87
+    BNE L_88
+    JR L_89
+L_87:
+    LDI16 RP0,1
+    JR L_90
+L_88:
+    LDI16 RP0,0
+    JR L_90
+L_89:
+    LDI16 RP0,1
+L_90:
+    POP16 RP3
+    OR R0,R1
+    BEQ +3
+    JMP L_85
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,32
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,36
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    SUB16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    SBC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    PUSH16 RP0
+    LDI16 RP0,0xFFF5
+    MOV16 RP2,RP0
+    LDI16 RP0,40
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_91
+    BNE L_92
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_91
+    BNE L_92
+    JR L_93
+L_91:
+    LDI16 RP0,1
+    JR L_94
+L_92:
+    LDI16 RP0,0
+    JR L_94
+L_93:
+    LDI16 RP0,0
+L_94:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_86
+L_85:
+    LDI16 RP0,1
+L_86:
+    OR R0,R1
+    BEQ +3
+    JMP L_83
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,44
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,48
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    SUB16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    SBC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    PUSH16 RP0
+    LDI16 RP0,52
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0000
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0001
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_95
+    BNE L_96
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_95
+    BNE L_96
+    JR L_97
+L_95:
+    LDI16 RP0,0
+    JR L_98
+L_96:
+    LDI16 RP0,1
+    JR L_98
+L_97:
+    LDI16 RP0,0
+L_98:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_84
+L_83:
+    LDI16 RP0,1
+L_84:
+    OR R0,R1
+    BEQ L_81
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_81:
+; C fs.c:31  last_cluster=total-overhead+1;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    SUB16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    SBC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,c_6C6173745F636C7573746572+0
+    CALL __os_copy4
+; C fs.c:32  if(fat_size*128UL<=last_cluster)return ERR_FORMAT;
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R2,7
+    ANDI R2,31
+    BEQ L_102
+L_101:
+    LDXI R4,[RP0+0]
+    SHL R4
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+1]
+    RCL R4
+    STXI [RP0+1],R4
+    LDXI R4,[RP0+2]
+    RCL R4
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+3]
+    RCL R4
+    STXI [RP0+3],R4
+    DEC R2
+    BNE L_101
+L_102:
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_103
+    BNE L_104
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_103
+    BNE L_104
+    JR L_105
+L_103:
+    LDI16 RP0,1
+    JR L_106
+L_104:
+    LDI16 RP0,0
+    JR L_106
+L_105:
+    LDI16 RP0,1
+L_106:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_99
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_99:
+; C fs.c:33  if(get16(sector+48)!=1 || get16(sector+50)!=6)return ERR_FORMAT;
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0030
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    BNE L_109
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x0032
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    LDI16 RP1,0x0006
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_110
+L_109:
+    LDI16 RP0,1
+L_110:
+    OR R0,R1
+    BEQ L_107
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_1
+L_107:
+; C fs.c:34  fat_start=part+reserved;data_start=part+overhead;info_lba=part+1;backup_info=part+7;
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+2]
+    MOV16 RP2,RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,c_6661745F7374617274+0
+    CALL __os_copy4
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,c_646174615F7374617274+0
+    CALL __os_copy4
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,g_info_lba_1045+0
+    CALL __os_copy4
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,7
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,g_backup_info_1049+0
+    CALL __os_copy4
+; C fs.c:35  return 0;
+    LDI16 RP0,0x0000
+    JR L_1
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,56
+    ADD16 RP3,RP1
+    RET
+
+c_6765743332:
+; C commander.h:26  uint32_t get32(const uint8_t *p);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_112:
+; C fs.c:7  uint32_t get32(const uint8_t *p) {return (uint32_t)get16(p)|((uint32_t)get16(p+2)<<16);}
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    LDI R5,0
+    LDXI R4,[RP0+1]
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+0]
+    STXI [RP0+2],R4
+    STXI [RP0+1],R5
+    STXI [RP0+0],R5
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDS16 RP1,[SP+4]
+    CALL __os_copy4
+    JR L_111
+L_113:
+    LDS16 RP1,[SP+4]
+    LDI16 RP0,0
+    STXI16 [RP1+0],RP0
+    STXI16 [RP1+2],RP0
+L_111:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_656E7472795F636C7573746572:
+; C commander.h:27  uint32_t entry_cluster(const uint8_t *e);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_115:
+; C fs.c:131  uint32_t entry_cluster(const uint8_t *e){return (uint32_t)get16(e+26)|((uint32_t)get16(e+20)<<16);}
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x001A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0014
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743136
+    ADJSP +2
+    MOV16 RP2,RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    LDI R5,0
+    LDXI R4,[RP0+1]
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+0]
+    STXI [RP0+2],R4
+    STXI [RP0+1],R5
+    STXI [RP0+0],R5
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDS16 RP1,[SP+4]
+    CALL __os_copy4
+    JR L_114
+L_116:
+    LDS16 RP1,[SP+4]
+    LDI16 RP0,0
+    STXI16 [RP1+0],RP0
+    STXI16 [RP1+2],RP0
+L_114:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_7365745F636C7573746572:
+; C commander.h:28  void set_cluster(uint8_t *e,uint32_t c);
+    LDI16 RP1,12
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_118:
+; C fs.c:132  void set_cluster(uint8_t *e,uint32_t c){put16(e+26,(uint16_t)c);put16(e+20,(uint16_t)(c>>16));}
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x001A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0014
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R5,0
+    LDXI R4,[RP0+2]
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+3]
+    STXI [RP0+1],R4
+    STXI [RP0+2],R5
+    STXI [RP0+3],R5
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+L_119:
+    LDI16 RP0,0
+L_117:
+    LDI16 RP1,12
+    ADD16 RP3,RP1
+    RET
+
+c_6765743136:
+; C commander.h:29  uint16_t get16(const uint8_t *p);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_121:
+; C fs.c:6  uint16_t get16(const uint8_t *p) {return p[0]|((uint16_t)p[1]<<8);}
+    LDXI16 RP0,[RP3+0]
+    LDX R0,[RP0]
+    LDI R1,0
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    MOV R1,R0
+    LDI R0,0
+    MOV16 RP1,RP0
+    POP16 RP0
+    OR R0,R2
+    OR R1,R3
+    JR L_120
+L_122:
+    LDI16 RP0,0
+L_120:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_7075743332:
+; C commander.h:30  void put32(uint8_t *p,uint32_t n);
+    LDI16 RP1,12
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_124:
+; C fs.c:9  void put32(uint8_t *p,uint32_t n){put16(p,(uint16_t)n);put16(p+2,(uint16_t)(n>>16));}
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R5,0
+    LDXI R4,[RP0+2]
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+3]
+    STXI [RP0+1],R4
+    STXI [RP0+2],R5
+    STXI [RP0+3],R5
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+L_125:
+    LDI16 RP0,0
+L_123:
+    LDI16 RP1,12
+    ADD16 RP3,RP1
+    RET
+
+c_7075743136:
+; C commander.h:31  void put16(uint8_t *p,uint16_t n);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_127:
+; C fs.c:8  void put16(uint8_t *p,uint16_t n){p[0]=(uint8_t)n;p[1]=(uint8_t)(n>>8);}
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+2]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+2]
+    MOV R0,R1
+    LDI R1,0
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_128:
+    LDI16 RP0,0
+L_126:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_62797465735F636F7079:
+; C commander.h:32  void bytes_copy(const uint8_t *src,uint8_t *dst,uint16_t n);
+    LDI16 RP1,12
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_130:
+; C fs.c:11  void bytes_copy(const uint8_t *src,uint8_t *dst,uint16_t n){ahn8_fs_copy(src,dst,n);}
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+2]
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+4]
+    PUSH16 RP0
+    CALL c_61686E385F66735F636F7079
+    ADJSP +6
+L_131:
+    LDI16 RP0,0
+L_129:
+    LDI16 RP1,12
+    ADD16 RP3,RP1
+    RET
+
+c_62797465735F7A65726F:
+; C commander.h:33  void bytes_zero(uint8_t *p,uint16_t n);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_133:
+L_135:
+; C fs.c:12  void bytes_zero(uint8_t *p,uint16_t n){uint16_t i;for(i=0;i<n;++i)p[i]=0;}
+    LDI16 RP0,0x0000
+    STXI16 [RP3+4],RP0
+L_137:
+    LDXI16 RP0,[RP3+4]
+    LDXI16 RP1,[RP3+2]
+    CMP16 RP0,RP1
+    BHS L_139
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    LDXI16 RP1,[RP3+4]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_138:
+    LDXI16 RP0,[RP3+4]
+    INC16 RP0
+    STXI16 [RP3+4],RP0
+    JR L_137
+L_139:
+L_136:
+L_134:
+    LDI16 RP0,0
+L_132:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_657175616C:
+; C commander.h:34  uint8_t equal(const uint8_t *a,const uint8_t *b,uint16_t n);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_141:
+L_143:
+; C fs.c:13  uint8_t equal(const uint8_t *a,const uint8_t *b,uint16_t n){uint16_t i;for(i=0;i<n;++i)if(a[i]!=b[i])return 0;return 1;}
+    LDI16 RP0,0x0000
+    STXI16 [RP3+6],RP0
+L_145:
+    LDXI16 RP0,[RP3+6]
+    LDXI16 RP1,[RP3+4]
+    CMP16 RP0,RP1
+    BHS L_147
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    LDXI16 RP1,[RP3+6]
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+2]
+    LDXI16 RP1,[RP3+6]
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    MOV16 RP1,RP0
+    POP16 RP0
+    CMP16 RP0,RP1
+    BEQ L_148
+; relaxed conditional jump
+    LDI16 RP0,0x0000
+    LDI R1,0
+    JR L_140
+L_148:
+L_146:
+    LDXI16 RP0,[RP3+6]
+    INC16 RP0
+    STXI16 [RP3+6],RP0
+    JR L_145
+L_147:
+L_144:
+    LDI16 RP0,0x0001
+    LDI R1,0
+    JR L_140
+L_142:
+    LDI16 RP0,0
+L_140:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_6C6567616C:
+; C commander.h:35  uint8_t legal(uint32_t c);
+    LDI16 RP1,24
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_151:
+; C fs.c:14  uint8_t legal(uint32_t c){return c>=2 && c<=last_cluster;}
+    MOV16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    MOV16 RP2,RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_155
+    BNE L_156
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_155
+    BNE L_156
+    JR L_157
+L_155:
+    LDI16 RP0,0
+    JR L_158
+L_156:
+    LDI16 RP0,1
+    JR L_158
+L_157:
+    LDI16 RP0,1
+L_158:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_153
+; relaxed conditional jump
+    MOV16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_159
+    BNE L_160
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_159
+    BNE L_160
+    JR L_161
+L_159:
+    LDI16 RP0,1
+    JR L_162
+L_160:
+    LDI16 RP0,0
+    JR L_162
+L_161:
+    LDI16 RP0,1
+L_162:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_154
+L_153:
+    LDI16 RP0,0
+L_154:
+    LDI R1,0
+    JR L_150
+L_152:
+    LDI16 RP0,0
+L_150:
+    LDI16 RP1,24
+    ADD16 RP3,RP1
+    RET
+
+c_726561645F736563746F72:
+; C commander.h:36  uint16_t read_sector(uint32_t lba,uint8_t *p);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_164:
+; C fs.c:15  uint16_t read_sector(uint32_t lba,uint8_t *p){return ahn8_sd_read((uint16_t)lba,(uint16_t)(lba>>16),p);}
+    MOV16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R5,0
+    LDXI R4,[RP0+2]
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+3]
+    STXI [RP0+1],R4
+    STXI [RP0+2],R5
+    STXI [RP0+3],R5
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+4]
+    PUSH16 RP0
+    CALL c_61686E385F73645F72656164
+    ADJSP +6
+    JR L_163
+L_165:
+    LDI16 RP0,0
+L_163:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_77726974655F736563746F72:
+; C commander.h:37  uint16_t write_sector(uint32_t lba);
+    LDI16 RP1,526
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_167:
+L_169:
+L_170:
+; C fs.c:41  if(write_locked)return ERR_PROTECT;
+    LD R0,[c_77726974655F6C6F636B6564]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_171
+; relaxed conditional jump
+    LDI16 RP0,0x7206
+    JMP L_166
+L_171:
+; C fs.c:42  r=ahn8_sd_write((uint16_t)lba,(uint16_t)(lba>>16),sector);
+    MOV16 RP0,RP3
+    LDI16 RP1,518
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,522
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R5,0
+    LDXI R4,[RP0+2]
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+3]
+    STXI [RP0+1],R4
+    STXI [RP0+2],R5
+    STXI [RP0+3],R5
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_61686E385F73645F7772697465
+    ADJSP +6
+    STXI16 [RP3+4],RP0
+; C fs.c:43  if(!r)r=read_sector(lba,check);
+    LDXI16 RP0,[RP3+4]
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_173
+; relaxed conditional jump
+    MOV16 RP0,RP3
+    LDI16 RP1,518
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+4],RP0
+L_173:
+; C fs.c:44  if(!r && !equal(sector,check,512))r=ERR_VERIFY;
+    LDXI16 RP0,[RP3+4]
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_177
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0200
+    PUSH16 RP0
+    CALL c_657175616C
+    ADJSP +6
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_178
+L_177:
+    LDI16 RP0,0
+L_178:
+    OR R0,R1
+    BEQ L_175
+; relaxed conditional jump
+    LDI16 RP0,0x7208
+    STXI16 [RP3+4],RP0
+L_175:
+; C fs.c:45  if(r)write_locked=1;
+    LDXI16 RP0,[RP3+4]
+    OR R0,R1
+    BEQ L_179
+; relaxed conditional jump
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_77726974655F6C6F636B6564+0],R0
+L_179:
+; C fs.c:46  return r;
+    LDXI16 RP0,[RP3+4]
+    JR L_166
+L_168:
+    LDI16 RP0,0
+L_166:
+    LDI16 RP1,526
+    ADD16 RP3,RP1
+    RET
+
+c_726561645F636C7573746572:
+; C commander.h:38  uint16_t read_cluster(uint32_t c);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_182:
+; C fs.c:37  uint16_t read_cluster(uint32_t c){if(!legal(c))return ERR_CHAIN;return read_sector(data_start+c-2,sector);}
+    MOV16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_6C6567616C
+    ADJSP +4
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_184
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JR L_181
+L_184:
+    LDI16 RP0,c_646174615F7374617274
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP2,2
+    LDXI16 RP1,[RP0+0]
+    SUB16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    SBC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    JR L_181
+L_183:
+    LDI16 RP0,0
+L_181:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_6661745F676574:
+; C commander.h:39  uint16_t fat_get(uint32_t c,uint32_t *next);
+    LDI16 RP1,36
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_187:
+L_189:
+L_190:
+; C fs.c:63  r=fat_raw(c,&a);if(r)return r;
+    MOV16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL fn_fat_raw_86
+    ADJSP +6
+    STXI16 [RP3+6],RP0
+    LDXI16 RP0,[RP3+6]
+    OR R0,R1
+    BEQ L_191
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+6]
+    JMP L_186
+L_191:
+; C fs.c:64  if(a>=0x0FFFFFF8UL)a=EOC;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFF8
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0FFF
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_195
+    BNE L_196
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_195
+    BNE L_196
+    JR L_197
+L_195:
+    LDI16 RP0,0
+    JR L_198
+L_196:
+    LDI16 RP0,1
+    JR L_198
+L_197:
+    LDI16 RP0,1
+L_198:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_193
+; relaxed conditional jump
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0FFF
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_193:
+; C fs.c:65  if(a && a!=EOC && (!legal(a)||a==c))return ERR_CHAIN;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_203
+; relaxed conditional jump
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0FFF
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_205
+    BNE L_206
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_205
+    BNE L_206
+    JR L_207
+L_205:
+    LDI16 RP0,1
+    JR L_208
+L_206:
+    LDI16 RP0,1
+    JR L_208
+L_207:
+    LDI16 RP0,0
+L_208:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_204
+L_203:
+    LDI16 RP0,0
+L_204:
+    OR R0,R1
+    BNE +3
+    JMP L_201
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_6C6567616C
+    ADJSP +4
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BNE L_209
+; relaxed conditional jump
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,28
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,32
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_211
+    BNE L_212
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_211
+    BNE L_212
+    JR L_213
+L_211:
+    LDI16 RP0,0
+    JR L_214
+L_212:
+    LDI16 RP0,0
+    JR L_214
+L_213:
+    LDI16 RP0,1
+L_214:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_210
+L_209:
+    LDI16 RP0,1
+L_210:
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_202
+L_201:
+    LDI16 RP0,0
+L_202:
+    OR R0,R1
+    BEQ L_199
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JR L_186
+L_199:
+; C fs.c:66  *next=a;return 0;
+    LDXI16 RP0,[RP3+4]
+    PUSH16 RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,12
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    POP16 RP1
+    CALL __os_copy4
+    LDI16 RP0,0x0000
+    JR L_186
+L_188:
+    LDI16 RP0,0
+L_186:
+    LDI16 RP1,36
+    ADD16 RP3,RP1
+    RET
+
+c_6661745F736574:
+; C commander.h:40  uint16_t fat_set(uint32_t c,uint32_t expected,uint32_t value);
+    LDI16 RP1,38
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+12]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+10]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+8]
+    STXI16 [RP3+4],RP0
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+6],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+8],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+10],RP0
+L_216:
+L_218:
+L_219:
+L_220:
+L_221:
+L_222:
+L_223:
+; C fs.c:70  if(write_locked)return ERR_PROTECT;
+    LD R0,[c_77726974655F6C6F636B6564]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_224
+; relaxed conditional jump
+    LDI16 RP0,0x7206
+    JMP L_215
+L_224:
+; C fs.c:71  r=fat_get(c,&n);if(r)return r;
+    MOV16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_6661745F676574
+    ADJSP +6
+    STXI16 [RP3+26],RP0
+    LDXI16 RP0,[RP3+26]
+    OR R0,R1
+    BEQ L_226
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+26]
+    JMP L_215
+L_226:
+; C fs.c:72  if(n!=expected)return ERR_CHAIN;
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_230
+    BNE L_231
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_230
+    BNE L_231
+    JR L_232
+L_230:
+    LDI16 RP0,1
+    JR L_233
+L_231:
+    LDI16 RP0,1
+    JR L_233
+L_232:
+    LDI16 RP0,0
+L_233:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_228
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JMP L_215
+L_228:
+; C fs.c:73  cache_valid=0;lba=fat_start+(c>>7);pos=((uint16_t)c&127)<<2;
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [g_cache_valid_2081+0],R0
+    LDI16 RP0,c_6661745F7374617274
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R2,7
+    ANDI R2,31
+    BEQ L_235
+L_234:
+    LDXI R4,[RP0+3]
+    SHR R4
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+2]
+    RCR R4
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+1]
+    RCR R4
+    STXI [RP0+1],R4
+    LDXI R4,[RP0+0]
+    RCR R4
+    STXI [RP0+0],R4
+    DEC R2
+    BNE L_234
+L_235:
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    ANDI R0,127
+    LDI R1,0
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    STXI16 [RP3+24],RP0
+; C fs.c:74  for(i=0;i<2;++i){
+    LDI16 RP0,0x0000
+    STXI16 [RP3+28],RP0
+L_237:
+    LDXI16 RP0,[RP3+28]
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    BLO +3
+    JMP L_239
+; C fs.c:75  r=read_sector(lba,sector);if(r){write_locked=1;return r;}
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+26],RP0
+    LDXI16 RP0,[RP3+26]
+    OR R0,R1
+    BEQ L_241
+; relaxed conditional jump
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_77726974655F6C6F636B6564+0],R0
+    LDXI16 RP0,[RP3+26]
+    JMP L_215
+L_243:
+L_241:
+; C fs.c:76  a=get32(sector+pos)&0xF0000000UL;put32(sector+pos,a|value);
+    LDI16 RP0,30
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDXI16 RP1,[RP3+24]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,30
+    ADD16 RP0,RP3
+    LDI R4,0
+    STXI [RP0+0],R4
+    LDI R4,0
+    STXI [RP0+1],R4
+    LDI R4,0
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+3]
+    ANDI R4,240
+    STXI [RP0+3],R4
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    LDI16 RP0,c_736563746F72
+    LDXI16 RP1,[RP3+24]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    OR R4,R6
+    OR R5,R7
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_7075743332
+    ADJSP +6
+; C fs.c:77  r=write_sector(lba);if(r)return r;lba+=fat_size;
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_77726974655F736563746F72
+    ADJSP +4
+    STXI16 [RP3+26],RP0
+    LDXI16 RP0,[RP3+26]
+    OR R0,R1
+    BEQ L_244
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+26]
+    JR L_215
+L_244:
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_240:
+L_238:
+; C fs.c:74  for(i=0;i<2;++i){
+    LDXI16 RP0,[RP3+28]
+    INC16 RP0
+    STXI16 [RP3+28],RP0
+    JMP L_237
+L_239:
+L_236:
+; C fs.c:79  return 0;
+    LDI16 RP0,0x0000
+    JR L_215
+L_217:
+    LDI16 RP0,0
+L_215:
+    LDI16 RP1,38
+    ADD16 RP3,RP1
+    RET
+
+c_616C6C6F63617465:
+; C commander.h:41  uint16_t allocate(uint32_t *c);
+    LDI16 RP1,32
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_247:
+L_249:
+L_250:
+L_251:
+L_252:
+; C fs.c:95  start=alloc_hint;i=start;
+    LDI16 RP0,c_616C6C6F635F68696E74
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,10
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,6
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_254:
+; C fs.c:97  r=fat_raw(i,&n);if(r)return r;
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL fn_fat_raw_86
+    ADJSP +6
+    STXI16 [RP3+14],RP0
+    LDXI16 RP0,[RP3+14]
+    OR R0,R1
+    BEQ L_258
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+14]
+    JMP L_246
+L_258:
+; C fs.c:98  if(!n){r=fat_set(i,0,EOC);if(r)return r;*c=i;alloc_hint=i+1;if(alloc_hint>last_cluster)alloc_hint=3;return 0;}
+    LDI16 RP0,2
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BNE +3
+    JMP L_260
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0FFF
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_6661745F736574
+    ADJSP +12
+    STXI16 [RP3+14],RP0
+    LDXI16 RP0,[RP3+14]
+    OR R0,R1
+    BEQ L_263
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+14]
+    JMP L_246
+L_263:
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    POP16 RP1
+    CALL __os_copy4
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,c_616C6C6F635F68696E74+0
+    CALL __os_copy4
+    LDI16 RP0,c_616C6C6F635F68696E74
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,24
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_267
+    BNE L_268
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_267
+    BNE L_268
+    JR L_269
+L_267:
+    LDI16 RP0,0
+    JR L_270
+L_268:
+    LDI16 RP0,1
+    JR L_270
+L_269:
+    LDI16 RP0,0
+L_270:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_265
+; relaxed conditional jump
+    LDI16 RP0,0x0003
+    MOV16 RP2,RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,c_616C6C6F635F68696E74+0
+    CALL __os_copy4
+L_265:
+    LDI16 RP0,0x0000
+    JMP L_246
+L_262:
+L_260:
+; C fs.c:99  ++i;if(i>last_cluster)i=3;
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    POP16 RP1
+    CALL __os_copy4
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_273
+    BNE L_274
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_273
+    BNE L_274
+    JR L_275
+L_273:
+    LDI16 RP0,0
+    JR L_276
+L_274:
+    LDI16 RP0,1
+    JR L_276
+L_275:
+    LDI16 RP0,0
+L_276:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_271
+; relaxed conditional jump
+    LDI16 RP0,0x0003
+    MOV16 RP2,RP0
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,6
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_271:
+L_257:
+L_255:
+; C fs.c:100  }while(i!=start);
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,16
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,20
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_277
+    BNE L_278
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_277
+    BNE L_278
+    JR L_279
+L_277:
+    LDI16 RP0,1
+    JR L_280
+L_278:
+    LDI16 RP0,1
+    JR L_280
+L_279:
+    LDI16 RP0,0
+L_280:
+    POP16 RP3
+; C fs.c:96  do{
+    OR R0,R1
+    BEQ +3
+    JMP L_254
+L_256:
+L_253:
+; C fs.c:101  return ERR_SPACE;
+    LDI16 RP0,0x7205
+    JR L_246
+L_248:
+    LDI16 RP0,0
+L_246:
+    LDI16 RP1,32
+    ADD16 RP3,RP1
+    RET
+
+c_636865636B5F7370616365:
+; C commander.h:42  uint16_t check_space(uint32_t need);
+    LDI16 RP1,30
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_282:
+; C fs.c:84  uint32_t i=alloc_hint,start=alloc_hint,n;uint16_t r;
+    LDI16 RP0,c_616C6C6F635F68696E74
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,4
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_284:
+    LDI16 RP0,c_616C6C6F635F68696E74
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_285:
+L_286:
+L_287:
+; C fs.c:85  if(!need)return 0;
+    MOV16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_288
+; relaxed conditional jump
+    LDI16 RP0,0x0000
+    JMP L_281
+L_288:
+L_291:
+; C fs.c:87  r=fat_raw(i,&n);if(r)return r;
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL fn_fat_raw_86
+    ADJSP +6
+    STXI16 [RP3+16],RP0
+    LDXI16 RP0,[RP3+16]
+    OR R0,R1
+    BEQ L_295
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+16]
+    JMP L_281
+L_295:
+; C fs.c:88  if(!n){--need;if(!need)return 0;}
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_297
+; relaxed conditional jump
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    SUB16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    SBC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    POP16 RP1
+    CALL __os_copy4
+    MOV16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_300
+; relaxed conditional jump
+    LDI16 RP0,0x0000
+    JMP L_281
+L_300:
+L_299:
+L_297:
+; C fs.c:89  ++i;if(i>last_cluster)i=3;
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    POP16 RP1
+    CALL __os_copy4
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_304
+    BNE L_305
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_304
+    BNE L_305
+    JR L_306
+L_304:
+    LDI16 RP0,0
+    JR L_307
+L_305:
+    LDI16 RP0,1
+    JR L_307
+L_306:
+    LDI16 RP0,0
+L_307:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_302
+; relaxed conditional jump
+    LDI16 RP0,0x0003
+    MOV16 RP2,RP0
+    LDI16 RP0,26
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,4
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_302:
+L_294:
+L_292:
+; C fs.c:90  }while(i!=start);
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_308
+    BNE L_309
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_308
+    BNE L_309
+    JR L_310
+L_308:
+    LDI16 RP0,1
+    JR L_311
+L_309:
+    LDI16 RP0,1
+    JR L_311
+L_310:
+    LDI16 RP0,0
+L_311:
+    POP16 RP3
+; C fs.c:86  do{
+    OR R0,R1
+    BEQ +3
+    JMP L_291
+L_293:
+L_290:
+; C fs.c:91  return ERR_SPACE;
+    LDI16 RP0,0x7205
+    JR L_281
+L_283:
+    LDI16 RP0,0
+L_281:
+    LDI16 RP1,30
+    ADD16 RP3,RP1
+    RET
+
+c_72656C656173655F636861696E:
+; C commander.h:43  uint16_t release_chain(uint32_t c);
+    LDI16 RP1,38
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_313:
+L_315:
+; C fs.c:104  uint32_t n,steps=0;uint16_t r;
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,14
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+L_316:
+L_317:
+L_319:
+; C fs.c:105  while(c && c!=EOC){
+    MOV16 RP0,RP3
+    LDI16 RP1,14
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_322
+; relaxed conditional jump
+    MOV16 RP0,RP3
+    LDI16 RP1,18
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,22
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x0FFF
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_324
+    BNE L_325
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_324
+    BNE L_325
+    JR L_326
+L_324:
+    LDI16 RP0,1
+    JR L_327
+L_325:
+    LDI16 RP0,1
+    JR L_327
+L_326:
+    LDI16 RP0,0
+L_327:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_323
+L_322:
+    LDI16 RP0,0
+L_323:
+    OR R0,R1
+    BNE +3
+    JMP L_321
+; C fs.c:106  if(++steps>last_cluster)return ERR_CHAIN;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    ADD16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    ADC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    POP16 RP1
+    CALL __os_copy4
+    PUSH16 RP0
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_331
+    BNE L_332
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_331
+    BNE L_332
+    JR L_333
+L_331:
+    LDI16 RP0,0
+    JR L_334
+L_332:
+    LDI16 RP0,1
+    JR L_334
+L_333:
+    LDI16 RP0,0
+L_334:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_329
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JMP L_312
+L_329:
+; C fs.c:107  r=fat_get(c,&n);if(r)return r;if(!n)return ERR_CHAIN;
+    MOV16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_6661745F676574
+    ADJSP +6
+    STXI16 [RP3+12],RP0
+    LDXI16 RP0,[RP3+12]
+    OR R0,R1
+    BEQ L_335
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+12]
+    JMP L_312
+L_335:
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R4,0
+    LDXI16 RP1,[RP0+0]
+    OR R4,R2
+    OR R4,R3
+    LDXI16 RP1,[RP0+2]
+    OR R4,R2
+    OR R4,R3
+    TEST R4,R4
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_337
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JMP L_312
+L_337:
+; C fs.c:108  r=fat_set(c,n,0);if(r)return r;if(c<alloc_hint)alloc_hint=c;c=n;
+    MOV16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,34
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_6661745F736574
+    ADJSP +12
+    STXI16 [RP3+12],RP0
+    LDXI16 RP0,[RP3+12]
+    OR R0,R1
+    BEQ L_339
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+12]
+    JMP L_312
+L_339:
+    MOV16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_616C6C6F635F68696E74
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_343
+    BNE L_344
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_343
+    BNE L_344
+    JR L_345
+L_343:
+    LDI16 RP0,1
+    JR L_346
+L_344:
+    LDI16 RP0,0
+    JR L_346
+L_345:
+    LDI16 RP0,0
+L_346:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_341
+; relaxed conditional jump
+    MOV16 RP0,RP3
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,c_616C6C6F635F68696E74+0
+    CALL __os_copy4
+L_341:
+    LDI16 RP0,4
+    ADD16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP3
+    CALL __os_copy4
+L_328:
+L_320:
+; C fs.c:105  while(c && c!=EOC){
+    JMP L_319
+L_321:
+L_318:
+; C fs.c:110  return 0;
+    LDI16 RP0,0x0000
+    JR L_312
+L_314:
+    LDI16 RP0,0
+L_312:
+    LDI16 RP1,38
+    ADD16 RP3,RP1
+    RET
+
+c_696E76616C69646174655F696E666F:
+; C commander.h:44  uint16_t invalidate_info(void);
+    LDI16 RP1,12
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_348:
+L_350:
+; C fs.c:121  if(write_locked)return ERR_PROTECT;
+    LD R0,[c_77726974655F6C6F636B6564]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_351
+; relaxed conditional jump
+    LDI16 RP0,0x7206
+    JMP L_347
+L_351:
+; C fs.c:122  r=info(info_lba,0);if(r)return r;r=info(backup_info,0);if(r)return r;
+    LDI16 RP0,g_info_lba_1045
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL fn_info_87
+    ADJSP +6
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_353
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JMP L_347
+L_353:
+    LDI16 RP0,g_backup_info_1049
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL fn_info_87
+    ADJSP +6
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_355
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JR L_347
+L_355:
+; C fs.c:123  r=info(info_lba,1);if(r)return r;return info(backup_info,1);
+    LDI16 RP0,g_info_lba_1045
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL fn_info_87
+    ADJSP +6
+    STXI16 [RP3+0],RP0
+    LDXI16 RP0,[RP3+0]
+    OR R0,R1
+    BEQ L_357
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    JR L_347
+L_357:
+    LDI16 RP0,g_backup_info_1049
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL fn_info_87
+    ADJSP +6
+    JR L_347
+L_349:
+    LDI16 RP0,0
+L_347:
+    LDI16 RP1,12
+    ADD16 RP3,RP1
+    RET
+
+c_63616368655F72656164:
+; C commander.h:54  uint16_t cache_read(uint8_t p,uint16_t i,uint8_t *e);
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+1],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+3],RP0
+L_360:
+; C fs.c:126  return ahn8_bank_read(16+p*2+(i>>7),(i&127)<<5,e,32);
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    LDI R2,7
+L_362:
+    SHR R1
+    RCR R0
+    DEC R2
+    BNE L_362
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    ANDI R0,127
+    LDI R1,0
+    LDI R2,5
+L_363:
+    SHL R0
+    RCL R1
+    DEC R2
+    BNE L_363
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F72656164
+    ADJSP +8
+    JR L_359
+L_361:
+    LDI16 RP0,0
+L_359:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+
+c_63616368655F7772697465:
+; C commander.h:55  uint16_t cache_write(uint8_t p,uint16_t i,const uint8_t *e);
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+1],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+3],RP0
+L_365:
+; C fs.c:129  return ahn8_bank_write(16+p*2+(i>>7),(i&127)<<5,e,32);
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    LDI R2,7
+L_367:
+    SHR R1
+    RCR R0
+    DEC R2
+    BNE L_367
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    ANDI R0,127
+    LDI R1,0
+    LDI R2,5
+L_368:
+    SHL R0
+    RCL R1
+    DEC R2
+    BNE L_368
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    JR L_364
+L_366:
+    LDI16 RP0,0
+L_364:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+
+fn_fat_raw_86:
+; C fs.c:48  static uint16_t fat_raw(uint32_t c,uint32_t *next){
+    LDI16 RP1,38
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+4],RP0
+L_370:
+L_372:
+L_373:
+L_374:
+L_375:
+L_376:
+; C fs.c:50  if(!legal(c))return ERR_CHAIN;
+    MOV16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_6C6567616C
+    ADJSP +4
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_377
+; relaxed conditional jump
+    LDI16 RP0,0x7202
+    JMP L_369
+L_377:
+; C fs.c:51  lba=fat_start+(c>>7);pos=((uint16_t)c&127)<<2;
+    LDI16 RP0,c_6661745F7374617274
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI R2,7
+    ANDI R2,31
+    BEQ L_380
+L_379:
+    LDXI R4,[RP0+3]
+    SHR R4
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+2]
+    RCR R4
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+1]
+    RCR R4
+    STXI [RP0+1],R4
+    LDXI R4,[RP0+0]
+    RCR R4
+    STXI [RP0+0],R4
+    DEC R2
+    BNE L_379
+L_380:
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDI16 RP1,6
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDX16 RP0,[RP0]
+    ANDI R0,127
+    LDI R1,0
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    STXI16 [RP3+18],RP0
+; C fs.c:52  if(!cache_valid||cache_at!=lba){
+    LD R0,[g_cache_valid_2081]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BNE L_383
+; relaxed conditional jump
+    LDI16 RP0,g_cache_at_1053
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_385
+    BNE L_386
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_385
+    BNE L_386
+    JR L_387
+L_385:
+    LDI16 RP0,1
+    JR L_388
+L_386:
+    LDI16 RP0,1
+    JR L_388
+L_387:
+    LDI16 RP0,0
+L_388:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_384
+L_383:
+    LDI16 RP0,1
+L_384:
+    OR R0,R1
+    BNE +3
+    JMP L_381
+; C fs.c:53  cache_valid=0;r=read_sector(lba,fat_a);if(r)return r;
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [g_cache_valid_2081+0],R0
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,g_fat_a_1057
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+20],RP0
+    LDXI16 RP0,[RP3+20]
+    OR R0,R1
+    BEQ L_390
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+20]
+    JMP L_369
+L_390:
+; C fs.c:54  r=read_sector(lba+fat_size,fat_b);if(r)return r;
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6661745F73697A65
+    LDI16 RP1,34
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    ADD16 RP2,RP3
+    STXI16 [RP0+0],RP2
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    ADC16 RP2,RP3
+    STXI16 [RP0+2],RP2
+    POP16 RP3
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,g_fat_b_1569
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+20],RP0
+    LDXI16 RP0,[RP3+20]
+    OR R0,R1
+    BEQ L_392
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+20]
+    JMP L_369
+L_392:
+; C fs.c:55  cache_at=lba;cache_valid=1;
+    LDI16 RP0,6
+    ADD16 RP0,RP3
+    LDI16 RP1,30
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP1,g_cache_at_1053+0
+    CALL __os_copy4
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [g_cache_valid_2081+0],R0
+L_389:
+L_381:
+; C fs.c:57  a=get32(fat_a+pos)&EOC;b=get32(fat_b+pos)&EOC;
+    LDI16 RP0,22
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,g_fat_a_1057
+    LDXI16 RP1,[RP3+18]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,22
+    ADD16 RP0,RP3
+    LDXI R4,[RP0+3]
+    ANDI R4,15
+    STXI [RP0+3],R4
+    LDI16 RP1,10
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    LDI16 RP0,22
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,g_fat_b_1569
+    LDXI16 RP1,[RP3+18]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,22
+    ADD16 RP0,RP3
+    LDXI R4,[RP0+3]
+    ANDI R4,15
+    STXI [RP0+3],R4
+    LDI16 RP1,14
+    ADD16 RP1,RP3
+    CALL __os_copy4
+; C fs.c:58  if(a!=b){write_locked=1;return ERR_CHAIN;}
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,14
+    ADD16 RP0,RP3
+    LDI16 RP1,26
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_396
+    BNE L_397
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_396
+    BNE L_397
+    JR L_398
+L_396:
+    LDI16 RP0,1
+    JR L_399
+L_397:
+    LDI16 RP0,1
+    JR L_399
+L_398:
+    LDI16 RP0,0
+L_399:
+    POP16 RP3
+    OR R0,R1
+    BEQ L_394
+; relaxed conditional jump
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_77726974655F6C6F636B6564+0],R0
+    LDI16 RP0,0x7202
+    JR L_369
+L_400:
+L_394:
+; C fs.c:59  *next=a;return 0;
+    LDXI16 RP0,[RP3+4]
+    PUSH16 RP0
+    LDI16 RP0,10
+    ADD16 RP0,RP3
+    LDI16 RP1,22
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    POP16 RP1
+    CALL __os_copy4
+    LDI16 RP0,0x0000
+    JR L_369
+L_371:
+    LDI16 RP0,0
+L_369:
+    LDI16 RP1,38
+    ADD16 RP3,RP1
+    RET
+
+fn_info_87:
+; C fs.c:112  static uint16_t info(uint32_t lba,uint8_t update){
+    LDI16 RP1,32
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+2],RP0
+    LDS16 RP0,[SP+2]
+    STXI [RP3+4],R0
+L_402:
+L_404:
+; C fs.c:113  uint16_t r; r=read_sector(lba,sector);if(r)return r;
+    MOV16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_726561645F736563746F72
+    ADJSP +6
+    STXI16 [RP3+5],RP0
+    LDXI16 RP0,[RP3+5]
+    OR R0,R1
+    BEQ L_405
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+5]
+    JMP L_401
+L_405:
+; C fs.c:114  if(get32(sector)!=0x41615252UL||get32(sector+484)!=0x61417272UL||get32(sector+508)!=0xAA550000UL)return ERR_FORMAT;
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,12
+    ADD16 RP0,RP3
+    LDI16 RP1,0x5252
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x4161
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_413
+    BNE L_414
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_413
+    BNE L_414
+    JR L_415
+L_413:
+    LDI16 RP0,1
+    JR L_416
+L_414:
+    LDI16 RP0,1
+    JR L_416
+L_415:
+    LDI16 RP0,0
+L_416:
+    POP16 RP3
+    OR R0,R1
+    BNE L_411
+; relaxed conditional jump
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01E4
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,16
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,20
+    ADD16 RP0,RP3
+    LDI16 RP1,0x7272
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0x6141
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_417
+    BNE L_418
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_417
+    BNE L_418
+    JR L_419
+L_417:
+    LDI16 RP0,1
+    JR L_420
+L_418:
+    LDI16 RP0,1
+    JR L_420
+L_419:
+    LDI16 RP0,0
+L_420:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_412
+L_411:
+    LDI16 RP0,1
+L_412:
+    OR R0,R1
+    BNE L_409
+; relaxed conditional jump
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01FC
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,24
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,28
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0000
+    STXI16 [RP0+0],RP1
+    LDI16 RP1,0xAA55
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_421
+    BNE L_422
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_421
+    BNE L_422
+    JR L_423
+L_421:
+    LDI16 RP0,1
+    JR L_424
+L_422:
+    LDI16 RP0,1
+    JR L_424
+L_423:
+    LDI16 RP0,0
+L_424:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_410
+L_409:
+    LDI16 RP0,1
+L_410:
+    OR R0,R1
+    BEQ L_407
+; relaxed conditional jump
+    LDI16 RP0,0x7201
+    JMP L_401
+L_407:
+; C fs.c:115  if(!update)return 0;
+    LDXI R0,[RP3+4]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_425
+; relaxed conditional jump
+    LDI16 RP0,0x0000
+    JR L_401
+L_425:
+; C fs.c:116  put32(sector+488,0xFFFFFFFFUL);put32(sector+492,0xFFFFFFFFUL);
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01E8
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_7075743332
+    ADJSP +6
+    LDI16 RP0,c_736563746F72
+    LDI16 RP1,0x01EC
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,8
+    ADD16 RP0,RP3
+    LDI16 RP1,0xFFFF
+    STXI16 [RP0+0],RP1
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_7075743332
+    ADJSP +6
+; C fs.c:117  return write_sector(lba);
+    MOV16 RP0,RP3
+    LDI16 RP1,8
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_77726974655F736563746F72
+    ADJSP +4
+    JR L_401
+L_403:
+    LDI16 RP0,0
+L_401:
+    LDI16 RP1,32
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+__os_copy4:
+    LDXI16 RP2,[RP0+0]
+    STXI16 [RP1+0],RP2
+    LDXI16 RP2,[RP0+2]
+    STXI16 [RP1+2],RP2
+    RET

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW1NR-9C" pn="GW1NR-LV9QN88PC6/I5">gw1nr9c-004</Device>
+    <FileList>
+        <File path="rtl/ahn8_audio_sprite_demo_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_apu_f050.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_sine_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_i2s_link.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_alu.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_boot_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_cpu.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_f03_core.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_mem_arbiter.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_mem_cdc.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_memory_system.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_mmu.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_mmu_diag_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_psram_engine.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_slot.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_tang9k_f04_top.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_tmds_encoder.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_f04_video_core.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_video_pll.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_tmds_lane.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_vdp_mmio.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_vdp_local.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_sprite_demo_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_tile_demo_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_video_demo_rom.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_vdp_bitmap_scanout.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_video_line_cdc.v" type="file.verilog" enable="1"/>
+        <File path="rtl/ahn8_warm_reset.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_rpll/gowin_rpll.v" type="file.verilog" enable="1"/>
+        <File path="src/psram_memory_interface_hs/psram_memory_interface_hs.v" type="file.verilog" enable="1"/>
+        <File path="constraints/tang9k_f05.cst" type="file.cst" enable="1"/>
+        <File path="constraints/tang9k_f05.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>

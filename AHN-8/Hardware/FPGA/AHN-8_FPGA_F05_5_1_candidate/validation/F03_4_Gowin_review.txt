@@ -1,0 +1,20 @@
+User archive res_f03_4.zip; Gowin V1.9.11.03 Education.
+No synthesis/PNR warnings/errors. Bitstream generation completed.
+System frequency 27 MHz; Fmax 35.554 MHz.
+Memory-user frequency 40.501 MHz (rounded); Fmax 46.995 MHz.
+PHY frequency 80.998 MHz (rounded from 81).
+Worst ordinary setup +1.317 ns; worst hold +0.708 ns;
+worst recovery -3.891 ns; worst removal +2.024 ns.
+Global timing counters: 39 setup/recovery and zero hold endpoints.
+39 recovery endpoints are within vendor PHY; reported worst path starts
+at psram_instance/u_psram_sync/cs_memsync_3_s0/Q and targets
+serializer/deserializer RESET pins on the PHY falling edge.
+Mailbox limits have actual paths and positive worst slack:
+request payload (15 ns) +10.110 ns;
+response payload (15 ns) +13.066 ns;
+response toggle first-stage (10 ns) +9.771 ns.
+No group constraint; all nine explicit timing commands active.
+STA summary paths analysed: 6558, endpoints 6506. Same path count as group
+build despite restored detailed exception and recovery reports; do not
+use this count alone to infer total coverage.
+This is the chosen development baseline, NOT final timing sign-off.

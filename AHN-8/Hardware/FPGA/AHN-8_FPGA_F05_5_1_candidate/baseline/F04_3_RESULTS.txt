@@ -1,0 +1,46 @@
+F04.3 local simulation and independent mapping, 19 Dec 2026.
+Target is unchanged Tang Nano 9K. Verilator 5.054 / C++20, exact frozen
+Studio v2.3.1 assembler and VideoDevice. Ahn8.Core.dll SHA256:
+e64fb54aaca0d48598c82be562ad9ee4cfc068187cc63897bdda9af59d309baf
+
+PASS three complete frames, each 307200 active physical pixels (76800
+logical pixels), 112799 TMDS control periods, exact data-symbol decode:
+scrolled tile+sprite, aligned tile+sprite after physical debug writes to
+pattern and OAM, bitmap+sprite. All match frozen emulator golden RGB.
+Includes signed clipping (extreme signed coordinates), 8x8/16x16, H/V flips,
+transparent zero, same and cross priority, tile front masking, all 64
+sprite descriptors, 17th vertical overlap including offscreen, late-table
+16 large sprites with full scan. Exactly 16 overflow pulses/frame for
+this scene; guest polls pending and clears W1C. IRQ enable and W1C race
+also directed-tested. Actual CPU/PIC IRQ delivery not yet implemented.
+PASS forced VDP request stall -> 1280 black physical pixels and recovery
+next logical row. PASS warm reset drains reservation then guest
+diagnostic/demo reruns (all three delay profiles).
+Observed worst render (1600-cycle budget, cumulative max from reset):
+                          Nominal   +3 user ticks   +10 user ticks
+Scrolled tile+sprites      1313         1313             1324
+Aligned tile+sprites       1314         1314             1324
+Bitmap+sprites             1343         1343             1366
+No dropped normal lines; concurrent CPU and simulated debug forward
+progress on every checked frame. See sprite_test, sprite_stress_test,
+sprite_stress10_test logs for retirement and completion counts.
+Total 9 checked sprite-enabled frames across three clock-delay profiles.
+PASS direct local mirror test: 16384 pattern + 512 OAM byte writes,
+simultaneous row reads, every address, out-of-range nonalias and repeated
+cold clear. Mirrored guest OAM and debug writes checked by integrated test.
+PASS tile-only regressions all three delay profiles: nominal max 599/1600
+(previous F04.2.1 1359); +10 max 612/1600 across both frames, no drops.
+PASS bitmap-only regression max 1018/1600, 38400 guest bytes and exact frame.
+PASS 24647 MMIO golden ops, all palette collision checks, directed raster,
+IRQ, overflow/W1C cases, and 1050 ordered raster events x3.
+PASS full 8MiB PSRAM engine BIST, 2097152 bursts, 518 masked-write cases,
+cache/line reads, timeouts and injected corruption; CPU/MMU four ratios,
+cold clear, warm reset, lock-loss. PASS 2 full legacy frames, 1843200 data
+symbols and 676800 control symbols. PASS top Verilog-2001 syntax and port
+lint (vendor stubs for encrypted PHY primitives); scanout lint clean.
+PASS standalone Yosys Gowin RAM mapping; see renderer_mapping_check.txt.
+F04.3 actual Gowin synthesis/P&R, timing, bitstream and physical qualification
+NOT yet performed. Last actual build F04.2.1 verification included.
+sim/sprite_golden.rgb 76800 pixels; SHA256 F22B8DA941BFD0A15C663A0699DB1E7DA48CFF8F4F0B6A16F5B822DC662B85B0
+sim/sprite_golden_aligned.rgb 76800 pixels; SHA256 05A6D4EB3A302C0780BF3A728D3EF9E7846AD3E8DC759BC4EADBDF30071EBD34
+sim/sprite_golden_bitmap.rgb 76800 pixels; SHA256 C45D7E6C982E9A81035EE69A0A0C8DC5F59B408F7085A1CEA9F433CF163904FB

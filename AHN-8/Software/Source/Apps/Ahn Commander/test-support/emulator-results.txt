@@ -1,0 +1,8 @@
+PASS launch, directory listing and viewer
+PASS mkdir
+PASS copy to other panel, 17000 bytes and mirror validation
+PASS rename
+PASS delete
+PASS two tagged files copied, including empty file
+PASS Ctrl+A and batch deletion
+ALL UI TESTS PASSED

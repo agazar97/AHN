@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="../../runtime/ahn8-font.bin" LogicalName="Ahn8.Font" />
+    <ProjectReference Include="../Ahn8.Core/Ahn8.Core.csproj" />
+  </ItemGroup>
+</Project>

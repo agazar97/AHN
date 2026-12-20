@@ -1,0 +1,23 @@
+Frozen-emulator exact stereo samples: 414439; writes: 2229; register reads: 6897; maximum render clocks: 526/562
+I2S: 160 exact stereo frames, 10239 checked BCLK half periods; 2625 serial clocks/frame; LRCK one-bit lead; injected dropout silence and recovery
+Clock half-periods 42:28:45; extra read delay 0 user cycles
+PASS guest sprite data and overflow pending/enable/W1C diagnostic; cycles 8158235
+PASS sim/sprite_golden.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1313/1600, CPU retired 8877, debug 9398; 16 overflow events, IRQ asserted
+PASS forced sprite line miss, 1280 black pixels, next line recovery
+PASS sim/sprite_golden_aligned.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1314/1600, CPU retired 8899, debug 9639; 16 overflow events, IRQ asserted
+PASS sim/sprite_golden_bitmap.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1343/1600, CPU retired 8832, debug 9138; 16 overflow events, IRQ asserted
+PASS warm reset, guest reinitialization
+PASS concurrent APU samples: 32806, nonzero 5491, max latency 135/562 clocks
+Clock half-periods 42:28:45; extra read delay 10 user cycles
+PASS guest sprite data and overflow pending/enable/W1C diagnostic; cycles 8158238
+PASS sim/sprite_golden.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1324/1600, CPU retired 8855, debug 9230; 16 overflow events, IRQ asserted
+PASS forced sprite line miss, 1280 black pixels, next line recovery
+PASS sim/sprite_golden_aligned.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1324/1600, CPU retired 8895, debug 9501; 16 overflow events, IRQ asserted
+PASS sim/sprite_golden_bitmap.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1366/1600, CPU retired 7843, debug 9196; 16 overflow events, IRQ asserted
+PASS warm reset, guest reinitialization
+PASS concurrent APU samples: 32763, nonzero 5491, max latency 135/562 clocks
+
+Additional directed tests on completed F05.1:
+Frozen-emulator exact stereo samples: 416807; writes: 2566; register reads: 6899; maximum render clocks: 528/562
+Exact reciprocal correction: 16711680 numerator-duration combinations (all 16-bit deltas and 255 nonzero times)
+End-to-end APU -> I2S: 1600 stereo frames, 1385 nonzero; 1600 generated samples; max 503/562 system clocks from request; no underruns

@@ -1,0 +1,6 @@
+PASS frame 1: 420000 ticks, 307200 active, 50400 HSYNC-low, 1600 VSYNC-low
+PASS frame 2: 420000 ticks, 307200 active, 50400 HSYNC-low, 1600 VSYNC-low
+Lane 0: 256 distinct active byte values
+Lane 1: 82 distinct active byte values
+Lane 2: 256 distinct active byte values
+PASS 1843200 data symbols, 676800 control symbols; display hash c7540a1aaa48eef5

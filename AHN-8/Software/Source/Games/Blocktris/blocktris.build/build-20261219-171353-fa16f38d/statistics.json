@@ -1,0 +1,37 @@
+{
+  "imageBytes": 14835,
+  "vectorBytes": 2,
+  "codeBytes": 9663,
+  "dataBytes": 1076,
+  "programBytes": 10739,
+  "romSpanBytes": 10739,
+  "bssBytes": 1308,
+  "instructions": 3442,
+  "optimizations": 326,
+  "optimization": "Os",
+  "modules": [
+    {
+      "name": "blocktris.c",
+      "romAddress": 4198,
+      "romBytes": 10637,
+      "codeBytes": 9561,
+      "dataBytes": 1076,
+      "bssAddress": 32784,
+      "bssBytes": 1308,
+      "relocations": 607,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 14835,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 34092,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    }
+  ],
+  "bootImage": true
+}

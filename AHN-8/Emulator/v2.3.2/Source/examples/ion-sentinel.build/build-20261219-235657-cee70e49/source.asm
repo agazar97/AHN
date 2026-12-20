@@ -1,0 +1,2554 @@
+; ION SENTINEL — original 8-bit space defense game for AHN-8 Studio v2.0.0-alpha.5
+; Controls: Pad 1 Left/Right, A/B fire, Start. VBlank-driven CPU, guest VDP + FM APU only.
+; All code, graphics and music are original to this demo.
+.equ FRAME,0x8000
+.equ STATE,0x8001
+.equ SHIPX,0x8002
+.equ PAD,0x8003
+.equ PADHI,0x8004
+.equ COOL,0x8005
+.equ SPAWN,0x8006
+.equ IDX,0x8007
+.equ HULL,0x8008
+.equ INV,0x8009
+.equ EXPX,0x800A
+.equ EXPY,0x800B
+.equ EXPT,0x800C
+.equ TENS,0x800D
+.equ HUND,0x800E
+.equ THOU,0x800F
+.equ WAVE,0x8010
+.equ HITS,0x8011
+.equ SPEED,0x8012
+.equ INTERVAL,0x8013
+.equ MUSTICK,0x8014
+.equ MUSPTR,0x8015
+.equ MUSPTRHI,0x8016
+.equ STARTPREV,0x8017
+.equ E0A,0x8018
+.equ E0X,0x8019
+.equ E0Y,0x801A
+.equ E1A,0x801B
+.equ E1X,0x801C
+.equ E1Y,0x801D
+.equ E2A,0x801E
+.equ E2X,0x801F
+.equ E2Y,0x8020
+.equ E3A,0x8021
+.equ E3X,0x8022
+.equ E3Y,0x8023
+.equ E4A,0x8024
+.equ E4X,0x8025
+.equ E4Y,0x8026
+.equ B0A,0x8027
+.equ B0X,0x8028
+.equ B0Y,0x8029
+.equ B1A,0x802A
+.equ B1X,0x802B
+.equ B1Y,0x802C
+.equ B2A,0x802D
+.equ B2X,0x802E
+.equ B2Y,0x802F
+.equ B3A,0x8030
+.equ B3X,0x8031
+.equ B3Y,0x8032
+.equ VL,0xF104
+.equ VH,0xF105
+.equ VD,0xF106
+.org 0
+.word start,nmi,irq
+.org 0x1000
+start:
+    DI
+    SETSP 0xE000
+    LDI R0,0
+    ST [0xF100],R0
+    LDI R0,0
+    ST [0xF110],R0
+    LDI R0,0
+    ST [0xF111],R0
+    LDI16 RP0,palette
+    LDI16 RP1,32
+palette_loop:
+    LDX R6,[RP0]
+    ST [0xF112],R6
+    INC16 RP0
+    DEC16 RP1
+    BNE palette_loop
+    LDI R6,0
+    ST [VL],R6
+    LDI R6,150
+    ST [VH],R6
+    LDI16 RP0,patterns
+    LDI16 RP1,patterns_end-patterns
+    CALL upload
+    LDI R6,0
+    ST [VL],R6
+    LDI R6,246
+    ST [VH],R6
+    LDI R6,0
+    LDI16 RP1,512
+clear_sprites:
+    ST [VD],R6
+    DEC16 RP1
+    BNE clear_sprites
+    CALL reset_game
+    LDI16 RP0,base_map
+    CALL draw_map
+    LDI16 RP0,title_map
+    CALL draw_overlay
+    CALL draw_hud
+    LDI R0,0
+    ST [STATE],R0
+    LDI R0,0
+    ST [STARTPREV],R0
+    LDI R0,0
+    ST [FRAME],R0
+    LDI R0,1
+    ST [MUSTICK],R0
+    LDI16 RP0,music
+    ST16 [MUSPTR],RP0
+    CALL init_audio
+    LDI R0,5
+    ST [0xF100],R0
+    LDI R0,7
+    ST [0xF102],R0
+    LDI R0,1
+    ST [0xF103],R0
+    LDI R0,1
+    ST [0xF382],R0
+    EI
+main_loop:
+    HALT
+    LD R0,[FRAME]
+    TEST R0,R0
+    BEQ main_loop
+    LDI R0,0
+    ST [FRAME],R0
+    CALL music_tick
+    CALL game_tick
+    JMP main_loop
+nmi:
+    RETI
+irq:
+    PUSH R0
+    LDI R0,1
+    ST [0xF102],R0
+    ST [FRAME],R0
+    POP R0
+    RETI
+upload:
+    LDX R6,[RP0]
+    ST [VD],R6
+    INC16 RP0
+    DEC16 RP1
+    BNE upload
+    RET
+draw_map:
+    LDI16 RP2,0xD600
+    LDI R7,30
+map_row:
+    ST [VL],R4
+    ST [VH],R5
+    LDI16 RP1,80
+    CALL upload
+    LDI16 RP1,128
+    ADD16 RP2,RP1
+    DEC R7
+    BNE map_row
+    RET
+draw_overlay:
+    LDI16 RP2,0xDA06
+    LDI R7,12
+overlay_row:
+    ST [VL],R4
+    ST [VH],R5
+    LDI16 RP1,48
+    CALL upload
+    LDI16 RP1,128
+    ADD16 RP2,RP1
+    DEC R7
+    BNE overlay_row
+    RET
+reset_game:
+    LDI R0,0
+    ST [STATE],R0
+    ST [PAD],R0
+    ST [PADHI],R0
+    ST [COOL],R0
+    ST [IDX],R0
+    ST [INV],R0
+    ST [EXPT],R0
+    ST [TENS],R0
+    ST [HUND],R0
+    ST [THOU],R0
+    ST [HITS],R0
+    ST [E0A],R0
+    ST [E0X],R0
+    ST [E0Y],R0
+    ST [E1A],R0
+    ST [E1X],R0
+    ST [E1Y],R0
+    ST [E2A],R0
+    ST [E2X],R0
+    ST [E2Y],R0
+    ST [E3A],R0
+    ST [E3X],R0
+    ST [E3Y],R0
+    ST [E4A],R0
+    ST [E4X],R0
+    ST [E4Y],R0
+    ST [B0A],R0
+    ST [B0X],R0
+    ST [B0Y],R0
+    ST [B1A],R0
+    ST [B1X],R0
+    ST [B1Y],R0
+    ST [B2A],R0
+    ST [B2X],R0
+    ST [B2Y],R0
+    ST [B3A],R0
+    ST [B3X],R0
+    ST [B3Y],R0
+    LDI R0,112
+    ST [SHIPX],R0
+    LDI R0,20
+    ST [SPAWN],R0
+    LDI R0,3
+    ST [HULL],R0
+    LDI R0,1
+    ST [WAVE],R0
+    LDI R0,1
+    ST [SPEED],R0
+    LDI R0,46
+    ST [INTERVAL],R0
+    RET
+game_tick:
+    LD R0,[0xF410]
+    ST [PAD],R0
+    LD R1,[0xF411]
+    ST [PADHI],R1
+    ANDI R0,8
+    LD R1,[STARTPREV]
+    ST [STARTPREV],R0
+    TEST R0,R0
+    BEQ no_start
+    TEST R1,R1
+    BNE no_start
+    LD R0,[STATE]
+    LDI R1,1
+    CMP R0,R1
+    BEQ no_start
+    CALL reset_game
+    LDI16 RP0,base_map
+    CALL draw_map
+    LDI R0,1
+    ST [STATE],R0
+    CALL draw_hud
+    CALL render_sprites
+    RET
+no_start:
+    LD R0,[STATE]
+    LDI R1,1
+    CMP R0,R1
+    BEQ playing
+    RET
+playing:
+    LD R0,[INV]
+    TEST R0,R0
+    BEQ inv_done
+    DEC R0
+    ST [INV],R0
+inv_done:
+    LD R0,[EXPT]
+    TEST R0,R0
+    BEQ exp_done
+    DEC R0
+    ST [EXPT],R0
+exp_done:
+    LD R0,[PAD]
+    ANDI R0,64
+    BEQ not_left
+    LD R0,[SHIPX]
+    LDI R1,12
+    CMP R0,R1
+    BLS not_left
+    SUBI R0,3
+    ST [SHIPX],R0
+not_left:
+    LD R0,[PAD]
+    ANDI R0,128
+    BEQ not_right
+    LD R0,[SHIPX]
+    LDI R1,220
+    CMP R0,R1
+    BHS not_right
+    ADDI R0,3
+    ST [SHIPX],R0
+not_right:
+    CALL move_bullets
+    CALL fire
+    CALL move_enemies
+    CALL spawn_enemy
+    CALL collisions
+    CALL render_sprites
+    CALL draw_hud
+    LD R0,[HULL]
+    TEST R0,R0
+    BNE game_tick_done
+    LDI R0,2
+    ST [STATE],R0
+    CALL hide_sprites
+    LDI16 RP0,over_map
+    CALL draw_overlay
+    CALL draw_hud
+game_tick_done:
+    RET
+fire:
+    LD R0,[COOL]
+    TEST R0,R0
+    BEQ check_fire
+    DEC R0
+    ST [COOL],R0
+    RET
+check_fire:
+    LD R0,[PAD]
+    ANDI R0,1
+    BNE fire_find
+    LD R0,[PADHI]
+    ANDI R0,1
+    BNE fire_find
+    RET
+fire_find:
+    LD R0,[B0A]
+    TEST R0,R0
+    BNE fire_next0
+    LDI R0,1
+    ST [B0A],R0
+    LD R0,[SHIPX]
+    ADDI R0,4
+    ST [B0X],R0
+    LDI R0,194
+    ST [B0Y],R0
+    LDI R0,10
+    ST [COOL],R0
+    CALL laser_sfx
+    RET
+fire_next0:
+    LD R0,[B1A]
+    TEST R0,R0
+    BNE fire_next1
+    LDI R0,1
+    ST [B1A],R0
+    LD R0,[SHIPX]
+    ADDI R0,4
+    ST [B1X],R0
+    LDI R0,194
+    ST [B1Y],R0
+    LDI R0,10
+    ST [COOL],R0
+    CALL laser_sfx
+    RET
+fire_next1:
+    LD R0,[B2A]
+    TEST R0,R0
+    BNE fire_next2
+    LDI R0,1
+    ST [B2A],R0
+    LD R0,[SHIPX]
+    ADDI R0,4
+    ST [B2X],R0
+    LDI R0,194
+    ST [B2Y],R0
+    LDI R0,10
+    ST [COOL],R0
+    CALL laser_sfx
+    RET
+fire_next2:
+    LD R0,[B3A]
+    TEST R0,R0
+    BNE fire_next3
+    LDI R0,1
+    ST [B3A],R0
+    LD R0,[SHIPX]
+    ADDI R0,4
+    ST [B3X],R0
+    LDI R0,194
+    ST [B3Y],R0
+    LDI R0,10
+    ST [COOL],R0
+    CALL laser_sfx
+    RET
+fire_next3:
+    RET
+move_bullets:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ bm0
+    LD R0,[B0Y]
+    LDI R1,24
+    CMP R0,R1
+    BLO boff0
+    SUBI R0,6
+    ST [B0Y],R0
+    JR bm0
+boff0:
+    LDI R0,0
+    ST [B0A],R0
+bm0:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ bm1
+    LD R0,[B1Y]
+    LDI R1,24
+    CMP R0,R1
+    BLO boff1
+    SUBI R0,6
+    ST [B1Y],R0
+    JR bm1
+boff1:
+    LDI R0,0
+    ST [B1A],R0
+bm1:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ bm2
+    LD R0,[B2Y]
+    LDI R1,24
+    CMP R0,R1
+    BLO boff2
+    SUBI R0,6
+    ST [B2Y],R0
+    JR bm2
+boff2:
+    LDI R0,0
+    ST [B2A],R0
+bm2:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ bm3
+    LD R0,[B3Y]
+    LDI R1,24
+    CMP R0,R1
+    BLO boff3
+    SUBI R0,6
+    ST [B3Y],R0
+    JR bm3
+boff3:
+    LDI R0,0
+    ST [B3A],R0
+bm3:
+    RET
+move_enemies:
+    LD R0,[E0A]
+    TEST R0,R0
+    BEQ em0
+    LD R0,[E0Y]
+    LD R1,[SPEED]
+    ADD R0,R1
+    ST [E0Y],R0
+    LDI R1,214
+    CMP R0,R1
+    BHS breach0
+    LDI R1,188
+    CMP R0,R1
+    BLO em0
+    LD R0,[E0X]
+    ADDI R0,13
+    LD R1,[SHIPX]
+    CMP R0,R1
+    BLO em0
+    LD R0,[SHIPX]
+    ADDI R0,13
+    LD R1,[E0X]
+    CMP R0,R1
+    BLO em0
+breach0:
+    LDI R0,0
+    ST [E0A],R0
+    LD R0,[E0X]
+    ST [EXPX],R0
+    LD R0,[E0Y]
+    ST [EXPY],R0
+    LDI R0,12
+    ST [EXPT],R0
+    CALL damage
+em0:
+    LD R0,[E1A]
+    TEST R0,R0
+    BEQ em1
+    LD R0,[E1Y]
+    LD R1,[SPEED]
+    ADD R0,R1
+    ST [E1Y],R0
+    LDI R1,214
+    CMP R0,R1
+    BHS breach1
+    LDI R1,188
+    CMP R0,R1
+    BLO em1
+    LD R0,[E1X]
+    ADDI R0,13
+    LD R1,[SHIPX]
+    CMP R0,R1
+    BLO em1
+    LD R0,[SHIPX]
+    ADDI R0,13
+    LD R1,[E1X]
+    CMP R0,R1
+    BLO em1
+breach1:
+    LDI R0,0
+    ST [E1A],R0
+    LD R0,[E1X]
+    ST [EXPX],R0
+    LD R0,[E1Y]
+    ST [EXPY],R0
+    LDI R0,12
+    ST [EXPT],R0
+    CALL damage
+em1:
+    LD R0,[E2A]
+    TEST R0,R0
+    BEQ em2
+    LD R0,[E2Y]
+    LD R1,[SPEED]
+    ADD R0,R1
+    ST [E2Y],R0
+    LDI R1,214
+    CMP R0,R1
+    BHS breach2
+    LDI R1,188
+    CMP R0,R1
+    BLO em2
+    LD R0,[E2X]
+    ADDI R0,13
+    LD R1,[SHIPX]
+    CMP R0,R1
+    BLO em2
+    LD R0,[SHIPX]
+    ADDI R0,13
+    LD R1,[E2X]
+    CMP R0,R1
+    BLO em2
+breach2:
+    LDI R0,0
+    ST [E2A],R0
+    LD R0,[E2X]
+    ST [EXPX],R0
+    LD R0,[E2Y]
+    ST [EXPY],R0
+    LDI R0,12
+    ST [EXPT],R0
+    CALL damage
+em2:
+    LD R0,[E3A]
+    TEST R0,R0
+    BEQ em3
+    LD R0,[E3Y]
+    LD R1,[SPEED]
+    ADD R0,R1
+    ST [E3Y],R0
+    LDI R1,214
+    CMP R0,R1
+    BHS breach3
+    LDI R1,188
+    CMP R0,R1
+    BLO em3
+    LD R0,[E3X]
+    ADDI R0,13
+    LD R1,[SHIPX]
+    CMP R0,R1
+    BLO em3
+    LD R0,[SHIPX]
+    ADDI R0,13
+    LD R1,[E3X]
+    CMP R0,R1
+    BLO em3
+breach3:
+    LDI R0,0
+    ST [E3A],R0
+    LD R0,[E3X]
+    ST [EXPX],R0
+    LD R0,[E3Y]
+    ST [EXPY],R0
+    LDI R0,12
+    ST [EXPT],R0
+    CALL damage
+em3:
+    LD R0,[E4A]
+    TEST R0,R0
+    BEQ em4
+    LD R0,[E4Y]
+    LD R1,[SPEED]
+    ADD R0,R1
+    ST [E4Y],R0
+    LDI R1,214
+    CMP R0,R1
+    BHS breach4
+    LDI R1,188
+    CMP R0,R1
+    BLO em4
+    LD R0,[E4X]
+    ADDI R0,13
+    LD R1,[SHIPX]
+    CMP R0,R1
+    BLO em4
+    LD R0,[SHIPX]
+    ADDI R0,13
+    LD R1,[E4X]
+    CMP R0,R1
+    BLO em4
+breach4:
+    LDI R0,0
+    ST [E4A],R0
+    LD R0,[E4X]
+    ST [EXPX],R0
+    LD R0,[E4Y]
+    ST [EXPY],R0
+    LDI R0,12
+    ST [EXPT],R0
+    CALL damage
+em4:
+    RET
+damage:
+    LD R0,[INV]
+    TEST R0,R0
+    BNE damage_done
+    LD R0,[HULL]
+    TEST R0,R0
+    BEQ damage_done
+    DEC R0
+    ST [HULL],R0
+    LDI R0,50
+    ST [INV],R0
+    CALL damage_sfx
+damage_done:
+    RET
+spawn_enemy:
+    LD R0,[SPAWN]
+    DEC R0
+    ST [SPAWN],R0
+    BEQ spawn_find
+    RET
+spawn_find:
+    LD R0,[INTERVAL]
+    ST [SPAWN],R0
+    LD R0,[E0A]
+    TEST R0,R0
+    BNE spawn_next0
+    LDI R0,1
+    ST [E0A],R0
+    LDI R0,18
+    ST [E0Y],R0
+    CALL next_lane
+    ST [E0X],R6
+    RET
+spawn_next0:
+    LD R0,[E1A]
+    TEST R0,R0
+    BNE spawn_next1
+    LDI R0,1
+    ST [E1A],R0
+    LDI R0,18
+    ST [E1Y],R0
+    CALL next_lane
+    ST [E1X],R6
+    RET
+spawn_next1:
+    LD R0,[E2A]
+    TEST R0,R0
+    BNE spawn_next2
+    LDI R0,1
+    ST [E2A],R0
+    LDI R0,18
+    ST [E2Y],R0
+    CALL next_lane
+    ST [E2X],R6
+    RET
+spawn_next2:
+    LD R0,[E3A]
+    TEST R0,R0
+    BNE spawn_next3
+    LDI R0,1
+    ST [E3A],R0
+    LDI R0,18
+    ST [E3Y],R0
+    CALL next_lane
+    ST [E3X],R6
+    RET
+spawn_next3:
+    LD R0,[E4A]
+    TEST R0,R0
+    BNE spawn_next4
+    LDI R0,1
+    ST [E4A],R0
+    LDI R0,18
+    ST [E4Y],R0
+    CALL next_lane
+    ST [E4X],R6
+    RET
+spawn_next4:
+    RET
+next_lane:
+    LDI16 RP0,lanes
+    LD R2,[IDX]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R6,[RP0]
+    INC R2
+    ANDI R2,63
+    ST [IDX],R2
+    RET
+collisions:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ pair_0_0
+    LD R0,[E0A]
+    TEST R0,R0
+    BEQ pair_0_0
+    LD R0,[B0X]
+    LD R1,[E0X]
+    LD R2,[B0Y]
+    LD R3,[E0Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_0_0
+    LDI R0,0
+    ST [B0A],R0
+    ST [E0A],R0
+    LD R0,[E0X]
+    ST [EXPX],R0
+    LD R0,[E0Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_0_0:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ pair_0_1
+    LD R0,[E1A]
+    TEST R0,R0
+    BEQ pair_0_1
+    LD R0,[B0X]
+    LD R1,[E1X]
+    LD R2,[B0Y]
+    LD R3,[E1Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_0_1
+    LDI R0,0
+    ST [B0A],R0
+    ST [E1A],R0
+    LD R0,[E1X]
+    ST [EXPX],R0
+    LD R0,[E1Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_0_1:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ pair_0_2
+    LD R0,[E2A]
+    TEST R0,R0
+    BEQ pair_0_2
+    LD R0,[B0X]
+    LD R1,[E2X]
+    LD R2,[B0Y]
+    LD R3,[E2Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_0_2
+    LDI R0,0
+    ST [B0A],R0
+    ST [E2A],R0
+    LD R0,[E2X]
+    ST [EXPX],R0
+    LD R0,[E2Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_0_2:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ pair_0_3
+    LD R0,[E3A]
+    TEST R0,R0
+    BEQ pair_0_3
+    LD R0,[B0X]
+    LD R1,[E3X]
+    LD R2,[B0Y]
+    LD R3,[E3Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_0_3
+    LDI R0,0
+    ST [B0A],R0
+    ST [E3A],R0
+    LD R0,[E3X]
+    ST [EXPX],R0
+    LD R0,[E3Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_0_3:
+    LD R0,[B0A]
+    TEST R0,R0
+    BEQ pair_0_4
+    LD R0,[E4A]
+    TEST R0,R0
+    BEQ pair_0_4
+    LD R0,[B0X]
+    LD R1,[E4X]
+    LD R2,[B0Y]
+    LD R3,[E4Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_0_4
+    LDI R0,0
+    ST [B0A],R0
+    ST [E4A],R0
+    LD R0,[E4X]
+    ST [EXPX],R0
+    LD R0,[E4Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_0_4:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ pair_1_0
+    LD R0,[E0A]
+    TEST R0,R0
+    BEQ pair_1_0
+    LD R0,[B1X]
+    LD R1,[E0X]
+    LD R2,[B1Y]
+    LD R3,[E0Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_1_0
+    LDI R0,0
+    ST [B1A],R0
+    ST [E0A],R0
+    LD R0,[E0X]
+    ST [EXPX],R0
+    LD R0,[E0Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_1_0:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ pair_1_1
+    LD R0,[E1A]
+    TEST R0,R0
+    BEQ pair_1_1
+    LD R0,[B1X]
+    LD R1,[E1X]
+    LD R2,[B1Y]
+    LD R3,[E1Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_1_1
+    LDI R0,0
+    ST [B1A],R0
+    ST [E1A],R0
+    LD R0,[E1X]
+    ST [EXPX],R0
+    LD R0,[E1Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_1_1:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ pair_1_2
+    LD R0,[E2A]
+    TEST R0,R0
+    BEQ pair_1_2
+    LD R0,[B1X]
+    LD R1,[E2X]
+    LD R2,[B1Y]
+    LD R3,[E2Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_1_2
+    LDI R0,0
+    ST [B1A],R0
+    ST [E2A],R0
+    LD R0,[E2X]
+    ST [EXPX],R0
+    LD R0,[E2Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_1_2:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ pair_1_3
+    LD R0,[E3A]
+    TEST R0,R0
+    BEQ pair_1_3
+    LD R0,[B1X]
+    LD R1,[E3X]
+    LD R2,[B1Y]
+    LD R3,[E3Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_1_3
+    LDI R0,0
+    ST [B1A],R0
+    ST [E3A],R0
+    LD R0,[E3X]
+    ST [EXPX],R0
+    LD R0,[E3Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_1_3:
+    LD R0,[B1A]
+    TEST R0,R0
+    BEQ pair_1_4
+    LD R0,[E4A]
+    TEST R0,R0
+    BEQ pair_1_4
+    LD R0,[B1X]
+    LD R1,[E4X]
+    LD R2,[B1Y]
+    LD R3,[E4Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_1_4
+    LDI R0,0
+    ST [B1A],R0
+    ST [E4A],R0
+    LD R0,[E4X]
+    ST [EXPX],R0
+    LD R0,[E4Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_1_4:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ pair_2_0
+    LD R0,[E0A]
+    TEST R0,R0
+    BEQ pair_2_0
+    LD R0,[B2X]
+    LD R1,[E0X]
+    LD R2,[B2Y]
+    LD R3,[E0Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_2_0
+    LDI R0,0
+    ST [B2A],R0
+    ST [E0A],R0
+    LD R0,[E0X]
+    ST [EXPX],R0
+    LD R0,[E0Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_2_0:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ pair_2_1
+    LD R0,[E1A]
+    TEST R0,R0
+    BEQ pair_2_1
+    LD R0,[B2X]
+    LD R1,[E1X]
+    LD R2,[B2Y]
+    LD R3,[E1Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_2_1
+    LDI R0,0
+    ST [B2A],R0
+    ST [E1A],R0
+    LD R0,[E1X]
+    ST [EXPX],R0
+    LD R0,[E1Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_2_1:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ pair_2_2
+    LD R0,[E2A]
+    TEST R0,R0
+    BEQ pair_2_2
+    LD R0,[B2X]
+    LD R1,[E2X]
+    LD R2,[B2Y]
+    LD R3,[E2Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_2_2
+    LDI R0,0
+    ST [B2A],R0
+    ST [E2A],R0
+    LD R0,[E2X]
+    ST [EXPX],R0
+    LD R0,[E2Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_2_2:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ pair_2_3
+    LD R0,[E3A]
+    TEST R0,R0
+    BEQ pair_2_3
+    LD R0,[B2X]
+    LD R1,[E3X]
+    LD R2,[B2Y]
+    LD R3,[E3Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_2_3
+    LDI R0,0
+    ST [B2A],R0
+    ST [E3A],R0
+    LD R0,[E3X]
+    ST [EXPX],R0
+    LD R0,[E3Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_2_3:
+    LD R0,[B2A]
+    TEST R0,R0
+    BEQ pair_2_4
+    LD R0,[E4A]
+    TEST R0,R0
+    BEQ pair_2_4
+    LD R0,[B2X]
+    LD R1,[E4X]
+    LD R2,[B2Y]
+    LD R3,[E4Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_2_4
+    LDI R0,0
+    ST [B2A],R0
+    ST [E4A],R0
+    LD R0,[E4X]
+    ST [EXPX],R0
+    LD R0,[E4Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_2_4:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ pair_3_0
+    LD R0,[E0A]
+    TEST R0,R0
+    BEQ pair_3_0
+    LD R0,[B3X]
+    LD R1,[E0X]
+    LD R2,[B3Y]
+    LD R3,[E0Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_3_0
+    LDI R0,0
+    ST [B3A],R0
+    ST [E0A],R0
+    LD R0,[E0X]
+    ST [EXPX],R0
+    LD R0,[E0Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_3_0:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ pair_3_1
+    LD R0,[E1A]
+    TEST R0,R0
+    BEQ pair_3_1
+    LD R0,[B3X]
+    LD R1,[E1X]
+    LD R2,[B3Y]
+    LD R3,[E1Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_3_1
+    LDI R0,0
+    ST [B3A],R0
+    ST [E1A],R0
+    LD R0,[E1X]
+    ST [EXPX],R0
+    LD R0,[E1Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_3_1:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ pair_3_2
+    LD R0,[E2A]
+    TEST R0,R0
+    BEQ pair_3_2
+    LD R0,[B3X]
+    LD R1,[E2X]
+    LD R2,[B3Y]
+    LD R3,[E2Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_3_2
+    LDI R0,0
+    ST [B3A],R0
+    ST [E2A],R0
+    LD R0,[E2X]
+    ST [EXPX],R0
+    LD R0,[E2Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_3_2:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ pair_3_3
+    LD R0,[E3A]
+    TEST R0,R0
+    BEQ pair_3_3
+    LD R0,[B3X]
+    LD R1,[E3X]
+    LD R2,[B3Y]
+    LD R3,[E3Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_3_3
+    LDI R0,0
+    ST [B3A],R0
+    ST [E3A],R0
+    LD R0,[E3X]
+    ST [EXPX],R0
+    LD R0,[E3Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_3_3:
+    LD R0,[B3A]
+    TEST R0,R0
+    BEQ pair_3_4
+    LD R0,[E4A]
+    TEST R0,R0
+    BEQ pair_3_4
+    LD R0,[B3X]
+    LD R1,[E4X]
+    LD R2,[B3Y]
+    LD R3,[E4Y]
+    CALL hitbox
+    TEST R6,R6
+    BEQ pair_3_4
+    LDI R0,0
+    ST [B3A],R0
+    ST [E4A],R0
+    LD R0,[E4X]
+    ST [EXPX],R0
+    LD R0,[E4Y]
+    ST [EXPY],R0
+    LDI R0,10
+    ST [EXPT],R0
+    CALL score_hit
+    CALL burst_sfx
+pair_3_4:
+    RET
+hitbox:
+    ADDI R0,3
+    SUB R0,R1
+    BCS no_hit
+    LDI R1,16
+    CMP R0,R1
+    BHS no_hit
+    ADDI R2,4
+    SUB R2,R3
+    BCS no_hit
+    LDI R3,16
+    CMP R2,R3
+    BHS no_hit
+    LDI R6,1
+    RET
+no_hit:
+    LDI R6,0
+    RET
+score_hit:
+    LD R0,[TENS]
+    INC R0
+    LDI R1,10
+    CMP R0,R1
+    BLO score_TENS
+    LDI R0,0
+    ST [TENS],R0
+    JR carry_TENS
+score_TENS:
+    ST [TENS],R0
+    JR wave_hit
+carry_TENS:
+    LD R0,[HUND]
+    INC R0
+    LDI R1,10
+    CMP R0,R1
+    BLO score_HUND
+    LDI R0,0
+    ST [HUND],R0
+    JR carry_HUND
+score_HUND:
+    ST [HUND],R0
+    JR wave_hit
+carry_HUND:
+    LD R0,[THOU]
+    INC R0
+    LDI R1,10
+    CMP R0,R1
+    BLO score_THOU
+    LDI R0,0
+    ST [THOU],R0
+    JR carry_THOU
+score_THOU:
+    ST [THOU],R0
+    JR wave_hit
+carry_THOU:
+wave_hit:
+    LD R0,[WAVE]
+    LDI R1,5
+    CMP R0,R1
+    BHS score_done
+    LD R0,[HITS]
+    INC R0
+    ST [HITS],R0
+    LDI R1,8
+    CMP R0,R1
+    BLO score_done
+    LDI R0,0
+    ST [HITS],R0
+    LD R0,[WAVE]
+    INC R0
+    ST [WAVE],R0
+    LD R1,[INTERVAL]
+    SUBI R1,6
+    ST [INTERVAL],R1
+    ANDI R0,1
+    BEQ score_done
+    LD R0,[SPEED]
+    INC R0
+    ST [SPEED],R0
+score_done:
+    RET
+render_sprites:
+    LDI R6,0
+    ST [VL],R6
+    LDI R6,246
+    ST [VH],R6
+    LD R0,[SHIPX]
+    LDI R2,204
+    LDI R4,4
+    LDI R5,3
+    LD R6,[INV]
+    ANDI R6,4
+    BEQ ship_vis
+    LDI R5,0
+ship_vis:
+    CALL put_sprite
+    LD R0,[E0X]
+    LD R2,[E0Y]
+    LDI R4,8
+    LD R5,[E0A]
+    TEST R5,R5
+    BEQ enemy_vis0
+    LDI R5,3
+enemy_vis0:
+    CALL put_sprite
+    LD R0,[E1X]
+    LD R2,[E1Y]
+    LDI R4,12
+    LD R5,[E1A]
+    TEST R5,R5
+    BEQ enemy_vis1
+    LDI R5,3
+enemy_vis1:
+    CALL put_sprite
+    LD R0,[E2X]
+    LD R2,[E2Y]
+    LDI R4,8
+    LD R5,[E2A]
+    TEST R5,R5
+    BEQ enemy_vis2
+    LDI R5,3
+enemy_vis2:
+    CALL put_sprite
+    LD R0,[E3X]
+    LD R2,[E3Y]
+    LDI R4,12
+    LD R5,[E3A]
+    TEST R5,R5
+    BEQ enemy_vis3
+    LDI R5,3
+enemy_vis3:
+    CALL put_sprite
+    LD R0,[E4X]
+    LD R2,[E4Y]
+    LDI R4,8
+    LD R5,[E4A]
+    TEST R5,R5
+    BEQ enemy_vis4
+    LDI R5,3
+enemy_vis4:
+    CALL put_sprite
+    LD R0,[B0X]
+    LD R2,[B0Y]
+    LDI R4,20
+    LD R5,[B0A]
+    CALL put_sprite
+    LD R0,[B1X]
+    LD R2,[B1Y]
+    LDI R4,20
+    LD R5,[B1A]
+    CALL put_sprite
+    LD R0,[B2X]
+    LD R2,[B2Y]
+    LDI R4,20
+    LD R5,[B2A]
+    CALL put_sprite
+    LD R0,[B3X]
+    LD R2,[B3Y]
+    LDI R4,20
+    LD R5,[B3A]
+    CALL put_sprite
+    LD R0,[EXPX]
+    LD R2,[EXPY]
+    LDI R4,16
+    LD R5,[EXPT]
+    TEST R5,R5
+    BEQ explosion_vis
+    LDI R5,3
+explosion_vis:
+    CALL put_sprite
+    RET
+put_sprite:
+    LDI R6,0
+    ST [VD],R0
+    ST [VD],R6
+    ST [VD],R2
+    ST [VD],R6
+    ST [VD],R4
+    ST [VD],R6
+    ST [VD],R5
+    ST [VD],R6
+    RET
+hide_sprites:
+    LDI R6,0
+    ST [VL],R6
+    LDI R6,246
+    ST [VH],R6
+    LDI R6,0
+    LDI16 RP1,88
+hide_loop:
+    ST [VD],R6
+    DEC16 RP1
+    BNE hide_loop
+    RET
+draw_hud:
+    LDI R6,190
+    ST [VL],R6
+    LDI R6,215
+    ST [VH],R6
+    LD R0,[THOU]
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    LDI R6,192
+    ST [VL],R6
+    LDI R6,215
+    ST [VH],R6
+    LD R0,[HUND]
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    LDI R6,194
+    ST [VL],R6
+    LDI R6,215
+    ST [VH],R6
+    LD R0,[TENS]
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    LDI R6,196
+    ST [VL],R6
+    LDI R6,215
+    ST [VH],R6
+    LDI R0,0
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    LDI R6,190
+    ST [VL],R6
+    LDI R6,217
+    ST [VH],R6
+    LD R0,[WAVE]
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    LDI R6,190
+    ST [VL],R6
+    LDI R6,219
+    ST [VH],R6
+    LD R0,[HULL]
+    ADDI R0,21
+    ST [VD],R0
+    LDI R0,0
+    ST [VD],R0
+    RET
+init_audio:
+    LDI R0,1
+    ST [0xF200],R0
+    LDI R0,245
+    ST [0xF201],R0
+    LDI R6,0
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,220
+    ST [0xf215],R6
+    LDI R6,112
+    ST [0xf216],R6
+    LDI R6,16
+    ST [0xf217],R6
+    LDI R6,85
+    ST [0xf218],R6
+    LDI R6,200
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,9
+    ST [0xf21b],R6
+    LDI R6,42
+    ST [0xf21c],R6
+    LDI R6,3
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,1
+    ST [0xf21f],R6
+    LDI R6,13
+    ST [0xf220],R6
+    LDI R6,150
+    ST [0xf221],R6
+    LDI R6,4
+    ST [0xf222],R6
+    LDI R6,1
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,215
+    ST [0xf215],R6
+    LDI R6,160
+    ST [0xf216],R6
+    LDI R6,32
+    ST [0xf217],R6
+    LDI R6,55
+    ST [0xf218],R6
+    LDI R6,190
+    ST [0xf219],R6
+    LDI R6,1
+    ST [0xf21a],R6
+    LDI R6,8
+    ST [0xf21b],R6
+    LDI R6,42
+    ST [0xf21c],R6
+    LDI R6,4
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,1
+    ST [0xf21f],R6
+    LDI R6,15
+    ST [0xf220],R6
+    LDI R6,170
+    ST [0xf221],R6
+    LDI R6,6
+    ST [0xf222],R6
+    LDI R6,2
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,132
+    ST [0xf215],R6
+    LDI R6,72
+    ST [0xf216],R6
+    LDI R6,48
+    ST [0xf217],R6
+    LDI R6,90
+    ST [0xf218],R6
+    LDI R6,160
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,6
+    ST [0xf21b],R6
+    LDI R6,0
+    ST [0xf21c],R6
+    LDI R6,2
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,0
+    ST [0xf21f],R6
+    LDI R6,12
+    ST [0xf220],R6
+    LDI R6,0
+    ST [0xf221],R6
+    LDI R6,4
+    ST [0xf222],R6
+    LDI R6,3
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,155
+    ST [0xf215],R6
+    LDI R6,192
+    ST [0xf216],R6
+    LDI R6,16
+    ST [0xf217],R6
+    LDI R6,26
+    ST [0xf218],R6
+    LDI R6,150
+    ST [0xf219],R6
+    LDI R6,4
+    ST [0xf21a],R6
+    LDI R6,18
+    ST [0xf21b],R6
+    LDI R6,80
+    ST [0xf21c],R6
+    LDI R6,10
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,5
+    ST [0xf21f],R6
+    LDI R6,22
+    ST [0xf220],R6
+    LDI R6,110
+    ST [0xf221],R6
+    LDI R6,12
+    ST [0xf222],R6
+    LDI R6,4
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,255
+    ST [0xf215],R6
+    LDI R6,128
+    ST [0xf216],R6
+    LDI R6,16
+    ST [0xf217],R6
+    LDI R6,90
+    ST [0xf218],R6
+    LDI R6,180
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,5
+    ST [0xf21b],R6
+    LDI R6,0
+    ST [0xf21c],R6
+    LDI R6,1
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,0
+    ST [0xf21f],R6
+    LDI R6,14
+    ST [0xf220],R6
+    LDI R6,0
+    ST [0xf221],R6
+    LDI R6,2
+    ST [0xf222],R6
+    LDI R6,37
+    ST [0xf210],R6
+    LDI R6,63
+    ST [0xf211],R6
+    LDI R6,0
+    ST [0xf212],R6
+    LDI R6,1
+    ST [0xF213],R6
+    LDI R6,5
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,230
+    ST [0xf215],R6
+    LDI R6,128
+    ST [0xf216],R6
+    LDI R6,64
+    ST [0xf217],R6
+    LDI R6,120
+    ST [0xf218],R6
+    LDI R6,255
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,4
+    ST [0xf21b],R6
+    LDI R6,0
+    ST [0xf21c],R6
+    LDI R6,1
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,0
+    ST [0xf21f],R6
+    LDI R6,9
+    ST [0xf220],R6
+    LDI R6,0
+    ST [0xf221],R6
+    LDI R6,1
+    ST [0xf222],R6
+    LDI R6,30
+    ST [0xf210],R6
+    LDI R6,220
+    ST [0xf211],R6
+    LDI R6,8
+    ST [0xf212],R6
+    LDI R6,1
+    ST [0xF213],R6
+    LDI R6,6
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,240
+    ST [0xf215],R6
+    LDI R6,128
+    ST [0xf216],R6
+    LDI R6,20
+    ST [0xf217],R6
+    LDI R6,155
+    ST [0xf218],R6
+    LDI R6,255
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,13
+    ST [0xf21b],R6
+    LDI R6,0
+    ST [0xf21c],R6
+    LDI R6,1
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,0
+    ST [0xf21f],R6
+    LDI R6,20
+    ST [0xf220],R6
+    LDI R6,0
+    ST [0xf221],R6
+    LDI R6,2
+    ST [0xf222],R6
+    LDI R6,75
+    ST [0xf210],R6
+    LDI R6,126
+    ST [0xf211],R6
+    LDI R6,0
+    ST [0xf212],R6
+    LDI R6,1
+    ST [0xF213],R6
+    LDI R6,7
+    ST [0xF202],R6
+    LDI R6,0
+    ST [0xf214],R6
+    LDI R6,255
+    ST [0xf215],R6
+    LDI R6,128
+    ST [0xf216],R6
+    LDI R6,23
+    ST [0xf217],R6
+    LDI R6,180
+    ST [0xf218],R6
+    LDI R6,255
+    ST [0xf219],R6
+    LDI R6,0
+    ST [0xf21a],R6
+    LDI R6,18
+    ST [0xf21b],R6
+    LDI R6,0
+    ST [0xf21c],R6
+    LDI R6,1
+    ST [0xf21d],R6
+    LDI R6,255
+    ST [0xf21e],R6
+    LDI R6,0
+    ST [0xf21f],R6
+    LDI R6,28
+    ST [0xf220],R6
+    LDI R6,0
+    ST [0xf221],R6
+    LDI R6,3
+    ST [0xf222],R6
+    LDI R6,25
+    ST [0xf210],R6
+    LDI R6,53
+    ST [0xf211],R6
+    LDI R6,0
+    ST [0xf212],R6
+    LDI R6,1
+    ST [0xF213],R6
+    LDI R6,4
+    ST [0xf230],R6
+    LDI R6,90
+    ST [0xf231],R6
+    LDI R6,140
+    ST [0xf232],R6
+    LDI R6,0
+    ST [0xf233],R6
+    LDI R6,5
+    ST [0xf234],R6
+    LDI R6,0
+    ST [0xf235],R6
+    LDI R6,1
+    ST [0xf236],R6
+    RET
+laser_sfx:
+    LDI R6,5
+    ST [0xF202],R6
+    LDI R6,2
+    ST [0xF213],R6
+    RET
+burst_sfx:
+    LDI R6,6
+    ST [0xF202],R6
+    LDI R6,2
+    ST [0xF213],R6
+    RET
+damage_sfx:
+    LDI R6,7
+    ST [0xF202],R6
+    LDI R6,2
+    ST [0xF213],R6
+    RET
+music_tick:
+    LD R0,[MUSTICK]
+    DEC R0
+    ST [MUSTICK],R0
+    BEQ music_step
+    RET
+music_step:
+    LDI R0,14
+    ST [MUSTICK],R0
+    LD16 RP0,[MUSPTR]
+    LDI R6,0
+    CALL play_note
+    LDI R6,1
+    CALL play_note
+    LDI R6,2
+    CALL play_note
+    LDI R6,3
+    CALL play_note
+    LDX R4,[RP0]
+    INC16 RP0
+    ST16 [MUSPTR],RP0
+    LDI16 RP1,music_end
+    CMP16 RP0,RP1
+    BNE music_wrap_done
+    LDI16 RP0,music
+    ST16 [MUSPTR],RP0
+music_wrap_done:
+    MOV R0,R4
+    ANDI R0,1
+    BEQ no_kick
+    LDI R6,4
+    ST [0xF202],R6
+    LDI R6,2
+    ST [0xF213],R6
+no_kick:
+    ANDI R4,2
+    BEQ music_done
+    LDI R6,2
+    ST [0xF237],R6
+music_done:
+    RET
+play_note:
+    ST [0xF202],R6
+    LDX R2,[RP0]
+    INC16 RP0
+    LDX R3,[RP0]
+    INC16 RP0
+    LDX R4,[RP0]
+    INC16 RP0
+    MOV R5,R2
+    OR R5,R3
+    OR R5,R4
+    BEQ note_off
+    ST [0xF210],R2
+    ST [0xF211],R3
+    ST [0xF212],R4
+    LDI R6,3
+    ST [0xF213],R6
+    RET
+note_off:
+    LDI R6,4
+    ST [0xF213],R6
+    RET
+music:
+.byte 61,100,0,231,33,3,243,144,1,122,200,0,1,61,100,0,160,185,3,208,220,1,0,0
+.byte 0,2,122,200,0,126,177,4,191,88,2,96,44,1,3,61,100,0,0,0,0,208,220,1
+.byte 0,0,0,2,61,100,0,105,46,4,243,144,1,122,200,0,1,48,150,0,160,185,3,208
+.byte 220,1,0,0,0,2,122,200,0,231,33,3,191,88,2,96,44,1,3,48,150,0,0,0
+.byte 0,208,220,1,0,0,0,2,143,79,0,120,124,2,60,62,1,30,159,0,1,143,79,0
+.byte 231,33,3,243,144,1,0,0,0,2,30,159,0,160,185,3,208,220,1,104,238,0,3,143
+.byte 79,0,0,0,0,243,144,1,0,0,0,2,143,79,0,126,177,4,60,62,1,30,159,0
+.byte 1,52,119,0,105,46,4,243,144,1,0,0,0,2,30,159,0,160,185,3,208,220,1,104
+.byte 238,0,3,52,119,0,0,0,0,243,144,1,0,0,0,2,205,133,0,52,23,2,52,23
+.byte 2,154,11,1,1,205,133,0,120,124,2,120,124,2,0,0,0,2,154,11,1,231,33,3
+.byte 231,33,3,243,144,1,3,205,133,0,0,0,0,120,124,2,0,0,0,2,205,133,0,160
+.byte 185,3,52,23,2,154,11,1,1,122,200,0,231,33,3,120,124,2,0,0,0,2,154,11
+.byte 1,120,124,2,231,33,3,243,144,1,3,122,200,0,0,0,0,120,124,2,0,0,0,2
+.byte 48,150,0,191,88,2,191,88,2,96,44,1,1,48,150,0,229,244,2,229,244,2,0,0
+.byte 0,2,96,44,1,26,132,3,26,132,3,13,194,1,3,48,150,0,0,0,0,229,244,2
+.byte 0,0,0,2,48,150,0,105,46,4,191,88,2,96,44,1,1,7,225,0,26,132,3,229
+.byte 244,2,0,0,0,2,96,44,1,229,244,2,26,132,3,13,194,1,3,7,225,0,0,0
+.byte 0,229,244,2,0,0,0,2,61,100,0,126,177,4,243,144,1,122,200,0,1,61,100,0
+.byte 105,46,4,208,220,1,0,0,0,2,122,200,0,160,185,3,191,88,2,96,44,1,3,61
+.byte 100,0,231,33,3,208,220,1,0,0,0,2,61,100,0,160,185,3,243,144,1,122,200,0
+.byte 1,48,150,0,105,46,4,208,220,1,0,0,0,2,122,200,0,126,177,4,191,88,2,96
+.byte 44,1,3,48,150,0,0,0,0,208,220,1,0,0,0,2,143,79,0,240,248,4,60,62
+.byte 1,30,159,0,1,143,79,0,126,177,4,243,144,1,0,0,0,2,30,159,0,160,185,3
+.byte 208,220,1,104,238,0,3,143,79,0,231,33,3,243,144,1,0,0,0,2,143,79,0,160
+.byte 185,3,60,62,1,30,159,0,1,52,119,0,231,33,3,243,144,1,0,0,0,2,30,159
+.byte 0,120,124,2,208,220,1,104,238,0,3,52,119,0,0,0,0,243,144,1,0,0,0,2
+.byte 205,133,0,105,46,4,52,23,2,154,11,1,1,205,133,0,160,185,3,120,124,2,0,0
+.byte 0,2,154,11,1,231,33,3,231,33,3,243,144,1,3,205,133,0,120,124,2,120,124,2
+.byte 0,0,0,2,205,133,0,231,33,3,52,23,2,154,11,1,1,122,200,0,160,185,3,120
+.byte 124,2,0,0,0,2,154,11,1,105,46,4,231,33,3,243,144,1,3,122,200,0,0,0
+.byte 0,120,124,2,0,0,0,2,48,150,0,126,177,4,191,88,2,96,44,1,1,48,150,0
+.byte 26,132,3,229,244,2,0,0,0,2,96,44,1,229,244,2,26,132,3,13,194,1,3,48
+.byte 150,0,26,132,3,229,244,2,0,0,0,2,48,150,0,229,244,2,191,88,2,96,44,1
+.byte 1,7,225,0,191,88,2,229,244,2,0,0,0,2,96,44,1,231,33,3,26,132,3,13
+.byte 194,1,3,7,225,0,0,0,0,229,244,2,0,0,0,2
+music_end:
+lanes:
+.byte 107,35,186,151,84,152,211,61,101,82,181,77,118,50,61,122,51,201,63,89,166,206,135,23
+.byte 125,86,39,112,63,207,78,32,27,154,101,111,95,137,207,167,28,163,128,37,81,152,154,164
+.byte 120,42,157,205,18,85,202,72,193,37,115,37,173,114,122,101
+palette:
+.byte 18,0,35,1,52,2,70,3,104,4,172,6,222,9,255,15,189,0,239,1,132,15,198,15
+.byte 69,12,37,7,149,4,248,10
+patterns:
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,6,0,0,0,134,0,0,0,134
+.byte 0,0,8,103,0,0,8,103,0,0,8,103,0,0,136,103,0,0,0,0,96,0,0,0
+.byte 104,0,0,0,104,0,0,0,118,128,0,0,118,128,0,0,118,128,0,0,118,136,0,0
+.byte 0,0,134,102,0,8,134,102,0,136,137,102,8,137,152,134,136,152,136,136,136,136,0,11
+.byte 128,0,0,8,0,0,0,0,102,104,0,0,102,104,128,0,102,152,136,0,102,137,152,128
+.byte 104,136,137,136,136,0,8,136,168,0,0,8,128,0,0,0,0,0,13,0,0,0,170,221
+.byte 0,10,170,170,0,218,172,204,0,170,172,204,13,218,205,221,13,220,205,221,221,204,205,221
+.byte 0,0,0,0,208,0,0,0,170,173,208,0,202,170,221,0,220,202,170,0,221,204,173,208
+.byte 221,204,204,208,221,220,204,221,221,204,205,221,13,220,204,204,13,221,172,204,0,221,204,204
+.byte 0,221,220,204,0,13,221,205,0,0,0,221,0,0,0,0,221,204,205,221,220,204,205,221
+.byte 204,203,221,208,204,204,221,208,205,221,221,208,221,221,208,0,221,208,0,0,208,0,0,0
+.byte 0,0,0,0,0,0,0,51,0,0,3,102,48,0,3,102,54,51,54,99,54,102,54,51
+.byte 51,54,108,203,3,51,60,203,0,0,0,0,51,0,0,0,102,96,0,0,102,96,0,3
+.byte 51,102,54,51,51,54,102,99,188,198,99,51,188,198,51,48,3,51,60,204,3,51,51,51
+.byte 3,48,3,51,3,0,0,51,0,0,0,51,0,0,0,10,0,0,0,0,0,0,0,0
+.byte 204,195,51,48,51,51,51,48,51,48,3,48,51,48,0,48,51,0,0,0,163,0,0,0
+.byte 48,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10,0,160,0,10,0,10,160,10
+.byte 0,0,170,187,0,0,171,187,0,0,187,183,0,10,187,119,0,0,0,0,0,0,0,0
+.byte 160,0,0,160,160,0,170,0,187,10,170,0,187,186,160,0,123,187,160,0,119,187,170,0
+.byte 170,170,187,119,0,10,187,183,0,0,11,187,0,0,10,187,0,0,10,170,0,0,170,170
+.byte 0,0,170,0,0,0,160,0,119,187,170,170,123,187,170,0,187,186,0,0,187,170,0,0
+.byte 170,170,160,0,0,170,160,0,0,10,170,0,0,0,10,0,0,0,0,0,0,9,144,0
+.byte 0,7,144,0,0,7,144,0,0,7,144,0,0,7,144,0,0,9,144,0,0,9,144,0
+.byte 17,17,17,17,17,17,17,17,17,23,113,17,17,113,23,17,17,113,23,17,17,113,23,17
+.byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17,23,113,17,17,17,113,17
+.byte 17,17,113,17,17,17,113,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,23,119,17,17,113,23,17,17,17,113,17,17,23,17,17,17,119,119,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,23,119,17,17,113,23,17,17,17,113,17,17,113,23,17,17
+.byte 119,119,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,113,17,17,23,113,17
+.byte 17,113,113,17,23,119,119,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,119,119,17,17,119,113,17,17,113,23,17,17,113,23,17,17,119,113,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,23,119,17,17,119,113,17,17,113,23,17,17,113,23,17
+.byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,23,119,113,17,17,23,17,17
+.byte 17,23,17,17,17,113,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,119,119,17,17,113,23,17,17,23,113,17,17,113,23,17,17,119,119,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,119,113,17,17,113,23,17,17,23,119,17,17,113,23,17
+.byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,25,17,17,17,25,17,17,17,25,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,17,17,145,17,145,17,145,17,145
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,17
+.byte 25,145,145,17,25,145,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,25,153,17,25,25,17,17,25,17,153,17,25,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,153,145,145,25,17,17,153,25,153,145,153,25
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,153,25
+.byte 17,25,17,25,17,25,17,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,145,25,17,17,153,25,17,17,153,25,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,153,153,25,17,145,17,25,17,153,153,25,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,21,17,85,81,81,21,17,81,81,21,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,81,17,81,21
+.byte 21,17,81,21,21,17,81,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,85,81,17,17,17,21,17,17,17,21,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,85,85,17,21,81,17,81,21,81,17,81,21
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,85,81,85,85
+.byte 17,17,81,17,85,81,85,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,21,85,81,81,21,17,17,85,21,85,81,85,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,21,17,85,81,21,17,81,17,21,17,21,81
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,85,85,17
+.byte 17,81,17,17,17,85,85,17,129,49,17,17,129,49,17,17,129,49,17,17,129,49,17,17
+.byte 129,49,17,17,129,49,17,17,129,49,17,17,129,49,17,17,17,17,17,25,17,17,17,25
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 17,145,17,145,17,25,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,25,25,145,17,25,17,145,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,145,25,25,153,145,25
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 17,17,145,153,153,145,145,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,17,25,17,25,17,25,17,25,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,145,153,17,17,145,25,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 145,17,25,17,153,153,25,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,17,17,17,17,145,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 81,81,21,17,21,17,17,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,21,17,81,21,81,17,81,21,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,21,17,17,85,81,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 81,17,81,21,85,85,17,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,17,17,81,17,85,81,81,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,21,17,17,81,21,85,81,81
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+.byte 85,17,17,21,21,17,85,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,68,68,68,68,17,81,17,17,17,85,85,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,153,145,17,17,145,17,17,17,25,145,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,17,25
+.byte 145,17,145,145,145,17,17,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,153,17,25,153,17,145,25,17,17,145,25,153,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,145,25,153,145,145,25,17,17,17,25,153,145
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,99,0,0,0,48,0,17,17,25,17,17,153,153,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,145,17,145,145,25,153,17,25
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,145,25,17,153,17,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,145,25,17,17,145,25,153,145,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+.byte 0,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,68,68
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 68,34,34,34,68,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,34,34,0,0,17,17,34,34,0,0,0,0,0,0,0,0
+.byte 0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,48,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17
+.byte 51,51,51,51,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,68,0,0,68,68
+.byte 0,4,68,17,0,68,65,17,68,65,17,17,68,17,17,17,0,68,68,68,68,68,65,17
+.byte 68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,19,49,17,17,49,17,17,17
+.byte 65,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,34,0,0,0,17,34,0,0,17,17,34,0,17,17,17,34
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,32,0,0,0,18,0,0,0,17,34,0,0,17,17,32,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,99,0,0,0,48,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,3,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 6,48,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,25,17,153,25,25,17,153,25,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,17,145,145,25
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,145,153,153,25,17,145,17,0,0,0,68,0,0,0,68,0,0,4,65,0,0,68,17
+.byte 0,4,68,17,0,4,65,17,0,68,17,17,0,68,17,17,65,17,17,51,17,17,19,17
+.byte 17,17,49,17,17,19,17,17,17,49,17,17,19,17,17,17,49,17,17,17,49,17,17,17
+.byte 17,17,18,0,17,17,18,0,17,17,17,32,17,17,17,18,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 32,0,0,0,32,0,0,0,18,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+.byte 17,153,25,25,17,153,25,25,17,25,17,145,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,153,145,25,25,17,145,25,25,17,25,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,153,153,25,17,145,17
+.byte 145,17,153,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4
+.byte 0,0,0,4,0,0,0,4,4,65,17,19,4,65,17,49,68,17,17,49,68,17,19,17
+.byte 68,17,19,17,65,17,19,17,65,17,49,17,65,17,49,17,17,32,0,0,17,32,0,0
+.byte 17,18,0,0,17,18,0,0,17,17,32,0,17,17,32,0,17,17,32,0,17,17,32,0
+.byte 0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68
+.byte 0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68,65,17,49,17,17,19,17,17
+.byte 17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17
+.byte 17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0
+.byte 17,17,18,0,17,17,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68
+.byte 0,0,0,4,0,0,0,4,0,0,0,4,0,0,0,4,17,19,17,17,17,19,17,17
+.byte 17,19,17,17,65,19,17,17,65,17,49,17,65,17,49,17,65,17,49,17,68,17,19,17
+.byte 17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,32,0,17,17,32,0
+.byte 17,17,32,0,17,17,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,145,17,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,25,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,145,17
+.byte 68,17,19,17,68,17,19,17,4,65,17,49,4,65,17,49,0,68,17,19,0,68,17,17
+.byte 0,4,65,17,0,4,68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,49,17,17,17,49,17,17,17,19,17,17,17,17,18,0,0,17,18,0,0
+.byte 17,32,0,0,17,32,0,0,18,0,0,0,18,0,0,0,32,0,0,0,32,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,32,17,145,17,145,17,153,153,145,17,145,17,145,17,145,17,145
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,25,25,17,145,25
+.byte 25,17,145,25,25,153,145,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,145,17,17,17,145,17,17,17,145,17,153,145,153,153,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,0,2,0,0,0,0,34,0,0,0,0,34,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,68,17,0,0,4,65
+.byte 0,0,0,68,34,32,0,68,0,2,34,36,0,0,0,2,0,0,0,0,0,0,0,0
+.byte 17,49,17,17,17,19,17,17,17,17,49,17,65,17,19,17,68,17,17,51,34,34,17,17
+.byte 0,68,34,34,0,4,68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,49,17,17,17,34,34,17,17,17,17,34,34,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,34,34,34,34
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,18,34,34,34,33,17,17,17,17,18,17,17,17,32,17,17,18,48,17,17,18,0
+.byte 17,17,32,0,17,34,2,34,34,34,32,0,32,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,34,0,34,34,0,34,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,2,0,0,2,32,0,2,32,0,0,32,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,80,0,0,0,0,0,0,0,0,0,0,68,68,0,0,0,68
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 17,17,17,17,68,17,17,17,68,68,17,17,0,68,17,17,0,0,34,34,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,34,34,34,34,0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,34,34,34,34,0,0,0,0,0,0,0,0,0,0
+.byte 17,17,17,34,17,17,34,0,17,34,0,0,34,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,153,17,153,17,153,17,153
+.byte 17,153,25,25,17,145,153,25,17,145,153,25,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,145,25,153,17,145,25,17,17,145,17,153,17,145,17,17,17,145,25,153,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,25,153,17,17,25,17,17,17,17,153,17,145,17,17,145
+.byte 145,25,153,145,17,17,17,17,17,17,17,17,17,17,17,17,25,17,25,153,25,17,145,17
+.byte 25,17,145,17,25,17,145,17,25,17,25,153,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,25,17,145,145,25,145,145,145,25,145,145,145,25,25,145,17,25,17,145,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,102,97,17,17,97,17,17,17,22,97,17,17,17,22,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,97,17,97,17,97,17,97,22,102,102,97,22,97,17,97,22
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,22,17,22,17,97
+.byte 17,22,17,97,17,22,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 102,17,102,102,17,97,17,97,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48
+.byte 0,0,0,0,0,0,0,0,17,102,102,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,97,17,97,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,97,17
+.byte 102,97,17,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,22,17,17,97,102,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,22,17,97,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,17
+.byte 17,97,17,22,17,102,102,22,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,17,97,17,102,17,97,17,22,17,97,17,17,97,102,102
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,17,17,97,22,17,17,97
+.byte 22,17,17,97,22,102,97,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 22,97,97,22,22,97,97,22,22,22,97,22,22,17,97,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,22,17,17,17,102,17,17,17,22,17,17,102,102,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,22,102,17,17,97,17,97,17,97,17,97,17,97,17,97,17,22,102,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,102,97,17,22,17,97,17,22,102,97,17,22,17,97,22
+.byte 22,102,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,102,17,97,22,17
+.byte 17,97,22,102,17,97,22,17,102,97,22,102,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 97,22,102,22,17,97,17,97,97,97,17,17,17,97,17,97,97,22,102,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,102,102,22,102,22,17,22,17,22,17,17,102,22,17,17,17
+.byte 22,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,97,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51
+.byte 0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0
+.byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,24,17,24,17,129,129,24,17,136,129,24,24,17,129,24,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,24,17,129,17,24,17,136,136,136,17,136,17,24,17,129
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,24,17,17,136,24,17,17,129
+.byte 24,24,129,24,136,17,17,129,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 136,17,17,17,24,17,17,17,129,17,17,17,24,17,17,17,24,17,24,24,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,24,17,129,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,24,17,17,136,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,136,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,85,85,21,17,81,17,21,17,85,85,21,17,81,17,21,17,81,17,21,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,81,21,81,17,81,21,81,17,81,81,81,17,21,81,81,17
+.byte 21,81,81,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,21,17,81,17,17
+.byte 21,85,17,17,17,81,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,21,21,85,81,81,21,17,81,81,21,17,81,81,21,17,21,17,21,85,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,81,17,85,85,21,17,81,21,21,17,85,81,21,17,81,17
+.byte 81,17,81,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+.byte 0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0
+.byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,102,97,22,17,97,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,97,22,17,22,22
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,102,102,22,17,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,102,102,17,17,22,17,17,17,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,51,51,51
+.byte 0,0,99,0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,51,51,51,51,17,22,97,17,17,17,22,17,17,102,102,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,17,22,102,22,17,97,22
+.byte 22,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,102,97,17,17,97,22,17,97,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,17,17,17,22,17,17,17,22,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,102
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,102,17,102,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,22,102,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,97,97
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,22,97,22,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,102,97
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,22,17,22,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,22,17,17,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,97,22,102,97,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,22,17,102,102,17,17,17,17,17,102,102,17,17,97,22,17,17,102,97,17
+.byte 17,97,22,17,17,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,22,102
+.byte 97,17,22,17,102,102,17,102,97,17,17,17,102,102,22,102,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,102,102,97,17,17,97,17,17,17,97,17,97,17,97,22,97,17,97,22
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,22,17,22,102,97,97,22,17,102,97,22,102
+.byte 17,97,22,17,17,22,22,17,17,17,17,17,17,17,17,17,17,17,17,17,97,102,102,97
+.byte 97,17,97,17,17,17,97,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17,17
+.byte 22,22,17,97,22,102,17,102,97,22,17,97,97,17,97,97,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,17,97,22,97,17,102,97,22,17,97,22,22,17,97,22
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,97,17,97,17,97
+.byte 17,97,17,97,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 97,22,97,97,22,97,97,97,22,97,97,97,17,97,22,17,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,17,17,17,17,102,17,17,17,17,97,17,22,102,97,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,97,22,17,22,97,97
+.byte 17,22,22,97,17,22,22,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 97,22,17,22,97,22,17,22,97,22,17,22,97,17,102,97,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,97,97,22,17,97,97,22,17,97,97,22,17,22,17,22
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,17
+.byte 17,17,17,17,102,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 17,97,17,17,22,17,17,17,22,17,17,22,102,102,17,22,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,97,17,97,17,97,17,22,97,17,17,17,22,17,17,102,102
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,17,17,102,97,17
+.byte 17,97,17,22,17,97,17,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 97,97,22,17,102,97,22,17,17,97,22,17,17,22,17,102,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,22,22,17,17,17,22,102,97,22,22,17,17,97,22,102,97
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,17,17,102,102
+.byte 17,17,97,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+.byte 22,17,97,22,22,17,102,97,22,17,97,22,22,17,97,22,17,17,17,17,17,17,17,17
+.byte 17,17,17,17,17,17,17,17,17,97,17,17,17,102,102,17,17,97,17,17,17,102,102,17
+.byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,136,136,136,136,136,136,136,136
+.byte 136,0,0,0,136,0,0,0,136,0,51,51,136,0,48,0,136,0,48,0,136,0,48,0
+.byte 136,136,136,136,136,136,136,136,0,0,0,0,0,0,0,0,51,51,51,51,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,136,136,136,136,136,136,136,136,0,0,0,136,0,0,0,136
+.byte 51,51,0,136,0,3,0,136,0,3,0,136,0,3,0,136,136,0,48,0,136,0,48,0
+.byte 136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0
+.byte 0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136
+.byte 0,3,0,136,0,3,0,136,0,0,9,0,0,0,9,0,0,0,9,0,0,0,9,0
+.byte 0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,153,0,0,144,0,144
+.byte 0,144,0,144,0,144,0,144,0,9,153,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,9,0,144,0,9,144,144,0,9,144,144,0,9,9,144,0,9,0,144,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0
+.byte 0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,0,9,0,0,0,9
+.byte 153,0,0,9,0,144,0,9,153,144,0,9,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 153,144,0,144,0,0,0,153,153,144,0,153,0,0,0,144,153,144,0,144,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,9,0,9,153,9,0,0,9,9,0,0,9,153,0,0,9
+.byte 9,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,9,0,0,0,9,0
+.byte 0,0,9,0,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,144,9,0,0,153,9,0,0,153,9,0,0,144,153,0,0,144,9,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,153,153,0,0,144,0,0,0,153,153,0,0,144,0,0
+.byte 0,153,153,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,9,0,0,0
+.byte 9,0,0,0,9,0,0,0,9,153,144,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,7,0,0,0,7,0,0,0,7
+.byte 0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,119,112,0,119,0,7,0,112
+.byte 0,7,0,119,0,7,0,112,119,112,0,119,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,7,119,112,0,7,0,0,119,7,119,112,0,7,0,0,119,7,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,112,119,119,7,112,112,0,7,7
+.byte 119,119,7,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,119,112,112,7,0,7
+.byte 112,7,0,7,112,7,0,7,112,7,119,112,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,7,119,119,0,0,7,0,0,0,7,0,0,0,7,0,0,0,7,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,7,0,7,0,7,0,7,0,7,119,119,0,7,0,7,0
+.byte 7,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,119,119,0,0,112,0,0,7
+.byte 119,119,0,7,112,0,0,7,119,119,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,112,0,112,0,7,0,112,0,7,0,112,0,7,0,112,119,112,0,119,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,7,7,119,119,7,0,7,0,7,0,7,0,7,0,7,0
+.byte 119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,7,119,112,0,7,0,112,7
+.byte 7,119,0,7,7,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,112,0,119,0,7,0,112,0,7,0,7,0,7,0,0,119,112,0,119,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,112,7,119,119,0,0,7,0,112,0,7,0,7,0,7,0
+.byte 119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,102,102,6,0,96,6
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,102,102,0,0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,6,102,0,96,96,0,96,96,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,96,96,6,6,96,96,6
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 102,0,0,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,6,96,6,96,6,96,6,96,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,6,0,6,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,6,6,102,96,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,0,0,102,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,96,102,96,0,96,96
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 96,0,102,102,0,0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,6,0,0,0,96,96,6,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,102,0,6,6,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 96,0,0,102,6,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,102,6,0,102,0,6,0,96,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,102,102,6,0,96,0
+.byte 0,0,0,6,0,0,0,96,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,102,0,102,96,6,0,96,6,0,96,96,6,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,0,0,96,6,0
+.byte 0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 96,0,96,6,96,0,96,6,6,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,96,96,0,96,96,96,0,96,6,0,6,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,0,0,0,96,0,0
+.byte 102,96,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 6,96,96,96,6,6,96,96,6,6,96,96,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,6,0,6,0,6,0,6,0,0,102,96,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,96,6,102,96,96,6,0
+.byte 6,0,6,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 96,0,0,6,0,0,0,6,96,0,0,102,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,96,6,0,6,0,0,102,6,0,102,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,102,96,6,0,96,0
+.byte 102,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,102,96,6,6,0,96,6,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,6,102,0,6,6,0,102,96,6,102,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,0,102,0,0,0,96
+.byte 102,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 102,6,0,102,0,6,0,96,0,6,0,96,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,0,102,102,6,0,96,0,6,0,102,102,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,187,176,11,187,0,176,11,0,187,0,11,187,0,0,11,0
+.byte 0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,176,11,187,176,176,11,0,0
+.byte 0,11,187,176,176,11,0,0,176,11,187,176,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 187,176,0,187,176,0,0,176,11,176,0,11,0,11,0,0,187,187,0,187,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,176,0,0,187,0,0,0,176,176,0,0,187,11,0,0,176
+.byte 187,0,0,187,0,0,0,0,0,0,0,0,0,0,0,0,187,11,0,176,0,11,176,176
+.byte 187,11,176,176,0,11,11,176,187,11,0,176,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 187,187,176,187,0,176,0,176,0,176,0,187,0,176,0,176,0,176,0,187,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,187,11,187,176,0,11,0,176,187,11,187,0,0,11,0,176
+.byte 187,11,0,176,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,11,0,11,0,11
+.byte 0,11,0,0,0,176,0,0,0,176,0,11,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 187,0,187,187,0,0,0,176,187,0,0,176,0,176,0,176,187,176,0,176,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,176,11,0,11,0,176,176,11,0,187,176,11,11,0,176,11
+.byte 11,0,11,11,0,0,0,0,0,0,0,0,0,0,0,0,187,176,187,187,0,176,0,176
+.byte 187,0,0,176,0,176,0,176,0,176,0,176,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,85,80,0,85,0,5,0,80,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,0,80,0,5,0,80,5
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 85,80,0,80,0,5,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,5,0,80,0,5,80,80,5,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,0,80,0,5,0,80,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,5,85,80,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,85,0,85,0,85,0,85,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,80,0,0,80,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 5,85,0,5,80,0,80,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,80,5,0,0,80,5,80,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,5,85,80,80,5,0,5
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 5,85,85,5,0,5,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,85,80,0,80,0,80,5,5,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,85,0,0,80,0,80
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 80,5,0,0,80,80,0,0,0,0,0,5,0,0,0,5,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,85,0,5,0,80
+.byte 85,80,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 80,0,80,5,5,0,80,5,5,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,85,0,80,0,5,0,80,85,85,0,80,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,80,80,5,5,5,80,80
+.byte 5,0,80,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 85,0,80,0,5,0,80,0,0,80,85,85,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,5,85,80,0,5,0,0,0,5,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,5,5,0,80,85,5,0
+.byte 80,85,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,5,80,0,0,0,5,0,0,85,85,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,80,0,80,5,80,0,80,5,5,85,0,5,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,5,80,0,80,5,5
+.byte 85,80,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 80,5,0,5,80,5,0,5,80,5,85,80,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,5,0,5,0,5,0,5,0,5,0,5,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,0,5,85,0,80,80,5
+.byte 0,80,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,80,0,0,0,80,0,80,80,5,85,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,85,0,0,0,80,80,0,0,80,5,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,136,0,48,0,136,0,48,0
+.byte 136,0,48,0,136,0,51,51,136,0,0,0,136,0,0,0,136,136,136,136,136,136,136,136
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,51,51,51,51,0,0,0,0,0,0,0,0
+.byte 136,136,136,136,136,136,136,136,0,3,0,136,0,3,0,136,0,3,0,136,51,51,0,136
+.byte 0,0,0,136,0,0,0,136,136,136,136,136,136,136,136,136,0,0,0,153,0,0,9,0
+.byte 0,0,9,0,0,0,9,0,0,0,0,153,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 144,0,0,144,9,0,0,144,9,0,0,144,9,0,0,144,144,0,0,153,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,9,0,9,153,9,0,0,9,9,0,0,9,9,0,0,9
+.byte 153,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,9,153,0,0,9,0
+.byte 0,0,9,153,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 144,0,0,153,144,0,9,0,0,0,9,0,0,0,9,0,0,0,0,153,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,144,0,0,153,9,0,0,144,9,0,0,9,9,0,0,0
+.byte 144,0,0,153,0,0,0,0,0,0,0,0,0,0,0,0,144,0,9,153,0,0,0,9
+.byte 144,0,0,9,9,0,0,9,153,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,9,153,0,0,144,0,144,0,144,0,144,0,144,0,144,0
+.byte 9,153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,153,0,0,9,0,0,0
+.byte 0,153,0,0,0,0,144,0,9,153,144,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 153,153,144,0,0,144,0,0,0,144,0,0,0,144,0,0,0,144,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10
+.byte 0,0,0,10,0,0,0,10,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,10,0,160,0,10,0,160,170,170,0,160,0,10,0,160,0,10,0,170,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,10,0,160,0,10,0,160,0,10,0,160,0,10,0,160,0
+.byte 170,0,170,170,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10,0,0,0
+.byte 10,0,0,0,10,0,0,0,10,170,160,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 170,170,0,10,160,0,160,10,160,0,160,10,160,0,160,10,170,170,0,10,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,170,160,170,170,0,0,160,10,170,160,170,160,0,0,160,0
+.byte 170,160,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,0,10,0,160,0,10
+.byte 0,160,0,10,0,160,0,10,0,170,170,10,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 170,170,170,170,0,0,10,0,170,160,10,0,0,0,10,0,170,160,10,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,10,170,160,170,10,0,0,160,10,170,160,160,10,0,0,160
+.byte 10,170,160,170,0,0,0,0,0,0,0,0,0,0,0,0,170,0,0,0,0,160,0,0
+.byte 0,160,0,0,0,160,0,0,170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,112,7,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,7,0,119,119,7,0,112,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,112,7,7,0,7,7
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,112,7,0,7,0,0,112,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,7,0,119,112,112,7,0,7,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,0,112,7,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,119,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,7,119,7,0,112
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,7,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,119,112,0,0,112,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,119,0,7,112,0,112,112
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,0,7,119,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,112,7,119,112,112,7,0,0,0,0,0,7,0,0,0,7
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,7,119,0,7,7,0,119,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,119,0,119,119,7,0,112,0,7,0,119,119,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,7,7,0,7,7
+.byte 0,119,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 112,0,0,7,7,0,0,7,0,112,0,7,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,7,0,7,0,7,0,7,0,0,119,112,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,0,112,7,0
+.byte 0,119,119,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 119,112,0,0,112,7,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,0,112,0,7,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,7,0,119,112,119,7,0
+.byte 112,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 112,7,0,0,112,7,0,0,7,7,119,112,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,7,112,0,0,0,7,0,0,119,119,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,0,0,112,112,0,112,112
+.byte 7,119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,112,7,119,0,112,7,0,119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,7,119,112,112,7,0,0,112,7,119,112,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 102,96,6,102,96,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,6,0,96,0,6,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,0,96,96,6
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,96,6,0,0,96,6,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,0,102,96,96,6,0,6,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,0,6,0,6,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 102,96,0,6,0,6,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,6,0,96,96,6,0,102,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,6,0,0,0
+.byte 96,0,96,0,96,0,96,0,96,0,6,102,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,0,6,0,96,0,6,0,0,0,6,102,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,6,0,96,6
+.byte 102,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,96,6,96,0,96,6,6,102,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,6,0,0,96,6,0,6,96,0,102,96,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,102,102,0,6,0,6,0
+.byte 6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,102,0,102,0,6,6,0,102,102,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,96,6,0,102,96,6,0,96,6,6,0,96,0,0,0,0
+.byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,102,0,0,0
+.byte 6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+patterns_end:
+base_map:
+.word 31,32,33,34,35,36,37,38,39,39,39,39,39,39,39,39,39,40,41,42
+.word 43,44,45,46,47,48,39,39,39,39,49,39,39,39,39,39,39,39,39,39
+.word 50,51,52,53,54,55,56,57,58,59,59,59,59,59,59,59,59,59,60,61
+.word 62,63,64,65,66,67,59,59,59,59,49,68,69,70,71,39,39,39,39,39
+.word 0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,73,74,75,76,39,39,39,39,39
+.word 0,0,0,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,78,79,78,80,81,82,0,83,0,84,0,0,0,78,0,85,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,86,86,86,86,86,86,86,86,39
+.word 0,0,87,88,89,90,39,91,92,0,93,94,0,0,0,0,0,0,0,95
+.word 0,0,0,0,96,97,0,98,99,0,49,100,101,102,39,39,39,39,39,39
+.word 0,0,103,104,39,39,39,39,105,106,0,85,0,0,0,0,107,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,108,109,110,39,39,39,39,39,39
+.word 0,111,112,39,39,39,39,39,39,113,0,0,0,0,0,0,0,0,0,0
+.word 0,114,107,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,115,116,39,39,39,39,39,39,117,0,0,0,0,0,0,0,118,0,0
+.word 0,0,0,0,0,0,0,0,119,0,49,120,120,120,120,120,120,120,120,39
+.word 0,121,122,39,39,39,39,39,39,123,107,79,0,0,0,124,125,0,0,0
+.word 0,0,0,85,0,0,0,0,0,0,49,126,127,128,39,39,39,39,39,39
+.word 0,0,129,130,39,39,39,39,39,131,132,0,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,77,0,0,49,133,134,135,39,39,39,39,39,39
+.word 0,136,137,138,139,140,140,141,142,143,144,0,0,0,145,0,0,0,0,0
+.word 0,0,0,0,78,0,0,85,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,0,0,146,147,148,149,150,0,0,0,0,0,0,0,79,0,77,107,77
+.word 0,151,0,0,0,0,152,0,0,0,49,153,153,153,153,153,153,153,153,39
+.word 0,0,0,0,0,0,154,79,0,119,98,0,125,0,155,0,83,0,114,0
+.word 0,0,0,0,0,119,156,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,0,0,0,0,0,0,0,0,0,0,95,0,0,85,0,0,0,157,0
+.word 0,0,156,0,0,0,0,0,0,0,49,158,159,160,161,162,39,39,39,39
+.word 0,77,0,0,0,85,0,0,0,0,78,0,0,0,0,0,0,0,0,0
+.word 0,0,0,95,0,0,0,85,0,0,49,163,164,165,166,167,39,39,39,39
+.word 0,168,0,0,0,0,0,0,0,0,152,0,0,0,0,0,157,0,124,0
+.word 0,0,0,0,0,0,78,0,0,0,49,169,170,171,172,173,39,39,39,39
+.word 0,0,0,0,0,157,0,0,0,0,0,0,0,0,125,0,0,0,0,157
+.word 77,0,0,0,0,0,156,0,0,0,49,174,175,176,177,178,39,39,39,39
+.word 0,0,0,0,0,0,125,0,0,0,0,83,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,151,0,0,0,49,179,180,181,182,183,184,39,39,39
+.word 0,0,0,0,0,0,0,0,0,0,157,0,0,0,0,0,0,0,0,85
+.word 0,0,0,0,0,114,0,0,0,0,49,185,185,185,185,185,185,185,185,39
+.word 0,77,0,0,79,0,0,0,154,0,145,0,0,0,0,186,0,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,154,0,0,0
+.word 0,0,0,0,0,154,0,0,0,0,49,187,188,189,190,39,39,39,39,39
+.word 0,118,0,0,0,0,0,118,0,95,0,0,0,0,79,0,0,72,0,0
+.word 0,0,0,0,0,0,0,0,0,0,49,191,192,193,194,39,39,39,39,39
+.word 0,0,0,0,0,0,0,118,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,151,0,0,0,0,83,0,49,195,196,197,198,199,39,39,39,39
+.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,83,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,0,0,0,0,0,200,0,0,0,154,0,0,0,0,0,79,77,0,0
+.word 0,0,0,0,0,0,93,0,0,0,49,39,39,39,39,39,39,39,39,39
+.word 0,0,0,0,0,151,0,0,0,0,0,0,0,0,0,0,0,0,201,0
+.word 0,0,0,0,0,0,0,0,0,0,49,202,203,204,205,39,39,39,39,39
+.word 206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,207
+.word 206,206,206,206,206,206,206,206,206,206,49,208,209,210,211,39,39,39,39,39
+.word 39,212,213,214,215,216,217,218,219,173,39,39,39,39,220,218,221,222,223,224
+.word 225,221,39,39,39,39,39,39,39,39,49,226,227,228,229,230,39,39,39,39
+.word 39,231,232,233,234,235,236,237,238,239,39,39,39,39,240,241,242,243,244,245
+.word 246,247,39,39,39,39,39,39,39,39,49,39,39,39,39,39,39,39,39,39
+title_map:
+.word 248,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249
+.word 249,249,249,250,251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,252,251,0,253,254,255,256,257,258,259,260,261,262
+.word 263,0,0,0,0,0,0,0,0,0,0,252,251,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252,251,264,265,266
+.word 267,268,269,270,271,272,273,274,275,276,0,0,0,0,0,0,0,0,0,252
+.word 251,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,0,0
+.word 0,0,0,252,251,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308
+.word 309,310,0,0,0,0,0,252,251,311,312,313,314,315,316,317,318,319,320,321
+.word 322,323,0,0,0,0,0,0,0,0,0,252,251,324,325,326,327,328,329,330
+.word 331,332,333,334,335,336,337,338,339,0,0,0,0,0,0,252,251,340,341,342
+.word 343,344,345,346,347,348,349,350,351,352,353,354,355,0,0,0,0,0,0,252
+.word 251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,252,356,357,357,357,357,357,357,357,357,357,357,357,357,357,357,357
+.word 357,357,357,357,357,357,357,358
+over_map:
+.word 248,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249
+.word 249,249,249,250,251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,252,251,0,359,360,361,362,363,364,365,366,263,367
+.word 368,369,0,0,0,0,0,0,0,0,0,252,251,0,0,0,0,0,0,0
+.word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252,251,370,371,372
+.word 373,374,375,376,377,378,379,0,0,0,0,0,0,0,0,0,0,0,0,252
+.word 251,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,0,0,0,0
+.word 0,0,0,252,251,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409
+.word 0,0,0,0,0,0,0,252,251,311,312,313,314,315,316,317,318,319,320,321
+.word 322,323,0,0,0,0,0,0,0,0,0,252,251,410,411,412,413,414,415,416
+.word 289,417,418,419,0,0,0,0,0,0,0,0,0,0,0,252,251,0,420,421
+.word 422,423,424,425,306,426,427,428,0,0,0,0,0,0,0,0,0,0,0,252
+.word 251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+.word 0,0,0,252,356,357,357,357,357,357,357,357,357,357,357,357,357,357,357,357
+.word 357,357,357,357,357,357,357,358

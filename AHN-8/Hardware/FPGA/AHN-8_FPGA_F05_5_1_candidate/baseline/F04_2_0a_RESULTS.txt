@@ -1,0 +1,38 @@
+F04.2.0a local validation (hotfix rerun) (Verilator 5.054; C++20; frozen Studio v2.3.1 assembler).
+PASS guest diagnostics and 38,400 framebuffer bytes written via CPU MMIO;
+4,871,788 sys cycles, 124,358 guest instructions retired at first success.
+PASS one complete 420,000-period bitmap frame: all 307,200 visible physical
+pixels matched independent expected RGB; all three active TMDS data lanes
+decoded correctly and 112,799 blanking control periods verified (first
+pipeline period deliberately skipped). 8,153 CPU instructions retired
+and 10,337 simulated debug transactions completed during the tested frame.
+PASS zero dropped lines during that frame. Worst observed render
+1,016 / 1,600 sys cycles (584 cycles of measured margin; 63.5% budget used).
+Longest observed accepted burst response 27 sys cycles. 4,810 VDP bursts
+since scanout began through the checked frame (not per-frame count).
+PASS forced blocked requests: one complete missed logical row, 1,280
+black physical pixels, recovery on next logical row.
+PASS 24,647 MMIO golden ops (11,026 register/palette reads; 1,276 VRAM read
+pointer side effects; physical VRAM data covered separately in core test).
+Vectors previously reproduced identically from Studio v2.3.1 Ahn8.Core.dll:
+SHA256 e64fb54aaca0d48598c82be562ad9ee4cfc068187cc63897bdda9af59d309baf
+PASS all 256 palette entries: same-address read/write forwarding on both
+halves, high-nibble masking, adjacent access, noncolliding simultaneous read,
+CPU readback, cold clear and warm retention.
+PASS directed frame shadow latches, VBlank, compare, IRQ output, W1C event
+collision and reset behavior. Sprite overflow source and PIC not implemented.
+PASS 1,050 ordered raster events x3 phase/frequency schedules, reset/restart.
+PASS full 8 MiB PSRAM engine BIST, 2,097,152 bursts, 48,384,306 user cycles.
+PASS 518 masked-write cases, cache/line reads, bad access, timeout/no replay,
+injected BIST corruption. PASS CPU/MMU integration four clock schedules,
+128KiB BIST including entire 64KiB VRAM prefilled nonzero; 51 VDP guest checks,
+coherent VDP/debug ownership, warm reset, lock-loss.
+PASS 2 full legacy video frames (840,000 ticks), 1,843,200 active TMDS data
+symbols, 676,800 blanking control symbols, frame length, H/V pulse width
+and reset. PASS full board syntax and port lint with port-only Gowin stubs.
+Independent Yosys Gowin-family palette mapping: two block-RAM cells, both
+write ports WRITE_MODE0=0. See palette_mapping_check.txt.
+F04.2.0 Gowin synthesis succeeded on user side; PA2122 failed netlist processing.
+No actual F04.2.0a Gowin synthesis/P&R/bitstream or physical board/monitor
+verification yet. F04.1 local build passed, vendor PHY recovery violations remain.
+Tile/scroll rendering deferred to F04.2.1.

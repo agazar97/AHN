@@ -1,0 +1,194 @@
+// AHN-8 F.0.2 system bus and memory mapper, exact logical map.
+// External port: accept once on ext_valid&&ext_ready. Response may return on
+// same or later rising edge; ext_rsp_valid is a one-cycle completion pulse.
+// Warm reset is only qualified with the external port drained. Cold clearing
+// of PSRAM is owned by its adapter; ext_initialized gates guest access.
+module ahn8_mmu #(
+ parameter [15:0] BANK_COUNT=128,
+ parameter USE_BIOS=1,
+ parameter VIDEO_DEMO=0, FRAME_LATCH_LINE=0,
+ parameter ENABLE_AUDIO=0,
+ parameter PROGRAM_PAGES=7 // 1..7 resident 4 KiB pages; remainder external
+)(
+ input wire clk, rst, cold_start, ext_initialized,
+ input wire audio_tick, output wire audio_sample_valid, output wire [15:0] audio_left,audio_right,
+ input wire raster_event, input wire [9:0] raster_line,
+ output wire vdp_irq, input wire sprite_overflow,
+ output wire [2:0] vdp_control, output wire [3:0] vdp_palette_bank,
+ output wire [8:0] vdp_scroll_x,vdp_scroll_y,
+ input wire [7:0] vdp_palette_index,output wire [11:0] vdp_palette_rgb,
+ input wire req_valid, req_write,
+ input wire [15:0] req_addr,
+ input wire [7:0] req_wdata,
+ input wire commit,
+ output wire rsp_ready,
+ output reg [7:0] rsp_rdata,
+ output wire initialized,
+ output reg fault,
+ output reg [7:0] bank,
+ output reg overlay,
+ output wire ext_valid,
+ output wire ext_write,
+ output wire [22:0] ext_addr,
+ output wire [7:0] ext_wdata,
+ input wire ext_ready, ext_rsp_valid, ext_error,
+ input wire [7:0] ext_rdata
+);
+ localparam [3:0] ROM=0,ZERO_ROM=1,PRG=2,EXT=3,MMU=4,UNASSIGNED=5,INVALID=6,VDP=7,APU=8;
+ localparam [2:0] IDLE=0,READ_LOCAL=1,CAPTURE=2,SEND_EXT=3,WAIT_EXT=4,RESPONSE=5,FAULTED=6;
+ localparam [15:0] BANKS=BANK_COUNT;
+ localparam [15:0] PROGRAM_END=16'h1000+(PROGRAM_PAGES*4096);
+ localparam integer CLEAR_WIDTH=$clog2(PROGRAM_PAGES*4096);
+ localparam [CLEAR_WIDTH-1:0] CLEAR_LAST=(PROGRAM_PAGES*4096)-1;
+ reg [2:0] state; reg [3:0] region;
+ reg [15:0] addr;
+ reg [7:0] wdata;
+ reg write_latched;
+ reg [22:0] physical;
+ reg local_init_done=0,clear_busy=0,active_session=0;
+ reg [CLEAR_WIDTH-1:0] clear_addr=0;
+ wire [14:0] clear_addr_full={{(15-CLEAR_WIDTH){1'b0}},clear_addr};
+ wire bank_valid=(BANK_COUNT==256)||(bank<8'd128);
+ wire [14:0] program_addr=addr[14:0]-15'h1000;
+ wire [7:0] rom_byte, program_byte;
+ generate if(USE_BIOS) begin: bios
+  ahn8_boot_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end else if(VIDEO_DEMO==3&&ENABLE_AUDIO)begin: audio_sprite_demo
+  ahn8_audio_sprite_demo_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end else if(VIDEO_DEMO==3)begin: sprite_demo
+  ahn8_sprite_demo_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end else if(VIDEO_DEMO==2)begin: tile_demo
+  ahn8_tile_demo_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end else if(VIDEO_DEMO)begin: graphics_demo
+  ahn8_video_demo_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end else begin: diagnostic
+  ahn8_mmu_diag_rom rom(.clk(clk),.addr(addr[11:0]),.data(rom_byte));
+ end endgenerate
+ // Up to full 28 KiB program RAM; upper pages can relocate to physical memory.
+ // Clearing is explicit, never a synthesizer-generated whole-array reset.
+ ahn8_program_ram #(.PAGES(PROGRAM_PAGES)) program_ram(.clk(clk),
+  .addr(clear_busy?clear_addr_full:program_addr),
+  .we(clear_busy||(state==RESPONSE && commit && write_latched && region==PRG && !rst && !cold_start)),
+  .wdata(clear_busy?8'b0:wdata),.rdata(program_byte));
+ wire [15:0] vram_pointer;
+ wire [7:0] vdp_rdata;
+ wire vdp_initialized;
+ ahn8_vdp_mmio #(.FRAME_LATCH_LINE(FRAME_LATCH_LINE)) vdp(.clk(clk),.rst(rst),.cold_start(cold_start),
+  .addr(addr[7:0]),.wdata(wdata),.commit(rsp_ready&&commit&&(region==VDP)),.write(write_latched),
+  .raster_event(raster_event),.raster_line(raster_line),.rdata(vdp_rdata),.vram_pointer(vram_pointer),
+  .initialized(vdp_initialized),.irq(vdp_irq),.sprite_overflow(sprite_overflow),.active_control(vdp_control),.active_scroll_x(vdp_scroll_x),.active_scroll_y(vdp_scroll_y),.active_bitmap_palette(vdp_palette_bank),.renderer_palette_index(vdp_palette_index),.renderer_palette_rgb(vdp_palette_rgb));
+ wire apu_ready,apu_init; wire [7:0] apu_rdata;
+ generate if(ENABLE_AUDIO)begin: audio
+  ahn8_apu_f050 apu(.clk(clk),.rst(rst||cold_start),.sample_tick(audio_tick),
+   .addr(addr[7:0]),.wdata(wdata),.write_commit(rsp_ready&&commit&&write_latched&&region==APU),
+   .rdata(apu_rdata),.ready(apu_ready),.initialized(apu_init),.sample_valid(audio_sample_valid),
+   .left(audio_left),.right(audio_right));
+ end else begin: no_audio
+  assign apu_ready=1;assign apu_init=1;assign apu_rdata=8'hff;
+  assign audio_sample_valid=0;assign audio_left=0;assign audio_right=0;
+ end endgenerate
+ assign initialized=local_init_done && ext_initialized && vdp_initialized && apu_init && !cold_start;
+ assign rsp_ready=(state==RESPONSE)&&initialized&&!rst&&!fault&&(region!=APU||apu_ready);
+ assign ext_valid=(state==SEND_EXT)&&initialized&&!rst&&!fault;
+ assign ext_write=write_latched;assign ext_addr=physical;assign ext_wdata=wdata;
+ always @(posedge clk) begin
+  if(cold_start)begin local_init_done<=0;clear_busy<=1;clear_addr<=0;end
+  else if(clear_busy)begin
+   if(clear_addr==CLEAR_LAST)begin clear_busy<=0;local_init_done<=1;end
+   else clear_addr<=clear_addr+1'b1;
+  end
+ end
+ always @(posedge clk) begin
+  if(rst||cold_start)begin
+   state<=IDLE;region<=ROM;addr<=0;wdata<=0;write_latched<=0;physical<=0;
+   rsp_rdata<=0;bank<=0;overlay<=0;fault<=0;active_session<=0;
+  end else if(active_session && !ext_initialized)begin
+   // Loss of backing-store readiness must not allow a stale response after CPU reset.
+   fault<=1;state<=FAULTED;
+  end else if(initialized)begin
+   active_session<=1;
+   case(state)
+    IDLE:if(req_valid)begin
+     addr<=req_addr;wdata<=req_wdata;write_latched<=req_write;
+     if(req_addr<16'h1000)begin region<=ROM;state<=READ_LOCAL;end
+     else if(req_addr<16'h8000)begin
+      if(!overlay)begin region<=ZERO_ROM;state<=READ_LOCAL;end
+      else if(req_addr<PROGRAM_END)begin region<=PRG;state<=READ_LOCAL;end
+      else begin region<=EXT;physical<={7'b0,req_addr};state<=SEND_EXT;end
+     end
+     else if(req_addr<16'hE000)begin region<=EXT;physical<={7'b0,req_addr};state<=SEND_EXT;end
+     else if(req_addr<16'hF000)begin
+      if(bank_valid)begin region<=EXT;physical<={3'b001,bank,req_addr[11:0]};state<=SEND_EXT;end
+      else begin region<=INVALID;state<=READ_LOCAL;end
+     end else if(req_addr[15:8]==8'hF1)begin
+      region<=VDP;
+      if(req_addr[7:0]==8'h06)begin physical<={7'h01,vram_pointer};state<=SEND_EXT;end
+      else state<=READ_LOCAL;
+     end else if(ENABLE_AUDIO&&req_addr[15:8]==8'hF2)begin region<=APU;state<=READ_LOCAL;end
+     else begin region<=(req_addr<=16'hF003) ? MMU : UNASSIGNED;state<=READ_LOCAL;end
+    end
+    READ_LOCAL:if(region!=APU||apu_ready)state<=CAPTURE;
+    CAPTURE:if(region==APU&&!apu_ready)state<=READ_LOCAL;else begin
+     case(region)
+      ROM:rsp_rdata<=rom_byte;
+      ZERO_ROM:rsp_rdata<=0;
+      PRG:rsp_rdata<=program_byte;
+      VDP:rsp_rdata<=vdp_rdata;
+      APU:rsp_rdata<=apu_rdata;
+      MMU:case(addr[1:0])
+       0:rsp_rdata<=bank;1:rsp_rdata<={7'b0,overlay};
+       2:rsp_rdata<=BANKS[7:0];3:rsp_rdata<=BANKS[15:8];
+      endcase
+      default:rsp_rdata<=8'hFF;
+     endcase
+     state<=RESPONSE;
+    end
+    SEND_EXT:if(ext_ready)begin
+     if(ext_rsp_valid)begin
+      if(ext_error)begin fault<=1;state<=FAULTED;end
+      else begin rsp_rdata<=ext_rdata;state<=RESPONSE;end
+     end else state<=WAIT_EXT;
+    end
+    WAIT_EXT:if(ext_rsp_valid)begin
+     if(ext_error)begin fault<=1;state<=FAULTED;end
+     else begin rsp_rdata<=ext_rdata;state<=RESPONSE;end
+    end
+    RESPONSE:if(region==APU&&!apu_ready)state<=READ_LOCAL;else if(commit&&rsp_ready)begin
+     if(write_latched&&region==MMU)begin
+      if(addr[1:0]==0)bank<=wdata;
+      if(addr[1:0]==1)overlay<=wdata[0];
+     end
+     state<=IDLE;
+    end
+    default:state<=FAULTED;
+   endcase
+  end
+ end
+endmodule
+
+// Seven 4096-byte synchronous arrays. Explicit banking prevents wasting a
+// full 32 KiB in tools that round up a non-power-of-two memory.
+module ahn8_program_ram #(parameter PAGES=7)(
+ input wire clk,
+ input wire [14:0] addr,
+ input wire we,
+ input wire [7:0] wdata,
+ output wire [7:0] rdata
+);
+ wire [2:0] page=addr[14:12];
+ wire [8*PAGES-1:0] bank_data;
+ reg [2:0] read_page;
+ always @(posedge clk)read_page<=page;
+ genvar g;
+ generate for(g=0;g<PAGES;g=g+1)begin: pages
+  localparam [2:0] THIS_PAGE=g;
+  reg [7:0] bytes[0:4095];
+  reg [7:0] q;
+  always @(posedge clk) begin
+   if(we&&page==THIS_PAGE)bytes[addr[11:0]]<=wdata;
+   if(page==THIS_PAGE)q<=bytes[addr[11:0]];
+  end
+  assign bank_data[g*8+:8]=q;
+ end endgenerate
+ assign rdata=read_page<PAGES ?bank_data[read_page*8+:8]:8'hFF;
+endmodule

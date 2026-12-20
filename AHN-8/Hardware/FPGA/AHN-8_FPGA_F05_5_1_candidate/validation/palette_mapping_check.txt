@@ -1,0 +1,5 @@
+Independent Yosys Gowin-family mapping (not official GowinSynthesis or P&R).
+Command: read_verilog rtl/ahn8_vdp_mmio.v; synth_gowin -top ahn8_vdp_mmio -family gw1n; write_verilog -noattr <netlist>
+DPB \palette_high.0.0: WRITE_MODE0=32'd0; WRITE_MODE1=32'd1
+DPX9B \palette_low.0.0: WRITE_MODE0=32'd0; WRITE_MODE1=32'd1
+PASS both inferred block RAM CPU write ports map to normal mode 00.

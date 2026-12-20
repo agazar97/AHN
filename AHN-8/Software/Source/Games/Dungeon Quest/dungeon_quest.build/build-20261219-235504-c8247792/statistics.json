@@ -1,0 +1,37 @@
+{
+  "imageBytes": 22164,
+  "vectorBytes": 2,
+  "codeBytes": 14195,
+  "dataBytes": 3873,
+  "programBytes": 18068,
+  "romSpanBytes": 18068,
+  "bssBytes": 4464,
+  "instructions": 5085,
+  "optimizations": 521,
+  "optimization": "O3",
+  "modules": [
+    {
+      "name": "dungeon_quest.c",
+      "romAddress": 4198,
+      "romBytes": 17966,
+      "codeBytes": 14093,
+      "dataBytes": 3873,
+      "bssAddress": 32784,
+      "bssBytes": 4464,
+      "relocations": 843,
+      "optimization": "O3"
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 22164,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 37248,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    }
+  ],
+  "bootImage": true
+}

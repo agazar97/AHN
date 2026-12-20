@@ -1,0 +1,133 @@
+{
+ "Device" : "GW1NR-9C",
+ "Files" : [
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_audio_sprite_demo_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_apu_f050.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_sine_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_i2s_link.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_alu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_boot_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_cpu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mem_arbiter.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mem_cdc.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_memory_system.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu_diag_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_psram_engine.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_slot.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_encoder.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f04_video_core.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_video_pll.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_lane.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_mmio.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_local.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_sprite_demo_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tile_demo_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_video_demo_rom.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_bitmap_scanout.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_video_line_cdc.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_warm_reset.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/src/gowin_rpll/gowin_rpll.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/src/psram_memory_interface_hs/psram_memory_interface_hs.v",
+   "Type" : "verilog"
+  }
+ ],
+ "IncludePath" : [
+
+ ],
+ "LoopLimit" : 2000,
+ "ResultFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/impl/temp/rtl_parser.result",
+ "Top" : "",
+ "VerilogStd" : "verilog_2001",
+ "VhdlStd" : "vhdl_93"
+}

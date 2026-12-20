@@ -1,0 +1,4 @@
+PASS full 8 MiB: 2097152 bursts; 48384306 user cycles
+PASS 518 masked writes, cached reads, line reads; invalid requests
+PASS missing-read timeout and no retry
+PASS injected BIST corruption

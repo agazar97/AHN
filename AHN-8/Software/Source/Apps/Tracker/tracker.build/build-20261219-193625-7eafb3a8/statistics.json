@@ -1,0 +1,180 @@
+{
+  "imageBytes": 32560,
+  "vectorBytes": 2,
+  "codeBytes": 27116,
+  "dataBytes": 1348,
+  "programBytes": 28464,
+  "romSpanBytes": 28464,
+  "bssBytes": 1314,
+  "instructions": 9836,
+  "optimizations": 1229,
+  "optimization": "O3",
+  "modules": [
+    {
+      "name": "instrument.c",
+      "romAddress": 4234,
+      "romBytes": 2451,
+      "codeBytes": 2186,
+      "dataBytes": 265,
+      "bssAddress": 32784,
+      "bssBytes": 146,
+      "relocations": 146,
+      "optimization": "O3"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 6685,
+      "romBytes": 2981,
+      "codeBytes": 2733,
+      "dataBytes": 248,
+      "bssAddress": 32930,
+      "bssBytes": 19,
+      "relocations": 258,
+      "optimization": "O3"
+    },
+    {
+      "name": "sequencer.c",
+      "romAddress": 9666,
+      "romBytes": 610,
+      "codeBytes": 610,
+      "dataBytes": 0,
+      "bssAddress": 32949,
+      "bssBytes": 4,
+      "relocations": 57,
+      "optimization": "O3"
+    },
+    {
+      "name": "song.c",
+      "romAddress": 10276,
+      "romBytes": 1587,
+      "codeBytes": 1394,
+      "dataBytes": 193,
+      "bssAddress": 32953,
+      "bssBytes": 70,
+      "relocations": 100,
+      "optimization": "O3"
+    },
+    {
+      "name": "synth.c",
+      "romAddress": 11863,
+      "romBytes": 1139,
+      "codeBytes": 989,
+      "dataBytes": 150,
+      "bssAddress": 33023,
+      "bssBytes": 150,
+      "relocations": 27,
+      "optimization": "O3"
+    },
+    {
+      "name": "tracker.c",
+      "romAddress": 13002,
+      "romBytes": 1687,
+      "codeBytes": 1687,
+      "dataBytes": 0,
+      "bssAddress": 33173,
+      "bssBytes": 6,
+      "relocations": 119,
+      "optimization": "O3"
+    },
+    {
+      "name": "ui.c",
+      "romAddress": 14689,
+      "romBytes": 2879,
+      "codeBytes": 2671,
+      "dataBytes": 208,
+      "bssAddress": 33179,
+      "bssBytes": 31,
+      "relocations": 151,
+      "optimization": "O3"
+    },
+    {
+      "name": "video.c",
+      "romAddress": 17568,
+      "romBytes": 2572,
+      "codeBytes": 2288,
+      "dataBytes": 284,
+      "bssAddress": 33210,
+      "bssBytes": 284,
+      "relocations": 88,
+      "optimization": "O3"
+    },
+    {
+      "name": "fs_primitives.asm",
+      "romAddress": 20140,
+      "romBytes": 779,
+      "codeBytes": 779,
+      "dataBytes": 0,
+      "bssAddress": 33494,
+      "bssBytes": 0,
+      "relocations": 45,
+      "optimization": null
+    },
+    {
+      "name": "filesystem.c",
+      "romAddress": 20919,
+      "romBytes": 1897,
+      "codeBytes": 1897,
+      "dataBytes": 0,
+      "bssAddress": 33494,
+      "bssBytes": 526,
+      "relocations": 162,
+      "optimization": "O3"
+    },
+    {
+      "name": "project.c",
+      "romAddress": 22816,
+      "romBytes": 2008,
+      "codeBytes": 2008,
+      "dataBytes": 0,
+      "bssAddress": 34020,
+      "bssBytes": 11,
+      "relocations": 164,
+      "optimization": "O3"
+    },
+    {
+      "name": "write_plan.c",
+      "romAddress": 24824,
+      "romBytes": 2974,
+      "codeBytes": 2974,
+      "dataBytes": 0,
+      "bssAddress": 34031,
+      "bssBytes": 57,
+      "relocations": 192,
+      "optimization": "O3"
+    },
+    {
+      "name": "write_test.c",
+      "romAddress": 27798,
+      "romBytes": 525,
+      "codeBytes": 525,
+      "dataBytes": 0,
+      "bssAddress": 34088,
+      "bssBytes": 4,
+      "relocations": 46,
+      "optimization": "O3"
+    },
+    {
+      "name": "fat_commit.c",
+      "romAddress": 28323,
+      "romBytes": 4237,
+      "codeBytes": 4237,
+      "dataBytes": 0,
+      "bssAddress": 34092,
+      "bssBytes": 6,
+      "relocations": 321,
+      "optimization": "O3"
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 32560,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 34098,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    }
+  ],
+  "bootImage": true
+}

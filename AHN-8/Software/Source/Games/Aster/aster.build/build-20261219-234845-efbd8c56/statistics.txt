@@ -1,0 +1,14 @@
+Target          SD boot (C/BIOS); 8000–800F reserved
+Optimization    O3   (280 code selections)
+Binary image      13,544 B  (includes address padding)
+Instructions       2,894
+
+SECTION                 USED       CAPACITY
+.vectors                  2 B
+.text (code)          8,223 B
+.rodata / data        1,225 B
+ROM span              9,448 B / 28,672 B   33.0%
+.bss (static RAM)     1,136 B / 8,176 B   13.9%
+
+MODULE                 ROM     CODE    DATA     BSS   RELOCS
+untitled.c              9,346   8,121   1,225   1,136    469

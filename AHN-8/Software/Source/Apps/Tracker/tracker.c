@@ -1,0 +1,6 @@
+#include "tracker.h"
+#include "synth.h"
+
+uint8_t row,channel,octave=2,bpm=120,playing,playrow;
+void tracker_init(void) { song_init(); }
+void tracker_key(uint8_t k,uint8_t ext) { uint8_t n; uint16_t i; if(ext) { if(k==113) { pattern[((uint16_t)row<<3)+channel]=255; kill_voice(channel); row=(row+1)&63; } if(k==117) row=(row+63)&63; if(k==114) row=(row+1)&63; if(k==107) channel=(channel+7)&7; if(k==116) channel=(channel+1)&7; } else if(k==41) { song_mode=0; sequencer_toggle(); } else if(k==1 && !playing) song_select(edit_pattern+1); else if(k==131 && !playing) song_select(edit_pattern+PATTERN_MASK); else if(k==113) { pattern[((uint16_t)row<<3)+channel]=255; kill_voice(channel); row=(row+1)&63; } else if(k==5 && octave>0) --octave; else if(k==6 && octave<3) ++octave; else if(k==4 && bpm>40) bpm-=5; else if(k==12 && bpm<240) bpm+=5; else if(k==102) { pattern[((uint16_t)row<<3)+channel]=0; kill_voice(channel); row=(row+1)&63; } else { n=255; if(k==26) n=0; if(k==27) n=1; if(k==34) n=2; if(k==35) n=3; if(k==33) n=4; if(k==42) n=5; if(k==52) n=6; if(k==50) n=7; if(k==51) n=8; if(k==49) n=9; if(k==59) n=10; if(k==58) n=11; if(n!=255) { n=(uint8_t)(1+octave*12+n); i=((uint16_t)row<<3)+channel; pattern[i]=n; if(!playing) theme_note(channel,n); row=(row+1)&63; } } }

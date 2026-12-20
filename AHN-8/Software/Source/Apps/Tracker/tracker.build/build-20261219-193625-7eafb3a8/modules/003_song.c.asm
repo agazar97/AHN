@@ -1,0 +1,643 @@
+; AHN-8 C relocatable module
+.global c_736F6E675F696E6974
+.global c_736F6E675F6B6579
+.global c_736F6E675F64726177
+.global c_736F6E675F73656C656374
+.extern c_73657175656E6365725F746F67676C65
+.extern c_746578745F6174
+.extern c_707574
+.extern c_70616E656C
+.extern c_646967697473
+.global c_6F72646572
+.global c_6F726465725F636F756E74
+.global c_6F726465725F706F73
+.global c_656469745F7061747465726E
+.global c_706C61795F7061747465726E
+.global c_736F6E675F6D6F6465
+.global c_736F6E675F76696577
+.extern c_706C6179696E67
+.section .bss
+c_6F72646572:
+.space 64
+c_6F726465725F636F756E74:
+.space 1
+c_6F726465725F706F73:
+.space 1
+c_656469745F7061747465726E:
+.space 1
+c_706C61795F7061747465726E:
+.space 1
+c_736F6E675F6D6F6465:
+.space 1
+c_736F6E675F76696577:
+.space 1
+.section .text
+__module_init:
+; C song.c:5  uint8_t order[64],order_count=1,order_pos,edit_pattern,play_pattern,song_mode,song_view;
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_6F726465725F636F756E74+0],R0
+    RET
+
+c_736F6E675F696E6974:
+; C song.h:10  void song_init(void);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+; C song.c:6  void song_init(void) { uint16_t i; for(i=0;i<PATTERN_BYTES;++i) patterns[i]=0; for(i=0;i<64;++i) order[i]=0; }
+    LDI16 RP0,0x0000
+    STXI16 [RP3+0],RP0
+    JR L_9
+L_6:
+    LDI16 RP0,0xE000
+    LDXI16 RP1,[RP3+0]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_7:
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    STXI16 [RP3+0],RP0
+L_9:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x1000
+    CMP16 RP0,RP1
+    BLO L_6
+; relaxed conditional jump
+L_8:
+L_5:
+    LDI16 RP0,0x0000
+    STXI16 [RP3+0],RP0
+    JR L_14
+L_11:
+    LDI16 RP0,c_6F72646572
+    LDXI16 RP1,[RP3+0]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_12:
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    STXI16 [RP3+0],RP0
+L_14:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0040
+    CMP16 RP0,RP1
+    BLO L_11
+; relaxed conditional jump
+L_13:
+L_10:
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_736F6E675F6B6579:
+; C song.h:11  void song_key(uint8_t k,uint8_t ext);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+2]
+    STXI [RP3+1],R0
+L_16:
+; C song.c:8  void song_key(uint8_t k,uint8_t ext) { if(playing) return; if(ext) { if(k==117 && order_pos) --order_pos; if(k==114 && o
+    LD R0,[c_706C6179696E67]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_18
+; relaxed conditional jump
+    LDI16 RP0,0
+    JMP L_15
+L_18:
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    OR R0,R1
+    BNE +3
+    JMP L_20
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0075
+    CMP16 RP0,RP1
+    BNE L_25
+; relaxed conditional jump
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_26
+L_25:
+    LDI16 RP0,0
+L_26:
+    OR R0,R1
+    BEQ L_23
+; relaxed conditional jump
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    DEC16 RP0
+    LDI R1,0
+    ST [c_6F726465725F706F73+0],R0
+L_23:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0072
+    CMP16 RP0,RP1
+    BNE L_29
+; relaxed conditional jump
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    INC16 RP0
+    LD R2,[c_6F726465725F636F756E74]
+    LDI R3,0
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLT +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_30
+L_29:
+    LDI16 RP0,0
+L_30:
+    OR R0,R1
+    BEQ L_27
+; relaxed conditional jump
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    INC16 RP0
+    LDI R1,0
+    ST [c_6F726465725F706F73+0],R0
+L_27:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x006B
+    CMP16 RP0,RP1
+    BNE L_31
+; relaxed conditional jump
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x0007
+    ADD16 RP0,RP1
+    ANDI R0,7
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_31:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0074
+    CMP16 RP0,RP1
+    BNE L_33
+; relaxed conditional jump
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    INC16 RP0
+    ANDI R0,7
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_33:
+L_22:
+    JMP L_21
+L_20:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x000D
+    CMP16 RP0,RP1
+    BNE L_35
+; relaxed conditional jump
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    LDI16 RP1,0x0040
+    CMP16 RP0,RP1
+    BGE L_38
+; relaxed conditional jump
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F636F756E74]
+    LDI R3,0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    MOV16 RP2,RP0
+    INC16 RP0
+    LDI R1,0
+    ST [c_6F726465725F636F756E74+0],R0
+    MOV16 RP0,RP2
+    LDI R1,0
+    ST [c_6F726465725F706F73+0],R0
+L_40:
+L_38:
+L_37:
+    JMP L_36
+L_35:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0066
+    CMP16 RP0,RP1
+    BNE L_41
+; relaxed conditional jump
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    BLE L_44
+; relaxed conditional jump
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    DEC16 RP0
+    LDI R1,0
+    ST [c_6F726465725F636F756E74+0],R0
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    LD R2,[c_6F726465725F636F756E74]
+    LDI R3,0
+    CMP16 RP0,RP1
+    BLT L_47
+; relaxed conditional jump
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    DEC16 RP0
+    LDI R1,0
+    ST [c_6F726465725F706F73+0],R0
+L_47:
+L_46:
+L_44:
+L_43:
+    JR L_42
+L_41:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x005A
+    CMP16 RP0,RP1
+    BNE L_49
+; relaxed conditional jump
+    LDI16 RP0,c_6F72646572
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_736F6E675F73656C656374
+    ADJSP +2
+    JR L_50
+L_49:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0029
+    CMP16 RP0,RP1
+    BNE L_51
+; relaxed conditional jump
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_736F6E675F6D6F6465+0],R0
+    CALL c_73657175656E6365725F746F67676C65
+L_53:
+L_51:
+L_50:
+L_42:
+L_36:
+L_21:
+L_17:
+    LDI16 RP0,0
+L_15:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_736F6E675F64726177:
+; C song.h:12  void song_draw(void);
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_55:
+L_57:
+; C song.c:9  void song_draw(void) { uint8_t i,b=order_pos&15; b=order_pos-b; text_at(1,0,"AHN TRACKER V031 SONG ARRANGER"); text_at(1
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    ANDI R0,15
+    LDI R1,0
+    LDI R1,0
+    STXI [RP3+1],R0
+L_58:
+    LD R0,[c_6F726465725F706F73]
+    LDI R1,0
+    LDXI R2,[RP3+1]
+    LDI R3,0
+    SUB16 RP0,RP1
+    LDI R1,0
+    STXI [RP3+1],R0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x001E
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LD R0,[c_6F726465725F636F756E74]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_646967697473
+    ADJSP +6
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0028
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0014
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_70616E656C
+    ADJSP +8
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+0],R0
+    JMP L_63
+L_60:
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LD R2,[c_6F726465725F706F73]
+    LDI R3,0
+    CMP16 RP0,RP1
+    BNE L_65
+; relaxed conditional jump
+    LDI16 RP0,0x0009
+    JR L_66
+L_65:
+    LDI16 RP0,0x0000
+L_66:
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_707574
+    ADJSP +6
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LD R2,[c_6F726465725F636F756E74]
+    LDI R3,0
+    CMP16 RP0,RP1
+    BGE L_67
+; relaxed conditional jump
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_646967697473
+    ADJSP +6
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,c_6F72646572
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_646967697473
+    ADJSP +6
+L_69:
+L_67:
+L_64:
+L_61:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+0],R0
+L_63:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0010
+    CMP16 RP0,RP1
+    BGE +3
+    JMP L_60
+L_62:
+L_59:
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0018
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0019
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x001A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_5
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x001B
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_6
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+L_56:
+    LDI16 RP0,0
+L_54:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+
+c_736F6E675F73656C656374:
+; C song.h:13  void song_select(uint8_t n);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BLO __frame_fault
+; relaxed conditional jump
+    LDS16 RP0,[SP+2]
+    STXI [RP3+0],R0
+L_71:
+; C song.c:7  void song_select(uint8_t n) { edit_pattern=n&PATTERN_MASK; }
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    ANDI R0,7
+    LDI R1,0
+    LDI R1,0
+    ST [c_656469745F7061747465726E+0],R0
+L_72:
+    LDI16 RP0,0
+L_70:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+str_0:
+    .byte 65,72,78,32,84,82,65,67,75,69,82,32,86,48,51,49
+    .byte 32,83,79,78,71,32,65,82,82,65,78,71,69,82,0
+str_1:
+    .byte 79,82,68,69,82,32,32,32,80,65,84,84,69,82,78,32
+    .byte 32,32,32,32,32,32,76,69,78,71,84,72,0
+str_2:
+    .byte 32,32,32,32,32,32,32,32,32,32,32,32,32,0
+str_3:
+    .byte 85,80,32,68,79,87,78,32,79,82,68,69,82,32,32,76
+    .byte 69,70,84,32,82,73,71,72,84,32,80,65,84,84,69,82
+    .byte 78,0
+str_4:
+    .byte 84,65,66,32,65,80,80,69,78,68,32,32,66,65,67,75
+    .byte 83,80,65,67,69,32,84,82,73,77,32,76,65,83,84,0
+str_5:
+    .byte 69,78,84,69,82,32,83,69,76,69,67,84,32,80,65,84
+    .byte 84,69,82,78,32,32,83,80,65,67,69,32,80,76,65,89
+    .byte 0
+str_6:
+    .byte 70,54,32,80,65,84,84,69,82,78,32,32,70,56,32,83
+    .byte 84,79,80,0

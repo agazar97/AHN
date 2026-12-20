@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-synthesis-project>
+<Project>
+    <Version>beta</Version>
+    <Device id="GW1NR-9C" package="QFN88P" speed="6" partNumber="GW1NR-LV9QN88PC6/I5"/>
+    <FileList>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_audio_sprite_demo_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_apu_f050.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sine_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_i2s_link.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_alu.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_boot_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_cpu.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f03_core.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_arbiter.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_cdc.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_memory_system.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu_diag_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_psram_engine.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_slot.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tang9k_f04_top.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_encoder.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f04_video_core.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_pll.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_lane.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_mmio.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sprite_demo_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tile_demo_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_demo_rom.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_bitmap_scanout.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_line_cdc.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_warm_reset.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\gowin_rpll\gowin_rpll.v" type="verilog"/>
+        <File path="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\psram_memory_interface_hs\psram_memory_interface_hs.v" type="verilog"/>
+    </FileList>
+    <OptionList>
+        <Option type="disable_insert_pad" value="0"/>
+        <Option type="global_freq" value="50.000"/>
+        <Option type="looplimit" value="2000"/>
+        <Option type="output_file" value="C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\impl\gwsynthesis\AHN8_F05_5_1.vg"/>
+        <Option type="print_all_synthesis_warning" value="0"/>
+        <Option type="ram_rw_check" value="0"/>
+        <Option type="vcc" value="1.2"/>
+        <Option type="verilog_language" value="verilog-2001"/>
+        <Option type="vhdl_language" value="vhdl-1993"/>
+    </OptionList>
+</Project>

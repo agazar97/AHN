@@ -1,0 +1,264 @@
+[
+ {
+  "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+  "InstLine" : 7,
+  "InstName" : "ahn8_tang9k_f04_top",
+  "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+  "ModuleLine" : 7,
+  "ModuleName" : "ahn8_tang9k_f04_top",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 60,
+    "InstName" : "psram_instance",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/src/psram_memory_interface_hs/psram_memory_interface_hs.v",
+    "ModuleLine" : 9,
+    "ModuleName" : "AHN8_PSRAM_IP"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 21,
+    "InstName" : "pll",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/src/gowin_rpll/gowin_rpll.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "AHN8_MEM_PLL"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 89,
+    "InstName" : "core",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_f03_core",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 57,
+      "InstName" : "reset_control",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_warm_reset.v",
+      "ModuleLine" : 3,
+      "ModuleName" : "ahn8_warm_reset"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 60,
+      "InstName" : "system_core",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_memory_system.v",
+      "ModuleLine" : 3,
+      "ModuleName" : "ahn8_memory_system",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_memory_system.v",
+        "InstLine" : 43,
+        "InstName" : "scheduler",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_slot.v",
+        "ModuleLine" : 3,
+        "ModuleName" : "ahn8_slot"
+       },
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_memory_system.v",
+        "InstLine" : 44,
+        "InstName" : "cpu",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_cpu.v",
+        "ModuleLine" : 4,
+        "ModuleName" : "ahn8_cpu",
+        "SubInsts" : [
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_cpu.v",
+          "InstLine" : 288,
+          "InstName" : "alu",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_alu.v",
+          "ModuleLine" : 3,
+          "ModuleName" : "ahn8_alu"
+         }
+        ]
+       },
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_memory_system.v",
+        "InstLine" : 50,
+        "InstName" : "mmu",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+        "ModuleLine" : 6,
+        "ModuleName" : "ahn8_mmu",
+        "SubInsts" : [
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+          "InstLine" : 57,
+          "InstName" : "audio_sprite_demo.rom",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_audio_sprite_demo_rom.v",
+          "ModuleLine" : 2,
+          "ModuleName" : "ahn8_audio_sprite_demo_rom"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+          "InstLine" : 69,
+          "InstName" : "program_ram",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+          "ModuleLine" : 171,
+          "ModuleName" : "ahn8_program_ram"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+          "InstLine" : 76,
+          "InstName" : "vdp",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_mmio.v",
+          "ModuleLine" : 5,
+          "ModuleName" : "ahn8_vdp_mmio"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mmu.v",
+          "InstLine" : 82,
+          "InstName" : "audio.apu",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_apu_f050.v",
+          "ModuleLine" : 4,
+          "ModuleName" : "ahn8_apu_f050",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_apu_f050.v",
+            "InstLine" : 124,
+            "InstName" : "rom",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_sine_rom.v",
+            "ModuleLine" : 2,
+            "ModuleName" : "ahn8_audio_rom"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 75,
+      "InstName" : "local_vram",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_local.v",
+      "ModuleLine" : 4,
+      "ModuleName" : "ahn8_vdp_local"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 84,
+      "InstName" : "arbiter",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mem_arbiter.v",
+      "ModuleLine" : 4,
+      "ModuleName" : "ahn8_mem_arbiter"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 94,
+      "InstName" : "mailbox",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_mem_cdc.v",
+      "ModuleLine" : 5,
+      "ModuleName" : "ahn8_mem_cdc"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f03_core.v",
+      "InstLine" : 101,
+      "InstName" : "engine",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_psram_engine.v",
+      "ModuleLine" : 5,
+      "ModuleName" : "ahn8_psram_engine"
+     }
+    ]
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 104,
+    "InstName" : "video_pll",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_video_pll.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_video_pll"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 120,
+    "InstName" : "audio_link",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_i2s_link.v",
+    "ModuleLine" : 6,
+    "ModuleName" : "ahn8_i2s_link"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 125,
+    "InstName" : "video",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f04_video_core.v",
+    "ModuleLine" : 4,
+    "ModuleName" : "ahn8_f04_video_core",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 52,
+      "InstName" : "b",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 53,
+      "InstName" : "g",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 54,
+      "InstName" : "r",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     }
+    ]
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 127,
+    "InstName" : "raster_bridge",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_video_line_cdc.v",
+    "ModuleLine" : 5,
+    "ModuleName" : "ahn8_video_line_cdc"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 129,
+    "InstName" : "scanout",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_vdp_bitmap_scanout.v",
+    "ModuleLine" : 2,
+    "ModuleName" : "ahn8_vdp_bitmap_scanout"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 135,
+    "InstName" : "vb",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 137,
+    "InstName" : "vg",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 139,
+    "InstName" : "vr",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 141,
+    "InstName" : "vc",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN-8_FPGA_F05_5_1_candidate/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   }
+  ]
+ }
+]

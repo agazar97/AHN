@@ -1,0 +1,4 @@
+Independent experimental Yosys Gowin-family mapping (standalone APU).
+751 LUT1..4, 357 ALU, 437 FF, 3 SPX9, 1 MULT18X18, 1 MULT9X9.
+Parameters and phase/pitch stores SP mode 0. Read-only sine ROM SP mode 2.
+This is not a vendor build or resource/placement signoff.

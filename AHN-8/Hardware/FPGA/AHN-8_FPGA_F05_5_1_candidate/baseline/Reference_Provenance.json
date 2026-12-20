@@ -1,0 +1,31 @@
+{
+  "studio_source_archive_sha256": "98ee5cc250b96b1922232c62ca57e4995dca3714fcb642503418b770a4acc826",
+  "system_archive_sha256": "950564034e454659dc70a3b6caf487a0e308c8d4a09e5833f184642b41f0187e",
+  "boot_rom_sha256": "ae1baf8126143dea4565a67735ea84e6ff910f0d8f863118351d972b71b26f39",
+  "boot_rom_bytes": 4096,
+  "frozen_core_sources": {
+    "Alu.cs": "62d2fecdfb0c07c3d2eb33770506e4bbf2805032ec38caa58ff97f59a32a3fab",
+    "AudioDevice.cs": "156c1779127b6c5a69eca12e2c847dd224a388a56873551715eeadc6dd1cf7a7",
+    "Bus.cs": "b3399a2c466ae9579f461905495fd14a7fa9d0a9c04494e0e05647df7e1a60f0",
+    "Cpu.cs": "c21de148431f6a0bb2130380c488a2c85265cc8f00313b18539a8812c1e05dbd",
+    "Decoder.cs": "830c50f65b8362364e8e937dd6229dac293f5bc9f68ea695d1a2f8f97cbe9711",
+    "GpioDevice.cs": "871571d419d85bf1ae2fe2f8e3f6cfaa4ff61a34f4b73024e351b2fe2fe4dcfe",
+    "InputBridgeProtocol.cs": "b2f115faad2c6c6a40423804b1a127d3b589427aa3e7b3b5df3479de534c5278",
+    "InputDevice.cs": "426c1c66e05088ff8d40115b254d35ae2836c2b4bba6c912c5d595321bc7fc68",
+    "InterruptController.cs": "a0b1f2a601926d88e99cafcb669b393fa56b1e8d912327581163e6c6398d21f5",
+    "KeyboardScanSet2.cs": "55a195eaaa38307562c29a6ca08f9b844124ee85722c33819112fb20bc2fc2ad",
+    "Opcode.cs": "9046b4b28d8992289869517c44b5a35a536f64d9462d00266c3f70757abc3385",
+    "State.cs": "941fdf0a08f20e58fc936e64131250ed131a932253c344fe86eb8e79a7e0f301",
+    "StorageDevice.cs": "c619274610af49f6fbc4bf319ed873fed2562e925637a2315b8bf17132a9ba29",
+    "SystemBus.cs": "b5e188a0b9c229c91c191b6fd45f92651cc342c10ce64bc34ca0c4f63e3d6e79",
+    "TimerDevice.cs": "926082cedd6b417250feb8262aa3938f8918ccd40a15ca80cf2d07c3f1e6eb30",
+    "VideoDevice.cs": "48b8e20fc096f704547983b7fdd237db6ffa3b84e485defea350631f9f304b33",
+    "VirtualClock.cs": "8918dc3f917742c3c5391b88beb6be5d87e933bc1da62e6d365564db4e598892",
+    "WavRecorder.cs": "b159f3d2d5fecca08b51c61b4ae57dffb0875e41ded8fda659a109754ac27d30"
+  },
+  "test_driver_files": [
+    "reference/Program.cs",
+    "reference/F02Reference.cs"
+  ],
+  "note": "All 18 core C# sources byte-identical to frozen archive; test runner is separate, no software toolchain changes."
+}

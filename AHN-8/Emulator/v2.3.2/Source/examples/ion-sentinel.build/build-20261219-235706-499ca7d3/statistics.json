@@ -1,0 +1,14 @@
+{
+  "imageBytes": 27673,
+  "vectorBytes": 6,
+  "codeBytes": 5369,
+  "dataBytes": 18208,
+  "programBytes": 23577,
+  "romSpanBytes": 23577,
+  "bssBytes": 0,
+  "instructions": 1671,
+  "optimizations": 0,
+  "optimization": "ASM",
+  "modules": [],
+  "bootImage": false
+}

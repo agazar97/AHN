@@ -1,0 +1,26 @@
+{
+  "imageBytes": 13544,
+  "vectorBytes": 2,
+  "codeBytes": 8223,
+  "dataBytes": 1225,
+  "programBytes": 9448,
+  "romSpanBytes": 9448,
+  "bssBytes": 1136,
+  "instructions": 2894,
+  "optimizations": 280,
+  "optimization": "O3",
+  "modules": [
+    {
+      "name": "untitled.c",
+      "romAddress": 4198,
+      "romBytes": 9346,
+      "codeBytes": 8121,
+      "dataBytes": 1225,
+      "bssAddress": 32784,
+      "bssBytes": 1136,
+      "relocations": 469,
+      "optimization": "O3"
+    }
+  ],
+  "bootImage": true
+}

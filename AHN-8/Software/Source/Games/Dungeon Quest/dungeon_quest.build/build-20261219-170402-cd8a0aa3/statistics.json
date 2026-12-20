@@ -1,0 +1,37 @@
+{
+  "imageBytes": 22760,
+  "vectorBytes": 2,
+  "codeBytes": 14791,
+  "dataBytes": 3873,
+  "programBytes": 18664,
+  "romSpanBytes": 18664,
+  "bssBytes": 4464,
+  "instructions": 5248,
+  "optimizations": 225,
+  "optimization": "O1",
+  "modules": [
+    {
+      "name": "untitled.c",
+      "romAddress": 4198,
+      "romBytes": 18562,
+      "codeBytes": 14689,
+      "dataBytes": 3873,
+      "bssAddress": 32784,
+      "bssBytes": 4464,
+      "relocations": 855,
+      "optimization": "O1"
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 22760,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 37248,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    }
+  ],
+  "bootImage": true
+}

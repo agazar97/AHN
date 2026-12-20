@@ -1,0 +1,11 @@
+PASS high-LBA fragmented 17,000-byte copy
+PASS overwrite retains valid replacement
+PASS rename/delete
+PASS zero-length file
+PASS cancellation
+PASS directory expansion and banked 70-entry listing
+PASS 600,000-byte streaming copy
+PASS failed write locks further mutations and preserves source
+PASS disk full and source preserved
+PASS read-only media and attributes
+ALL NATIVE LOGIC TESTS PASSED

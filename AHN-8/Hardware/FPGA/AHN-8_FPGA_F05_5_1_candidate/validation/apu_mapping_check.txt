@@ -1,0 +1,5 @@
+Current F05.1 APU-only independent experimental synth_gowin -family gw1n:
+1491 LUTs (88 LUT1, 241 LUT2, 458 LUT3, 704 LUT4), 403 ALU, 632 FF,
+3 SPX9 BSRAM, 2 MULT18X18, 1 MULT9X9.
+See apu_f051_mapping.log and apu_f051_mapped.v. Gowin actual resource
+inference and packing differ; whole-design fit is not guaranteed.

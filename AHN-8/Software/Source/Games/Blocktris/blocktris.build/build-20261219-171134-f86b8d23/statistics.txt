@@ -1,0 +1,15 @@
+Target          SD boot (C/BIOS); 8000–800F reserved
+Optimization    O1   (145 code selections)
+Binary image      15,248 B  (includes address padding)
+Instructions       3,563
+
+SECTION                 USED       CAPACITY
+.vectors                  2 B
+.text (code)         10,076 B
+.rodata / data        1,076 B
+ROM span             11,152 B / 28,672 B   38.9%
+.bss (static RAM)     1,308 B / 8,176 B   16.0%
+
+MODULE                 ROM     CODE    DATA     BSS   RELOCS
+blocktris.c            11,050   9,974   1,076   1,308    612
+ahn8_bios.asm               0       0       0       0      0

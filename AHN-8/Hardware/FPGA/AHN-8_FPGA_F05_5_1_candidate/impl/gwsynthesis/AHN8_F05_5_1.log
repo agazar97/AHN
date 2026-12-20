@@ -1,0 +1,92 @@
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_audio_sprite_demo_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_apu_f050.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sine_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_i2s_link.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_alu.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_boot_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_cpu.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f03_core.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_arbiter.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_cdc.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_memory_system.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu_diag_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_psram_engine.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_slot.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tang9k_f04_top.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_encoder.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f04_video_core.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_pll.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_lane.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_mmio.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sprite_demo_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tile_demo_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_demo_rom.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_bitmap_scanout.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_line_cdc.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_warm_reset.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\gowin_rpll\gowin_rpll.v'
+Analyzing Verilog file 'C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\psram_memory_interface_hs\psram_memory_interface_hs.v'
+Compiling module 'ahn8_tang9k_f04_top'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tang9k_f04_top.v":7)
+Compiling module 'AHN8_MEM_PLL'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\gowin_rpll\gowin_rpll.v":10)
+Compiling module '**'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\src\psram_memory_interface_hs\psram_memory_interface_hs.v":6354)
+Compiling module 'ahn8_f03_core(PROGRAM_PAGES=1,VIDEO_DEMO=3,FRAME_LATCH_LINE=523,ENABLE_AUDIO=1)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f03_core.v":3)
+Compiling module 'ahn8_warm_reset'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_warm_reset.v":3)
+Compiling module 'ahn8_memory_system(USE_BIOS=0,PROGRAM_PAGES=1,VIDEO_DEMO=3,FRAME_LATCH_LINE=523,ENABLE_AUDIO=1)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_memory_system.v":3)
+Compiling module 'ahn8_slot'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_slot.v":3)
+Compiling module 'ahn8_cpu'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_cpu.v":4)
+Compiling module 'ahn8_alu'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_alu.v":3)
+Compiling module 'ahn8_mmu(USE_BIOS=0,VIDEO_DEMO=3,FRAME_LATCH_LINE=523,ENABLE_AUDIO=1,PROGRAM_PAGES=1)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu.v":6)
+Compiling module 'ahn8_audio_sprite_demo_rom'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_audio_sprite_demo_rom.v":2)
+Extracting RAM for identifier 'bytes'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_audio_sprite_demo_rom.v":3)
+Compiling module 'ahn8_program_ram(PAGES=1)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu.v":171)
+Extracting RAM for identifier 'bytes'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mmu.v":185)
+Compiling module 'ahn8_vdp_mmio(FRAME_LATCH_LINE=523)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_mmio.v":5)
+Extracting RAM for identifier 'palette_low'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_mmio.v":27)
+Extracting RAM for identifier 'palette_high'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_mmio.v":28)
+Compiling module 'ahn8_apu_f050'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_apu_f050.v":4)
+Extracting RAM for identifier 'parameters'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_apu_f050.v":56)
+Extracting RAM for identifier 'voice_ram'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_apu_f050.v":73)
+Compiling module 'ahn8_audio_rom'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sine_rom.v":2)
+Extracting RAM for identifier 'table_data'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_sine_rom.v":7)
+Compiling module 'ahn8_vdp_local'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":4)
+Extracting RAM for identifier 'mem'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":19)
+Extracting RAM for identifier 'mem'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":19)
+Extracting RAM for identifier 'mem'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":19)
+Extracting RAM for identifier 'mem'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":19)
+Extracting RAM for identifier 'oam'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_local.v":31)
+Compiling module 'ahn8_mem_arbiter'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_arbiter.v":4)
+Compiling module 'ahn8_mem_cdc'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_mem_cdc.v":5)
+Compiling module 'ahn8_psram_engine(LAST_LINE=19'b1111111111111111111)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_psram_engine.v":5)
+Compiling module 'ahn8_video_pll'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_pll.v":3)
+Compiling module 'ahn8_i2s_link'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_i2s_link.v":6)
+Compiling module 'ahn8_f04_video_core(USE_RENDERER=1)'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_f04_video_core.v":4)
+Compiling module 'ahn8_tmds_encoder'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_encoder.v":2)
+Compiling module 'ahn8_video_line_cdc'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_video_line_cdc.v":5)
+Compiling module 'ahn8_vdp_bitmap_scanout'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_bitmap_scanout.v":2)
+Extracting RAM for identifier 'overlay'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_bitmap_scanout.v":84)
+Extracting RAM for identifier 'line_ram'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_vdp_bitmap_scanout.v":109)
+Compiling module 'ahn8_tmds_lane'("C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\rtl\ahn8_tmds_lane.v":3)
+NOTE  (EX0101) : Current top module is "ahn8_tang9k_f04_top"
+[5%] Running netlist conversion ...
+Running device independent optimization ...
+[10%] Optimizing Phase 0 completed
+[15%] Optimizing Phase 1 completed
+[25%] Optimizing Phase 2 completed
+Running inference ...
+[30%] Inferring Phase 0 completed
+[40%] Inferring Phase 1 completed
+[50%] Inferring Phase 2 completed
+[55%] Inferring Phase 3 completed
+Running technical mapping ...
+[60%] Tech-Mapping Phase 0 completed
+[65%] Tech-Mapping Phase 1 completed
+[75%] Tech-Mapping Phase 2 completed
+[80%] Tech-Mapping Phase 3 completed
+[90%] Tech-Mapping Phase 4 completed
+[95%] Generate netlist file "C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\impl\gwsynthesis\AHN8_F05_5_1.vg" completed
+[100%] Generate report file "C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN-8_FPGA_F05_5_1_candidate\impl\gwsynthesis\AHN8_F05_5_1_syn.rpt.html" completed
+GowinSynthesis finish

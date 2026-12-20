@@ -1,0 +1,10 @@
+#include "instrument.h"
+#include "tracker.h"
+#include "synth.h"
+#include "video.h"
+uint8_t instrument_mode,parameter,instruments[128];
+uint8_t defaults[16]={0,75,128,16,60,160,0,12,30,4,255,1,18,120,5,0};
+void instrument_apply(uint8_t c) { uint8_t i; volatile uint8_t *p=(volatile uint8_t *)0xF214; (*(volatile uint8_t *)0xF202)=c; for(i=0;i<15;++i) p[i]=instruments[((uint16_t)c<<4)+i]; }
+void instrument_init(void) { uint8_t c,i; for(c=0;c<8;++c) { for(i=0;i<16;++i) instruments[(c<<4)+i]=defaults[i]; instruments[(c<<4)+2]=40+c*25; instruments[(c<<4)+4]=60+c*10; instrument_apply(c); } }
+void instrument_key(uint8_t k,uint8_t ext) { uint8_t i,v; if(ext) { if(k==117 && parameter) --parameter; if(k==114 && parameter<14) ++parameter; if(k==107 || k==116) { i=(channel<<4)+parameter; v=instruments[i]; if(k==107 && v) --v; if(k==116 && v<255) ++v; instruments[i]=v; instrument_apply(channel); } } else if(k==13) { kill_voice(channel); channel=(channel+1)&7; } else if(k==41) { kill_voice(channel); theme_note(channel,25); } else if(k==102) { for(i=0;i<15;++i) instruments[(channel<<4)+i]=defaults[i]; instrument_apply(channel); } }
+void instrument_draw(void) { uint8_t i,j,v; const char *name; text_at(1,0,"AHN TRACKER  V031  FM EDITOR"); text_at(1,2,"CHANNEL"); put(10,2,58+channel+1); for(i=0;i<15;++i) { switch(i) { case 0:name="FLAGS";break;case 1:name="VOLUME";break;case 2:name="PAN";break;case 3:name="RATIO";break;case 4:name="FM INDEX";break;case 5:name="MOD LEVEL";break;case 6:name="C ATTACK";break;case 7:name="C DECAY";break;case 8:name="C SUSTAIN";break;case 9:name="C RELEASE";break;case 10:name="C LEVEL";break;case 11:name="M ATTACK";break;case 12:name="M DECAY";break;case 13:name="M SUSTAIN";break;default:name="M RELEASE";break; } v=instruments[(channel<<4)+i]; put(1,5+i,i==parameter?9:0); text_at(3,5+i,name); digits(15,5+i,v); for(j=0;j<16;++j) put(20+j,5+i,j<(v>>4)?3:1); } text_at(1,23,"UP DOWN SELECT  LEFT RIGHT EDIT"); text_at(1,24,"TAB CHANNEL  SPACE AUDITION"); text_at(1,25,"BACKSPACE RESET  F5 PATTERN"); }

@@ -1,0 +1,11 @@
+User archive res_f04_2_1.zip, 2026-12-19, Gowin Education V1.9.11.03.
+F04.2.1 synthesis, placement, routing and bitstream generation completed.
+Logic 5791/8640, CLS 3664/4320, registers 2809/6771, BSRAM 17/26.
+rPLL 2/2; LW 8/8. No synthesis/P&R errors.
+Clock Fmax (MHz): system 34.925, PSRAM user 50.095, pixel 46.797,
+serializer 525.802. Worst ordinary setup +2.281 ns, hold +0.566 ns,
+removal +0.822 ns. 43 setup-class recovery endpoints in vendor PSRAM
+remain unresolved (worst -1.287 ns). No ordinary setup/hold violations.
+All eight explicit max-delay constraints active, real paths, positive
+slack respectively 10.094, 13.467, 9.771, 12.803, 9.284, 6.012,
+10.593, 6.215 ns. F04.2.1 is the last verified Gowin baseline.

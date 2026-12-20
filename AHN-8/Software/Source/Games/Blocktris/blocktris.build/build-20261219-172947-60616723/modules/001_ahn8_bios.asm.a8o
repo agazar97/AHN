@@ -1,0 +1,108 @@
+{
+  "name": "ahn8_bios.asm",
+  "text": "",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "c_61686E385F62696F735F76657273696F6E",
+      "section": "Absolute",
+      "value": 3976,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F62616E6B5F636F756E74",
+      "section": "Absolute",
+      "value": 3979,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F62616E6B5F73656C656374",
+      "section": "Absolute",
+      "value": 3982,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F746578745F7265736574",
+      "section": "Absolute",
+      "value": 3985,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F746578745F7772697465",
+      "section": "Absolute",
+      "value": 3988,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F706164",
+      "section": "Absolute",
+      "value": 3991,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F6B6579",
+      "section": "Absolute",
+      "value": 3994,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F6D696C6C6973",
+      "section": "Absolute",
+      "value": 3997,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F617564696F5F73746F70",
+      "section": "Absolute",
+      "value": 4000,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F73645F696E6974",
+      "section": "Absolute",
+      "value": 4003,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F73645F72656164",
+      "section": "Absolute",
+      "value": 4006,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F73645F7772697465",
+      "section": "Absolute",
+      "value": 4009,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F73645F6361706163697479",
+      "section": "Absolute",
+      "value": 4012,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F7265626F6F74",
+      "section": "Absolute",
+      "value": 4015,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F62616E6B5F63757272656E74",
+      "section": "Absolute",
+      "value": 4018,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F6C61756E63685F737461676564",
+      "section": "Absolute",
+      "value": 4021,
+      "global": true
+    }
+  ],
+  "relocations": [],
+  "listing": [],
+  "c": null,
+  "assemblySource": "; Generated stable BIOS absolute imports for the C linker.\n.text\n.global c_61686E385F62696F735F76657273696F6E\n.equ c_61686E385F62696F735F76657273696F6E,0x0F88\n.global c_61686E385F62616E6B5F636F756E74\n.equ c_61686E385F62616E6B5F636F756E74,0x0F8B\n.global c_61686E385F62616E6B5F73656C656374\n.equ c_61686E385F62616E6B5F73656C656374,0x0F8E\n.global c_61686E385F746578745F7265736574\n.equ c_61686E385F746578745F7265736574,0x0F91\n.global c_61686E385F746578745F7772697465\n.equ c_61686E385F746578745F7772697465,0x0F94\n.global c_61686E385F706164\n.equ c_61686E385F706164,0x0F97\n.global c_61686E385F6B6579\n.equ c_61686E385F6B6579,0x0F9A\n.global c_61686E385F6D696C6C6973\n.equ c_61686E385F6D696C6C6973,0x0F9D\n.global c_61686E385F617564696F5F73746F70\n.equ c_61686E385F617564696F5F73746F70,0x0FA0\n.global c_61686E385F73645F696E6974\n.equ c_61686E385F73645F696E6974,0x0FA3\n.global c_61686E385F73645F72656164\n.equ c_61686E385F73645F72656164,0x0FA6\n.global c_61686E385F73645F7772697465\n.equ c_61686E385F73645F7772697465,0x0FA9\n.global c_61686E385F73645F6361706163697479\n.equ c_61686E385F73645F6361706163697479,0x0FAC\n.global c_61686E385F7265626F6F74\n.equ c_61686E385F7265626F6F74,0x0FAF\n.global c_61686E385F62616E6B5F63757272656E74\n.equ c_61686E385F62616E6B5F63757272656E74,0x0FB2\n.global c_61686E385F6C61756E63685F737461676564\n.equ c_61686E385F6C61756E63685F737461676564,0x0FB5\n",
+  "magic": "AHN8-A8O-1"
+}

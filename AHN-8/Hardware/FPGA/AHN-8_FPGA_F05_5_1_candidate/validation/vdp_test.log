@@ -1,0 +1,4 @@
+PASS 24647 frozen emulator operations; 11026 actual register/palette reads; 1276 VRAM DATA read pointer side effects (VRAM data tested in CPU integration)
+PASS 256-entry concurrent renderer/CPU palette writes, forwarding, masking, readback and reset
+PASS sprite overflow enable, pending, W1C collision and clear
+PASS shadow/frame latch, raster compare, VBlank, IRQ output, W1C race and warm reset

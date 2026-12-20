@@ -1,0 +1,3 @@
+# Building Studio 2.2.0
+
+Use .NET 10 SDK and NuGet. Run `dotnet restore Ahn8.sln` and `dotnet build Ahn8.sln -c Release -m:1 --no-restore`. Test the new features with `dotnet run --project tests/Ahn8.Desktop.Tests -c Release --no-build -- --v22-only`. Optional environment variable AHN8_EXPANDED_TEST_IMAGE points to an existing AHN8PLUS.img for an additional compatibility test. The tests do not alter that image. Run the existing four executable test projects for regressions and use `Build-v2.2.ps1` on Windows for portable/installer reproduction. The release installer is unsigned and native Windows shell integration requires testing on Windows.

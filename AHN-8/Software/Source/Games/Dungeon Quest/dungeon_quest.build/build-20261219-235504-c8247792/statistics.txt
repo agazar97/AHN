@@ -1,0 +1,15 @@
+Target          SD boot (C/BIOS); 8000–800F reserved
+Optimization    O3   (521 code selections)
+Binary image      22,164 B  (includes address padding)
+Instructions       5,085
+
+SECTION                 USED       CAPACITY
+.vectors                  2 B
+.text (code)         14,195 B
+.rodata / data        3,873 B
+ROM span             18,068 B / 28,672 B   63.0%
+.bss (static RAM)     4,464 B / 8,176 B   54.6%
+
+MODULE                 ROM     CODE    DATA     BSS   RELOCS
+dungeon_quest.c        17,966  14,093   3,873   4,464    843
+ahn8_bios.asm               0       0       0       0      0

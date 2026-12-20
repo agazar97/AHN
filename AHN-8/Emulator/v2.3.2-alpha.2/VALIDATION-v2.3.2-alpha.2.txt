@@ -1,0 +1,11 @@
+Status: source candidate, not native-build-verified.
+Executed: tools/test_overlay_model.py (instruction-level model, not the native emulator).
+PASS previous IRQ model: all pending combinations, device acknowledgements, banks, regs, reset and launch checks.
+PASS two nested overlay calls and foreground bank restoration, resident IRQ bank restoration, original stack arguments and return value.
+PASS Tracker copy primitive lengths 0,1,7,511,512,4096 with destination bounds and RP3 preservation.
+Not executed: official .NET build / C compilation / A8X2 loader integration / full compiler tests / GUI startup / installer packaging.
+Added tests/Ahn8.Compiler.Tests/OverlayAlpha2Tests.cs (O1/O3/Os, package, reject invalid layouts and CRC, boot disk and nested calls, SDK bank helpers).
+Requires Windows run of Build-v2.3.2-alpha.2.ps1. Existing example assets require regeneration; the script includes this step.
+PASS host GCC syntax-only check with host fixed-width type shims for all six modified SDK C modules (not AHN-8 ABI/code generation).
+PASS XML parsing of updated build properties and main window XAML (not Avalonia compilation).
+Additional headless SDK helper test added; unexecuted.

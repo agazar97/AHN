@@ -1,0 +1,19 @@
+{
+  "format": "AHN8-PROJECT-1",
+  "buildTarget": 2,
+  "optimization": 3,
+  "sources": [
+    {
+      "name": "main.c",
+      "text": "#include <ahn8.h>\n#include <ahn8_bank.h>\nuint16_t outer(uint16_t x);\nint main(void){\n  uint8_t a=42,b=0;\n  ahn8_text_reset();\n  if(ahn8_bank_select(24)||ahn8_bank_write(25,123,&a,1)||ahn8_bank_read(25,123,&b,1)||b!=42||outer(10)!=42||ahn8_bank_current()!=24)ahn8_text_write(1,4,2,\"OVERLAY TEST FAILED\");\n  else ahn8_text_write(1,4,1,\"OVERLAY TEST OK\");\n  for(;;){}\n}\n"
+    },
+    {
+      "name": "ovl1_outer.c",
+      "text": "#include <ahn8.h>\nuint16_t inner(uint16_t x);\nuint16_t outer(uint16_t x){if(ahn8_bank_current()!=112)return 0;return inner(x)+2;}\n"
+    },
+    {
+      "name": "ovl2_inner.c",
+      "text": "#include <ahn8.h>\nuint16_t inner(uint16_t x){if(ahn8_bank_current()!=113)return 0;return x*4;}\n"
+    }
+  ]
+}

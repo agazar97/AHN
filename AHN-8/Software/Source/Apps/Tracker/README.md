@@ -1,0 +1,4 @@
+# AHN Tracker v0.5.2b
+Pattern storage moved from static BSS to expansion bank 24 (E000-EFFF). This intermediate release pins bank 24 for the entire foreground application, restores the original selector on normal Esc exit, and aborts on bank selection failure. Do not change MEM_BANK while running. The existing BIOS SD and keyboard services do not switch banks. Bank 24 is cleared on startup; save projects before exiting. Existing AHM format and save/load/overwrite logic unchanged. No executable overlays yet.
+
+Build Boot/O3. Test all eight patterns, note-off/delete, pattern and song playback, save/load and overwrite on disposable writable media. Verify tracker_bank_result=0 and MEM_BANK=24 while running. Inspect E000-EFFF in bank 24; last pattern occupies EE00-EFFF. Expected BSS reduction 4096 bytes less new diagnostics (4 bytes). Native compilation and runtime not verified. ROM headroom is tight; Os is a fallback if O3 overflows.
