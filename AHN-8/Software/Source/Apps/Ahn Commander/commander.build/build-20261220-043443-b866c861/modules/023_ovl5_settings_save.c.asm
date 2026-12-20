@@ -1,0 +1,594 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F62616E6B5F7772697465
+.extern c_6765743332
+.extern c_656E7472795F636C7573746572
+.extern c_7075743332
+.extern c_7075743136
+.extern c_62797465735F636F7079
+.extern c_62797465735F7A65726F
+.extern c_726561645F636C7573746572
+.extern c_66696E645F656E747279
+.extern c_72656672657368
+.extern c_7365745F737461747573
+.extern c_73746F72655F66696C65
+.global c_736176655F73657474696E6773
+.extern c_736563746F72
+.extern c_616374697665
+.extern c_736F72745F6D6F6465
+.extern c_6366676E616D65
+.section .bss
+.section .text
+__module_init:
+    LDI16 RP1,6
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDI16 RP1,6
+    ADD16 RP3,RP1
+    RET
+
+c_736176655F73657474696E6773:
+; C ovl5_settings_save.c:3  void save_settings(void){
+    LDI16 RP1,60
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+L_5:
+L_6:
+; C ovl5_settings_save.c:4  uint8_t e[32],data[6],lfn,overwrite=0;uint16_t pos,r;uint32_t cl;
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+39],R0
+L_7:
+L_8:
+L_9:
+L_10:
+; C ovl5_settings_save.c:5  r=find_entry(2,(const uint8_t *)cfgname,&cl,&pos,&lfn);
+    LDI16 RP0,0x0002
+    MOV16 RP2,RP0
+    LDI16 RP0,48
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,c_6366676E616D65
+    PUSH16 RP0
+    LDI16 RP0,44
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,40
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,38
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_66696E645F656E747279
+    ADJSP +12
+    STXI16 [RP3+42],RP0
+; C ovl5_settings_save.c:6  if(!r){
+    LDXI16 RP0,[RP3+42]
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BNE +3
+    JMP L_11
+; C ovl5_settings_save.c:7  if(lfn||read_cluster(cl)||get32(sector+pos+28)!=6){set_status("SETTINGS FILE COLLISION",ERR_PROTECT);return;}
+    LDXI R0,[RP3+38]
+    LDI R1,0
+    OR R0,R1
+    BNE L_18
+; relaxed conditional jump
+    LDI16 RP0,44
+    ADD16 RP0,RP3
+    LDI16 RP1,48
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_726561645F636C7573746572
+    ADJSP +4
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_19
+L_18:
+    LDI16 RP0,1
+L_19:
+    OR R0,R1
+    BEQ +3
+    JMP L_16
+    LDI16 RP0,52
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDXI16 RP1,[RP3+40]
+    ADD16 RP0,RP1
+    LDI16 RP1,0x001C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_6765743332
+    ADJSP +4
+    LDI16 RP0,52
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    MOV16 RP2,RP0
+    LDI16 RP0,56
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_20
+    BNE L_21
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_20
+    BNE L_21
+    JR L_22
+L_20:
+    LDI16 RP0,1
+    JR L_23
+L_21:
+    LDI16 RP0,1
+    JR L_23
+L_22:
+    LDI16 RP0,0
+L_23:
+    POP16 RP3
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_17
+L_16:
+    LDI16 RP0,1
+L_17:
+    OR R0,R1
+    BEQ L_14
+; relaxed conditional jump
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    LDI16 RP0,0x7206
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+    LDI16 RP0,0
+    JMP L_1
+L_24:
+L_14:
+; C ovl5_settings_save.c:8  cl=entry_cluster(sector+pos);if(cl<3||read_cluster(cl)||sector[0]!='C'||sector[1]!='9'){set_status("SETTINGS FILE COLLIS
+    LDI16 RP0,48
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,c_736563746F72
+    LDXI16 RP1,[RP3+40]
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_656E7472795F636C7573746572
+    ADJSP +4
+    LDI16 RP0,48
+    ADD16 RP0,RP3
+    LDI16 RP1,44
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    LDI16 RP0,44
+    ADD16 RP0,RP3
+    LDI16 RP1,48
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    MOV16 RP2,RP0
+    LDI16 RP0,52
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    PUSH16 RP3
+    LDXI16 RP2,[RP0+2]
+    LDXI16 RP3,[RP1+2]
+    CMP16 RP2,RP3
+    BLO L_33
+    BNE L_34
+    LDXI16 RP2,[RP0+0]
+    LDXI16 RP3,[RP1+0]
+    CMP16 RP2,RP3
+    BLO L_33
+    BNE L_34
+    JR L_35
+L_33:
+    LDI16 RP0,1
+    JR L_36
+L_34:
+    LDI16 RP0,0
+    JR L_36
+L_35:
+    LDI16 RP0,0
+L_36:
+    POP16 RP3
+    OR R0,R1
+    BNE L_31
+; relaxed conditional jump
+    LDI16 RP0,44
+    ADD16 RP0,RP3
+    LDI16 RP1,56
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_726561645F636C7573746572
+    ADJSP +4
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_32
+L_31:
+    LDI16 RP0,1
+L_32:
+    OR R0,R1
+    BNE L_29
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x0043
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_30
+L_29:
+    LDI16 RP0,1
+L_30:
+    OR R0,R1
+    BNE L_27
+; relaxed conditional jump
+    LDI16 RP0,c_736563746F72
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x0039
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BNE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_28
+L_27:
+    LDI16 RP0,1
+L_28:
+    OR R0,R1
+    BEQ L_25
+; relaxed conditional jump
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    LDI16 RP0,0x7206
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+    LDI16 RP0,0
+    JMP L_1
+L_37:
+L_25:
+    LDI16 RP0,0x0001
+    LDI R1,0
+    STXI [RP3+39],R0
+L_13:
+    JR L_12
+L_11:
+; C ovl5_settings_save.c:9  }else if(r!=ERR_MISSING){set_status("SETTINGS ERROR",r);return;}
+    LDXI16 RP0,[RP3+42]
+    LDI16 RP1,0x7203
+    CMP16 RP0,RP1
+    BEQ L_38
+; relaxed conditional jump
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+42]
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+    LDI16 RP0,0
+    JMP L_1
+L_40:
+L_38:
+L_12:
+; C ovl5_settings_save.c:10  bytes_zero(e,32);bytes_copy((const uint8_t *)cfgname,e,11);e[11]=32;put16(e+24,0x5D93);put32(e+28,6);
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    PUSH16 RP0
+    CALL c_62797465735F7A65726F
+    ADJSP +4
+    LDI16 RP0,c_6366676E616D65
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    CALL c_62797465735F636F7079
+    ADJSP +6
+    MOV16 RP0,RP3
+    LDI16 RP1,0x000B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    MOV16 RP0,RP3
+    LDI16 RP1,0x0018
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x5D93
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+    MOV16 RP0,RP3
+    LDI16 RP1,0x001C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    MOV16 RP2,RP0
+    LDI16 RP0,48
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    CALL c_7075743332
+    ADJSP +6
+; C ovl5_settings_save.c:11  data[0]='C';data[1]='9';data[2]=active;data[3]=sort_mode[0];data[4]=sort_mode[1];data[5]=active^sort_mode[0]^sort_mode[1
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0043
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0039
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    LD R0,[c_616374697665]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0003
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0004
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0005
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LD R0,[c_616374697665]
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    LDX R0,[RP0]
+    LDI R1,0
+    MOV16 RP1,RP0
+    POP16 RP0
+    XOR R0,R2
+    XOR R1,R3
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    MOV16 RP1,RP0
+    POP16 RP0
+    XOR R0,R2
+    XOR R1,R3
+    XORI R0,165
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl5_settings_save.c:12  r=ahn8_bank_write(25,0,data,6);if(!r)r=store_file(2,e,0,0,overwrite);
+    LDI16 RP0,0x0019
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,32
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    STXI16 [RP3+42],RP0
+    LDXI16 RP0,[RP3+42]
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BNE +3
+    JMP L_41
+    LDI16 RP0,0x0002
+    MOV16 RP2,RP0
+    LDI16 RP0,48
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,52
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDI16 RP0,0x0000
+    MOV16 RP2,RP0
+    LDI16 RP0,56
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    TEST R5,R5
+    BPL +4
+    LDI16 RP1,65535
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    LDXI R0,[RP3+39]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_73746F72655F66696C65
+    ADJSP +16
+    STXI16 [RP3+42],RP0
+L_41:
+; C ovl5_settings_save.c:13  refresh(0);refresh(1);set_status(r?"SETTINGS ERROR":"SETTINGS SAVED",r);
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_72656672657368
+    ADJSP +2
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_72656672657368
+    ADJSP +2
+    LDXI16 RP0,[RP3+42]
+    OR R0,R1
+    BEQ L_43
+; relaxed conditional jump
+    LDI16 RP0,str_3
+    JR L_44
+L_43:
+    LDI16 RP0,str_4
+L_44:
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+42]
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,60
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+__os_copy4:
+    LDXI16 RP2,[RP0+0]
+    STXI16 [RP1+0],RP2
+    LDXI16 RP2,[RP0+2]
+    STXI16 [RP1+2],RP2
+    RET
+str_0:
+    .byte 83,69,84,84,73,78,71,83,32,70,73,76,69,32,67,79
+    .byte 76,76,73,83,73,79,78,0
+str_1:
+    .byte 83,69,84,84,73,78,71,83,32,70,73,76,69,32,67,79
+    .byte 76,76,73,83,73,79,78,0
+str_2:
+    .byte 83,69,84,84,73,78,71,83,32,69,82,82,79,82,0
+str_3:
+    .byte 83,69,84,84,73,78,71,83,32,69,82,82,79,82,0
+str_4:
+    .byte 83,69,84,84,73,78,71,83,32,83,65,86,69,68,0

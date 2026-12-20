@@ -1,0 +1,697 @@
+{
+  "name": "key.c",
+  "text": "EwAAABNAAAATgIAAlMAiyCPARABEQEWAcwCVwBMAAAATQAAAE4AJAJTAIsgjwEQAREBFgHMAlcAEAXEAAAAAAAAAAAAAAAAAAABgAAAAAAAAcTEAAAB6c2F3MgAAY3hkZTQzAAAgdmZ0cjUAAG5iaGd5NgAAAG1qdTc4AAAsa2lvMDkAAC4vbDtwLQAAACcAWz0AAAAAAF0AXAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAhQCMkJV4mKig=",
+  "bssSize": 141,
+  "symbols": [
+    {
+      "name": "c_6B65795F7368696674",
+      "section": "Bss",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6B65795F72656C65617365",
+      "section": "Bss",
+      "value": 1,
+      "global": true
+    },
+    {
+      "name": "c_6B65795F657874656E646564",
+      "section": "Bss",
+      "value": 2,
+      "global": true
+    },
+    {
+      "name": "c_6B65795F63617073",
+      "section": "Bss",
+      "value": 3,
+      "global": true
+    },
+    {
+      "name": "c_6B65795F6E6F726D616C",
+      "section": "Bss",
+      "value": 4,
+      "global": true
+    },
+    {
+      "name": "c_6B65795F646967697473",
+      "section": "Bss",
+      "value": 132,
+      "global": true
+    },
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "L_1",
+      "section": "Text",
+      "value": 14,
+      "global": false
+    },
+    {
+      "name": "L_2",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 57,
+      "global": false
+    },
+    {
+      "name": "init_0",
+      "section": "Text",
+      "value": 60,
+      "global": false
+    },
+    {
+      "name": "init_1",
+      "section": "Text",
+      "value": 188,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 2,
+      "kind": "Word",
+      "symbol": "c_6B65795F6E6F726D616C",
+      "addend": 0,
+      "line": 24
+    },
+    {
+      "offset": 6,
+      "kind": "Word",
+      "symbol": "init_0",
+      "addend": 0,
+      "line": 25
+    },
+    {
+      "offset": 25,
+      "kind": "Relative",
+      "symbol": "L_1",
+      "addend": 0,
+      "line": 34
+    },
+    {
+      "offset": 30,
+      "kind": "Word",
+      "symbol": "c_6B65795F646967697473",
+      "addend": 0,
+      "line": 37
+    },
+    {
+      "offset": 34,
+      "kind": "Word",
+      "symbol": "init_1",
+      "addend": 0,
+      "line": 38
+    },
+    {
+      "offset": 53,
+      "kind": "Relative",
+      "symbol": "L_2",
+      "addend": 0,
+      "line": 47
+    },
+    {
+      "offset": 59,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 52
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_6B65795F6E6F726D616C",
+      "line": 24
+    },
+    {
+      "offset": 4,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,init_0",
+      "line": 25
+    },
+    {
+      "offset": 8,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,128",
+      "line": 26
+    },
+    {
+      "offset": 12,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP3",
+      "line": 27
+    },
+    {
+      "offset": 14,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R6,[RP1]",
+      "line": 29
+    },
+    {
+      "offset": 16,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP0],R6",
+      "line": 30
+    },
+    {
+      "offset": 18,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 31
+    },
+    {
+      "offset": 20,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP1",
+      "line": 32
+    },
+    {
+      "offset": 22,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP2",
+      "line": 33
+    },
+    {
+      "offset": 24,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE L_1",
+      "line": 34
+    },
+    {
+      "offset": 26,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP3",
+      "line": 35
+    },
+    {
+      "offset": 28,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_6B65795F646967697473",
+      "line": 37
+    },
+    {
+      "offset": 32,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,init_1",
+      "line": 38
+    },
+    {
+      "offset": 36,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,9",
+      "line": 39
+    },
+    {
+      "offset": 40,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP3",
+      "line": 40
+    },
+    {
+      "offset": 42,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R6,[RP1]",
+      "line": 42
+    },
+    {
+      "offset": 44,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP0],R6",
+      "line": 43
+    },
+    {
+      "offset": 46,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 44
+    },
+    {
+      "offset": 48,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP1",
+      "line": 45
+    },
+    {
+      "offset": 50,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP2",
+      "line": 46
+    },
+    {
+      "offset": 52,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE L_2",
+      "line": 47
+    },
+    {
+      "offset": 54,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP3",
+      "line": 48
+    },
+    {
+      "offset": 56,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 49
+    },
+    {
+      "offset": 57,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 51
+    },
+    {
+      "offset": 58,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 52
+    },
+    {
+      "offset": 60,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0",
+      "line": 54
+    },
+    {
+      "offset": 76,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,113,49,0,0,0,122,115,97,119,50,0",
+      "line": 55
+    },
+    {
+      "offset": 92,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,99,120,100,101,52,51,0,0,32,118,102,116,114,53,0",
+      "line": 56
+    },
+    {
+      "offset": 108,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,110,98,104,103,121,54,0,0,0,109,106,117,55,56,0",
+      "line": 57
+    },
+    {
+      "offset": 124,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,44,107,105,111,48,57,0,0,46,47,108,59,112,45,0",
+      "line": 58
+    },
+    {
+      "offset": 140,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,39,0,91,61,0,0,0,0,0,93,0,92,0,0",
+      "line": 59
+    },
+    {
+      "offset": 156,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 60
+    },
+    {
+      "offset": 172,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 61
+    },
+    {
+      "offset": 188,
+      "size": 9,
+      "instruction": false,
+      "source": "    .byte 33,64,35,36,37,94,38,42,40",
+      "line": 63
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_6B65795F7368696674",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6B65795F72656C65617365",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6B65795F657874656E646564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6B65795F63617073",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6B65795F6E6F726D616C",
+        "signature": "obj:byte:const:128"
+      },
+      {
+        "symbol": "c_6B65795F646967697473",
+        "signature": "obj:byte:const:9"
+      }
+    ],
+    "variables": [
+      {
+        "name": "key_shift",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F7368696674",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_release",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F72656C65617365",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_extended",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F657874656E646564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_caps",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F63617073",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_normal",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 128,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F6E6F726D616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_digits",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 9,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6B65795F646967697473",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "lines": {
+      "0": 4,
+      "4": 4,
+      "8": 4,
+      "12": 4,
+      "14": 4,
+      "16": 4,
+      "18": 4,
+      "20": 4,
+      "22": 4,
+      "24": 4,
+      "26": 4,
+      "28": 14,
+      "32": 14,
+      "36": 14,
+      "40": 14,
+      "42": 14,
+      "44": 14,
+      "46": 14,
+      "48": 14,
+      "50": 14,
+      "52": 14,
+      "54": 14
+    },
+    "names": {
+      "key_shift": "c_6B65795F7368696674",
+      "key_release": "c_6B65795F72656C65617365",
+      "key_extended": "c_6B65795F657874656E646564",
+      "key_caps": "c_6B65795F63617073",
+      "key_normal": "c_6B65795F6E6F726D616C",
+      "key_digits": "c_6B65795F646967697473"
+    },
+    "locations": {
+      "0": {
+        "file": "key.c",
+        "line": 4
+      },
+      "4": {
+        "file": "key.c",
+        "line": 4
+      },
+      "8": {
+        "file": "key.c",
+        "line": 4
+      },
+      "12": {
+        "file": "key.c",
+        "line": 4
+      },
+      "14": {
+        "file": "key.c",
+        "line": 4
+      },
+      "16": {
+        "file": "key.c",
+        "line": 4
+      },
+      "18": {
+        "file": "key.c",
+        "line": 4
+      },
+      "20": {
+        "file": "key.c",
+        "line": 4
+      },
+      "22": {
+        "file": "key.c",
+        "line": 4
+      },
+      "24": {
+        "file": "key.c",
+        "line": 4
+      },
+      "26": {
+        "file": "key.c",
+        "line": 4
+      },
+      "28": {
+        "file": "key.c",
+        "line": 14
+      },
+      "32": {
+        "file": "key.c",
+        "line": 14
+      },
+      "36": {
+        "file": "key.c",
+        "line": 14
+      },
+      "40": {
+        "file": "key.c",
+        "line": 14
+      },
+      "42": {
+        "file": "key.c",
+        "line": 14
+      },
+      "44": {
+        "file": "key.c",
+        "line": 14
+      },
+      "46": {
+        "file": "key.c",
+        "line": 14
+      },
+      "48": {
+        "file": "key.c",
+        "line": 14
+      },
+      "50": {
+        "file": "key.c",
+        "line": 14
+      },
+      "52": {
+        "file": "key.c",
+        "line": 14
+      },
+      "54": {
+        "file": "key.c",
+        "line": 14
+      }
+    },
+    "types": [
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[128]",
+        "kind": "array",
+        "size": 128,
+        "element": 2,
+        "length": 128,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[9]",
+        "kind": "array",
+        "size": 9,
+        "element": 2,
+        "length": 9,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "key_shift",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6B65795F7368696674",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_release",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6B65795F72656C65617365",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_extended",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6B65795F657874656E646564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_caps",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6B65795F63617073",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_normal",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_6B65795F6E6F726D616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "key_digits",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_6B65795F646967697473",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 0
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_6B65795F7368696674\n.global c_6B65795F72656C65617365\n.global c_6B65795F657874656E646564\n.global c_6B65795F63617073\n.global c_6B65795F6E6F726D616C\n.global c_6B65795F646967697473\n.section .bss\nc_6B65795F7368696674:\n.space 1\nc_6B65795F72656C65617365:\n.space 1\nc_6B65795F657874656E646564:\n.space 1\nc_6B65795F63617073:\n.space 1\nc_6B65795F6E6F726D616C:\n.space 128\nc_6B65795F646967697473:\n.space 9\n.section .text\n__module_init:\n; C key.c:4  const uint8_t key_normal[128]={\n    LDI16 RP0,c_6B65795F6E6F726D616C\n    LDI16 RP1,init_0\n    LDI16 RP2,128\n    PUSH16 RP3\nL_1:\n    LDX R6,[RP1]\n    STX [RP0],R6\n    INC16 RP0\n    INC16 RP1\n    DEC16 RP2\n    BNE L_1\n    POP16 RP3\n; C key.c:14  const char key_digits[9]=\u0022!@#$%^\u0026*(\u0022;\n    LDI16 RP0,c_6B65795F646967697473\n    LDI16 RP1,init_1\n    LDI16 RP2,9\n    PUSH16 RP3\nL_2:\n    LDX R6,[RP1]\n    STX [RP0],R6\n    INC16 RP0\n    INC16 RP1\n    DEC16 RP2\n    BNE L_2\n    POP16 RP3\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\ninit_0:\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0\n    .byte 0,0,0,0,0,113,49,0,0,0,122,115,97,119,50,0\n    .byte 0,99,120,100,101,52,51,0,0,32,118,102,116,114,53,0\n    .byte 0,110,98,104,103,121,54,0,0,0,109,106,117,55,56,0\n    .byte 0,44,107,105,111,48,57,0,0,46,47,108,59,112,45,0\n    .byte 0,0,39,0,91,61,0,0,0,0,0,93,0,92,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\ninit_1:\n    .byte 33,64,35,36,37,94,38,42,40\n",
+  "magic": "AHN8-A8O-1"
+}

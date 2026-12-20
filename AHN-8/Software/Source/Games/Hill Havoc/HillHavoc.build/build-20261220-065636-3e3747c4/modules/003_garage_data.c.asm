@@ -1,0 +1,51 @@
+; AHN-8 C relocatable module
+.global c_736176655F64617461
+.global c_76656869636C65
+.global c_6F776E6564
+.global c_76656869636C655F7570677261646573
+.global c_656E7669726F6E6D656E74
+.global c_67726176697479
+.global c_7465727261696E5F67726970
+.global c_64726976655F706F776572
+.global c_746F705F7370656564
+.global c_67726970
+.global c_737072696E675F72617465
+.global c_726964655F686569676874
+.section .bss
+c_736176655F64617461:
+.space 25
+c_76656869636C65:
+.space 1
+c_6F776E6564:
+.space 1
+c_76656869636C655F7570677261646573:
+.space 20
+c_656E7669726F6E6D656E74:
+.space 1
+c_67726176697479:
+.space 2
+c_7465727261696E5F67726970:
+.space 2
+c_64726976655F706F776572:
+.space 2
+c_746F705F7370656564:
+.space 2
+c_67726970:
+.space 2
+c_737072696E675F72617465:
+.space 2
+c_726964655F686569676874:
+.space 2
+.section .text
+__module_init:
+; C garage_data.c:4  uint8_t vehicle,owned=1,vehicle_upgrades[20];
+    LDI16 RP0,0x0001
+    LDI R1,0
+    ST [c_6F776E6564+0],R0
+; C garage_data.c:6  int gravity=3,terrain_grip;
+    LDI16 RP0,0x0003
+    ST16 [c_67726176697479+0],RP0
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault

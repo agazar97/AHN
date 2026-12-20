@@ -1,0 +1,220 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F62616E6B5F7772697465
+.extern c_7075743136
+.global c_6D61696C626F785F7772697465
+.extern c_637572736F72
+.extern c_616374697665
+.extern c_6465707468
+.extern c_736F72745F6D6F6465
+.extern c_73656C6563746564
+.extern c_7061746873
+.extern c_706174685F6E616D6573
+.section .bss
+.section .text
+__module_init:
+    LDI16 RP1,6
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDI16 RP1,6
+    ADD16 RP3,RP1
+    RET
+
+c_6D61696C626F785F7772697465:
+; C commander.h:86  uint16_t mailbox_write(uint8_t mode);
+    LDI16 RP1,15
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI [RP3+0],R0
+L_2:
+L_4:
+L_5:
+; C ovl2_mail_write.c:4  h[0]='C';h[1]='9';h[2]=mode;h[3]=active;h[4]=depth[0];h[5]=depth[1];h[6]=sort_mode[0];h[7]=sort_mode[1];put16(h+8,cursor
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0043
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0039
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0003
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LD R0,[c_616374697665]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0004
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6465707468
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0005
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_6465707468
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0006
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0007
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_736F72745F6D6F6465
+    INC16 RP0
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x0008
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_637572736F72
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    LDI16 RP1,0x000A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,c_637572736F72
+    INC16 RP0
+    INC16 RP0
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    CALL c_7075743136
+    ADJSP +4
+; C ovl2_mail_write.c:5  r=ahn8_bank_write(30,16,(uint8_t *)paths,128);if(r)return r;
+    LDI16 RP0,0x001E
+    PUSH16 RP0
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDI16 RP0,c_7061746873
+    PUSH16 RP0
+    LDI16 RP0,0x0080
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    STXI16 [RP3+13],RP0
+    LDXI16 RP0,[RP3+13]
+    OR R0,R1
+    BEQ L_6
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+13]
+    JMP L_1
+L_6:
+; C ovl2_mail_write.c:6  r=ahn8_bank_write(30,144,(uint8_t *)path_names,416);if(r)return r;
+    LDI16 RP0,0x001E
+    PUSH16 RP0
+    LDI16 RP0,0x0090
+    PUSH16 RP0
+    LDI16 RP0,c_706174685F6E616D6573
+    PUSH16 RP0
+    LDI16 RP0,0x01A0
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    STXI16 [RP3+13],RP0
+    LDXI16 RP0,[RP3+13]
+    OR R0,R1
+    BEQ L_8
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+13]
+    JR L_1
+L_8:
+; C ovl2_mail_write.c:7  r=ahn8_bank_write(30,560,selected,32);if(r)return r;
+    LDI16 RP0,0x001E
+    PUSH16 RP0
+    LDI16 RP0,0x0230
+    PUSH16 RP0
+    LDI16 RP0,c_73656C6563746564
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    STXI16 [RP3+13],RP0
+    LDXI16 RP0,[RP3+13]
+    OR R0,R1
+    BEQ L_10
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+13]
+    JR L_1
+L_10:
+; C ovl2_mail_write.c:8  return ahn8_bank_write(30,0,h,12);
+    LDI16 RP0,0x001E
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,1
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x000C
+    PUSH16 RP0
+    CALL c_61686E385F62616E6B5F7772697465
+    ADJSP +8
+    JR L_1
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,15
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault

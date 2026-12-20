@@ -1,0 +1,712 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F70616C657474655F736574
+.global c_776F726C6431
+.extern c_68696C6C73
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_776F726C6431:
+; C ovl23_world1.c:3  void world1(void){
+    LDI16 RP1,10
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+; C ovl23_world1.c:4  hills[0]=0;
+    LDI16 RP0,c_68696C6C73
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:5  hills[1]=0;
+    LDI16 RP0,c_68696C6C73
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:6  hills[2]=0;
+    LDI16 RP0,c_68696C6C73
+    INC16 RP0
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:7  hills[3]=1;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0003
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:8  hills[4]=3;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0004
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:9  hills[5]=6;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0005
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:10  hills[6]=12;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0006
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000C
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:11  hills[7]=21;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0007
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0015
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:12  hills[8]=32;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0008
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:13  hills[9]=45;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0009
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x002D
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:14  hills[10]=59;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x003B
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:15  hills[11]=73;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0049
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:16  hills[12]=82;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0052
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:17  hills[13]=58;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000D
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x003A
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:18  hills[14]=35;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0023
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:19  hills[15]=17;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x000F
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0011
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:20  hills[16]=6;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0010
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:21  hills[17]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0011
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:22  hills[18]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0012
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:23  hills[19]=3;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0013
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:24  hills[20]=10;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0014
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:25  hills[21]=20;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0015
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0014
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:26  hills[22]=33;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0016
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0021
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:27  hills[23]=49;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0017
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0031
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:28  hills[24]=66;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0018
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0042
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:29  hills[25]=80;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0019
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:30  hills[26]=87;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0057
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:31  hills[27]=65;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0041
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:32  hills[28]=41;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0029
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:33  hills[29]=20;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001D
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0014
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:34  hills[30]=6;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:35  hills[31]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x001F
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:36  hills[32]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0020
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:37  hills[33]=4;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0021
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0004
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:38  hills[34]=12;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0022
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000C
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:39  hills[35]=24;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0023
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0018
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:40  hills[36]=39;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0024
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0027
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:41  hills[37]=55;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0025
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0037
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:42  hills[38]=69;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0026
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0045
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:43  hills[39]=76;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0027
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x004C
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:44  hills[40]=54;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0028
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0036
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:45  hills[41]=30;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0029
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x001E
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:46  hills[42]=13;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x000D
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:47  hills[43]=3;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:48  hills[44]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:49  hills[45]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002D
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:50  hills[46]=7;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0007
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:51  hills[47]=18;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x002F
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:52  hills[48]=33;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0030
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0021
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:53  hills[49]=49;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0031
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0031
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:54  hills[50]=64;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0032
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0040
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:55  hills[51]=74;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0033
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x004A
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:56  hills[52]=78;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0034
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x004E
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:57  hills[53]=56;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0035
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0038
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:58  hills[54]=35;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0036
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0023
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:59  hills[55]=18;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0037
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:60  hills[56]=7;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0038
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0007
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:61  hills[57]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x0039
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:62  hills[58]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003A
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:63  hills[59]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003B
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:64  hills[60]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003C
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:65  hills[61]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003D
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:66  hills[62]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003E
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:67  hills[63]=0;
+    LDI16 RP0,c_68696C6C73
+    LDI16 RP1,0x003F
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl23_world1.c:68  ahn8_palette_set(0,0x000);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:69  ahn8_palette_set(1,0xFC9);
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,0x0FC9
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:70  ahn8_palette_set(2,0xFED);
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0FED
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:71  ahn8_palette_set(3,0xD43);
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LDI16 RP0,0x0D43
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:72  ahn8_palette_set(4,0xDA5);
+    LDI16 RP0,0x0004
+    PUSH16 RP0
+    LDI16 RP0,0x0DA5
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:73  ahn8_palette_set(5,0xB83);
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0B83
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:74  ahn8_palette_set(6,0xA64);
+    LDI16 RP0,0x0006
+    PUSH16 RP0
+    LDI16 RP0,0x0A64
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:75  ahn8_palette_set(7,0xC85);
+    LDI16 RP0,0x0007
+    PUSH16 RP0
+    LDI16 RP0,0x0C85
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:76  ahn8_palette_set(8,0xEB8);
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0EB8
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:77  ahn8_palette_set(9,0xB87);
+    LDI16 RP0,0x0009
+    PUSH16 RP0
+    LDI16 RP0,0x0B87
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:78  ahn8_palette_set(10,0xCA8);
+    LDI16 RP0,0x000A
+    PUSH16 RP0
+    LDI16 RP0,0x0CA8
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:79  ahn8_palette_set(11,0x865);
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    LDI16 RP0,0x0865
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:80  ahn8_palette_set(12,0xFFF);
+    LDI16 RP0,0x000C
+    PUSH16 RP0
+    LDI16 RP0,0x0FFF
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:81  ahn8_palette_set(13,0xDCA);
+    LDI16 RP0,0x000D
+    PUSH16 RP0
+    LDI16 RP0,0x0DCA
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:82  ahn8_palette_set(14,0xEC8);
+    LDI16 RP0,0x000E
+    PUSH16 RP0
+    LDI16 RP0,0x0EC8
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl23_world1.c:83  ahn8_palette_set(15,0xFFF);
+    LDI16 RP0,0x000F
+    PUSH16 RP0
+    LDI16 RP0,0x0FFF
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,10
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault

@@ -1,0 +1,251 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F766964656F5F6D6F6465
+.extern c_61686E385F7672616D5F7772697465
+.extern c_61686E385F70616C657474655F736574
+.extern c_61686E385F7370726974655F736574
+.global c_696E69745F766964656F
+.global c_7365745F7468656D65
+.extern c_6461726B
+.extern c_7078
+.extern c_7079
+.extern c_6465736B746F705F637572736F72
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_696E69745F766964656F:
+; C gui.h:67  void init_video(void);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+; C ovl25_video.c:11  uint8_t i;ahn8_video_mode(0);set_theme();
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F766964656F5F6D6F6465
+    ADJSP +2
+    CALL c_7365745F7468656D65
+; C ovl25_video.c:12  (*(volatile uint8_t*)0xF10C)=0;
+    LDI16 RP0,0xF10C
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl25_video.c:13  for(i=0;i<64;i++)ahn8_sprite_set(i,0,0,0,0);
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+0],R0
+L_6:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0040
+    CMP16 RP0,RP1
+    BGE L_8
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F7370726974655F736574
+    ADJSP +10
+L_7:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    MOV16 RP2,RP0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+0],R0
+    MOV16 RP0,RP2
+    JR L_6
+L_8:
+L_5:
+; C ovl25_video.c:14  ahn8_vram_write(0x9600,desktop_cursor,32);ahn8_sprite_set(0,px,py,0x8000,1);
+    LDI16 RP0,0x9600
+    PUSH16 RP0
+    LDI16 RP0,c_6465736B746F705F637572736F72
+    PUSH16 RP0
+    LDI16 RP0,0x0020
+    PUSH16 RP0
+    CALL c_61686E385F7672616D5F7772697465
+    ADJSP +6
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LD16 RP0,[c_7078]
+    PUSH16 RP0
+    LD16 RP0,[c_7079]
+    PUSH16 RP0
+    LDI16 RP0,0x8000
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    CALL c_61686E385F7370726974655F736574
+    ADJSP +10
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_7365745F7468656D65:
+; C gui.h:68  void set_theme(void);
+    LDI16 RP1,10
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_10:
+; C ovl25_video.c:4  ahn8_palette_set(0,0x111);ahn8_palette_set(1,0xFFF);ahn8_palette_set(2,dark?0x445:0xBBC);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0111
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,0x0FFF
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_12
+; relaxed conditional jump
+    LDI16 RP0,0x0445
+    JR L_13
+L_12:
+    LDI16 RP0,0x0BBC
+L_13:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl25_video.c:5  ahn8_palette_set(3,dark?0x223:0x667);ahn8_palette_set(4,dark?0x778:0xEEF);
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_14
+; relaxed conditional jump
+    LDI16 RP0,0x0223
+    JR L_15
+L_14:
+    LDI16 RP0,0x0667
+L_15:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0004
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_16
+; relaxed conditional jump
+    LDI16 RP0,0x0778
+    JR L_17
+L_16:
+    LDI16 RP0,0x0EEF
+L_17:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl25_video.c:6  ahn8_palette_set(5,dark?0x123:0x077);ahn8_palette_set(6,dark?0x9CF:0x036);
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_18
+; relaxed conditional jump
+    LDI16 RP0,0x0123
+    JR L_19
+L_18:
+    LDI16 RP0,0x0077
+L_19:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0006
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_20
+; relaxed conditional jump
+    LDI16 RP0,0x09CF
+    JR L_21
+L_20:
+    LDI16 RP0,0x0036
+L_21:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl25_video.c:7  ahn8_palette_set(7,0x124);ahn8_palette_set(8,0xFC5);ahn8_palette_set(9,0x3B8);
+    LDI16 RP0,0x0007
+    PUSH16 RP0
+    LDI16 RP0,0x0124
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0FC5
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x0009
+    PUSH16 RP0
+    LDI16 RP0,0x03B8
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+; C ovl25_video.c:8  ahn8_palette_set(10,dark?0xFFF:0x112);ahn8_palette_set(11,0xC44);
+    LDI16 RP0,0x000A
+    PUSH16 RP0
+    LD R0,[c_6461726B]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_22
+; relaxed conditional jump
+    LDI16 RP0,0x0FFF
+    JR L_23
+L_22:
+    LDI16 RP0,0x0112
+L_23:
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    LDI16 RP0,0x0C44
+    PUSH16 RP0
+    CALL c_61686E385F70616C657474655F736574
+    ADJSP +4
+L_11:
+    LDI16 RP0,0
+L_9:
+    LDI16 RP1,10
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault

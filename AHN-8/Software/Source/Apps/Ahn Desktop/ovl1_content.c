@@ -25,12 +25,9 @@ void paint_content(uint8_t kind,int16_t x,int16_t y,int16_t w,int16_t h){
   label(x+12,y+145,editing?"Editing: Enter done":"Tab / Space: controls",INK,FACE);return;
  }
  if(kind==DISK){
-  label(x+12,y+26,"SD disk workspace",BLUE,FACE);
-  label(x+12,y+42,"File browser planned.",INK,FACE);
-  label(x+12,y+56,"Use AHN Commander",INK,FACE);
-  label(x+12,y+68,"for disk operations.",INK,FACE);return;
+  browser_paint(x,y,w,h);return;
  }
- label(x+12,y+26,"AHN Desktop v0.3.0",BLUE,FACE);
+ label(x+12,y+26,"AHN Desktop v0.8.2.1",BLUE,FACE);
  label(x+12,y+42,"Native A8X2 application",INK,FACE);
  label(x+12,y+56,"320 x 240 / 16 colors",INK,FACE);
  label(x+12,y+70,"AHN-8 GUI toolkit",INK,FACE);

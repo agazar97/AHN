@@ -1,0 +1,3 @@
+#include "state.h"
+void menu_draw(void){scene();text_at(10,5,"HAMSTER HAVOC");text_at(6,8,"NO THOUGHTS JUST DESTRUCTION");text_at(12,13,"SELECT LEVEL");number(19,15,selected+1,2);text_at(10,18,"STARS");number(17,18,ratings[selected],1);text_at(20,18,"BEST");number(25,18,best[selected],5);text_at(6,22,"LEFT RIGHT  ENTER TO PLAY");sprite(0,156,80,15,1,0);}
+void hud(void){char s[2];s[1]=0;text_at(1,1,"HAMSTER HAVOC");text_at(20,1,"SHOTS");s[0]='0'+shots;text_at(26,1,s);text_at(30,1,"LV");number(33,1,level+1,2);number(1,2,score,5);text_at(1,3,"ANGLE");s[0]='1'+angle;text_at(7,3,s);text_at(12,3,"POWER");s[0]='1'+power;text_at(18,3,s);text_at(22,3,hamster==0?"DUMPLING":hamster==1?"ZOOMIE  ":"CHONK   ");}

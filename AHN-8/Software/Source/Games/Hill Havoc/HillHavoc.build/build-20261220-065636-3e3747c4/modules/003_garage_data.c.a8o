@@ -1,0 +1,576 @@
+{
+  "name": "garage_data.c",
+  "text": "EwABABEgACEAAAATAAMAJQAAAAQBcQA=",
+  "bssSize": 62,
+  "symbols": [
+    {
+      "name": "c_736176655F64617461",
+      "section": "Bss",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_76656869636C65",
+      "section": "Bss",
+      "value": 25,
+      "global": true
+    },
+    {
+      "name": "c_6F776E6564",
+      "section": "Bss",
+      "value": 26,
+      "global": true
+    },
+    {
+      "name": "c_76656869636C655F7570677261646573",
+      "section": "Bss",
+      "value": 27,
+      "global": true
+    },
+    {
+      "name": "c_656E7669726F6E6D656E74",
+      "section": "Bss",
+      "value": 47,
+      "global": true
+    },
+    {
+      "name": "c_67726176697479",
+      "section": "Bss",
+      "value": 48,
+      "global": true
+    },
+    {
+      "name": "c_7465727261696E5F67726970",
+      "section": "Bss",
+      "value": 50,
+      "global": true
+    },
+    {
+      "name": "c_64726976655F706F776572",
+      "section": "Bss",
+      "value": 52,
+      "global": true
+    },
+    {
+      "name": "c_746F705F7370656564",
+      "section": "Bss",
+      "value": 54,
+      "global": true
+    },
+    {
+      "name": "c_67726970",
+      "section": "Bss",
+      "value": 56,
+      "global": true
+    },
+    {
+      "name": "c_737072696E675F72617465",
+      "section": "Bss",
+      "value": 58,
+      "global": true
+    },
+    {
+      "name": "c_726964655F686569676874",
+      "section": "Bss",
+      "value": 60,
+      "global": true
+    },
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 20,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 9,
+      "kind": "Address",
+      "symbol": "c_6F776E6564",
+      "addend": 0,
+      "line": 44
+    },
+    {
+      "offset": 17,
+      "kind": "Address",
+      "symbol": "c_67726176697479",
+      "addend": 0,
+      "line": 47
+    },
+    {
+      "offset": 22,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 51
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0001",
+      "line": 42
+    },
+    {
+      "offset": 4,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 43
+    },
+    {
+      "offset": 7,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6F776E6564\u002B0],R0",
+      "line": 44
+    },
+    {
+      "offset": 11,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0003",
+      "line": 46
+    },
+    {
+      "offset": 15,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_67726176697479\u002B0],RP0",
+      "line": 47
+    },
+    {
+      "offset": 19,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 48
+    },
+    {
+      "offset": 20,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 50
+    },
+    {
+      "offset": 21,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 51
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_736176655F64617461",
+        "signature": "obj:byte:25"
+      },
+      {
+        "symbol": "c_76656869636C65",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6F776E6564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_76656869636C655F7570677261646573",
+        "signature": "obj:byte:20"
+      },
+      {
+        "symbol": "c_656E7669726F6E6D656E74",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_67726176697479",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_7465727261696E5F67726970",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_64726976655F706F776572",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_746F705F7370656564",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_67726970",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_737072696E675F72617465",
+        "signature": "obj:int:0"
+      },
+      {
+        "symbol": "c_726964655F686569676874",
+        "signature": "obj:int:0"
+      }
+    ],
+    "variables": [
+      {
+        "name": "save_data",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 25,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_736176655F64617461",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "vehicle",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_76656869636C65",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "owned",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6F776E6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "vehicle_upgrades",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 20,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_76656869636C655F7570677261646573",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "environment",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_656E7669726F6E6D656E74",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "gravity",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_67726176697479",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "terrain_grip",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_7465727261696E5F67726970",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "drive_power",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_64726976655F706F776572",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "top_speed",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_746F705F7370656564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "grip",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_67726970",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "spring_rate",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_737072696E675F72617465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "ride_height",
+        "type": "int16_t",
+        "width": 2,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_726964655F686569676874",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "lines": {
+      "0": 4,
+      "4": 4,
+      "7": 4,
+      "11": 6,
+      "15": 6
+    },
+    "names": {
+      "save_data": "c_736176655F64617461",
+      "vehicle": "c_76656869636C65",
+      "owned": "c_6F776E6564",
+      "vehicle_upgrades": "c_76656869636C655F7570677261646573",
+      "environment": "c_656E7669726F6E6D656E74",
+      "gravity": "c_67726176697479",
+      "terrain_grip": "c_7465727261696E5F67726970",
+      "drive_power": "c_64726976655F706F776572",
+      "top_speed": "c_746F705F7370656564",
+      "grip": "c_67726970",
+      "spring_rate": "c_737072696E675F72617465",
+      "ride_height": "c_726964655F686569676874"
+    },
+    "locations": {
+      "0": {
+        "file": "garage_data.c",
+        "line": 4
+      },
+      "4": {
+        "file": "garage_data.c",
+        "line": 4
+      },
+      "7": {
+        "file": "garage_data.c",
+        "line": 4
+      },
+      "11": {
+        "file": "garage_data.c",
+        "line": 6
+      },
+      "15": {
+        "file": "garage_data.c",
+        "line": 6
+      }
+    },
+    "types": [
+      {
+        "name": "uint8_t[25]",
+        "kind": "array",
+        "size": 25,
+        "element": 1,
+        "length": 25,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[20]",
+        "kind": "array",
+        "size": 20,
+        "element": 1,
+        "length": 20,
+        "fields": null
+      },
+      {
+        "name": "int16_t",
+        "kind": "int",
+        "size": 2,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "save_data",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_736176655F64617461",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "vehicle",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_76656869636C65",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "owned",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_6F776E6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "vehicle_upgrades",
+        "type": 2,
+        "offset": 0,
+        "symbol": "c_76656869636C655F7570677261646573",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "environment",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_656E7669726F6E6D656E74",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "gravity",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_67726176697479",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "terrain_grip",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_7465727261696E5F67726970",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "drive_power",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_64726976655F706F776572",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "top_speed",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_746F705F7370656564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "grip",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_67726970",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "spring_rate",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_737072696E675F72617465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "ride_height",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_726964655F686569676874",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 0
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_736176655F64617461\n.global c_76656869636C65\n.global c_6F776E6564\n.global c_76656869636C655F7570677261646573\n.global c_656E7669726F6E6D656E74\n.global c_67726176697479\n.global c_7465727261696E5F67726970\n.global c_64726976655F706F776572\n.global c_746F705F7370656564\n.global c_67726970\n.global c_737072696E675F72617465\n.global c_726964655F686569676874\n.section .bss\nc_736176655F64617461:\n.space 25\nc_76656869636C65:\n.space 1\nc_6F776E6564:\n.space 1\nc_76656869636C655F7570677261646573:\n.space 20\nc_656E7669726F6E6D656E74:\n.space 1\nc_67726176697479:\n.space 2\nc_7465727261696E5F67726970:\n.space 2\nc_64726976655F706F776572:\n.space 2\nc_746F705F7370656564:\n.space 2\nc_67726970:\n.space 2\nc_737072696E675F72617465:\n.space 2\nc_726964655F686569676874:\n.space 2\n.section .text\n__module_init:\n; C garage_data.c:4  uint8_t vehicle,owned=1,vehicle_upgrades[20];\n    LDI16 RP0,0x0001\n    LDI R1,0\n    ST [c_6F776E6564\u002B0],R0\n; C garage_data.c:6  int gravity=3,terrain_grip;\n    LDI16 RP0,0x0003\n    ST16 [c_67726176697479\u002B0],RP0\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\n",
+  "magic": "AHN8-A8O-1"
+}

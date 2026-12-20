@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="../../src/Ahn8.Desktop/Ahn8.Desktop.csproj" />
-    <PackageReference Include="Avalonia.Headless" Version="11.3.24" />
-  </ItemGroup>
-</Project>

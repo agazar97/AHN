@@ -1,0 +1,397 @@
+; AHN-8 C relocatable module
+.extern c_7363656E65
+.extern c_746578745F6174
+.extern c_737072697465
+.extern c_6E756D626572
+.global c_6D656E755F64726177
+.global c_687564
+.extern c_726174696E6773
+.extern c_73656C6563746564
+.extern c_68616D73746572
+.extern c_62657374
+.extern c_73636F7265
+.extern c_6C6576656C
+.extern c_73686F7473
+.extern c_616E676C65
+.extern c_706F776572
+.section .bss
+.section .text
+__module_init:
+    LDI16 RP1,6
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDI16 RP1,6
+    ADD16 RP3,RP1
+    RET
+
+c_6D656E755F64726177:
+; C state.h:18  void menu_draw(void);
+    LDI16 RP1,18
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+; C ovl2_menu_draw.c:2  void menu_draw(void){scene();text_at(10,5,"HAMSTER HAVOC");text_at(6,8,"NO THOUGHTS JUST DESTRUCTION");text_at(12,13,"SE
+    CALL c_7363656E65
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0008
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x000C
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x000D
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0013
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x000F
+    LDI R1,0
+    PUSH16 RP0
+    LD R0,[c_73656C6563746564]
+    LDI R1,0
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6E756D626572
+    ADJSP +8
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0011
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,c_726174696E6773
+    LD R2,[c_73656C6563746564]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6E756D626572
+    ADJSP +8
+    LDI16 RP0,0x0014
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0019
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,c_62657374
+    LD R2,[c_73656C6563746564]
+    LDI R3,0
+    ADD16 RP1,RP1
+    ADD16 RP0,RP1
+    LDX16 RP0,[RP0]
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6E756D626572
+    ADJSP +8
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0016
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_5
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x009C
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    PUSH16 RP0
+    LDI16 RP0,0x000F
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_737072697465
+    ADJSP +12
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,18
+    ADD16 RP3,RP1
+    RET
+
+c_687564:
+; C state.h:19  void hud(void);
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_5:
+L_7:
+; C ovl2_menu_draw.c:3  void hud(void){char s[2];s[1]=0;text_at(1,1,"HAMSTER HAVOC");text_at(20,1,"SHOTS");s[0]='0'+shots;text_at(26,1,s);text_a
+    MOV16 RP0,RP3
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_6
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0014
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_7
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0030
+    LD R2,[c_73686F7473]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x001A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x001E
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_8
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0021
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LD R0,[c_6C6576656C]
+    LDI R1,0
+    INC16 RP0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6E756D626572
+    ADJSP +8
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LD16 RP0,[c_73636F7265]
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6E756D626572
+    ADJSP +8
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_9
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0031
+    LD R2,[c_616E676C65]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0007
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x000C
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_10
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x0031
+    LD R2,[c_706F776572]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+    LDI16 RP0,0x0016
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LD R0,[c_68616D73746572]
+    LDI R1,0
+    OR R0,R1
+    BNE L_8
+; relaxed conditional jump
+    LDI16 RP0,str_11
+    JR L_9
+L_8:
+    LD R0,[c_68616D73746572]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    BNE L_10
+; relaxed conditional jump
+    LDI16 RP0,str_12
+    JR L_11
+L_10:
+    LDI16 RP0,str_13
+L_11:
+L_9:
+    PUSH16 RP0
+    CALL c_746578745F6174
+    ADJSP +6
+L_6:
+    LDI16 RP0,0
+L_4:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+str_0:
+    .byte 72,65,77,83,84,69,82,32,72,65,86,79,67,0
+str_1:
+    .byte 78,79,32,84,72,79,85,71,72,84,83,32,74,85,83,84
+    .byte 32,68,69,83,84,82,85,67,84,73,79,78,0
+str_2:
+    .byte 83,69,76,69,67,84,32,76,69,86,69,76,0
+str_3:
+    .byte 83,84,65,82,83,0
+str_4:
+    .byte 66,69,83,84,0
+str_5:
+    .byte 76,69,70,84,32,82,73,71,72,84,32,32,69,78,84,69
+    .byte 82,32,84,79,32,80,76,65,89,0
+str_6:
+    .byte 72,65,77,83,84,69,82,32,72,65,86,79,67,0
+str_7:
+    .byte 83,72,79,84,83,0
+str_8:
+    .byte 76,86,0
+str_9:
+    .byte 65,78,71,76,69,0
+str_10:
+    .byte 80,79,87,69,82,0
+str_11:
+    .byte 68,85,77,80,76,73,78,71,0
+str_12:
+    .byte 90,79,79,77,73,69,32,32,0
+str_13:
+    .byte 67,72,79,78,75,32,32,32,0

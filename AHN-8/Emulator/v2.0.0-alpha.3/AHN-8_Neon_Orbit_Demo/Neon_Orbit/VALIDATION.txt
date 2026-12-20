@@ -1,3 +1,0 @@
-PASS: ROM 26101 bytes; 15284849 CPU instructions; 66193315 cycles; 992 native VBlanks (496 captured), 134 distinct captured frames; 970 frames with active graphics and audio; 240 distinct spacecraft positions; 65 distinct step values.
-PASS: 794319 stereo PCM frames (16.548313 seconds), 777198 nonzero frames, peak 6102, APU voices/noise stopped, no sprite overflow, clean HALT RP0=0.
-Host offline capture runtime: 4.17s (not a Windows GUI speed measurement).

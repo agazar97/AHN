@@ -1,0 +1,2 @@
+#include "state.h"
+void destroy(uint8_t i){uint8_t j,k,head,tail;int dx,dy;if(!alive[i])return;head=0;tail=1;pending[0]=i;alive[i]=0;while(head<tail){k=pending[head++];tile_at(bx[k],by[k],0);burst(bx[k]*8,by[k]*8,kind[k]);score+=kind[k]==5?100:10;sound(2,kind[k]==25?15:kind[k]==5?14:kind[k]==24?11:kind[k]==3?2:3);if(kind[k]==25){for(j=0;j<count;j++)if(alive[j]){dx=(int)bx[j]-bx[k];dy=(int)by[j]-by[k];if(dx>=-2&&dx<=2&&dy>=-2&&dy<=2){alive[j]=0;pending[tail++]=j;}}}}number(1,2,score,5);}

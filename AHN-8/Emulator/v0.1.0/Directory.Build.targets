@@ -1,5 +1,0 @@
-<Project>
-  <ItemGroup Condition="'$(OutputType)' == 'Exe'">
-    <Content Include="$(MSBuildThisFileDirectory)examples/*.bin" Link="examples/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
-</Project>

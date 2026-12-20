@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <AssemblyName>Ahn8.Setup</AssemblyName>
-    <Description>AHN-8 Studio offline installer and uninstaller</Description>
-    <ApplicationIcon>../Ahn8.Desktop/Assets/Ahn8.ico</ApplicationIcon>
-    <InvariantGlobalization>true</InvariantGlobalization>
-  </PropertyGroup>
-</Project>

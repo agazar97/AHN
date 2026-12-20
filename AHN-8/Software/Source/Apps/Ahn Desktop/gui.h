@@ -4,6 +4,10 @@
 #include <ahn8.h>
 #include <ahn8_console.h>
 #define MAX_WINDOWS 8
+#define DAMAGE_MAX 12
+extern int16_t qx[DAMAGE_MAX],qy[DAMAGE_MAX],qr[DAMAGE_MAX],qb[DAMAGE_MAX];
+extern uint8_t pending;
+extern uint16_t damage_passes,damage_regions,damage_full;
 #define WELCOME 1
 #define DEMO 2
 #define DISK 3
@@ -40,8 +44,16 @@ void paint_desktop(void);
 void paint_popup(void);
 void repaint(int16_t x,int16_t y,int16_t w,int16_t h);
 void redraw(void);
-void invalidate_window(uint8_t id);
+void flush_damage(void);
+void dirty_outline(int16_t x,int16_t y,int16_t w,int16_t h);
+void dirty_modal(void);
+void dirty_window(uint8_t id);
+void dirty_taskbar(void);
+void dirty_transition(int16_t x,int16_t y,int16_t w,int16_t h,uint8_t id);
+#define invalidate_window dirty_window
 void invalidate_control(uint8_t f);
+void invalidate_disk_edit(void);
+void invalidate_disk_selection(uint8_t before,uint8_t after);
 void set_menu(uint8_t m);
 void open_window(uint8_t kind);
 void raise_window(uint8_t id);
@@ -50,6 +62,7 @@ void minimize_window(uint8_t id);
 void maximize_window(uint8_t id);
 void click(void);
 void key_event(uint16_t k);
+uint16_t desktop_key(void);
 void move_pointer(int16_t x,int16_t y);
 void init_video(void);
 void set_theme(void);
@@ -58,4 +71,19 @@ void begin_drag(uint8_t mode);
 void adjust(int16_t x,int16_t y);
 void action(uint8_t f);
 void menu_click(void);
+void browser_scan(void);
+void browser_open(void);
+void browser_refresh(void);
+void browser_up(void);
+void browser_move(int8_t delta);
+void browser_activate(void);
+void browser_select_row(uint8_t row);
+extern uint8_t edit_mode,confirm_delete,mark_mode;
+void browser_begin(uint8_t mode);
+void browser_cancel(void);
+void browser_input(uint16_t key);
+void browser_mark(uint8_t mode);
+void browser_paste(void);
+void browser_delete(void);
+void browser_paint(int16_t x,int16_t y,int16_t w,int16_t h);
 #endif

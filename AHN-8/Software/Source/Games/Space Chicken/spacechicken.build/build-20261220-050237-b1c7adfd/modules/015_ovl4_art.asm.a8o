@@ -1,0 +1,271 @@
+{
+  "name": "ovl4_art.asm",
+  "text": "EwAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAKIAAAoiAACiIgAKIiEAAAAAAACqqgqqIiKiIiERIhERESERERERGqqqGqIiIgAAAAkAkACZAJkAmQCZmZkAmZmZAJmZmQACEREAAhERAAAAAJAAkACQCZAAmZmQAJmZkACZmZAAERGQAP/xIAAAIRERqiERESIhERERIRERESERERESERGhEhERKqEhEfzxEgD/8RIAEREyABERMwARETMzEREzABERMAAREqAAAKIiEQCiIhoAoiIaAKIiGgCiIhoAoiIhAAoiIgAAoiKiIiIiIiIiIiIiIiIiIiIiIiIiIqIiIiIaoiIiIRqqqgAACiIAAACiAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAIhERESIiIRGiIiIiM6oiIjMAqqozAAAAMwAAADMzMwAiKhIRIiKhIiIioREiIqERIiKhESIqEREqoRERoREREREiKgAiEioAERIqABESKgAREioAESIqABIioAAiKgAAEREREhERIiIiIiIqIiKqM6qqADMAAAAzAAAAMwAAADMioAAAKgAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAMzMAAA==",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "c_6765745F626F73735F74696C6573",
+      "section": "Text",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "boss_tiles_bytes",
+      "section": "Text",
+      "value": 5,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 2,
+      "kind": "Word",
+      "symbol": "boss_tiles_bytes",
+      "addend": 0,
+      "line": 3
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,boss_tiles_bytes",
+      "line": 3
+    },
+    {
+      "offset": 4,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 4
+    },
+    {
+      "offset": 5,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 6
+    },
+    {
+      "offset": 21,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 7
+    },
+    {
+      "offset": 37,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 8
+    },
+    {
+      "offset": 53,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 9
+    },
+    {
+      "offset": 69,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10",
+      "line": 10
+    },
+    {
+      "offset": 85,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,162,0,0,10,34,0,0,162,34,0,10,34,33",
+      "line": 11
+    },
+    {
+      "offset": 101,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,170,170,10,170,34,34,162,34,33,17",
+      "line": 12
+    },
+    {
+      "offset": 117,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,17,17,17,33,17,17,17,17,26,170,170,26,162,34,34",
+      "line": 13
+    },
+    {
+      "offset": 133,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,9,0,144,0,153,0,153,0,153,0,153,153,153",
+      "line": 14
+    },
+    {
+      "offset": 149,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,153,153,153,0,153,153,153,0,2,17,17,0,2,17,17",
+      "line": 15
+    },
+    {
+      "offset": 165,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,144,0,144,0,144,9,144,0,153,153,144,0",
+      "line": 16
+    },
+    {
+      "offset": 181,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 153,153,144,0,153,153,144,0,17,17,144,0,255,241,32,0",
+      "line": 17
+    },
+    {
+      "offset": 197,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,33,17,17,170,33,17,17,34,33,17,17,17,33,17,17",
+      "line": 18
+    },
+    {
+      "offset": 213,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,33,17,17,17,18,17,17,161,18,17,17,42,161,33,17",
+      "line": 19
+    },
+    {
+      "offset": 229,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 252,241,18,0,255,241,18,0,17,17,50,0,17,17,51,0",
+      "line": 20
+    },
+    {
+      "offset": 245,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,17,51,51,17,17,51,0,17,17,48,0,17,18,160,0",
+      "line": 21
+    },
+    {
+      "offset": 261,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,162,34,17,0,162,34,26,0,162,34,26,0,162,34,26",
+      "line": 22
+    },
+    {
+      "offset": 277,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,162,34,26,0,162,34,33,0,10,34,34,0,0,162,34",
+      "line": 23
+    },
+    {
+      "offset": 293,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 162,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34",
+      "line": 24
+    },
+    {
+      "offset": 309,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,34,34,34,162,34,34,34,26,162,34,34,33,26,170,170",
+      "line": 25
+    },
+    {
+      "offset": 325,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,10,34,0,0,0,162,0,0,0,10,0,0,0,0",
+      "line": 26
+    },
+    {
+      "offset": 341,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+      "line": 27
+    },
+    {
+      "offset": 357,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,17,17,17,34,34,33,17,162,34,34,34,51,170,34,34",
+      "line": 28
+    },
+    {
+      "offset": 373,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 51,0,170,170,51,0,0,0,51,0,0,0,51,51,51,0",
+      "line": 29
+    },
+    {
+      "offset": 389,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,42,18,17,34,34,161,34,34,34,161,17,34,34,161,17",
+      "line": 30
+    },
+    {
+      "offset": 405,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,34,161,17,34,42,17,17,42,161,17,17,161,17,17,17",
+      "line": 31
+    },
+    {
+      "offset": 421,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,34,42,0,34,18,42,0,17,18,42,0,17,18,42,0",
+      "line": 32
+    },
+    {
+      "offset": 437,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,18,42,0,17,34,42,0,18,34,160,0,34,42,0,0",
+      "line": 33
+    },
+    {
+      "offset": 453,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,17,17,18,17,17,34,34,34,34,34,42,34,34,170,51",
+      "line": 34
+    },
+    {
+      "offset": 469,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 170,170,0,51,0,0,0,51,0,0,0,51,0,0,0,51",
+      "line": 35
+    },
+    {
+      "offset": 485,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 34,160,0,0,42,0,0,0,160,0,0,0,0,0,0,0",
+      "line": 36
+    },
+    {
+      "offset": 501,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,51,51,0,0",
+      "line": 37
+    }
+  ],
+  "c": null,
+  "assemblySource": ".global c_6765745F626F73735F74696C6573\nc_6765745F626F73735F74696C6573:\n    LDI16 RP0,boss_tiles_bytes\n    RET\nboss_tiles_bytes:\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10\n    .byte 0,0,0,162,0,0,10,34,0,0,162,34,0,10,34,33\n    .byte 0,0,0,0,0,0,170,170,10,170,34,34,162,34,33,17\n    .byte 34,17,17,17,33,17,17,17,17,26,170,170,26,162,34,34\n    .byte 0,0,0,9,0,144,0,153,0,153,0,153,0,153,153,153\n    .byte 0,153,153,153,0,153,153,153,0,2,17,17,0,2,17,17\n    .byte 0,0,0,0,144,0,144,0,144,9,144,0,153,153,144,0\n    .byte 153,153,144,0,153,153,144,0,17,17,144,0,255,241,32,0\n    .byte 0,33,17,17,170,33,17,17,34,33,17,17,17,33,17,17\n    .byte 17,33,17,17,17,18,17,17,161,18,17,17,42,161,33,17\n    .byte 252,241,18,0,255,241,18,0,17,17,50,0,17,17,51,0\n    .byte 17,17,51,51,17,17,51,0,17,17,48,0,17,18,160,0\n    .byte 0,162,34,17,0,162,34,26,0,162,34,26,0,162,34,26\n    .byte 0,162,34,26,0,162,34,33,0,10,34,34,0,0,162,34\n    .byte 162,34,34,34,34,34,34,34,34,34,34,34,34,34,34,34\n    .byte 34,34,34,34,162,34,34,34,26,162,34,34,33,26,170,170\n    .byte 0,0,10,34,0,0,0,162,0,0,0,10,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n    .byte 34,17,17,17,34,34,33,17,162,34,34,34,51,170,34,34\n    .byte 51,0,170,170,51,0,0,0,51,0,0,0,51,51,51,0\n    .byte 34,42,18,17,34,34,161,34,34,34,161,17,34,34,161,17\n    .byte 34,34,161,17,34,42,17,17,42,161,17,17,161,17,17,17\n    .byte 17,34,42,0,34,18,42,0,17,18,42,0,17,18,42,0\n    .byte 17,18,42,0,17,34,42,0,18,34,160,0,34,42,0,0\n    .byte 17,17,17,18,17,17,34,34,34,34,34,42,34,34,170,51\n    .byte 170,170,0,51,0,0,0,51,0,0,0,51,0,0,0,51\n    .byte 34,160,0,0,42,0,0,0,160,0,0,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,51,51,0,0\n",
+  "magic": "AHN8-A8O-1"
+}

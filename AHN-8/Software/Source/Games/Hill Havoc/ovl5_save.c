@@ -1,0 +1,5 @@
+#include "game.h"
+#include <ahn8_file.h>
+extern uint8_t save_data[25];
+void load_garage(void){uint16_t h,n;uint8_t i;h=ahn8_file_open("HILL.SAV",AHN8_FILE_READ);if(h){n=0;ahn8_file_read(h,save_data,25,&n);ahn8_file_close(h);if(save_data[0]==72){if(n==8&&save_data[1]==1){for(i=0;i<4;i++)if(save_data[i+4]<=3)vehicle_upgrades[i]=save_data[i+4];wallet=save_data[2]+((uint16_t)save_data[3]<<8);}if(n==25&&save_data[1]==2){wallet=save_data[2]+((uint16_t)save_data[3]<<8);owned=(save_data[4]&31)|1;vehicle=(save_data[4]>>5);if(vehicle>4)vehicle=0;if(!(owned&(1<<vehicle)))vehicle=0;for(i=0;i<20;i++)if(save_data[i+5]<=3)vehicle_upgrades[i]=save_data[i+5];}}}if(wallet>60000)wallet=0;vehicle_setup();}
+void save_garage(void){uint16_t h;uint8_t i;save_data[0]=72;save_data[1]=2;save_data[2]=(uint8_t)wallet;save_data[3]=(uint8_t)(wallet>>8);save_data[4]=owned|(vehicle<<5);for(i=0;i<20;i++)save_data[i+5]=vehicle_upgrades[i];h=ahn8_file_open("HILL.SAV",AHN8_FILE_WRITE);if(h){ahn8_file_write(h,save_data,25);ahn8_file_close(h);}}

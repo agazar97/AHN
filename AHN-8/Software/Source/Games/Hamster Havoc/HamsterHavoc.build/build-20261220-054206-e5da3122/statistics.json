@@ -1,0 +1,202 @@
+{
+  "imageBytes": 32332,
+  "vectorBytes": 2,
+  "codeBytes": 26750,
+  "dataBytes": 1486,
+  "programBytes": 28236,
+  "romSpanBytes": 28236,
+  "bssBytes": 4053,
+  "instructions": 9673,
+  "optimizations": 1342,
+  "optimization": "Os",
+  "modules": [
+    {
+      "name": "audio.c",
+      "romAddress": 4231,
+      "romBytes": 68,
+      "codeBytes": 68,
+      "dataBytes": 0,
+      "bssAddress": 32784,
+      "bssBytes": 23,
+      "relocations": 4,
+      "optimization": "Os"
+    },
+    {
+      "name": "audio_irq.asm",
+      "romAddress": 4299,
+      "romBytes": 1974,
+      "codeBytes": 1974,
+      "dataBytes": 0,
+      "bssAddress": 32807,
+      "bssBytes": 0,
+      "relocations": 173,
+      "optimization": null
+    },
+    {
+      "name": "debris.c",
+      "romAddress": 6273,
+      "romBytes": 4,
+      "codeBytes": 4,
+      "dataBytes": 0,
+      "bssAddress": 32807,
+      "bssBytes": 161,
+      "relocations": 1,
+      "optimization": "Os"
+    },
+    {
+      "name": "font.c",
+      "romAddress": 6277,
+      "romBytes": 284,
+      "codeBytes": 32,
+      "dataBytes": 252,
+      "bssAddress": 32968,
+      "bssBytes": 252,
+      "relocations": 4,
+      "optimization": "Os"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 6561,
+      "romBytes": 2453,
+      "codeBytes": 2435,
+      "dataBytes": 18,
+      "bssAddress": 33220,
+      "bssBytes": 517,
+      "relocations": 202,
+      "optimization": "Os"
+    },
+    {
+      "name": "video.c",
+      "romAddress": 9014,
+      "romBytes": 2069,
+      "codeBytes": 1109,
+      "dataBytes": 960,
+      "bssAddress": 33737,
+      "bssBytes": 960,
+      "relocations": 45,
+      "optimization": "Os"
+    },
+    {
+      "name": "__overlay_dispatch.asm",
+      "romAddress": 11083,
+      "romBytes": 368,
+      "codeBytes": 368,
+      "dataBytes": 0,
+      "bssAddress": 34697,
+      "bssBytes": 65,
+      "relocations": 36,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_irq.asm",
+      "romAddress": 11451,
+      "romBytes": 4,
+      "codeBytes": 4,
+      "dataBytes": 0,
+      "bssAddress": 34762,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 11455,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 34762,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_hal.c",
+      "romAddress": 11455,
+      "romBytes": 655,
+      "codeBytes": 655,
+      "dataBytes": 0,
+      "bssAddress": 34762,
+      "bssBytes": 0,
+      "relocations": 35,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_input2.c",
+      "romAddress": 12110,
+      "romBytes": 3596,
+      "codeBytes": 3340,
+      "dataBytes": 256,
+      "bssAddress": 34762,
+      "bssBytes": 274,
+      "relocations": 384,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_file.c",
+      "romAddress": 15706,
+      "romBytes": 1940,
+      "codeBytes": 1940,
+      "dataBytes": 0,
+      "bssAddress": 35036,
+      "bssBytes": 45,
+      "relocations": 160,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_fs_copy.asm",
+      "romAddress": 17646,
+      "romBytes": 34,
+      "codeBytes": 34,
+      "dataBytes": 0,
+      "bssAddress": 35081,
+      "bssBytes": 0,
+      "relocations": 2,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_string.c",
+      "romAddress": 17680,
+      "romBytes": 154,
+      "codeBytes": 154,
+      "dataBytes": 0,
+      "bssAddress": 35081,
+      "bssBytes": 0,
+      "relocations": 7,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_ctype.c",
+      "romAddress": 17834,
+      "romBytes": 147,
+      "codeBytes": 147,
+      "dataBytes": 0,
+      "bssAddress": 35081,
+      "bssBytes": 0,
+      "relocations": 10,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_fs.c",
+      "romAddress": 17981,
+      "romBytes": 6740,
+      "codeBytes": 6740,
+      "dataBytes": 0,
+      "bssAddress": 35081,
+      "bssBytes": 564,
+      "relocations": 460,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_fs_write_large.c",
+      "romAddress": 24721,
+      "romBytes": 7611,
+      "codeBytes": 7611,
+      "dataBytes": 0,
+      "bssAddress": 35645,
+      "bssBytes": 1192,
+      "relocations": 577,
+      "optimization": "Os"
+    }
+  ],
+  "bootImage": true
+}

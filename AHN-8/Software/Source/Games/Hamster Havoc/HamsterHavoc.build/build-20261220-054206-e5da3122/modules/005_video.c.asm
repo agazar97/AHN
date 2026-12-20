@@ -1,0 +1,596 @@
+; AHN-8 C relocatable module
+.global c_74696C655F6174
+.global c_746578745F6174
+.global c_737072697465
+.global c_61646472657373
+.global c_74696C65
+.global c_676C797068
+.global c_636C6561725F73707269746573
+.global c_617274
+.global c_65787472615F617274
+.global c_6465627269735F617274
+.global c_6D6174657269616C5F617274
+.global c_68616D737465725F7061747465726E73
+.section .bss
+c_617274:
+.space 384
+c_65787472615F617274:
+.space 192
+c_6465627269735F617274:
+.space 192
+c_6D6174657269616C5F617274:
+.space 64
+c_68616D737465725F7061747465726E73:
+.space 128
+.section .text
+__module_init:
+; C video.c:27  uint8_t art[384]={17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,34,34,
+    LDI16 RP0,c_617274
+    LDI16 RP1,init_0
+    LDI16 RP2,384
+    PUSH16 RP3
+L_1:
+    LDX R6,[RP1]
+    STX [RP0],R6
+    INC16 RP0
+    INC16 RP1
+    DEC16 RP2
+    BNE L_1
+    POP16 RP3
+; C video.c:28  const uint8_t extra_art[192]={0,0,0,0,0,0,0,0,0,15,240,0,0,255,255,0,15,255,255,240,255,255,255,255,15,255,255,240,0,0,0
+    LDI16 RP0,c_65787472615F617274
+    LDI16 RP1,init_1
+    LDI16 RP2,192
+    PUSH16 RP3
+L_2:
+    LDX R6,[RP1]
+    STX [RP0],R6
+    INC16 RP0
+    INC16 RP1
+    DEC16 RP2
+    BNE L_2
+    POP16 RP3
+; C video.c:29  const uint8_t debris_art[192]={0,0,0,0,0,0,85,0,0,5,85,0,0,85,80,0,5,85,0,0,5,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,80,0,0,5,
+    LDI16 RP0,c_6465627269735F617274
+    LDI16 RP1,init_2
+    LDI16 RP2,192
+    PUSH16 RP3
+L_3:
+    LDX R6,[RP1]
+    STX [RP0],R6
+    INC16 RP0
+    INC16 RP1
+    DEC16 RP2
+    BNE L_3
+    POP16 RP3
+; C video.c:30  const uint8_t material_art[64]={119,119,119,119,127,255,255,247,127,17,17,247,127,31,17,247,127,17,241,247,127,17,17,247
+    LDI16 RP0,c_6D6174657269616C5F617274
+    LDI16 RP1,init_3
+    LDI16 RP2,64
+    PUSH16 RP3
+L_4:
+    LDX R6,[RP1]
+    STX [RP0],R6
+    INC16 RP0
+    INC16 RP1
+    DEC16 RP2
+    BNE L_4
+    POP16 RP3
+; C video.c:31  const uint8_t hamster_patterns[128]={8,128,8,128,142,232,142,232,238,238,238,232,224,14,224,232,234,170,170,168,234,187,
+    LDI16 RP0,c_68616D737465725F7061747465726E73
+    LDI16 RP1,init_4
+    LDI16 RP2,128
+    PUSH16 RP3
+L_5:
+    LDX R6,[RP1]
+    STX [RP0],R6
+    INC16 RP0
+    INC16 RP1
+    DEC16 RP2
+    BNE L_5
+    POP16 RP3
+    RET
+
+c_74696C655F6174:
+; C game.h:8  void tile_at(uint8_t x,uint8_t y,uint8_t t);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+4]
+    STXI [RP3+1],R0
+    LDS16 RP0,[SP+2]
+    STXI [RP3+2],R0
+L_7:
+; C video.c:32  void tile_at(uint8_t x,uint8_t y,uint8_t t){address(MAP+((uint16_t)y<<7)+((uint16_t)x<<1));tile(t);}
+    LDI16 RP0,0xD600
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R2,7
+L_9:
+    SHL R0
+    RCL R1
+    DEC R2
+    BNE L_9
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_61646472657373
+    ADJSP +2
+    LDXI R0,[RP3+2]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_74696C65
+    ADJSP +2
+L_8:
+    LDI16 RP0,0
+L_6:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_746578745F6174:
+; C game.h:9  void text_at(uint8_t x,uint8_t y,const char *s);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+6]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+4]
+    STXI [RP3+1],R0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_11:
+; C video.c:14  address((uint16_t)(MAP+((uint16_t)y<<7)+((uint16_t)x<<1)));
+    LDI16 RP0,0xD600
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R2,7
+L_13:
+    SHL R0
+    RCL R1
+    DEC R2
+    BNE L_13
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_61646472657373
+    ADJSP +2
+L_15:
+; C video.c:15  while(*s) { tile(glyph((uint8_t)*s)); ++s; }
+    LDXI16 RP0,[RP3+2]
+    LDX R0,[RP0]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_17
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+2]
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_676C797068
+    ADJSP +2
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_74696C65
+    ADJSP +2
+    LDXI16 RP0,[RP3+2]
+    INC16 RP0
+    STXI16 [RP3+2],RP0
+L_18:
+L_16:
+    JR L_15
+L_17:
+L_14:
+L_12:
+    LDI16 RP0,0
+L_10:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_737072697465:
+; C game.h:10  void sprite(uint8_t slot,int x,int y,uint8_t pat,uint8_t ctrl,uint8_t flip);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+12]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+10]
+    STXI16 [RP3+1],RP0
+    LDS16 RP0,[SP+8]
+    STXI16 [RP3+3],RP0
+    LDS16 RP0,[SP+6]
+    STXI [RP3+5],R0
+    LDS16 RP0,[SP+4]
+    STXI [RP3+6],R0
+    LDS16 RP0,[SP+2]
+    STXI [RP3+7],R0
+L_20:
+; C video.c:18  address((uint16_t)(SPR+((uint16_t)slot<<3)));
+    LDI16 RP0,0xF600
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_61646472657373
+    ADJSP +2
+; C video.c:19  VD=(uint8_t)x; VD=(uint8_t)((uint16_t)x>>8);
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+1]
+    MOV R0,R1
+    LDI R1,0
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C video.c:20  VD=(uint8_t)y; VD=(uint8_t)((uint16_t)y>>8);
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+3]
+    MOV R0,R1
+    LDI R1,0
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C video.c:21  VD=pat; VD=flip; VD=ctrl; VD=0;
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI R0,[RP3+5]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI R0,[RP3+7]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI R0,[RP3+6]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_21:
+    LDI16 RP0,0
+L_19:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_61646472657373:
+; C video.c:6  void address(uint16_t a) { (*(volatile uint8_t *)0xF104)=(uint8_t)a; (*(volatile uint8_t *)0xF105)=(uint8_t)(a>>8); }
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_23:
+    LDI16 RP0,0xF104
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF105
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+0]
+    MOV R0,R1
+    LDI R1,0
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_24:
+    LDI16 RP0,0
+L_22:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_74696C65:
+; C video.c:7  void tile(uint8_t t) { VD=t; VD=0; }
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI [RP3+0],R0
+L_26:
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_27:
+    LDI16 RP0,0
+L_25:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_676C797068:
+; C video.c:8  uint8_t glyph(uint8_t c) {
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI [RP3+0],R0
+L_29:
+; C video.c:9  if(c>='A' && c<='Z') return (uint8_t)(32+c-'A');
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0041
+    CMP16 RP0,RP1
+    BLT L_33
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x005A
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_34
+L_33:
+    LDI16 RP0,0
+L_34:
+    OR R0,R1
+    BEQ L_31
+; relaxed conditional jump
+    LDI16 RP0,0x0020
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI16 RP1,0x0041
+    SUB16 RP0,RP1
+    LDI R1,0
+    LDI R1,0
+    JR L_28
+L_31:
+; C video.c:10  if(c>='0' && c<='9') return (uint8_t)(58+c-'0');
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0030
+    CMP16 RP0,RP1
+    BLT L_37
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0039
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_38
+L_37:
+    LDI16 RP0,0
+L_38:
+    OR R0,R1
+    BEQ L_35
+; relaxed conditional jump
+    LDI16 RP0,0x003A
+    LDXI R2,[RP3+0]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDI16 RP1,0x0030
+    SUB16 RP0,RP1
+    LDI R1,0
+    LDI R1,0
+    JR L_28
+L_35:
+; C video.c:11  return 0;
+    LDI16 RP0,0x0000
+    LDI R1,0
+    JR L_28
+L_30:
+    LDI16 RP0,0
+L_28:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_636C6561725F73707269746573:
+; C video.c:23  void clear_sprites(void) {
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BLO __frame_fault
+; relaxed conditional jump
+L_40:
+L_42:
+; C video.c:24  uint16_t i; address(SPR);
+    LDI16 RP0,0xF600
+    PUSH16 RP0
+    CALL c_61646472657373
+    ADJSP +2
+; C video.c:25  for(i=0;i<512;++i) VD=0;
+    LDI16 RP0,0x0000
+    STXI16 [RP3+0],RP0
+L_44:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0200
+    CMP16 RP0,RP1
+    BHS L_46
+; relaxed conditional jump
+    LDI16 RP0,0xF106
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_45:
+    LDXI16 RP0,[RP3+0]
+    INC16 RP0
+    STXI16 [RP3+0],RP0
+    JR L_44
+L_46:
+L_43:
+L_41:
+    LDI16 RP0,0
+L_39:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+init_0:
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+    .byte 34,34,34,34,46,34,226,34,238,238,238,238,85,83,85,85
+    .byte 85,53,85,53,53,85,85,85,85,83,85,83,85,85,85,85
+    .byte 51,51,51,51,56,136,136,131,56,85,88,131,56,136,133,131
+    .byte 56,88,136,131,56,136,88,131,56,136,136,131,51,51,51,51
+    .byte 102,102,102,102,103,119,119,118,103,102,103,118,103,119,119,118
+    .byte 103,118,103,118,103,119,119,118,103,103,119,118,102,102,102,102
+    .byte 8,128,8,128,137,152,137,152,159,249,255,152,159,9,240,152
+    .byte 154,170,170,168,154,187,187,168,137,155,185,152,8,136,136,128
+    .byte 12,0,0,192,205,220,205,220,223,253,223,253,223,13,240,221
+    .byte 221,221,221,221,221,170,173,221,13,221,221,208,0,204,204,0
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,31,17,17
+    .byte 17,255,241,17,17,31,17,17,17,17,17,17,17,17,17,17
+    .byte 51,17,17,51,131,17,17,56,24,49,19,129,17,131,56,17
+    .byte 17,24,129,17,17,24,129,17,17,24,129,17,17,24,129,17
+    .byte 17,24,129,17,17,24,129,17,17,24,129,17,17,24,129,17
+    .byte 17,24,129,17,17,24,129,17,17,24,129,17,17,24,129,17
+    .byte 17,17,17,17,17,31,241,17,17,255,255,17,31,255,255,241
+    .byte 255,255,255,255,255,255,255,255,17,17,17,17,17,17,17,17
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+    .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+init_1:
+    .byte 0,0,0,0,0,0,0,0,0,15,240,0,0,255,255,0
+    .byte 15,255,255,240,255,255,255,255,15,255,255,240,0,0,0,0
+    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,15,240,0
+    .byte 0,15,240,0,0,0,0,0,0,0,0,0,0,0,0,0
+    .byte 8,128,8,128,137,152,137,152,153,153,153,152,144,9,144,152
+    .byte 154,170,170,168,154,187,187,168,137,187,187,152,8,136,136,128
+    .byte 8,128,8,128,137,152,137,152,159,159,153,152,144,144,153,152
+    .byte 154,170,170,168,154,187,187,168,137,187,187,152,8,136,136,128
+    .byte 28,17,17,193,205,220,205,220,221,221,221,221,208,221,208,221
+    .byte 221,221,221,221,221,218,173,221,29,221,221,209,17,204,204,17
+    .byte 28,17,17,193,205,220,205,220,223,223,221,221,208,208,221,221
+    .byte 221,221,221,221,221,218,173,221,29,221,221,209,17,204,204,17
+init_2:
+    .byte 0,0,0,0,0,0,85,0,0,5,85,0,0,85,80,0
+    .byte 5,85,0,0,5,80,0,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,5,80,0,0,5,85,0,0,0,85,80,0
+    .byte 0,5,85,0,0,0,85,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,0,0,119,0,0,7,119,0,0,119,112,0
+    .byte 7,119,0,0,7,112,0,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,7,112,0,0,7,119,0,0,0,119,112,0
+    .byte 0,7,119,0,0,0,119,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,0,0,221,0,0,13,221,0,0,221,208,0
+    .byte 13,221,0,0,13,208,0,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,13,208,0,0,13,221,0,0,0,221,208,0
+    .byte 0,13,221,0,0,0,221,0,0,0,0,0,0,0,0,0
+init_3:
+    .byte 119,119,119,119,127,255,255,247,127,17,17,247,127,31,17,247
+    .byte 127,17,241,247,127,17,17,247,127,255,255,247,119,119,119,119
+    .byte 51,51,51,51,56,136,136,131,56,255,255,131,56,248,143,131
+    .byte 56,255,255,131,56,136,136,131,56,255,255,131,51,51,51,51
+init_4:
+    .byte 8,128,8,128,142,232,142,232,238,238,238,232,224,14,224,232
+    .byte 234,170,170,168,234,187,187,168,142,187,187,232,8,136,136,128
+    .byte 8,128,8,128,142,232,142,232,239,239,238,232,224,224,238,232
+    .byte 234,170,170,168,234,187,187,168,142,187,187,232,8,136,136,128
+    .byte 8,128,8,128,133,88,133,88,85,85,85,88,80,5,80,88
+    .byte 90,170,170,168,90,187,187,168,133,187,187,88,8,136,136,128
+    .byte 8,128,8,128,133,88,133,88,95,95,85,88,80,80,85,88
+    .byte 90,170,170,168,90,187,187,168,133,187,187,88,8,136,136,128

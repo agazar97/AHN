@@ -1,0 +1,2 @@
+#include "game.h"
+void draw_column(uint16_t c){uint8_t r,t;int h,a,b,s,m,q;h=ground(c*8+3);s=ground(c*8+7)-ground(c*8);if(s>3)s=3;if(s<-3)s=-3;m=100+((c&31)<16?(c&15)*3:(31-(c&31))*3);for(r=0;r<30;r++){a=h-r*8;b=m-r*8;t=68;if(r>7&&b<8){t=168;if(b>=0)t=152+b*2+((c&31)<16);}if(r==4&&c%37>=8&&c%37<=9)t=172+c%37-8;if(r==5&&c%37>=8&&c%37<=9)t=174+c%37-8;if(a<0)t=88+(c+r)%4;if(a>=0&&a<8)t=96+a*7+s+3;if(a<0&&a>=-3)t=88+(c+r)%4;tile_at(c&63,r,t);}}

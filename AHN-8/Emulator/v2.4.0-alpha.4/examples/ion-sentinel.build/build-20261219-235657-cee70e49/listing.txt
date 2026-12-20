@@ -1,0 +1,2552 @@
+Line  Addr  Bytes        Source
+  59  0000  00 10 D4 10 D5 10  .word start,nmi,irq
+  62  1000  03               DI
+  63  1001  A0 00 E0         SETSP 0xE000
+  64  1004  11 00 00         LDI R0,0
+  65  1007  21 00 00 F1      ST [0xF100],R0
+  66  100B  11 00 00         LDI R0,0
+  67  100E  21 00 10 F1      ST [0xF110],R0
+  68  1012  11 00 00         LDI R0,0
+  69  1015  21 00 11 F1      ST [0xF111],R0
+  70  1019  13 00 79 28      LDI16 RP0,palette
+  71  101D  13 40 20 00      LDI16 RP1,32
+  73  1021  22 C0            LDX R6,[RP0]
+  74  1023  21 C0 12 F1      ST [0xF112],R6
+  75  1027  44 00            INC16 RP0
+  76  1029  45 40            DEC16 RP1
+  77  102B  73 F4            BNE palette_loop
+  78  102D  11 C0 00         LDI R6,0
+  79  1030  21 C0 04 F1      ST [VL],R6
+  80  1034  11 C0 96         LDI R6,150
+  81  1037  21 C0 05 F1      ST [VH],R6
+  82  103B  13 00 99 28      LDI16 RP0,patterns
+  83  103F  13 40 A0 35      LDI16 RP1,patterns_end-patterns
+  84  1043  90 E5 10         CALL upload
+  85  1046  11 C0 00         LDI R6,0
+  86  1049  21 C0 04 F1      ST [VL],R6
+  87  104D  11 C0 F6         LDI R6,246
+  88  1050  21 C0 05 F1      ST [VH],R6
+  89  1054  11 C0 00         LDI R6,0
+  90  1057  13 40 00 02      LDI16 RP1,512
+  92  105B  21 C0 06 F1      ST [VD],R6
+  93  105F  45 40            DEC16 RP1
+  94  1061  73 F8            BNE clear_sprites
+  95  1063  90 34 11         CALL reset_game
+  96  1066  13 00 39 5E      LDI16 RP0,base_map
+  97  106A  90 F2 10         CALL draw_map
+  98  106D  13 00 99 67      LDI16 RP0,title_map
+  99  1071  90 13 11         CALL draw_overlay
+ 100  1074  90 3E 1F         CALL draw_hud
+ 101  1077  11 00 00         LDI R0,0
+ 102  107A  21 00 01 80      ST [STATE],R0
+ 103  107E  11 00 00         LDI R0,0
+ 104  1081  21 00 17 80      ST [STARTPREV],R0
+ 105  1085  11 00 00         LDI R0,0
+ 106  1088  21 00 00 80      ST [FRAME],R0
+ 107  108C  11 00 01         LDI R0,1
+ 108  108F  21 00 14 80      ST [MUSTICK],R0
+ 109  1093  13 00 F9 24      LDI16 RP0,music
+ 110  1097  25 00 15 80      ST16 [MUSPTR],RP0
+ 111  109B  90 FE 1F         CALL init_audio
+ 112  109E  11 00 05         LDI R0,5
+ 113  10A1  21 00 00 F1      ST [0xF100],R0
+ 114  10A5  11 00 07         LDI R0,7
+ 115  10A8  21 00 02 F1      ST [0xF102],R0
+ 116  10AC  11 00 01         LDI R0,1
+ 117  10AF  21 00 03 F1      ST [0xF103],R0
+ 118  10B3  11 00 01         LDI R0,1
+ 119  10B6  21 00 82 F3      ST [0xF382],R0
+ 120  10BA  02               EI
+ 122  10BB  01               HALT
+ 123  10BC  20 00 00 80      LD R0,[FRAME]
+ 124  10C0  57 00            TEST R0,R0
+ 125  10C2  72 F7            BEQ main_loop
+ 126  10C4  11 00 00         LDI R0,0
+ 127  10C7  21 00 00 80      ST [FRAME],R0
+ 128  10CB  90 5B 24         CALL music_tick
+ 129  10CE  90 FA 11         CALL game_tick
+ 130  10D1  70 BB 10         JMP main_loop
+ 132  10D4  05               RETI
+ 134  10D5  92 00            PUSH R0
+ 135  10D7  11 00 01         LDI R0,1
+ 136  10DA  21 00 02 F1      ST [0xF102],R0
+ 137  10DE  21 00 00 80      ST [FRAME],R0
+ 138  10E2  93 00            POP R0
+ 139  10E4  05               RETI
+ 141  10E5  22 C0            LDX R6,[RP0]
+ 142  10E7  21 C0 06 F1      ST [VD],R6
+ 143  10EB  44 00            INC16 RP0
+ 144  10ED  45 40            DEC16 RP1
+ 145  10EF  73 F4            BNE upload
+ 146  10F1  04               RET
+ 148  10F2  13 80 00 D6      LDI16 RP2,0xD600
+ 149  10F6  11 E0 1E         LDI R7,30
+ 151  10F9  21 80 04 F1      ST [VL],R4
+ 152  10FD  21 A0 05 F1      ST [VH],R5
+ 153  1101  13 40 50 00      LDI16 RP1,80
+ 154  1105  90 E5 10         CALL upload
+ 155  1108  13 40 80 00      LDI16 RP1,128
+ 156  110C  40 90            ADD16 RP2,RP1
+ 157  110E  35 E0            DEC R7
+ 158  1110  73 E7            BNE map_row
+ 159  1112  04               RET
+ 161  1113  13 80 06 DA      LDI16 RP2,0xDA06
+ 162  1117  11 E0 0C         LDI R7,12
+ 164  111A  21 80 04 F1      ST [VL],R4
+ 165  111E  21 A0 05 F1      ST [VH],R5
+ 166  1122  13 40 30 00      LDI16 RP1,48
+ 167  1126  90 E5 10         CALL upload
+ 168  1129  13 40 80 00      LDI16 RP1,128
+ 169  112D  40 90            ADD16 RP2,RP1
+ 170  112F  35 E0            DEC R7
+ 171  1131  73 E7            BNE overlay_row
+ 172  1133  04               RET
+ 174  1134  11 00 00         LDI R0,0
+ 175  1137  21 00 01 80      ST [STATE],R0
+ 176  113B  21 00 03 80      ST [PAD],R0
+ 177  113F  21 00 04 80      ST [PADHI],R0
+ 178  1143  21 00 05 80      ST [COOL],R0
+ 179  1147  21 00 07 80      ST [IDX],R0
+ 180  114B  21 00 09 80      ST [INV],R0
+ 181  114F  21 00 0C 80      ST [EXPT],R0
+ 182  1153  21 00 0D 80      ST [TENS],R0
+ 183  1157  21 00 0E 80      ST [HUND],R0
+ 184  115B  21 00 0F 80      ST [THOU],R0
+ 185  115F  21 00 11 80      ST [HITS],R0
+ 186  1163  21 00 18 80      ST [E0A],R0
+ 187  1167  21 00 19 80      ST [E0X],R0
+ 188  116B  21 00 1A 80      ST [E0Y],R0
+ 189  116F  21 00 1B 80      ST [E1A],R0
+ 190  1173  21 00 1C 80      ST [E1X],R0
+ 191  1177  21 00 1D 80      ST [E1Y],R0
+ 192  117B  21 00 1E 80      ST [E2A],R0
+ 193  117F  21 00 1F 80      ST [E2X],R0
+ 194  1183  21 00 20 80      ST [E2Y],R0
+ 195  1187  21 00 21 80      ST [E3A],R0
+ 196  118B  21 00 22 80      ST [E3X],R0
+ 197  118F  21 00 23 80      ST [E3Y],R0
+ 198  1193  21 00 24 80      ST [E4A],R0
+ 199  1197  21 00 25 80      ST [E4X],R0
+ 200  119B  21 00 26 80      ST [E4Y],R0
+ 201  119F  21 00 27 80      ST [B0A],R0
+ 202  11A3  21 00 28 80      ST [B0X],R0
+ 203  11A7  21 00 29 80      ST [B0Y],R0
+ 204  11AB  21 00 2A 80      ST [B1A],R0
+ 205  11AF  21 00 2B 80      ST [B1X],R0
+ 206  11B3  21 00 2C 80      ST [B1Y],R0
+ 207  11B7  21 00 2D 80      ST [B2A],R0
+ 208  11BB  21 00 2E 80      ST [B2X],R0
+ 209  11BF  21 00 2F 80      ST [B2Y],R0
+ 210  11C3  21 00 30 80      ST [B3A],R0
+ 211  11C7  21 00 31 80      ST [B3X],R0
+ 212  11CB  21 00 32 80      ST [B3Y],R0
+ 213  11CF  11 00 70         LDI R0,112
+ 214  11D2  21 00 02 80      ST [SHIPX],R0
+ 215  11D6  11 00 14         LDI R0,20
+ 216  11D9  21 00 06 80      ST [SPAWN],R0
+ 217  11DD  11 00 03         LDI R0,3
+ 218  11E0  21 00 08 80      ST [HULL],R0
+ 219  11E4  11 00 01         LDI R0,1
+ 220  11E7  21 00 10 80      ST [WAVE],R0
+ 221  11EB  11 00 01         LDI R0,1
+ 222  11EE  21 00 12 80      ST [SPEED],R0
+ 223  11F2  11 00 2E         LDI R0,46
+ 224  11F5  21 00 13 80      ST [INTERVAL],R0
+ 225  11F9  04               RET
+ 227  11FA  20 00 10 F4      LD R0,[0xF410]
+ 228  11FE  21 00 03 80      ST [PAD],R0
+ 229  1202  20 20 11 F4      LD R1,[0xF411]
+ 230  1206  21 20 04 80      ST [PADHI],R1
+ 231  120A  54 00 08         ANDI R0,8
+ 232  120D  20 20 17 80      LD R1,[STARTPREV]
+ 233  1211  21 00 17 80      ST [STARTPREV],R0
+ 234  1215  57 00            TEST R0,R0
+ 235  1217  72 27            BEQ no_start
+ 236  1219  57 24            TEST R1,R1
+ 237  121B  73 23            BNE no_start
+ 238  121D  20 00 01 80      LD R0,[STATE]
+ 239  1221  11 20 01         LDI R1,1
+ 240  1224  36 04            CMP R0,R1
+ 241  1226  72 18            BEQ no_start
+ 242  1228  90 34 11         CALL reset_game
+ 243  122B  13 00 39 5E      LDI16 RP0,base_map
+ 244  122F  90 F2 10         CALL draw_map
+ 245  1232  11 00 01         LDI R0,1
+ 246  1235  21 00 01 80      ST [STATE],R0
+ 247  1239  90 3E 1F         CALL draw_hud
+ 248  123C  90 F3 1D         CALL render_sprites
+ 249  123F  04               RET
+ 251  1240  20 00 01 80      LD R0,[STATE]
+ 252  1244  11 20 01         LDI R1,1
+ 253  1247  36 04            CMP R0,R1
+ 254  1249  72 01            BEQ playing
+ 255  124B  04               RET
+ 257  124C  20 00 09 80      LD R0,[INV]
+ 258  1250  57 00            TEST R0,R0
+ 259  1252  72 06            BEQ inv_done
+ 260  1254  35 00            DEC R0
+ 261  1256  21 00 09 80      ST [INV],R0
+ 263  125A  20 00 0C 80      LD R0,[EXPT]
+ 264  125E  57 00            TEST R0,R0
+ 265  1260  72 06            BEQ exp_done
+ 266  1262  35 00            DEC R0
+ 267  1264  21 00 0C 80      ST [EXPT],R0
+ 269  1268  20 00 03 80      LD R0,[PAD]
+ 270  126C  54 00 40         ANDI R0,64
+ 271  126F  72 12            BEQ not_left
+ 272  1271  20 00 02 80      LD R0,[SHIPX]
+ 273  1275  11 20 0C         LDI R1,12
+ 274  1278  36 04            CMP R0,R1
+ 275  127A  7F 07            BLS not_left
+ 276  127C  38 00 03         SUBI R0,3
+ 277  127F  21 00 02 80      ST [SHIPX],R0
+ 279  1283  20 00 03 80      LD R0,[PAD]
+ 280  1287  54 00 80         ANDI R0,128
+ 281  128A  72 12            BEQ not_right
+ 282  128C  20 00 02 80      LD R0,[SHIPX]
+ 283  1290  11 20 DC         LDI R1,220
+ 284  1293  36 04            CMP R0,R1
+ 285  1295  80 07            BHS not_right
+ 286  1297  37 00 03         ADDI R0,3
+ 287  129A  21 00 02 80      ST [SHIPX],R0
+ 289  129E  90 A3 13         CALL move_bullets
+ 290  12A1  90 D0 12         CALL fire
+ 291  12A4  90 30 14         CALL move_enemies
+ 292  12A7  90 41 16         CALL spawn_enemy
+ 293  12AA  90 06 17         CALL collisions
+ 294  12AD  90 F3 1D         CALL render_sprites
+ 295  12B0  90 3E 1F         CALL draw_hud
+ 296  12B3  20 00 08 80      LD R0,[HULL]
+ 297  12B7  57 00            TEST R0,R0
+ 298  12B9  73 14            BNE game_tick_done
+ 299  12BB  11 00 02         LDI R0,2
+ 300  12BE  21 00 01 80      ST [STATE],R0
+ 301  12C2  90 20 1F         CALL hide_sprites
+ 302  12C5  13 00 D9 69      LDI16 RP0,over_map
+ 303  12C9  90 13 11         CALL draw_overlay
+ 304  12CC  90 3E 1F         CALL draw_hud
+ 306  12CF  04               RET
+ 308  12D0  20 00 05 80      LD R0,[COOL]
+ 309  12D4  57 00            TEST R0,R0
+ 310  12D6  72 07            BEQ check_fire
+ 311  12D8  35 00            DEC R0
+ 312  12DA  21 00 05 80      ST [COOL],R0
+ 313  12DE  04               RET
+ 315  12DF  20 00 03 80      LD R0,[PAD]
+ 316  12E3  54 00 01         ANDI R0,1
+ 317  12E6  73 0A            BNE fire_find
+ 318  12E8  20 00 04 80      LD R0,[PADHI]
+ 319  12EC  54 00 01         ANDI R0,1
+ 320  12EF  73 01            BNE fire_find
+ 321  12F1  04               RET
+ 323  12F2  20 00 27 80      LD R0,[B0A]
+ 324  12F6  57 00            TEST R0,R0
+ 325  12F8  73 24            BNE fire_next0
+ 326  12FA  11 00 01         LDI R0,1
+ 327  12FD  21 00 27 80      ST [B0A],R0
+ 328  1301  20 00 02 80      LD R0,[SHIPX]
+ 329  1305  37 00 04         ADDI R0,4
+ 330  1308  21 00 28 80      ST [B0X],R0
+ 331  130C  11 00 C2         LDI R0,194
+ 332  130F  21 00 29 80      ST [B0Y],R0
+ 333  1313  11 00 0A         LDI R0,10
+ 334  1316  21 00 05 80      ST [COOL],R0
+ 335  131A  90 2E 24         CALL laser_sfx
+ 336  131D  04               RET
+ 338  131E  20 00 2A 80      LD R0,[B1A]
+ 339  1322  57 00            TEST R0,R0
+ 340  1324  73 24            BNE fire_next1
+ 341  1326  11 00 01         LDI R0,1
+ 342  1329  21 00 2A 80      ST [B1A],R0
+ 343  132D  20 00 02 80      LD R0,[SHIPX]
+ 344  1331  37 00 04         ADDI R0,4
+ 345  1334  21 00 2B 80      ST [B1X],R0
+ 346  1338  11 00 C2         LDI R0,194
+ 347  133B  21 00 2C 80      ST [B1Y],R0
+ 348  133F  11 00 0A         LDI R0,10
+ 349  1342  21 00 05 80      ST [COOL],R0
+ 350  1346  90 2E 24         CALL laser_sfx
+ 351  1349  04               RET
+ 353  134A  20 00 2D 80      LD R0,[B2A]
+ 354  134E  57 00            TEST R0,R0
+ 355  1350  73 24            BNE fire_next2
+ 356  1352  11 00 01         LDI R0,1
+ 357  1355  21 00 2D 80      ST [B2A],R0
+ 358  1359  20 00 02 80      LD R0,[SHIPX]
+ 359  135D  37 00 04         ADDI R0,4
+ 360  1360  21 00 2E 80      ST [B2X],R0
+ 361  1364  11 00 C2         LDI R0,194
+ 362  1367  21 00 2F 80      ST [B2Y],R0
+ 363  136B  11 00 0A         LDI R0,10
+ 364  136E  21 00 05 80      ST [COOL],R0
+ 365  1372  90 2E 24         CALL laser_sfx
+ 366  1375  04               RET
+ 368  1376  20 00 30 80      LD R0,[B3A]
+ 369  137A  57 00            TEST R0,R0
+ 370  137C  73 24            BNE fire_next3
+ 371  137E  11 00 01         LDI R0,1
+ 372  1381  21 00 30 80      ST [B3A],R0
+ 373  1385  20 00 02 80      LD R0,[SHIPX]
+ 374  1389  37 00 04         ADDI R0,4
+ 375  138C  21 00 31 80      ST [B3X],R0
+ 376  1390  11 00 C2         LDI R0,194
+ 377  1393  21 00 32 80      ST [B3Y],R0
+ 378  1397  11 00 0A         LDI R0,10
+ 379  139A  21 00 05 80      ST [COOL],R0
+ 380  139E  90 2E 24         CALL laser_sfx
+ 381  13A1  04               RET
+ 383  13A2  04               RET
+ 385  13A3  20 00 27 80      LD R0,[B0A]
+ 386  13A7  57 00            TEST R0,R0
+ 387  13A9  72 1B            BEQ bm0
+ 388  13AB  20 00 29 80      LD R0,[B0Y]
+ 389  13AF  11 20 18         LDI R1,24
+ 390  13B2  36 04            CMP R0,R1
+ 391  13B4  81 09            BLO boff0
+ 392  13B6  38 00 06         SUBI R0,6
+ 393  13B9  21 00 29 80      ST [B0Y],R0
+ 394  13BD  71 07            JR bm0
+ 396  13BF  11 00 00         LDI R0,0
+ 397  13C2  21 00 27 80      ST [B0A],R0
+ 399  13C6  20 00 2A 80      LD R0,[B1A]
+ 400  13CA  57 00            TEST R0,R0
+ 401  13CC  72 1B            BEQ bm1
+ 402  13CE  20 00 2C 80      LD R0,[B1Y]
+ 403  13D2  11 20 18         LDI R1,24
+ 404  13D5  36 04            CMP R0,R1
+ 405  13D7  81 09            BLO boff1
+ 406  13D9  38 00 06         SUBI R0,6
+ 407  13DC  21 00 2C 80      ST [B1Y],R0
+ 408  13E0  71 07            JR bm1
+ 410  13E2  11 00 00         LDI R0,0
+ 411  13E5  21 00 2A 80      ST [B1A],R0
+ 413  13E9  20 00 2D 80      LD R0,[B2A]
+ 414  13ED  57 00            TEST R0,R0
+ 415  13EF  72 1B            BEQ bm2
+ 416  13F1  20 00 2F 80      LD R0,[B2Y]
+ 417  13F5  11 20 18         LDI R1,24
+ 418  13F8  36 04            CMP R0,R1
+ 419  13FA  81 09            BLO boff2
+ 420  13FC  38 00 06         SUBI R0,6
+ 421  13FF  21 00 2F 80      ST [B2Y],R0
+ 422  1403  71 07            JR bm2
+ 424  1405  11 00 00         LDI R0,0
+ 425  1408  21 00 2D 80      ST [B2A],R0
+ 427  140C  20 00 30 80      LD R0,[B3A]
+ 428  1410  57 00            TEST R0,R0
+ 429  1412  72 1B            BEQ bm3
+ 430  1414  20 00 32 80      LD R0,[B3Y]
+ 431  1418  11 20 18         LDI R1,24
+ 432  141B  36 04            CMP R0,R1
+ 433  141D  81 09            BLO boff3
+ 434  141F  38 00 06         SUBI R0,6
+ 435  1422  21 00 32 80      ST [B3Y],R0
+ 436  1426  71 07            JR bm3
+ 438  1428  11 00 00         LDI R0,0
+ 439  142B  21 00 30 80      ST [B3A],R0
+ 441  142F  04               RET
+ 443  1430  20 00 18 80      LD R0,[E0A]
+ 444  1434  57 00            TEST R0,R0
+ 445  1436  72 5B            BEQ em0
+ 446  1438  20 00 1A 80      LD R0,[E0Y]
+ 447  143C  20 20 12 80      LD R1,[SPEED]
+ 448  1440  30 04            ADD R0,R1
+ 449  1442  21 00 1A 80      ST [E0Y],R0
+ 450  1446  11 20 D6         LDI R1,214
+ 451  1449  36 04            CMP R0,R1
+ 452  144B  80 25            BHS breach0
+ 453  144D  11 20 BC         LDI R1,188
+ 454  1450  36 04            CMP R0,R1
+ 455  1452  81 3F            BLO em0
+ 456  1454  20 00 19 80      LD R0,[E0X]
+ 457  1458  37 00 0D         ADDI R0,13
+ 458  145B  20 20 02 80      LD R1,[SHIPX]
+ 459  145F  36 04            CMP R0,R1
+ 460  1461  81 30            BLO em0
+ 461  1463  20 00 02 80      LD R0,[SHIPX]
+ 462  1467  37 00 0D         ADDI R0,13
+ 463  146A  20 20 19 80      LD R1,[E0X]
+ 464  146E  36 04            CMP R0,R1
+ 465  1470  81 21            BLO em0
+ 467  1472  11 00 00         LDI R0,0
+ 468  1475  21 00 18 80      ST [E0A],R0
+ 469  1479  20 00 19 80      LD R0,[E0X]
+ 470  147D  21 00 0A 80      ST [EXPX],R0
+ 471  1481  20 00 1A 80      LD R0,[E0Y]
+ 472  1485  21 00 0B 80      ST [EXPY],R0
+ 473  1489  11 00 0C         LDI R0,12
+ 474  148C  21 00 0C 80      ST [EXPT],R0
+ 475  1490  90 20 16         CALL damage
+ 477  1493  20 00 1B 80      LD R0,[E1A]
+ 478  1497  57 00            TEST R0,R0
+ 479  1499  72 5B            BEQ em1
+ 480  149B  20 00 1D 80      LD R0,[E1Y]
+ 481  149F  20 20 12 80      LD R1,[SPEED]
+ 482  14A3  30 04            ADD R0,R1
+ 483  14A5  21 00 1D 80      ST [E1Y],R0
+ 484  14A9  11 20 D6         LDI R1,214
+ 485  14AC  36 04            CMP R0,R1
+ 486  14AE  80 25            BHS breach1
+ 487  14B0  11 20 BC         LDI R1,188
+ 488  14B3  36 04            CMP R0,R1
+ 489  14B5  81 3F            BLO em1
+ 490  14B7  20 00 1C 80      LD R0,[E1X]
+ 491  14BB  37 00 0D         ADDI R0,13
+ 492  14BE  20 20 02 80      LD R1,[SHIPX]
+ 493  14C2  36 04            CMP R0,R1
+ 494  14C4  81 30            BLO em1
+ 495  14C6  20 00 02 80      LD R0,[SHIPX]
+ 496  14CA  37 00 0D         ADDI R0,13
+ 497  14CD  20 20 1C 80      LD R1,[E1X]
+ 498  14D1  36 04            CMP R0,R1
+ 499  14D3  81 21            BLO em1
+ 501  14D5  11 00 00         LDI R0,0
+ 502  14D8  21 00 1B 80      ST [E1A],R0
+ 503  14DC  20 00 1C 80      LD R0,[E1X]
+ 504  14E0  21 00 0A 80      ST [EXPX],R0
+ 505  14E4  20 00 1D 80      LD R0,[E1Y]
+ 506  14E8  21 00 0B 80      ST [EXPY],R0
+ 507  14EC  11 00 0C         LDI R0,12
+ 508  14EF  21 00 0C 80      ST [EXPT],R0
+ 509  14F3  90 20 16         CALL damage
+ 511  14F6  20 00 1E 80      LD R0,[E2A]
+ 512  14FA  57 00            TEST R0,R0
+ 513  14FC  72 5B            BEQ em2
+ 514  14FE  20 00 20 80      LD R0,[E2Y]
+ 515  1502  20 20 12 80      LD R1,[SPEED]
+ 516  1506  30 04            ADD R0,R1
+ 517  1508  21 00 20 80      ST [E2Y],R0
+ 518  150C  11 20 D6         LDI R1,214
+ 519  150F  36 04            CMP R0,R1
+ 520  1511  80 25            BHS breach2
+ 521  1513  11 20 BC         LDI R1,188
+ 522  1516  36 04            CMP R0,R1
+ 523  1518  81 3F            BLO em2
+ 524  151A  20 00 1F 80      LD R0,[E2X]
+ 525  151E  37 00 0D         ADDI R0,13
+ 526  1521  20 20 02 80      LD R1,[SHIPX]
+ 527  1525  36 04            CMP R0,R1
+ 528  1527  81 30            BLO em2
+ 529  1529  20 00 02 80      LD R0,[SHIPX]
+ 530  152D  37 00 0D         ADDI R0,13
+ 531  1530  20 20 1F 80      LD R1,[E2X]
+ 532  1534  36 04            CMP R0,R1
+ 533  1536  81 21            BLO em2
+ 535  1538  11 00 00         LDI R0,0
+ 536  153B  21 00 1E 80      ST [E2A],R0
+ 537  153F  20 00 1F 80      LD R0,[E2X]
+ 538  1543  21 00 0A 80      ST [EXPX],R0
+ 539  1547  20 00 20 80      LD R0,[E2Y]
+ 540  154B  21 00 0B 80      ST [EXPY],R0
+ 541  154F  11 00 0C         LDI R0,12
+ 542  1552  21 00 0C 80      ST [EXPT],R0
+ 543  1556  90 20 16         CALL damage
+ 545  1559  20 00 21 80      LD R0,[E3A]
+ 546  155D  57 00            TEST R0,R0
+ 547  155F  72 5B            BEQ em3
+ 548  1561  20 00 23 80      LD R0,[E3Y]
+ 549  1565  20 20 12 80      LD R1,[SPEED]
+ 550  1569  30 04            ADD R0,R1
+ 551  156B  21 00 23 80      ST [E3Y],R0
+ 552  156F  11 20 D6         LDI R1,214
+ 553  1572  36 04            CMP R0,R1
+ 554  1574  80 25            BHS breach3
+ 555  1576  11 20 BC         LDI R1,188
+ 556  1579  36 04            CMP R0,R1
+ 557  157B  81 3F            BLO em3
+ 558  157D  20 00 22 80      LD R0,[E3X]
+ 559  1581  37 00 0D         ADDI R0,13
+ 560  1584  20 20 02 80      LD R1,[SHIPX]
+ 561  1588  36 04            CMP R0,R1
+ 562  158A  81 30            BLO em3
+ 563  158C  20 00 02 80      LD R0,[SHIPX]
+ 564  1590  37 00 0D         ADDI R0,13
+ 565  1593  20 20 22 80      LD R1,[E3X]
+ 566  1597  36 04            CMP R0,R1
+ 567  1599  81 21            BLO em3
+ 569  159B  11 00 00         LDI R0,0
+ 570  159E  21 00 21 80      ST [E3A],R0
+ 571  15A2  20 00 22 80      LD R0,[E3X]
+ 572  15A6  21 00 0A 80      ST [EXPX],R0
+ 573  15AA  20 00 23 80      LD R0,[E3Y]
+ 574  15AE  21 00 0B 80      ST [EXPY],R0
+ 575  15B2  11 00 0C         LDI R0,12
+ 576  15B5  21 00 0C 80      ST [EXPT],R0
+ 577  15B9  90 20 16         CALL damage
+ 579  15BC  20 00 24 80      LD R0,[E4A]
+ 580  15C0  57 00            TEST R0,R0
+ 581  15C2  72 5B            BEQ em4
+ 582  15C4  20 00 26 80      LD R0,[E4Y]
+ 583  15C8  20 20 12 80      LD R1,[SPEED]
+ 584  15CC  30 04            ADD R0,R1
+ 585  15CE  21 00 26 80      ST [E4Y],R0
+ 586  15D2  11 20 D6         LDI R1,214
+ 587  15D5  36 04            CMP R0,R1
+ 588  15D7  80 25            BHS breach4
+ 589  15D9  11 20 BC         LDI R1,188
+ 590  15DC  36 04            CMP R0,R1
+ 591  15DE  81 3F            BLO em4
+ 592  15E0  20 00 25 80      LD R0,[E4X]
+ 593  15E4  37 00 0D         ADDI R0,13
+ 594  15E7  20 20 02 80      LD R1,[SHIPX]
+ 595  15EB  36 04            CMP R0,R1
+ 596  15ED  81 30            BLO em4
+ 597  15EF  20 00 02 80      LD R0,[SHIPX]
+ 598  15F3  37 00 0D         ADDI R0,13
+ 599  15F6  20 20 25 80      LD R1,[E4X]
+ 600  15FA  36 04            CMP R0,R1
+ 601  15FC  81 21            BLO em4
+ 603  15FE  11 00 00         LDI R0,0
+ 604  1601  21 00 24 80      ST [E4A],R0
+ 605  1605  20 00 25 80      LD R0,[E4X]
+ 606  1609  21 00 0A 80      ST [EXPX],R0
+ 607  160D  20 00 26 80      LD R0,[E4Y]
+ 608  1611  21 00 0B 80      ST [EXPY],R0
+ 609  1615  11 00 0C         LDI R0,12
+ 610  1618  21 00 0C 80      ST [EXPT],R0
+ 611  161C  90 20 16         CALL damage
+ 613  161F  04               RET
+ 615  1620  20 00 09 80      LD R0,[INV]
+ 616  1624  57 00            TEST R0,R0
+ 617  1626  73 18            BNE damage_done
+ 618  1628  20 00 08 80      LD R0,[HULL]
+ 619  162C  57 00            TEST R0,R0
+ 620  162E  72 10            BEQ damage_done
+ 621  1630  35 00            DEC R0
+ 622  1632  21 00 08 80      ST [HULL],R0
+ 623  1636  11 00 32         LDI R0,50
+ 624  1639  21 00 09 80      ST [INV],R0
+ 625  163D  90 4C 24         CALL damage_sfx
+ 627  1640  04               RET
+ 629  1641  20 00 06 80      LD R0,[SPAWN]
+ 630  1645  35 00            DEC R0
+ 631  1647  21 00 06 80      ST [SPAWN],R0
+ 632  164B  72 01            BEQ spawn_find
+ 633  164D  04               RET
+ 635  164E  20 00 13 80      LD R0,[INTERVAL]
+ 636  1652  21 00 06 80      ST [SPAWN],R0
+ 637  1656  20 00 18 80      LD R0,[E0A]
+ 638  165A  57 00            TEST R0,R0
+ 639  165C  73 16            BNE spawn_next0
+ 640  165E  11 00 01         LDI R0,1
+ 641  1661  21 00 18 80      ST [E0A],R0
+ 642  1665  11 00 12         LDI R0,18
+ 643  1668  21 00 1A 80      ST [E0Y],R0
+ 644  166C  90 ED 16         CALL next_lane
+ 645  166F  21 C0 19 80      ST [E0X],R6
+ 646  1673  04               RET
+ 648  1674  20 00 1B 80      LD R0,[E1A]
+ 649  1678  57 00            TEST R0,R0
+ 650  167A  73 16            BNE spawn_next1
+ 651  167C  11 00 01         LDI R0,1
+ 652  167F  21 00 1B 80      ST [E1A],R0
+ 653  1683  11 00 12         LDI R0,18
+ 654  1686  21 00 1D 80      ST [E1Y],R0
+ 655  168A  90 ED 16         CALL next_lane
+ 656  168D  21 C0 1C 80      ST [E1X],R6
+ 657  1691  04               RET
+ 659  1692  20 00 1E 80      LD R0,[E2A]
+ 660  1696  57 00            TEST R0,R0
+ 661  1698  73 16            BNE spawn_next2
+ 662  169A  11 00 01         LDI R0,1
+ 663  169D  21 00 1E 80      ST [E2A],R0
+ 664  16A1  11 00 12         LDI R0,18
+ 665  16A4  21 00 20 80      ST [E2Y],R0
+ 666  16A8  90 ED 16         CALL next_lane
+ 667  16AB  21 C0 1F 80      ST [E2X],R6
+ 668  16AF  04               RET
+ 670  16B0  20 00 21 80      LD R0,[E3A]
+ 671  16B4  57 00            TEST R0,R0
+ 672  16B6  73 16            BNE spawn_next3
+ 673  16B8  11 00 01         LDI R0,1
+ 674  16BB  21 00 21 80      ST [E3A],R0
+ 675  16BF  11 00 12         LDI R0,18
+ 676  16C2  21 00 23 80      ST [E3Y],R0
+ 677  16C6  90 ED 16         CALL next_lane
+ 678  16C9  21 C0 22 80      ST [E3X],R6
+ 679  16CD  04               RET
+ 681  16CE  20 00 24 80      LD R0,[E4A]
+ 682  16D2  57 00            TEST R0,R0
+ 683  16D4  73 16            BNE spawn_next4
+ 684  16D6  11 00 01         LDI R0,1
+ 685  16D9  21 00 24 80      ST [E4A],R0
+ 686  16DD  11 00 12         LDI R0,18
+ 687  16E0  21 00 26 80      ST [E4Y],R0
+ 688  16E4  90 ED 16         CALL next_lane
+ 689  16E7  21 C0 25 80      ST [E4X],R6
+ 690  16EB  04               RET
+ 692  16EC  04               RET
+ 694  16ED  13 00 39 28      LDI16 RP0,lanes
+ 695  16F1  20 40 07 80      LD R2,[IDX]
+ 696  16F5  11 60 00         LDI R3,0
+ 697  16F8  40 10            ADD16 RP0,RP1
+ 698  16FA  22 C0            LDX R6,[RP0]
+ 699  16FC  34 40            INC R2
+ 700  16FE  54 40 3F         ANDI R2,63
+ 701  1701  21 40 07 80      ST [IDX],R2
+ 702  1705  04               RET
+ 704  1706  20 00 27 80      LD R0,[B0A]
+ 705  170A  57 00            TEST R0,R0
+ 706  170C  72 47            BEQ pair_0_0
+ 707  170E  20 00 18 80      LD R0,[E0A]
+ 708  1712  57 00            TEST R0,R0
+ 709  1714  72 3F            BEQ pair_0_0
+ 710  1716  20 00 28 80      LD R0,[B0X]
+ 711  171A  20 20 19 80      LD R1,[E0X]
+ 712  171E  20 40 29 80      LD R2,[B0Y]
+ 713  1722  20 60 1A 80      LD R3,[E0Y]
+ 714  1726  90 33 1D         CALL hitbox
+ 715  1729  57 D8            TEST R6,R6
+ 716  172B  72 28            BEQ pair_0_0
+ 717  172D  11 00 00         LDI R0,0
+ 718  1730  21 00 27 80      ST [B0A],R0
+ 719  1734  21 00 18 80      ST [E0A],R0
+ 720  1738  20 00 19 80      LD R0,[E0X]
+ 721  173C  21 00 0A 80      ST [EXPX],R0
+ 722  1740  20 00 1A 80      LD R0,[E0Y]
+ 723  1744  21 00 0B 80      ST [EXPY],R0
+ 724  1748  11 00 0A         LDI R0,10
+ 725  174B  21 00 0C 80      ST [EXPT],R0
+ 726  174F  90 57 1D         CALL score_hit
+ 727  1752  90 3D 24         CALL burst_sfx
+ 729  1755  20 00 27 80      LD R0,[B0A]
+ 730  1759  57 00            TEST R0,R0
+ 731  175B  72 47            BEQ pair_0_1
+ 732  175D  20 00 1B 80      LD R0,[E1A]
+ 733  1761  57 00            TEST R0,R0
+ 734  1763  72 3F            BEQ pair_0_1
+ 735  1765  20 00 28 80      LD R0,[B0X]
+ 736  1769  20 20 1C 80      LD R1,[E1X]
+ 737  176D  20 40 29 80      LD R2,[B0Y]
+ 738  1771  20 60 1D 80      LD R3,[E1Y]
+ 739  1775  90 33 1D         CALL hitbox
+ 740  1778  57 D8            TEST R6,R6
+ 741  177A  72 28            BEQ pair_0_1
+ 742  177C  11 00 00         LDI R0,0
+ 743  177F  21 00 27 80      ST [B0A],R0
+ 744  1783  21 00 1B 80      ST [E1A],R0
+ 745  1787  20 00 1C 80      LD R0,[E1X]
+ 746  178B  21 00 0A 80      ST [EXPX],R0
+ 747  178F  20 00 1D 80      LD R0,[E1Y]
+ 748  1793  21 00 0B 80      ST [EXPY],R0
+ 749  1797  11 00 0A         LDI R0,10
+ 750  179A  21 00 0C 80      ST [EXPT],R0
+ 751  179E  90 57 1D         CALL score_hit
+ 752  17A1  90 3D 24         CALL burst_sfx
+ 754  17A4  20 00 27 80      LD R0,[B0A]
+ 755  17A8  57 00            TEST R0,R0
+ 756  17AA  72 47            BEQ pair_0_2
+ 757  17AC  20 00 1E 80      LD R0,[E2A]
+ 758  17B0  57 00            TEST R0,R0
+ 759  17B2  72 3F            BEQ pair_0_2
+ 760  17B4  20 00 28 80      LD R0,[B0X]
+ 761  17B8  20 20 1F 80      LD R1,[E2X]
+ 762  17BC  20 40 29 80      LD R2,[B0Y]
+ 763  17C0  20 60 20 80      LD R3,[E2Y]
+ 764  17C4  90 33 1D         CALL hitbox
+ 765  17C7  57 D8            TEST R6,R6
+ 766  17C9  72 28            BEQ pair_0_2
+ 767  17CB  11 00 00         LDI R0,0
+ 768  17CE  21 00 27 80      ST [B0A],R0
+ 769  17D2  21 00 1E 80      ST [E2A],R0
+ 770  17D6  20 00 1F 80      LD R0,[E2X]
+ 771  17DA  21 00 0A 80      ST [EXPX],R0
+ 772  17DE  20 00 20 80      LD R0,[E2Y]
+ 773  17E2  21 00 0B 80      ST [EXPY],R0
+ 774  17E6  11 00 0A         LDI R0,10
+ 775  17E9  21 00 0C 80      ST [EXPT],R0
+ 776  17ED  90 57 1D         CALL score_hit
+ 777  17F0  90 3D 24         CALL burst_sfx
+ 779  17F3  20 00 27 80      LD R0,[B0A]
+ 780  17F7  57 00            TEST R0,R0
+ 781  17F9  72 47            BEQ pair_0_3
+ 782  17FB  20 00 21 80      LD R0,[E3A]
+ 783  17FF  57 00            TEST R0,R0
+ 784  1801  72 3F            BEQ pair_0_3
+ 785  1803  20 00 28 80      LD R0,[B0X]
+ 786  1807  20 20 22 80      LD R1,[E3X]
+ 787  180B  20 40 29 80      LD R2,[B0Y]
+ 788  180F  20 60 23 80      LD R3,[E3Y]
+ 789  1813  90 33 1D         CALL hitbox
+ 790  1816  57 D8            TEST R6,R6
+ 791  1818  72 28            BEQ pair_0_3
+ 792  181A  11 00 00         LDI R0,0
+ 793  181D  21 00 27 80      ST [B0A],R0
+ 794  1821  21 00 21 80      ST [E3A],R0
+ 795  1825  20 00 22 80      LD R0,[E3X]
+ 796  1829  21 00 0A 80      ST [EXPX],R0
+ 797  182D  20 00 23 80      LD R0,[E3Y]
+ 798  1831  21 00 0B 80      ST [EXPY],R0
+ 799  1835  11 00 0A         LDI R0,10
+ 800  1838  21 00 0C 80      ST [EXPT],R0
+ 801  183C  90 57 1D         CALL score_hit
+ 802  183F  90 3D 24         CALL burst_sfx
+ 804  1842  20 00 27 80      LD R0,[B0A]
+ 805  1846  57 00            TEST R0,R0
+ 806  1848  72 47            BEQ pair_0_4
+ 807  184A  20 00 24 80      LD R0,[E4A]
+ 808  184E  57 00            TEST R0,R0
+ 809  1850  72 3F            BEQ pair_0_4
+ 810  1852  20 00 28 80      LD R0,[B0X]
+ 811  1856  20 20 25 80      LD R1,[E4X]
+ 812  185A  20 40 29 80      LD R2,[B0Y]
+ 813  185E  20 60 26 80      LD R3,[E4Y]
+ 814  1862  90 33 1D         CALL hitbox
+ 815  1865  57 D8            TEST R6,R6
+ 816  1867  72 28            BEQ pair_0_4
+ 817  1869  11 00 00         LDI R0,0
+ 818  186C  21 00 27 80      ST [B0A],R0
+ 819  1870  21 00 24 80      ST [E4A],R0
+ 820  1874  20 00 25 80      LD R0,[E4X]
+ 821  1878  21 00 0A 80      ST [EXPX],R0
+ 822  187C  20 00 26 80      LD R0,[E4Y]
+ 823  1880  21 00 0B 80      ST [EXPY],R0
+ 824  1884  11 00 0A         LDI R0,10
+ 825  1887  21 00 0C 80      ST [EXPT],R0
+ 826  188B  90 57 1D         CALL score_hit
+ 827  188E  90 3D 24         CALL burst_sfx
+ 829  1891  20 00 2A 80      LD R0,[B1A]
+ 830  1895  57 00            TEST R0,R0
+ 831  1897  72 47            BEQ pair_1_0
+ 832  1899  20 00 18 80      LD R0,[E0A]
+ 833  189D  57 00            TEST R0,R0
+ 834  189F  72 3F            BEQ pair_1_0
+ 835  18A1  20 00 2B 80      LD R0,[B1X]
+ 836  18A5  20 20 19 80      LD R1,[E0X]
+ 837  18A9  20 40 2C 80      LD R2,[B1Y]
+ 838  18AD  20 60 1A 80      LD R3,[E0Y]
+ 839  18B1  90 33 1D         CALL hitbox
+ 840  18B4  57 D8            TEST R6,R6
+ 841  18B6  72 28            BEQ pair_1_0
+ 842  18B8  11 00 00         LDI R0,0
+ 843  18BB  21 00 2A 80      ST [B1A],R0
+ 844  18BF  21 00 18 80      ST [E0A],R0
+ 845  18C3  20 00 19 80      LD R0,[E0X]
+ 846  18C7  21 00 0A 80      ST [EXPX],R0
+ 847  18CB  20 00 1A 80      LD R0,[E0Y]
+ 848  18CF  21 00 0B 80      ST [EXPY],R0
+ 849  18D3  11 00 0A         LDI R0,10
+ 850  18D6  21 00 0C 80      ST [EXPT],R0
+ 851  18DA  90 57 1D         CALL score_hit
+ 852  18DD  90 3D 24         CALL burst_sfx
+ 854  18E0  20 00 2A 80      LD R0,[B1A]
+ 855  18E4  57 00            TEST R0,R0
+ 856  18E6  72 47            BEQ pair_1_1
+ 857  18E8  20 00 1B 80      LD R0,[E1A]
+ 858  18EC  57 00            TEST R0,R0
+ 859  18EE  72 3F            BEQ pair_1_1
+ 860  18F0  20 00 2B 80      LD R0,[B1X]
+ 861  18F4  20 20 1C 80      LD R1,[E1X]
+ 862  18F8  20 40 2C 80      LD R2,[B1Y]
+ 863  18FC  20 60 1D 80      LD R3,[E1Y]
+ 864  1900  90 33 1D         CALL hitbox
+ 865  1903  57 D8            TEST R6,R6
+ 866  1905  72 28            BEQ pair_1_1
+ 867  1907  11 00 00         LDI R0,0
+ 868  190A  21 00 2A 80      ST [B1A],R0
+ 869  190E  21 00 1B 80      ST [E1A],R0
+ 870  1912  20 00 1C 80      LD R0,[E1X]
+ 871  1916  21 00 0A 80      ST [EXPX],R0
+ 872  191A  20 00 1D 80      LD R0,[E1Y]
+ 873  191E  21 00 0B 80      ST [EXPY],R0
+ 874  1922  11 00 0A         LDI R0,10
+ 875  1925  21 00 0C 80      ST [EXPT],R0
+ 876  1929  90 57 1D         CALL score_hit
+ 877  192C  90 3D 24         CALL burst_sfx
+ 879  192F  20 00 2A 80      LD R0,[B1A]
+ 880  1933  57 00            TEST R0,R0
+ 881  1935  72 47            BEQ pair_1_2
+ 882  1937  20 00 1E 80      LD R0,[E2A]
+ 883  193B  57 00            TEST R0,R0
+ 884  193D  72 3F            BEQ pair_1_2
+ 885  193F  20 00 2B 80      LD R0,[B1X]
+ 886  1943  20 20 1F 80      LD R1,[E2X]
+ 887  1947  20 40 2C 80      LD R2,[B1Y]
+ 888  194B  20 60 20 80      LD R3,[E2Y]
+ 889  194F  90 33 1D         CALL hitbox
+ 890  1952  57 D8            TEST R6,R6
+ 891  1954  72 28            BEQ pair_1_2
+ 892  1956  11 00 00         LDI R0,0
+ 893  1959  21 00 2A 80      ST [B1A],R0
+ 894  195D  21 00 1E 80      ST [E2A],R0
+ 895  1961  20 00 1F 80      LD R0,[E2X]
+ 896  1965  21 00 0A 80      ST [EXPX],R0
+ 897  1969  20 00 20 80      LD R0,[E2Y]
+ 898  196D  21 00 0B 80      ST [EXPY],R0
+ 899  1971  11 00 0A         LDI R0,10
+ 900  1974  21 00 0C 80      ST [EXPT],R0
+ 901  1978  90 57 1D         CALL score_hit
+ 902  197B  90 3D 24         CALL burst_sfx
+ 904  197E  20 00 2A 80      LD R0,[B1A]
+ 905  1982  57 00            TEST R0,R0
+ 906  1984  72 47            BEQ pair_1_3
+ 907  1986  20 00 21 80      LD R0,[E3A]
+ 908  198A  57 00            TEST R0,R0
+ 909  198C  72 3F            BEQ pair_1_3
+ 910  198E  20 00 2B 80      LD R0,[B1X]
+ 911  1992  20 20 22 80      LD R1,[E3X]
+ 912  1996  20 40 2C 80      LD R2,[B1Y]
+ 913  199A  20 60 23 80      LD R3,[E3Y]
+ 914  199E  90 33 1D         CALL hitbox
+ 915  19A1  57 D8            TEST R6,R6
+ 916  19A3  72 28            BEQ pair_1_3
+ 917  19A5  11 00 00         LDI R0,0
+ 918  19A8  21 00 2A 80      ST [B1A],R0
+ 919  19AC  21 00 21 80      ST [E3A],R0
+ 920  19B0  20 00 22 80      LD R0,[E3X]
+ 921  19B4  21 00 0A 80      ST [EXPX],R0
+ 922  19B8  20 00 23 80      LD R0,[E3Y]
+ 923  19BC  21 00 0B 80      ST [EXPY],R0
+ 924  19C0  11 00 0A         LDI R0,10
+ 925  19C3  21 00 0C 80      ST [EXPT],R0
+ 926  19C7  90 57 1D         CALL score_hit
+ 927  19CA  90 3D 24         CALL burst_sfx
+ 929  19CD  20 00 2A 80      LD R0,[B1A]
+ 930  19D1  57 00            TEST R0,R0
+ 931  19D3  72 47            BEQ pair_1_4
+ 932  19D5  20 00 24 80      LD R0,[E4A]
+ 933  19D9  57 00            TEST R0,R0
+ 934  19DB  72 3F            BEQ pair_1_4
+ 935  19DD  20 00 2B 80      LD R0,[B1X]
+ 936  19E1  20 20 25 80      LD R1,[E4X]
+ 937  19E5  20 40 2C 80      LD R2,[B1Y]
+ 938  19E9  20 60 26 80      LD R3,[E4Y]
+ 939  19ED  90 33 1D         CALL hitbox
+ 940  19F0  57 D8            TEST R6,R6
+ 941  19F2  72 28            BEQ pair_1_4
+ 942  19F4  11 00 00         LDI R0,0
+ 943  19F7  21 00 2A 80      ST [B1A],R0
+ 944  19FB  21 00 24 80      ST [E4A],R0
+ 945  19FF  20 00 25 80      LD R0,[E4X]
+ 946  1A03  21 00 0A 80      ST [EXPX],R0
+ 947  1A07  20 00 26 80      LD R0,[E4Y]
+ 948  1A0B  21 00 0B 80      ST [EXPY],R0
+ 949  1A0F  11 00 0A         LDI R0,10
+ 950  1A12  21 00 0C 80      ST [EXPT],R0
+ 951  1A16  90 57 1D         CALL score_hit
+ 952  1A19  90 3D 24         CALL burst_sfx
+ 954  1A1C  20 00 2D 80      LD R0,[B2A]
+ 955  1A20  57 00            TEST R0,R0
+ 956  1A22  72 47            BEQ pair_2_0
+ 957  1A24  20 00 18 80      LD R0,[E0A]
+ 958  1A28  57 00            TEST R0,R0
+ 959  1A2A  72 3F            BEQ pair_2_0
+ 960  1A2C  20 00 2E 80      LD R0,[B2X]
+ 961  1A30  20 20 19 80      LD R1,[E0X]
+ 962  1A34  20 40 2F 80      LD R2,[B2Y]
+ 963  1A38  20 60 1A 80      LD R3,[E0Y]
+ 964  1A3C  90 33 1D         CALL hitbox
+ 965  1A3F  57 D8            TEST R6,R6
+ 966  1A41  72 28            BEQ pair_2_0
+ 967  1A43  11 00 00         LDI R0,0
+ 968  1A46  21 00 2D 80      ST [B2A],R0
+ 969  1A4A  21 00 18 80      ST [E0A],R0
+ 970  1A4E  20 00 19 80      LD R0,[E0X]
+ 971  1A52  21 00 0A 80      ST [EXPX],R0
+ 972  1A56  20 00 1A 80      LD R0,[E0Y]
+ 973  1A5A  21 00 0B 80      ST [EXPY],R0
+ 974  1A5E  11 00 0A         LDI R0,10
+ 975  1A61  21 00 0C 80      ST [EXPT],R0
+ 976  1A65  90 57 1D         CALL score_hit
+ 977  1A68  90 3D 24         CALL burst_sfx
+ 979  1A6B  20 00 2D 80      LD R0,[B2A]
+ 980  1A6F  57 00            TEST R0,R0
+ 981  1A71  72 47            BEQ pair_2_1
+ 982  1A73  20 00 1B 80      LD R0,[E1A]
+ 983  1A77  57 00            TEST R0,R0
+ 984  1A79  72 3F            BEQ pair_2_1
+ 985  1A7B  20 00 2E 80      LD R0,[B2X]
+ 986  1A7F  20 20 1C 80      LD R1,[E1X]
+ 987  1A83  20 40 2F 80      LD R2,[B2Y]
+ 988  1A87  20 60 1D 80      LD R3,[E1Y]
+ 989  1A8B  90 33 1D         CALL hitbox
+ 990  1A8E  57 D8            TEST R6,R6
+ 991  1A90  72 28            BEQ pair_2_1
+ 992  1A92  11 00 00         LDI R0,0
+ 993  1A95  21 00 2D 80      ST [B2A],R0
+ 994  1A99  21 00 1B 80      ST [E1A],R0
+ 995  1A9D  20 00 1C 80      LD R0,[E1X]
+ 996  1AA1  21 00 0A 80      ST [EXPX],R0
+ 997  1AA5  20 00 1D 80      LD R0,[E1Y]
+ 998  1AA9  21 00 0B 80      ST [EXPY],R0
+ 999  1AAD  11 00 0A         LDI R0,10
+1000  1AB0  21 00 0C 80      ST [EXPT],R0
+1001  1AB4  90 57 1D         CALL score_hit
+1002  1AB7  90 3D 24         CALL burst_sfx
+1004  1ABA  20 00 2D 80      LD R0,[B2A]
+1005  1ABE  57 00            TEST R0,R0
+1006  1AC0  72 47            BEQ pair_2_2
+1007  1AC2  20 00 1E 80      LD R0,[E2A]
+1008  1AC6  57 00            TEST R0,R0
+1009  1AC8  72 3F            BEQ pair_2_2
+1010  1ACA  20 00 2E 80      LD R0,[B2X]
+1011  1ACE  20 20 1F 80      LD R1,[E2X]
+1012  1AD2  20 40 2F 80      LD R2,[B2Y]
+1013  1AD6  20 60 20 80      LD R3,[E2Y]
+1014  1ADA  90 33 1D         CALL hitbox
+1015  1ADD  57 D8            TEST R6,R6
+1016  1ADF  72 28            BEQ pair_2_2
+1017  1AE1  11 00 00         LDI R0,0
+1018  1AE4  21 00 2D 80      ST [B2A],R0
+1019  1AE8  21 00 1E 80      ST [E2A],R0
+1020  1AEC  20 00 1F 80      LD R0,[E2X]
+1021  1AF0  21 00 0A 80      ST [EXPX],R0
+1022  1AF4  20 00 20 80      LD R0,[E2Y]
+1023  1AF8  21 00 0B 80      ST [EXPY],R0
+1024  1AFC  11 00 0A         LDI R0,10
+1025  1AFF  21 00 0C 80      ST [EXPT],R0
+1026  1B03  90 57 1D         CALL score_hit
+1027  1B06  90 3D 24         CALL burst_sfx
+1029  1B09  20 00 2D 80      LD R0,[B2A]
+1030  1B0D  57 00            TEST R0,R0
+1031  1B0F  72 47            BEQ pair_2_3
+1032  1B11  20 00 21 80      LD R0,[E3A]
+1033  1B15  57 00            TEST R0,R0
+1034  1B17  72 3F            BEQ pair_2_3
+1035  1B19  20 00 2E 80      LD R0,[B2X]
+1036  1B1D  20 20 22 80      LD R1,[E3X]
+1037  1B21  20 40 2F 80      LD R2,[B2Y]
+1038  1B25  20 60 23 80      LD R3,[E3Y]
+1039  1B29  90 33 1D         CALL hitbox
+1040  1B2C  57 D8            TEST R6,R6
+1041  1B2E  72 28            BEQ pair_2_3
+1042  1B30  11 00 00         LDI R0,0
+1043  1B33  21 00 2D 80      ST [B2A],R0
+1044  1B37  21 00 21 80      ST [E3A],R0
+1045  1B3B  20 00 22 80      LD R0,[E3X]
+1046  1B3F  21 00 0A 80      ST [EXPX],R0
+1047  1B43  20 00 23 80      LD R0,[E3Y]
+1048  1B47  21 00 0B 80      ST [EXPY],R0
+1049  1B4B  11 00 0A         LDI R0,10
+1050  1B4E  21 00 0C 80      ST [EXPT],R0
+1051  1B52  90 57 1D         CALL score_hit
+1052  1B55  90 3D 24         CALL burst_sfx
+1054  1B58  20 00 2D 80      LD R0,[B2A]
+1055  1B5C  57 00            TEST R0,R0
+1056  1B5E  72 47            BEQ pair_2_4
+1057  1B60  20 00 24 80      LD R0,[E4A]
+1058  1B64  57 00            TEST R0,R0
+1059  1B66  72 3F            BEQ pair_2_4
+1060  1B68  20 00 2E 80      LD R0,[B2X]
+1061  1B6C  20 20 25 80      LD R1,[E4X]
+1062  1B70  20 40 2F 80      LD R2,[B2Y]
+1063  1B74  20 60 26 80      LD R3,[E4Y]
+1064  1B78  90 33 1D         CALL hitbox
+1065  1B7B  57 D8            TEST R6,R6
+1066  1B7D  72 28            BEQ pair_2_4
+1067  1B7F  11 00 00         LDI R0,0
+1068  1B82  21 00 2D 80      ST [B2A],R0
+1069  1B86  21 00 24 80      ST [E4A],R0
+1070  1B8A  20 00 25 80      LD R0,[E4X]
+1071  1B8E  21 00 0A 80      ST [EXPX],R0
+1072  1B92  20 00 26 80      LD R0,[E4Y]
+1073  1B96  21 00 0B 80      ST [EXPY],R0
+1074  1B9A  11 00 0A         LDI R0,10
+1075  1B9D  21 00 0C 80      ST [EXPT],R0
+1076  1BA1  90 57 1D         CALL score_hit
+1077  1BA4  90 3D 24         CALL burst_sfx
+1079  1BA7  20 00 30 80      LD R0,[B3A]
+1080  1BAB  57 00            TEST R0,R0
+1081  1BAD  72 47            BEQ pair_3_0
+1082  1BAF  20 00 18 80      LD R0,[E0A]
+1083  1BB3  57 00            TEST R0,R0
+1084  1BB5  72 3F            BEQ pair_3_0
+1085  1BB7  20 00 31 80      LD R0,[B3X]
+1086  1BBB  20 20 19 80      LD R1,[E0X]
+1087  1BBF  20 40 32 80      LD R2,[B3Y]
+1088  1BC3  20 60 1A 80      LD R3,[E0Y]
+1089  1BC7  90 33 1D         CALL hitbox
+1090  1BCA  57 D8            TEST R6,R6
+1091  1BCC  72 28            BEQ pair_3_0
+1092  1BCE  11 00 00         LDI R0,0
+1093  1BD1  21 00 30 80      ST [B3A],R0
+1094  1BD5  21 00 18 80      ST [E0A],R0
+1095  1BD9  20 00 19 80      LD R0,[E0X]
+1096  1BDD  21 00 0A 80      ST [EXPX],R0
+1097  1BE1  20 00 1A 80      LD R0,[E0Y]
+1098  1BE5  21 00 0B 80      ST [EXPY],R0
+1099  1BE9  11 00 0A         LDI R0,10
+1100  1BEC  21 00 0C 80      ST [EXPT],R0
+1101  1BF0  90 57 1D         CALL score_hit
+1102  1BF3  90 3D 24         CALL burst_sfx
+1104  1BF6  20 00 30 80      LD R0,[B3A]
+1105  1BFA  57 00            TEST R0,R0
+1106  1BFC  72 47            BEQ pair_3_1
+1107  1BFE  20 00 1B 80      LD R0,[E1A]
+1108  1C02  57 00            TEST R0,R0
+1109  1C04  72 3F            BEQ pair_3_1
+1110  1C06  20 00 31 80      LD R0,[B3X]
+1111  1C0A  20 20 1C 80      LD R1,[E1X]
+1112  1C0E  20 40 32 80      LD R2,[B3Y]
+1113  1C12  20 60 1D 80      LD R3,[E1Y]
+1114  1C16  90 33 1D         CALL hitbox
+1115  1C19  57 D8            TEST R6,R6
+1116  1C1B  72 28            BEQ pair_3_1
+1117  1C1D  11 00 00         LDI R0,0
+1118  1C20  21 00 30 80      ST [B3A],R0
+1119  1C24  21 00 1B 80      ST [E1A],R0
+1120  1C28  20 00 1C 80      LD R0,[E1X]
+1121  1C2C  21 00 0A 80      ST [EXPX],R0
+1122  1C30  20 00 1D 80      LD R0,[E1Y]
+1123  1C34  21 00 0B 80      ST [EXPY],R0
+1124  1C38  11 00 0A         LDI R0,10
+1125  1C3B  21 00 0C 80      ST [EXPT],R0
+1126  1C3F  90 57 1D         CALL score_hit
+1127  1C42  90 3D 24         CALL burst_sfx
+1129  1C45  20 00 30 80      LD R0,[B3A]
+1130  1C49  57 00            TEST R0,R0
+1131  1C4B  72 47            BEQ pair_3_2
+1132  1C4D  20 00 1E 80      LD R0,[E2A]
+1133  1C51  57 00            TEST R0,R0
+1134  1C53  72 3F            BEQ pair_3_2
+1135  1C55  20 00 31 80      LD R0,[B3X]
+1136  1C59  20 20 1F 80      LD R1,[E2X]
+1137  1C5D  20 40 32 80      LD R2,[B3Y]
+1138  1C61  20 60 20 80      LD R3,[E2Y]
+1139  1C65  90 33 1D         CALL hitbox
+1140  1C68  57 D8            TEST R6,R6
+1141  1C6A  72 28            BEQ pair_3_2
+1142  1C6C  11 00 00         LDI R0,0
+1143  1C6F  21 00 30 80      ST [B3A],R0
+1144  1C73  21 00 1E 80      ST [E2A],R0
+1145  1C77  20 00 1F 80      LD R0,[E2X]
+1146  1C7B  21 00 0A 80      ST [EXPX],R0
+1147  1C7F  20 00 20 80      LD R0,[E2Y]
+1148  1C83  21 00 0B 80      ST [EXPY],R0
+1149  1C87  11 00 0A         LDI R0,10
+1150  1C8A  21 00 0C 80      ST [EXPT],R0
+1151  1C8E  90 57 1D         CALL score_hit
+1152  1C91  90 3D 24         CALL burst_sfx
+1154  1C94  20 00 30 80      LD R0,[B3A]
+1155  1C98  57 00            TEST R0,R0
+1156  1C9A  72 47            BEQ pair_3_3
+1157  1C9C  20 00 21 80      LD R0,[E3A]
+1158  1CA0  57 00            TEST R0,R0
+1159  1CA2  72 3F            BEQ pair_3_3
+1160  1CA4  20 00 31 80      LD R0,[B3X]
+1161  1CA8  20 20 22 80      LD R1,[E3X]
+1162  1CAC  20 40 32 80      LD R2,[B3Y]
+1163  1CB0  20 60 23 80      LD R3,[E3Y]
+1164  1CB4  90 33 1D         CALL hitbox
+1165  1CB7  57 D8            TEST R6,R6
+1166  1CB9  72 28            BEQ pair_3_3
+1167  1CBB  11 00 00         LDI R0,0
+1168  1CBE  21 00 30 80      ST [B3A],R0
+1169  1CC2  21 00 21 80      ST [E3A],R0
+1170  1CC6  20 00 22 80      LD R0,[E3X]
+1171  1CCA  21 00 0A 80      ST [EXPX],R0
+1172  1CCE  20 00 23 80      LD R0,[E3Y]
+1173  1CD2  21 00 0B 80      ST [EXPY],R0
+1174  1CD6  11 00 0A         LDI R0,10
+1175  1CD9  21 00 0C 80      ST [EXPT],R0
+1176  1CDD  90 57 1D         CALL score_hit
+1177  1CE0  90 3D 24         CALL burst_sfx
+1179  1CE3  20 00 30 80      LD R0,[B3A]
+1180  1CE7  57 00            TEST R0,R0
+1181  1CE9  72 47            BEQ pair_3_4
+1182  1CEB  20 00 24 80      LD R0,[E4A]
+1183  1CEF  57 00            TEST R0,R0
+1184  1CF1  72 3F            BEQ pair_3_4
+1185  1CF3  20 00 31 80      LD R0,[B3X]
+1186  1CF7  20 20 25 80      LD R1,[E4X]
+1187  1CFB  20 40 32 80      LD R2,[B3Y]
+1188  1CFF  20 60 26 80      LD R3,[E4Y]
+1189  1D03  90 33 1D         CALL hitbox
+1190  1D06  57 D8            TEST R6,R6
+1191  1D08  72 28            BEQ pair_3_4
+1192  1D0A  11 00 00         LDI R0,0
+1193  1D0D  21 00 30 80      ST [B3A],R0
+1194  1D11  21 00 24 80      ST [E4A],R0
+1195  1D15  20 00 25 80      LD R0,[E4X]
+1196  1D19  21 00 0A 80      ST [EXPX],R0
+1197  1D1D  20 00 26 80      LD R0,[E4Y]
+1198  1D21  21 00 0B 80      ST [EXPY],R0
+1199  1D25  11 00 0A         LDI R0,10
+1200  1D28  21 00 0C 80      ST [EXPT],R0
+1201  1D2C  90 57 1D         CALL score_hit
+1202  1D2F  90 3D 24         CALL burst_sfx
+1204  1D32  04               RET
+1206  1D33  37 00 03         ADDI R0,3
+1207  1D36  32 04            SUB R0,R1
+1208  1D38  74 19            BCS no_hit
+1209  1D3A  11 20 10         LDI R1,16
+1210  1D3D  36 04            CMP R0,R1
+1211  1D3F  80 12            BHS no_hit
+1212  1D41  37 40 04         ADDI R2,4
+1213  1D44  32 4C            SUB R2,R3
+1214  1D46  74 0B            BCS no_hit
+1215  1D48  11 60 10         LDI R3,16
+1216  1D4B  36 4C            CMP R2,R3
+1217  1D4D  80 04            BHS no_hit
+1218  1D4F  11 C0 01         LDI R6,1
+1219  1D52  04               RET
+1221  1D53  11 C0 00         LDI R6,0
+1222  1D56  04               RET
+1224  1D57  20 00 0D 80      LD R0,[TENS]
+1225  1D5B  34 00            INC R0
+1226  1D5D  11 20 0A         LDI R1,10
+1227  1D60  36 04            CMP R0,R1
+1228  1D62  81 09            BLO score_TENS
+1229  1D64  11 00 00         LDI R0,0
+1230  1D67  21 00 0D 80      ST [TENS],R0
+1231  1D6B  71 06            JR carry_TENS
+1233  1D6D  21 00 0D 80      ST [TENS],R0
+1234  1D71  71 38            JR wave_hit
+1236  1D73  20 00 0E 80      LD R0,[HUND]
+1237  1D77  34 00            INC R0
+1238  1D79  11 20 0A         LDI R1,10
+1239  1D7C  36 04            CMP R0,R1
+1240  1D7E  81 09            BLO score_HUND
+1241  1D80  11 00 00         LDI R0,0
+1242  1D83  21 00 0E 80      ST [HUND],R0
+1243  1D87  71 06            JR carry_HUND
+1245  1D89  21 00 0E 80      ST [HUND],R0
+1246  1D8D  71 1C            JR wave_hit
+1248  1D8F  20 00 0F 80      LD R0,[THOU]
+1249  1D93  34 00            INC R0
+1250  1D95  11 20 0A         LDI R1,10
+1251  1D98  36 04            CMP R0,R1
+1252  1D9A  81 09            BLO score_THOU
+1253  1D9C  11 00 00         LDI R0,0
+1254  1D9F  21 00 0F 80      ST [THOU],R0
+1255  1DA3  71 06            JR carry_THOU
+1257  1DA5  21 00 0F 80      ST [THOU],R0
+1258  1DA9  71 00            JR wave_hit
+1261  1DAB  20 00 10 80      LD R0,[WAVE]
+1262  1DAF  11 20 05         LDI R1,5
+1263  1DB2  36 04            CMP R0,R1
+1264  1DB4  80 3C            BHS score_done
+1265  1DB6  20 00 11 80      LD R0,[HITS]
+1266  1DBA  34 00            INC R0
+1267  1DBC  21 00 11 80      ST [HITS],R0
+1268  1DC0  11 20 08         LDI R1,8
+1269  1DC3  36 04            CMP R0,R1
+1270  1DC5  81 2B            BLO score_done
+1271  1DC7  11 00 00         LDI R0,0
+1272  1DCA  21 00 11 80      ST [HITS],R0
+1273  1DCE  20 00 10 80      LD R0,[WAVE]
+1274  1DD2  34 00            INC R0
+1275  1DD4  21 00 10 80      ST [WAVE],R0
+1276  1DD8  20 20 13 80      LD R1,[INTERVAL]
+1277  1DDC  38 20 06         SUBI R1,6
+1278  1DDF  21 20 13 80      ST [INTERVAL],R1
+1279  1DE3  54 00 01         ANDI R0,1
+1280  1DE6  72 0A            BEQ score_done
+1281  1DE8  20 00 12 80      LD R0,[SPEED]
+1282  1DEC  34 00            INC R0
+1283  1DEE  21 00 12 80      ST [SPEED],R0
+1285  1DF2  04               RET
+1287  1DF3  11 C0 00         LDI R6,0
+1288  1DF6  21 C0 04 F1      ST [VL],R6
+1289  1DFA  11 C0 F6         LDI R6,246
+1290  1DFD  21 C0 05 F1      ST [VH],R6
+1291  1E01  20 00 02 80      LD R0,[SHIPX]
+1292  1E05  11 40 CC         LDI R2,204
+1293  1E08  11 80 04         LDI R4,4
+1294  1E0B  11 A0 03         LDI R5,3
+1295  1E0E  20 C0 09 80      LD R6,[INV]
+1296  1E12  54 C0 04         ANDI R6,4
+1297  1E15  72 03            BEQ ship_vis
+1298  1E17  11 A0 00         LDI R5,0
+1300  1E1A  90 FC 1E         CALL put_sprite
+1301  1E1D  20 00 19 80      LD R0,[E0X]
+1302  1E21  20 40 1A 80      LD R2,[E0Y]
+1303  1E25  11 80 08         LDI R4,8
+1304  1E28  20 A0 18 80      LD R5,[E0A]
+1305  1E2C  57 B4            TEST R5,R5
+1306  1E2E  72 03            BEQ enemy_vis0
+1307  1E30  11 A0 03         LDI R5,3
+1309  1E33  90 FC 1E         CALL put_sprite
+1310  1E36  20 00 1C 80      LD R0,[E1X]
+1311  1E3A  20 40 1D 80      LD R2,[E1Y]
+1312  1E3E  11 80 0C         LDI R4,12
+1313  1E41  20 A0 1B 80      LD R5,[E1A]
+1314  1E45  57 B4            TEST R5,R5
+1315  1E47  72 03            BEQ enemy_vis1
+1316  1E49  11 A0 03         LDI R5,3
+1318  1E4C  90 FC 1E         CALL put_sprite
+1319  1E4F  20 00 1F 80      LD R0,[E2X]
+1320  1E53  20 40 20 80      LD R2,[E2Y]
+1321  1E57  11 80 08         LDI R4,8
+1322  1E5A  20 A0 1E 80      LD R5,[E2A]
+1323  1E5E  57 B4            TEST R5,R5
+1324  1E60  72 03            BEQ enemy_vis2
+1325  1E62  11 A0 03         LDI R5,3
+1327  1E65  90 FC 1E         CALL put_sprite
+1328  1E68  20 00 22 80      LD R0,[E3X]
+1329  1E6C  20 40 23 80      LD R2,[E3Y]
+1330  1E70  11 80 0C         LDI R4,12
+1331  1E73  20 A0 21 80      LD R5,[E3A]
+1332  1E77  57 B4            TEST R5,R5
+1333  1E79  72 03            BEQ enemy_vis3
+1334  1E7B  11 A0 03         LDI R5,3
+1336  1E7E  90 FC 1E         CALL put_sprite
+1337  1E81  20 00 25 80      LD R0,[E4X]
+1338  1E85  20 40 26 80      LD R2,[E4Y]
+1339  1E89  11 80 08         LDI R4,8
+1340  1E8C  20 A0 24 80      LD R5,[E4A]
+1341  1E90  57 B4            TEST R5,R5
+1342  1E92  72 03            BEQ enemy_vis4
+1343  1E94  11 A0 03         LDI R5,3
+1345  1E97  90 FC 1E         CALL put_sprite
+1346  1E9A  20 00 28 80      LD R0,[B0X]
+1347  1E9E  20 40 29 80      LD R2,[B0Y]
+1348  1EA2  11 80 14         LDI R4,20
+1349  1EA5  20 A0 27 80      LD R5,[B0A]
+1350  1EA9  90 FC 1E         CALL put_sprite
+1351  1EAC  20 00 2B 80      LD R0,[B1X]
+1352  1EB0  20 40 2C 80      LD R2,[B1Y]
+1353  1EB4  11 80 14         LDI R4,20
+1354  1EB7  20 A0 2A 80      LD R5,[B1A]
+1355  1EBB  90 FC 1E         CALL put_sprite
+1356  1EBE  20 00 2E 80      LD R0,[B2X]
+1357  1EC2  20 40 2F 80      LD R2,[B2Y]
+1358  1EC6  11 80 14         LDI R4,20
+1359  1EC9  20 A0 2D 80      LD R5,[B2A]
+1360  1ECD  90 FC 1E         CALL put_sprite
+1361  1ED0  20 00 31 80      LD R0,[B3X]
+1362  1ED4  20 40 32 80      LD R2,[B3Y]
+1363  1ED8  11 80 14         LDI R4,20
+1364  1EDB  20 A0 30 80      LD R5,[B3A]
+1365  1EDF  90 FC 1E         CALL put_sprite
+1366  1EE2  20 00 0A 80      LD R0,[EXPX]
+1367  1EE6  20 40 0B 80      LD R2,[EXPY]
+1368  1EEA  11 80 10         LDI R4,16
+1369  1EED  20 A0 0C 80      LD R5,[EXPT]
+1370  1EF1  57 B4            TEST R5,R5
+1371  1EF3  72 03            BEQ explosion_vis
+1372  1EF5  11 A0 03         LDI R5,3
+1374  1EF8  90 FC 1E         CALL put_sprite
+1375  1EFB  04               RET
+1377  1EFC  11 C0 00         LDI R6,0
+1378  1EFF  21 00 06 F1      ST [VD],R0
+1379  1F03  21 C0 06 F1      ST [VD],R6
+1380  1F07  21 40 06 F1      ST [VD],R2
+1381  1F0B  21 C0 06 F1      ST [VD],R6
+1382  1F0F  21 80 06 F1      ST [VD],R4
+1383  1F13  21 C0 06 F1      ST [VD],R6
+1384  1F17  21 A0 06 F1      ST [VD],R5
+1385  1F1B  21 C0 06 F1      ST [VD],R6
+1386  1F1F  04               RET
+1388  1F20  11 C0 00         LDI R6,0
+1389  1F23  21 C0 04 F1      ST [VL],R6
+1390  1F27  11 C0 F6         LDI R6,246
+1391  1F2A  21 C0 05 F1      ST [VH],R6
+1392  1F2E  11 C0 00         LDI R6,0
+1393  1F31  13 40 58 00      LDI16 RP1,88
+1395  1F35  21 C0 06 F1      ST [VD],R6
+1396  1F39  45 40            DEC16 RP1
+1397  1F3B  73 F8            BNE hide_loop
+1398  1F3D  04               RET
+1400  1F3E  11 C0 BE         LDI R6,190
+1401  1F41  21 C0 04 F1      ST [VL],R6
+1402  1F45  11 C0 D7         LDI R6,215
+1403  1F48  21 C0 05 F1      ST [VH],R6
+1404  1F4C  20 00 0F 80      LD R0,[THOU]
+1405  1F50  37 00 15         ADDI R0,21
+1406  1F53  21 00 06 F1      ST [VD],R0
+1407  1F57  11 00 00         LDI R0,0
+1408  1F5A  21 00 06 F1      ST [VD],R0
+1409  1F5E  11 C0 C0         LDI R6,192
+1410  1F61  21 C0 04 F1      ST [VL],R6
+1411  1F65  11 C0 D7         LDI R6,215
+1412  1F68  21 C0 05 F1      ST [VH],R6
+1413  1F6C  20 00 0E 80      LD R0,[HUND]
+1414  1F70  37 00 15         ADDI R0,21
+1415  1F73  21 00 06 F1      ST [VD],R0
+1416  1F77  11 00 00         LDI R0,0
+1417  1F7A  21 00 06 F1      ST [VD],R0
+1418  1F7E  11 C0 C2         LDI R6,194
+1419  1F81  21 C0 04 F1      ST [VL],R6
+1420  1F85  11 C0 D7         LDI R6,215
+1421  1F88  21 C0 05 F1      ST [VH],R6
+1422  1F8C  20 00 0D 80      LD R0,[TENS]
+1423  1F90  37 00 15         ADDI R0,21
+1424  1F93  21 00 06 F1      ST [VD],R0
+1425  1F97  11 00 00         LDI R0,0
+1426  1F9A  21 00 06 F1      ST [VD],R0
+1427  1F9E  11 C0 C4         LDI R6,196
+1428  1FA1  21 C0 04 F1      ST [VL],R6
+1429  1FA5  11 C0 D7         LDI R6,215
+1430  1FA8  21 C0 05 F1      ST [VH],R6
+1431  1FAC  11 00 00         LDI R0,0
+1432  1FAF  37 00 15         ADDI R0,21
+1433  1FB2  21 00 06 F1      ST [VD],R0
+1434  1FB6  11 00 00         LDI R0,0
+1435  1FB9  21 00 06 F1      ST [VD],R0
+1436  1FBD  11 C0 BE         LDI R6,190
+1437  1FC0  21 C0 04 F1      ST [VL],R6
+1438  1FC4  11 C0 D9         LDI R6,217
+1439  1FC7  21 C0 05 F1      ST [VH],R6
+1440  1FCB  20 00 10 80      LD R0,[WAVE]
+1441  1FCF  37 00 15         ADDI R0,21
+1442  1FD2  21 00 06 F1      ST [VD],R0
+1443  1FD6  11 00 00         LDI R0,0
+1444  1FD9  21 00 06 F1      ST [VD],R0
+1445  1FDD  11 C0 BE         LDI R6,190
+1446  1FE0  21 C0 04 F1      ST [VL],R6
+1447  1FE4  11 C0 DB         LDI R6,219
+1448  1FE7  21 C0 05 F1      ST [VH],R6
+1449  1FEB  20 00 08 80      LD R0,[HULL]
+1450  1FEF  37 00 15         ADDI R0,21
+1451  1FF2  21 00 06 F1      ST [VD],R0
+1452  1FF6  11 00 00         LDI R0,0
+1453  1FF9  21 00 06 F1      ST [VD],R0
+1454  1FFD  04               RET
+1456  1FFE  11 00 01         LDI R0,1
+1457  2001  21 00 00 F2      ST [0xF200],R0
+1458  2005  11 00 F5         LDI R0,245
+1459  2008  21 00 01 F2      ST [0xF201],R0
+1460  200C  11 C0 00         LDI R6,0
+1461  200F  21 C0 02 F2      ST [0xF202],R6
+1462  2013  11 C0 00         LDI R6,0
+1463  2016  21 C0 14 F2      ST [0xf214],R6
+1464  201A  11 C0 DC         LDI R6,220
+1465  201D  21 C0 15 F2      ST [0xf215],R6
+1466  2021  11 C0 70         LDI R6,112
+1467  2024  21 C0 16 F2      ST [0xf216],R6
+1468  2028  11 C0 10         LDI R6,16
+1469  202B  21 C0 17 F2      ST [0xf217],R6
+1470  202F  11 C0 55         LDI R6,85
+1471  2032  21 C0 18 F2      ST [0xf218],R6
+1472  2036  11 C0 C8         LDI R6,200
+1473  2039  21 C0 19 F2      ST [0xf219],R6
+1474  203D  11 C0 00         LDI R6,0
+1475  2040  21 C0 1A F2      ST [0xf21a],R6
+1476  2044  11 C0 09         LDI R6,9
+1477  2047  21 C0 1B F2      ST [0xf21b],R6
+1478  204B  11 C0 2A         LDI R6,42
+1479  204E  21 C0 1C F2      ST [0xf21c],R6
+1480  2052  11 C0 03         LDI R6,3
+1481  2055  21 C0 1D F2      ST [0xf21d],R6
+1482  2059  11 C0 FF         LDI R6,255
+1483  205C  21 C0 1E F2      ST [0xf21e],R6
+1484  2060  11 C0 01         LDI R6,1
+1485  2063  21 C0 1F F2      ST [0xf21f],R6
+1486  2067  11 C0 0D         LDI R6,13
+1487  206A  21 C0 20 F2      ST [0xf220],R6
+1488  206E  11 C0 96         LDI R6,150
+1489  2071  21 C0 21 F2      ST [0xf221],R6
+1490  2075  11 C0 04         LDI R6,4
+1491  2078  21 C0 22 F2      ST [0xf222],R6
+1492  207C  11 C0 01         LDI R6,1
+1493  207F  21 C0 02 F2      ST [0xF202],R6
+1494  2083  11 C0 00         LDI R6,0
+1495  2086  21 C0 14 F2      ST [0xf214],R6
+1496  208A  11 C0 D7         LDI R6,215
+1497  208D  21 C0 15 F2      ST [0xf215],R6
+1498  2091  11 C0 A0         LDI R6,160
+1499  2094  21 C0 16 F2      ST [0xf216],R6
+1500  2098  11 C0 20         LDI R6,32
+1501  209B  21 C0 17 F2      ST [0xf217],R6
+1502  209F  11 C0 37         LDI R6,55
+1503  20A2  21 C0 18 F2      ST [0xf218],R6
+1504  20A6  11 C0 BE         LDI R6,190
+1505  20A9  21 C0 19 F2      ST [0xf219],R6
+1506  20AD  11 C0 01         LDI R6,1
+1507  20B0  21 C0 1A F2      ST [0xf21a],R6
+1508  20B4  11 C0 08         LDI R6,8
+1509  20B7  21 C0 1B F2      ST [0xf21b],R6
+1510  20BB  11 C0 2A         LDI R6,42
+1511  20BE  21 C0 1C F2      ST [0xf21c],R6
+1512  20C2  11 C0 04         LDI R6,4
+1513  20C5  21 C0 1D F2      ST [0xf21d],R6
+1514  20C9  11 C0 FF         LDI R6,255
+1515  20CC  21 C0 1E F2      ST [0xf21e],R6
+1516  20D0  11 C0 01         LDI R6,1
+1517  20D3  21 C0 1F F2      ST [0xf21f],R6
+1518  20D7  11 C0 0F         LDI R6,15
+1519  20DA  21 C0 20 F2      ST [0xf220],R6
+1520  20DE  11 C0 AA         LDI R6,170
+1521  20E1  21 C0 21 F2      ST [0xf221],R6
+1522  20E5  11 C0 06         LDI R6,6
+1523  20E8  21 C0 22 F2      ST [0xf222],R6
+1524  20EC  11 C0 02         LDI R6,2
+1525  20EF  21 C0 02 F2      ST [0xF202],R6
+1526  20F3  11 C0 00         LDI R6,0
+1527  20F6  21 C0 14 F2      ST [0xf214],R6
+1528  20FA  11 C0 84         LDI R6,132
+1529  20FD  21 C0 15 F2      ST [0xf215],R6
+1530  2101  11 C0 48         LDI R6,72
+1531  2104  21 C0 16 F2      ST [0xf216],R6
+1532  2108  11 C0 30         LDI R6,48
+1533  210B  21 C0 17 F2      ST [0xf217],R6
+1534  210F  11 C0 5A         LDI R6,90
+1535  2112  21 C0 18 F2      ST [0xf218],R6
+1536  2116  11 C0 A0         LDI R6,160
+1537  2119  21 C0 19 F2      ST [0xf219],R6
+1538  211D  11 C0 00         LDI R6,0
+1539  2120  21 C0 1A F2      ST [0xf21a],R6
+1540  2124  11 C0 06         LDI R6,6
+1541  2127  21 C0 1B F2      ST [0xf21b],R6
+1542  212B  11 C0 00         LDI R6,0
+1543  212E  21 C0 1C F2      ST [0xf21c],R6
+1544  2132  11 C0 02         LDI R6,2
+1545  2135  21 C0 1D F2      ST [0xf21d],R6
+1546  2139  11 C0 FF         LDI R6,255
+1547  213C  21 C0 1E F2      ST [0xf21e],R6
+1548  2140  11 C0 00         LDI R6,0
+1549  2143  21 C0 1F F2      ST [0xf21f],R6
+1550  2147  11 C0 0C         LDI R6,12
+1551  214A  21 C0 20 F2      ST [0xf220],R6
+1552  214E  11 C0 00         LDI R6,0
+1553  2151  21 C0 21 F2      ST [0xf221],R6
+1554  2155  11 C0 04         LDI R6,4
+1555  2158  21 C0 22 F2      ST [0xf222],R6
+1556  215C  11 C0 03         LDI R6,3
+1557  215F  21 C0 02 F2      ST [0xF202],R6
+1558  2163  11 C0 00         LDI R6,0
+1559  2166  21 C0 14 F2      ST [0xf214],R6
+1560  216A  11 C0 9B         LDI R6,155
+1561  216D  21 C0 15 F2      ST [0xf215],R6
+1562  2171  11 C0 C0         LDI R6,192
+1563  2174  21 C0 16 F2      ST [0xf216],R6
+1564  2178  11 C0 10         LDI R6,16
+1565  217B  21 C0 17 F2      ST [0xf217],R6
+1566  217F  11 C0 1A         LDI R6,26
+1567  2182  21 C0 18 F2      ST [0xf218],R6
+1568  2186  11 C0 96         LDI R6,150
+1569  2189  21 C0 19 F2      ST [0xf219],R6
+1570  218D  11 C0 04         LDI R6,4
+1571  2190  21 C0 1A F2      ST [0xf21a],R6
+1572  2194  11 C0 12         LDI R6,18
+1573  2197  21 C0 1B F2      ST [0xf21b],R6
+1574  219B  11 C0 50         LDI R6,80
+1575  219E  21 C0 1C F2      ST [0xf21c],R6
+1576  21A2  11 C0 0A         LDI R6,10
+1577  21A5  21 C0 1D F2      ST [0xf21d],R6
+1578  21A9  11 C0 FF         LDI R6,255
+1579  21AC  21 C0 1E F2      ST [0xf21e],R6
+1580  21B0  11 C0 05         LDI R6,5
+1581  21B3  21 C0 1F F2      ST [0xf21f],R6
+1582  21B7  11 C0 16         LDI R6,22
+1583  21BA  21 C0 20 F2      ST [0xf220],R6
+1584  21BE  11 C0 6E         LDI R6,110
+1585  21C1  21 C0 21 F2      ST [0xf221],R6
+1586  21C5  11 C0 0C         LDI R6,12
+1587  21C8  21 C0 22 F2      ST [0xf222],R6
+1588  21CC  11 C0 04         LDI R6,4
+1589  21CF  21 C0 02 F2      ST [0xF202],R6
+1590  21D3  11 C0 00         LDI R6,0
+1591  21D6  21 C0 14 F2      ST [0xf214],R6
+1592  21DA  11 C0 FF         LDI R6,255
+1593  21DD  21 C0 15 F2      ST [0xf215],R6
+1594  21E1  11 C0 80         LDI R6,128
+1595  21E4  21 C0 16 F2      ST [0xf216],R6
+1596  21E8  11 C0 10         LDI R6,16
+1597  21EB  21 C0 17 F2      ST [0xf217],R6
+1598  21EF  11 C0 5A         LDI R6,90
+1599  21F2  21 C0 18 F2      ST [0xf218],R6
+1600  21F6  11 C0 B4         LDI R6,180
+1601  21F9  21 C0 19 F2      ST [0xf219],R6
+1602  21FD  11 C0 00         LDI R6,0
+1603  2200  21 C0 1A F2      ST [0xf21a],R6
+1604  2204  11 C0 05         LDI R6,5
+1605  2207  21 C0 1B F2      ST [0xf21b],R6
+1606  220B  11 C0 00         LDI R6,0
+1607  220E  21 C0 1C F2      ST [0xf21c],R6
+1608  2212  11 C0 01         LDI R6,1
+1609  2215  21 C0 1D F2      ST [0xf21d],R6
+1610  2219  11 C0 FF         LDI R6,255
+1611  221C  21 C0 1E F2      ST [0xf21e],R6
+1612  2220  11 C0 00         LDI R6,0
+1613  2223  21 C0 1F F2      ST [0xf21f],R6
+1614  2227  11 C0 0E         LDI R6,14
+1615  222A  21 C0 20 F2      ST [0xf220],R6
+1616  222E  11 C0 00         LDI R6,0
+1617  2231  21 C0 21 F2      ST [0xf221],R6
+1618  2235  11 C0 02         LDI R6,2
+1619  2238  21 C0 22 F2      ST [0xf222],R6
+1620  223C  11 C0 25         LDI R6,37
+1621  223F  21 C0 10 F2      ST [0xf210],R6
+1622  2243  11 C0 3F         LDI R6,63
+1623  2246  21 C0 11 F2      ST [0xf211],R6
+1624  224A  11 C0 00         LDI R6,0
+1625  224D  21 C0 12 F2      ST [0xf212],R6
+1626  2251  11 C0 01         LDI R6,1
+1627  2254  21 C0 13 F2      ST [0xF213],R6
+1628  2258  11 C0 05         LDI R6,5
+1629  225B  21 C0 02 F2      ST [0xF202],R6
+1630  225F  11 C0 00         LDI R6,0
+1631  2262  21 C0 14 F2      ST [0xf214],R6
+1632  2266  11 C0 E6         LDI R6,230
+1633  2269  21 C0 15 F2      ST [0xf215],R6
+1634  226D  11 C0 80         LDI R6,128
+1635  2270  21 C0 16 F2      ST [0xf216],R6
+1636  2274  11 C0 40         LDI R6,64
+1637  2277  21 C0 17 F2      ST [0xf217],R6
+1638  227B  11 C0 78         LDI R6,120
+1639  227E  21 C0 18 F2      ST [0xf218],R6
+1640  2282  11 C0 FF         LDI R6,255
+1641  2285  21 C0 19 F2      ST [0xf219],R6
+1642  2289  11 C0 00         LDI R6,0
+1643  228C  21 C0 1A F2      ST [0xf21a],R6
+1644  2290  11 C0 04         LDI R6,4
+1645  2293  21 C0 1B F2      ST [0xf21b],R6
+1646  2297  11 C0 00         LDI R6,0
+1647  229A  21 C0 1C F2      ST [0xf21c],R6
+1648  229E  11 C0 01         LDI R6,1
+1649  22A1  21 C0 1D F2      ST [0xf21d],R6
+1650  22A5  11 C0 FF         LDI R6,255
+1651  22A8  21 C0 1E F2      ST [0xf21e],R6
+1652  22AC  11 C0 00         LDI R6,0
+1653  22AF  21 C0 1F F2      ST [0xf21f],R6
+1654  22B3  11 C0 09         LDI R6,9
+1655  22B6  21 C0 20 F2      ST [0xf220],R6
+1656  22BA  11 C0 00         LDI R6,0
+1657  22BD  21 C0 21 F2      ST [0xf221],R6
+1658  22C1  11 C0 01         LDI R6,1
+1659  22C4  21 C0 22 F2      ST [0xf222],R6
+1660  22C8  11 C0 1E         LDI R6,30
+1661  22CB  21 C0 10 F2      ST [0xf210],R6
+1662  22CF  11 C0 DC         LDI R6,220
+1663  22D2  21 C0 11 F2      ST [0xf211],R6
+1664  22D6  11 C0 08         LDI R6,8
+1665  22D9  21 C0 12 F2      ST [0xf212],R6
+1666  22DD  11 C0 01         LDI R6,1
+1667  22E0  21 C0 13 F2      ST [0xF213],R6
+1668  22E4  11 C0 06         LDI R6,6
+1669  22E7  21 C0 02 F2      ST [0xF202],R6
+1670  22EB  11 C0 00         LDI R6,0
+1671  22EE  21 C0 14 F2      ST [0xf214],R6
+1672  22F2  11 C0 F0         LDI R6,240
+1673  22F5  21 C0 15 F2      ST [0xf215],R6
+1674  22F9  11 C0 80         LDI R6,128
+1675  22FC  21 C0 16 F2      ST [0xf216],R6
+1676  2300  11 C0 14         LDI R6,20
+1677  2303  21 C0 17 F2      ST [0xf217],R6
+1678  2307  11 C0 9B         LDI R6,155
+1679  230A  21 C0 18 F2      ST [0xf218],R6
+1680  230E  11 C0 FF         LDI R6,255
+1681  2311  21 C0 19 F2      ST [0xf219],R6
+1682  2315  11 C0 00         LDI R6,0
+1683  2318  21 C0 1A F2      ST [0xf21a],R6
+1684  231C  11 C0 0D         LDI R6,13
+1685  231F  21 C0 1B F2      ST [0xf21b],R6
+1686  2323  11 C0 00         LDI R6,0
+1687  2326  21 C0 1C F2      ST [0xf21c],R6
+1688  232A  11 C0 01         LDI R6,1
+1689  232D  21 C0 1D F2      ST [0xf21d],R6
+1690  2331  11 C0 FF         LDI R6,255
+1691  2334  21 C0 1E F2      ST [0xf21e],R6
+1692  2338  11 C0 00         LDI R6,0
+1693  233B  21 C0 1F F2      ST [0xf21f],R6
+1694  233F  11 C0 14         LDI R6,20
+1695  2342  21 C0 20 F2      ST [0xf220],R6
+1696  2346  11 C0 00         LDI R6,0
+1697  2349  21 C0 21 F2      ST [0xf221],R6
+1698  234D  11 C0 02         LDI R6,2
+1699  2350  21 C0 22 F2      ST [0xf222],R6
+1700  2354  11 C0 4B         LDI R6,75
+1701  2357  21 C0 10 F2      ST [0xf210],R6
+1702  235B  11 C0 7E         LDI R6,126
+1703  235E  21 C0 11 F2      ST [0xf211],R6
+1704  2362  11 C0 00         LDI R6,0
+1705  2365  21 C0 12 F2      ST [0xf212],R6
+1706  2369  11 C0 01         LDI R6,1
+1707  236C  21 C0 13 F2      ST [0xF213],R6
+1708  2370  11 C0 07         LDI R6,7
+1709  2373  21 C0 02 F2      ST [0xF202],R6
+1710  2377  11 C0 00         LDI R6,0
+1711  237A  21 C0 14 F2      ST [0xf214],R6
+1712  237E  11 C0 FF         LDI R6,255
+1713  2381  21 C0 15 F2      ST [0xf215],R6
+1714  2385  11 C0 80         LDI R6,128
+1715  2388  21 C0 16 F2      ST [0xf216],R6
+1716  238C  11 C0 17         LDI R6,23
+1717  238F  21 C0 17 F2      ST [0xf217],R6
+1718  2393  11 C0 B4         LDI R6,180
+1719  2396  21 C0 18 F2      ST [0xf218],R6
+1720  239A  11 C0 FF         LDI R6,255
+1721  239D  21 C0 19 F2      ST [0xf219],R6
+1722  23A1  11 C0 00         LDI R6,0
+1723  23A4  21 C0 1A F2      ST [0xf21a],R6
+1724  23A8  11 C0 12         LDI R6,18
+1725  23AB  21 C0 1B F2      ST [0xf21b],R6
+1726  23AF  11 C0 00         LDI R6,0
+1727  23B2  21 C0 1C F2      ST [0xf21c],R6
+1728  23B6  11 C0 01         LDI R6,1
+1729  23B9  21 C0 1D F2      ST [0xf21d],R6
+1730  23BD  11 C0 FF         LDI R6,255
+1731  23C0  21 C0 1E F2      ST [0xf21e],R6
+1732  23C4  11 C0 00         LDI R6,0
+1733  23C7  21 C0 1F F2      ST [0xf21f],R6
+1734  23CB  11 C0 1C         LDI R6,28
+1735  23CE  21 C0 20 F2      ST [0xf220],R6
+1736  23D2  11 C0 00         LDI R6,0
+1737  23D5  21 C0 21 F2      ST [0xf221],R6
+1738  23D9  11 C0 03         LDI R6,3
+1739  23DC  21 C0 22 F2      ST [0xf222],R6
+1740  23E0  11 C0 19         LDI R6,25
+1741  23E3  21 C0 10 F2      ST [0xf210],R6
+1742  23E7  11 C0 35         LDI R6,53
+1743  23EA  21 C0 11 F2      ST [0xf211],R6
+1744  23EE  11 C0 00         LDI R6,0
+1745  23F1  21 C0 12 F2      ST [0xf212],R6
+1746  23F5  11 C0 01         LDI R6,1
+1747  23F8  21 C0 13 F2      ST [0xF213],R6
+1748  23FC  11 C0 04         LDI R6,4
+1749  23FF  21 C0 30 F2      ST [0xf230],R6
+1750  2403  11 C0 5A         LDI R6,90
+1751  2406  21 C0 31 F2      ST [0xf231],R6
+1752  240A  11 C0 8C         LDI R6,140
+1753  240D  21 C0 32 F2      ST [0xf232],R6
+1754  2411  11 C0 00         LDI R6,0
+1755  2414  21 C0 33 F2      ST [0xf233],R6
+1756  2418  11 C0 05         LDI R6,5
+1757  241B  21 C0 34 F2      ST [0xf234],R6
+1758  241F  11 C0 00         LDI R6,0
+1759  2422  21 C0 35 F2      ST [0xf235],R6
+1760  2426  11 C0 01         LDI R6,1
+1761  2429  21 C0 36 F2      ST [0xf236],R6
+1762  242D  04               RET
+1764  242E  11 C0 05         LDI R6,5
+1765  2431  21 C0 02 F2      ST [0xF202],R6
+1766  2435  11 C0 02         LDI R6,2
+1767  2438  21 C0 13 F2      ST [0xF213],R6
+1768  243C  04               RET
+1770  243D  11 C0 06         LDI R6,6
+1771  2440  21 C0 02 F2      ST [0xF202],R6
+1772  2444  11 C0 02         LDI R6,2
+1773  2447  21 C0 13 F2      ST [0xF213],R6
+1774  244B  04               RET
+1776  244C  11 C0 07         LDI R6,7
+1777  244F  21 C0 02 F2      ST [0xF202],R6
+1778  2453  11 C0 02         LDI R6,2
+1779  2456  21 C0 13 F2      ST [0xF213],R6
+1780  245A  04               RET
+1782  245B  20 00 14 80      LD R0,[MUSTICK]
+1783  245F  35 00            DEC R0
+1784  2461  21 00 14 80      ST [MUSTICK],R0
+1785  2465  72 01            BEQ music_step
+1786  2467  04               RET
+1788  2468  11 00 0E         LDI R0,14
+1789  246B  21 00 14 80      ST [MUSTICK],R0
+1790  246F  24 00 15 80      LD16 RP0,[MUSPTR]
+1791  2473  11 C0 00         LDI R6,0
+1792  2476  90 C5 24         CALL play_note
+1793  2479  11 C0 01         LDI R6,1
+1794  247C  90 C5 24         CALL play_note
+1795  247F  11 C0 02         LDI R6,2
+1796  2482  90 C5 24         CALL play_note
+1797  2485  11 C0 03         LDI R6,3
+1798  2488  90 C5 24         CALL play_note
+1799  248B  22 80            LDX R4,[RP0]
+1800  248D  44 00            INC16 RP0
+1801  248F  25 00 15 80      ST16 [MUSPTR],RP0
+1802  2493  13 40 39 28      LDI16 RP1,music_end
+1803  2497  46 10            CMP16 RP0,RP1
+1804  2499  73 08            BNE music_wrap_done
+1805  249B  13 00 F9 24      LDI16 RP0,music
+1806  249F  25 00 15 80      ST16 [MUSPTR],RP0
+1808  24A3  10 10            MOV R0,R4
+1809  24A5  54 00 01         ANDI R0,1
+1810  24A8  72 0E            BEQ no_kick
+1811  24AA  11 C0 04         LDI R6,4
+1812  24AD  21 C0 02 F2      ST [0xF202],R6
+1813  24B1  11 C0 02         LDI R6,2
+1814  24B4  21 C0 13 F2      ST [0xF213],R6
+1816  24B8  54 80 02         ANDI R4,2
+1817  24BB  72 07            BEQ music_done
+1818  24BD  11 C0 02         LDI R6,2
+1819  24C0  21 C0 37 F2      ST [0xF237],R6
+1821  24C4  04               RET
+1823  24C5  21 C0 02 F2      ST [0xF202],R6
+1824  24C9  22 40            LDX R2,[RP0]
+1825  24CB  44 00            INC16 RP0
+1826  24CD  22 60            LDX R3,[RP0]
+1827  24CF  44 00            INC16 RP0
+1828  24D1  22 80            LDX R4,[RP0]
+1829  24D3  44 00            INC16 RP0
+1830  24D5  10 A8            MOV R5,R2
+1831  24D7  51 AC            OR R5,R3
+1832  24D9  51 B0            OR R5,R4
+1833  24DB  72 14            BEQ note_off
+1834  24DD  21 40 10 F2      ST [0xF210],R2
+1835  24E1  21 60 11 F2      ST [0xF211],R3
+1836  24E5  21 80 12 F2      ST [0xF212],R4
+1837  24E9  11 C0 03         LDI R6,3
+1838  24EC  21 C0 13 F2      ST [0xF213],R6
+1839  24F0  04               RET
+1841  24F1  11 C0 04         LDI R6,4
+1842  24F4  21 C0 13 F2      ST [0xF213],R6
+1843  24F8  04               RET
+1845  24F9  3D 64 00 E7 21 03 F3 90 01 7A C8 00 01 3D 64 00 A0 B9 03 D0 DC 01 00 00  .byte 61,100,0,231,33,3,243,144,1,122,200,0,1,61,100,0,160,185,3,208,220,1,0,0
+1846  2511  00 02 7A C8 00 7E B1 04 BF 58 02 60 2C 01 03 3D 64 00 00 00 00 D0 DC 01  .byte 0,2,122,200,0,126,177,4,191,88,2,96,44,1,3,61,100,0,0,0,0,208,220,1
+1847  2529  00 00 00 02 3D 64 00 69 2E 04 F3 90 01 7A C8 00 01 30 96 00 A0 B9 03 D0  .byte 0,0,0,2,61,100,0,105,46,4,243,144,1,122,200,0,1,48,150,0,160,185,3,208
+1848  2541  DC 01 00 00 00 02 7A C8 00 E7 21 03 BF 58 02 60 2C 01 03 30 96 00 00 00  .byte 220,1,0,0,0,2,122,200,0,231,33,3,191,88,2,96,44,1,3,48,150,0,0,0
+1849  2559  00 D0 DC 01 00 00 00 02 8F 4F 00 78 7C 02 3C 3E 01 1E 9F 00 01 8F 4F 00  .byte 0,208,220,1,0,0,0,2,143,79,0,120,124,2,60,62,1,30,159,0,1,143,79,0
+1850  2571  E7 21 03 F3 90 01 00 00 00 02 1E 9F 00 A0 B9 03 D0 DC 01 68 EE 00 03 8F  .byte 231,33,3,243,144,1,0,0,0,2,30,159,0,160,185,3,208,220,1,104,238,0,3,143
+1851  2589  4F 00 00 00 00 F3 90 01 00 00 00 02 8F 4F 00 7E B1 04 3C 3E 01 1E 9F 00  .byte 79,0,0,0,0,243,144,1,0,0,0,2,143,79,0,126,177,4,60,62,1,30,159,0
+1852  25A1  01 34 77 00 69 2E 04 F3 90 01 00 00 00 02 1E 9F 00 A0 B9 03 D0 DC 01 68  .byte 1,52,119,0,105,46,4,243,144,1,0,0,0,2,30,159,0,160,185,3,208,220,1,104
+1853  25B9  EE 00 03 34 77 00 00 00 00 F3 90 01 00 00 00 02 CD 85 00 34 17 02 34 17  .byte 238,0,3,52,119,0,0,0,0,243,144,1,0,0,0,2,205,133,0,52,23,2,52,23
+1854  25D1  02 9A 0B 01 01 CD 85 00 78 7C 02 78 7C 02 00 00 00 02 9A 0B 01 E7 21 03  .byte 2,154,11,1,1,205,133,0,120,124,2,120,124,2,0,0,0,2,154,11,1,231,33,3
+1855  25E9  E7 21 03 F3 90 01 03 CD 85 00 00 00 00 78 7C 02 00 00 00 02 CD 85 00 A0  .byte 231,33,3,243,144,1,3,205,133,0,0,0,0,120,124,2,0,0,0,2,205,133,0,160
+1856  2601  B9 03 34 17 02 9A 0B 01 01 7A C8 00 E7 21 03 78 7C 02 00 00 00 02 9A 0B  .byte 185,3,52,23,2,154,11,1,1,122,200,0,231,33,3,120,124,2,0,0,0,2,154,11
+1857  2619  01 78 7C 02 E7 21 03 F3 90 01 03 7A C8 00 00 00 00 78 7C 02 00 00 00 02  .byte 1,120,124,2,231,33,3,243,144,1,3,122,200,0,0,0,0,120,124,2,0,0,0,2
+1858  2631  30 96 00 BF 58 02 BF 58 02 60 2C 01 01 30 96 00 E5 F4 02 E5 F4 02 00 00  .byte 48,150,0,191,88,2,191,88,2,96,44,1,1,48,150,0,229,244,2,229,244,2,0,0
+1859  2649  00 02 60 2C 01 1A 84 03 1A 84 03 0D C2 01 03 30 96 00 00 00 00 E5 F4 02  .byte 0,2,96,44,1,26,132,3,26,132,3,13,194,1,3,48,150,0,0,0,0,229,244,2
+1860  2661  00 00 00 02 30 96 00 69 2E 04 BF 58 02 60 2C 01 01 07 E1 00 1A 84 03 E5  .byte 0,0,0,2,48,150,0,105,46,4,191,88,2,96,44,1,1,7,225,0,26,132,3,229
+1861  2679  F4 02 00 00 00 02 60 2C 01 E5 F4 02 1A 84 03 0D C2 01 03 07 E1 00 00 00  .byte 244,2,0,0,0,2,96,44,1,229,244,2,26,132,3,13,194,1,3,7,225,0,0,0
+1862  2691  00 E5 F4 02 00 00 00 02 3D 64 00 7E B1 04 F3 90 01 7A C8 00 01 3D 64 00  .byte 0,229,244,2,0,0,0,2,61,100,0,126,177,4,243,144,1,122,200,0,1,61,100,0
+1863  26A9  69 2E 04 D0 DC 01 00 00 00 02 7A C8 00 A0 B9 03 BF 58 02 60 2C 01 03 3D  .byte 105,46,4,208,220,1,0,0,0,2,122,200,0,160,185,3,191,88,2,96,44,1,3,61
+1864  26C1  64 00 E7 21 03 D0 DC 01 00 00 00 02 3D 64 00 A0 B9 03 F3 90 01 7A C8 00  .byte 100,0,231,33,3,208,220,1,0,0,0,2,61,100,0,160,185,3,243,144,1,122,200,0
+1865  26D9  01 30 96 00 69 2E 04 D0 DC 01 00 00 00 02 7A C8 00 7E B1 04 BF 58 02 60  .byte 1,48,150,0,105,46,4,208,220,1,0,0,0,2,122,200,0,126,177,4,191,88,2,96
+1866  26F1  2C 01 03 30 96 00 00 00 00 D0 DC 01 00 00 00 02 8F 4F 00 F0 F8 04 3C 3E  .byte 44,1,3,48,150,0,0,0,0,208,220,1,0,0,0,2,143,79,0,240,248,4,60,62
+1867  2709  01 1E 9F 00 01 8F 4F 00 7E B1 04 F3 90 01 00 00 00 02 1E 9F 00 A0 B9 03  .byte 1,30,159,0,1,143,79,0,126,177,4,243,144,1,0,0,0,2,30,159,0,160,185,3
+1868  2721  D0 DC 01 68 EE 00 03 8F 4F 00 E7 21 03 F3 90 01 00 00 00 02 8F 4F 00 A0  .byte 208,220,1,104,238,0,3,143,79,0,231,33,3,243,144,1,0,0,0,2,143,79,0,160
+1869  2739  B9 03 3C 3E 01 1E 9F 00 01 34 77 00 E7 21 03 F3 90 01 00 00 00 02 1E 9F  .byte 185,3,60,62,1,30,159,0,1,52,119,0,231,33,3,243,144,1,0,0,0,2,30,159
+1870  2751  00 78 7C 02 D0 DC 01 68 EE 00 03 34 77 00 00 00 00 F3 90 01 00 00 00 02  .byte 0,120,124,2,208,220,1,104,238,0,3,52,119,0,0,0,0,243,144,1,0,0,0,2
+1871  2769  CD 85 00 69 2E 04 34 17 02 9A 0B 01 01 CD 85 00 A0 B9 03 78 7C 02 00 00  .byte 205,133,0,105,46,4,52,23,2,154,11,1,1,205,133,0,160,185,3,120,124,2,0,0
+1872  2781  00 02 9A 0B 01 E7 21 03 E7 21 03 F3 90 01 03 CD 85 00 78 7C 02 78 7C 02  .byte 0,2,154,11,1,231,33,3,231,33,3,243,144,1,3,205,133,0,120,124,2,120,124,2
+1873  2799  00 00 00 02 CD 85 00 E7 21 03 34 17 02 9A 0B 01 01 7A C8 00 A0 B9 03 78  .byte 0,0,0,2,205,133,0,231,33,3,52,23,2,154,11,1,1,122,200,0,160,185,3,120
+1874  27B1  7C 02 00 00 00 02 9A 0B 01 69 2E 04 E7 21 03 F3 90 01 03 7A C8 00 00 00  .byte 124,2,0,0,0,2,154,11,1,105,46,4,231,33,3,243,144,1,3,122,200,0,0,0
+1875  27C9  00 78 7C 02 00 00 00 02 30 96 00 7E B1 04 BF 58 02 60 2C 01 01 30 96 00  .byte 0,120,124,2,0,0,0,2,48,150,0,126,177,4,191,88,2,96,44,1,1,48,150,0
+1876  27E1  1A 84 03 E5 F4 02 00 00 00 02 60 2C 01 E5 F4 02 1A 84 03 0D C2 01 03 30  .byte 26,132,3,229,244,2,0,0,0,2,96,44,1,229,244,2,26,132,3,13,194,1,3,48
+1877  27F9  96 00 1A 84 03 E5 F4 02 00 00 00 02 30 96 00 E5 F4 02 BF 58 02 60 2C 01  .byte 150,0,26,132,3,229,244,2,0,0,0,2,48,150,0,229,244,2,191,88,2,96,44,1
+1878  2811  01 07 E1 00 BF 58 02 E5 F4 02 00 00 00 02 60 2C 01 E7 21 03 1A 84 03 0D  .byte 1,7,225,0,191,88,2,229,244,2,0,0,0,2,96,44,1,231,33,3,26,132,3,13
+1879  2829  C2 01 03 07 E1 00 00 00 00 E5 F4 02 00 00 00 02  .byte 194,1,3,7,225,0,0,0,0,229,244,2,0,0,0,2
+1882  2839  6B 23 BA 97 54 98 D3 3D 65 52 B5 4D 76 32 3D 7A 33 C9 3F 59 A6 CE 87 17  .byte 107,35,186,151,84,152,211,61,101,82,181,77,118,50,61,122,51,201,63,89,166,206,135,23
+1883  2851  7D 56 27 70 3F CF 4E 20 1B 9A 65 6F 5F 89 CF A7 1C A3 80 25 51 98 9A A4  .byte 125,86,39,112,63,207,78,32,27,154,101,111,95,137,207,167,28,163,128,37,81,152,154,164
+1884  2869  78 2A 9D CD 12 55 CA 48 C1 25 73 25 AD 72 7A 65  .byte 120,42,157,205,18,85,202,72,193,37,115,37,173,114,122,101
+1886  2879  12 00 23 01 34 02 46 03 68 04 AC 06 DE 09 FF 0F BD 00 EF 01 84 0F C6 0F  .byte 18,0,35,1,52,2,70,3,104,4,172,6,222,9,255,15,189,0,239,1,132,15,198,15
+1887  2891  45 0C 25 07 95 04 F8 0A  .byte 69,12,37,7,149,4,248,10
+1889  2899  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1890  28B1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1891  28C9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1892  28E1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1893  28F9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1894  2911  00 00 00 00 00 00 00 00 00 00 00 08 00 00 00 06 00 00 00 86 00 00 00 86  .byte 0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,6,0,0,0,134,0,0,0,134
+1895  2929  00 00 08 67 00 00 08 67 00 00 08 67 00 00 88 67 00 00 00 00 60 00 00 00  .byte 0,0,8,103,0,0,8,103,0,0,8,103,0,0,136,103,0,0,0,0,96,0,0,0
+1896  2941  68 00 00 00 68 00 00 00 76 80 00 00 76 80 00 00 76 80 00 00 76 88 00 00  .byte 104,0,0,0,104,0,0,0,118,128,0,0,118,128,0,0,118,128,0,0,118,136,0,0
+1897  2959  00 00 86 66 00 08 86 66 00 88 89 66 08 89 98 86 88 98 88 88 88 88 00 0B  .byte 0,0,134,102,0,8,134,102,0,136,137,102,8,137,152,134,136,152,136,136,136,136,0,11
+1898  2971  80 00 00 08 00 00 00 00 66 68 00 00 66 68 80 00 66 98 88 00 66 89 98 80  .byte 128,0,0,8,0,0,0,0,102,104,0,0,102,104,128,0,102,152,136,0,102,137,152,128
+1899  2989  68 88 89 88 88 00 08 88 A8 00 00 08 80 00 00 00 00 00 0D 00 00 00 AA DD  .byte 104,136,137,136,136,0,8,136,168,0,0,8,128,0,0,0,0,0,13,0,0,0,170,221
+1900  29A1  00 0A AA AA 00 DA AC CC 00 AA AC CC 0D DA CD DD 0D DC CD DD DD CC CD DD  .byte 0,10,170,170,0,218,172,204,0,170,172,204,13,218,205,221,13,220,205,221,221,204,205,221
+1901  29B9  00 00 00 00 D0 00 00 00 AA AD D0 00 CA AA DD 00 DC CA AA 00 DD CC AD D0  .byte 0,0,0,0,208,0,0,0,170,173,208,0,202,170,221,0,220,202,170,0,221,204,173,208
+1902  29D1  DD CC CC D0 DD DC CC DD DD CC CD DD 0D DC CC CC 0D DD AC CC 00 DD CC CC  .byte 221,204,204,208,221,220,204,221,221,204,205,221,13,220,204,204,13,221,172,204,0,221,204,204
+1903  29E9  00 DD DC CC 00 0D DD CD 00 00 00 DD 00 00 00 00 DD CC CD DD DC CC CD DD  .byte 0,221,220,204,0,13,221,205,0,0,0,221,0,0,0,0,221,204,205,221,220,204,205,221
+1904  2A01  CC CB DD D0 CC CC DD D0 CD DD DD D0 DD DD D0 00 DD D0 00 00 D0 00 00 00  .byte 204,203,221,208,204,204,221,208,205,221,221,208,221,221,208,0,221,208,0,0,208,0,0,0
+1905  2A19  00 00 00 00 00 00 00 33 00 00 03 66 30 00 03 66 36 33 36 63 36 66 36 33  .byte 0,0,0,0,0,0,0,51,0,0,3,102,48,0,3,102,54,51,54,99,54,102,54,51
+1906  2A31  33 36 6C CB 03 33 3C CB 00 00 00 00 33 00 00 00 66 60 00 00 66 60 00 03  .byte 51,54,108,203,3,51,60,203,0,0,0,0,51,0,0,0,102,96,0,0,102,96,0,3
+1907  2A49  33 66 36 33 33 36 66 63 BC C6 63 33 BC C6 33 30 03 33 3C CC 03 33 33 33  .byte 51,102,54,51,51,54,102,99,188,198,99,51,188,198,51,48,3,51,60,204,3,51,51,51
+1908  2A61  03 30 03 33 03 00 00 33 00 00 00 33 00 00 00 0A 00 00 00 00 00 00 00 00  .byte 3,48,3,51,3,0,0,51,0,0,0,51,0,0,0,10,0,0,0,0,0,0,0,0
+1909  2A79  CC C3 33 30 33 33 33 30 33 30 03 30 33 30 00 30 33 00 00 00 A3 00 00 00  .byte 204,195,51,48,51,51,51,48,51,48,3,48,51,48,0,48,51,0,0,0,163,0,0,0
+1910  2A91  30 00 00 00 00 00 00 00 00 00 00 0A 00 00 00 0A 00 A0 00 0A 00 0A A0 0A  .byte 48,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10,0,160,0,10,0,10,160,10
+1911  2AA9  00 00 AA BB 00 00 AB BB 00 00 BB B7 00 0A BB 77 00 00 00 00 00 00 00 00  .byte 0,0,170,187,0,0,171,187,0,0,187,183,0,10,187,119,0,0,0,0,0,0,0,0
+1912  2AC1  A0 00 00 A0 A0 00 AA 00 BB 0A AA 00 BB BA A0 00 7B BB A0 00 77 BB AA 00  .byte 160,0,0,160,160,0,170,0,187,10,170,0,187,186,160,0,123,187,160,0,119,187,170,0
+1913  2AD9  AA AA BB 77 00 0A BB B7 00 00 0B BB 00 00 0A BB 00 00 0A AA 00 00 AA AA  .byte 170,170,187,119,0,10,187,183,0,0,11,187,0,0,10,187,0,0,10,170,0,0,170,170
+1914  2AF1  00 00 AA 00 00 00 A0 00 77 BB AA AA 7B BB AA 00 BB BA 00 00 BB AA 00 00  .byte 0,0,170,0,0,0,160,0,119,187,170,170,123,187,170,0,187,186,0,0,187,170,0,0
+1915  2B09  AA AA A0 00 00 AA A0 00 00 0A AA 00 00 00 0A 00 00 00 00 00 00 09 90 00  .byte 170,170,160,0,0,170,160,0,0,10,170,0,0,0,10,0,0,0,0,0,0,9,144,0
+1916  2B21  00 07 90 00 00 07 90 00 00 07 90 00 00 07 90 00 00 09 90 00 00 09 90 00  .byte 0,7,144,0,0,7,144,0,0,7,144,0,0,7,144,0,0,9,144,0,0,9,144,0
+1917  2B39  11 11 11 11 11 11 11 11 11 17 71 11 11 71 17 11 11 71 17 11 11 71 17 11  .byte 17,17,17,17,17,17,17,17,17,23,113,17,17,113,23,17,17,113,23,17,17,113,23,17
+1918  2B51  11 17 71 11 11 11 11 11 11 11 11 11 11 11 11 11 11 17 71 11 11 11 71 11  .byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17,23,113,17,17,17,113,17
+1919  2B69  11 11 71 11 11 11 71 11 11 11 71 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,113,17,17,17,113,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17
+1920  2B81  11 17 77 11 11 71 17 11 11 11 71 11 11 17 11 11 11 77 77 11 11 11 11 11  .byte 17,23,119,17,17,113,23,17,17,17,113,17,17,23,17,17,17,119,119,17,17,17,17,17
+1921  2B99  11 11 11 11 11 11 11 11 17 77 11 11 71 17 11 11 11 71 11 11 71 17 11 11  .byte 17,17,17,17,17,17,17,17,23,119,17,17,113,23,17,17,17,113,17,17,113,23,17,17
+1922  2BB1  77 77 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 71 11 11 17 71 11  .byte 119,119,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,113,17,17,23,113,17
+1923  2BC9  11 71 71 11 17 77 77 11 11 11 71 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,113,113,17,23,119,119,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17
+1924  2BE1  11 77 77 11 11 77 71 11 11 71 17 11 11 71 17 11 11 77 71 11 11 11 11 11  .byte 17,119,119,17,17,119,113,17,17,113,23,17,17,113,23,17,17,119,113,17,17,17,17,17
+1925  2BF9  11 11 11 11 11 11 11 11 11 17 77 11 11 77 71 11 11 71 17 11 11 71 17 11  .byte 17,17,17,17,17,17,17,17,17,23,119,17,17,119,113,17,17,113,23,17,17,113,23,17
+1926  2C11  11 17 71 11 11 11 11 11 11 11 11 11 11 11 11 11 17 77 71 11 11 17 11 11  .byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,23,119,113,17,17,23,17,17
+1927  2C29  11 17 11 11 11 71 11 11 11 71 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,23,17,17,17,113,17,17,17,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1928  2C41  11 77 77 11 11 71 17 11 11 17 71 11 11 71 17 11 11 77 77 11 11 11 11 11  .byte 17,119,119,17,17,113,23,17,17,23,113,17,17,113,23,17,17,119,119,17,17,17,17,17
+1929  2C59  11 11 11 11 11 11 11 11 11 77 71 11 11 71 17 11 11 17 77 11 11 71 17 11  .byte 17,17,17,17,17,17,17,17,17,119,113,17,17,113,23,17,17,23,119,17,17,113,23,17
+1930  2C71  11 17 71 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,23,113,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1931  2C89  11 11 11 11 11 11 11 19 11 11 11 19 11 11 11 19 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,25,17,17,17,25,17,17,17,25,17,17,17,17,17,17,17,17
+1932  2CA1  11 11 11 11 11 11 11 11 11 11 11 11 11 19 99 11 11 91 11 91 11 91 11 91  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,17,17,145,17,145,17,145,17,145
+1933  2CB9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 11 91 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,17
+1934  2CD1  19 91 91 11 19 91 91 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 25,145,145,17,25,145,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1935  2CE9  11 11 11 11 19 99 11 19 19 11 11 19 11 99 11 19 11 11 11 11 11 11 11 11  .byte 17,17,17,17,25,153,17,25,25,17,17,25,17,153,17,25,17,17,17,17,17,17,17,17
+1936  2D01  11 11 11 11 11 11 11 11 11 11 11 11 99 91 91 19 11 11 99 19 99 91 99 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,153,145,145,25,17,17,153,25,153,145,153,25
+1937  2D19  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 99 99 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,153,25
+1938  2D31  11 19 11 19 11 19 11 19 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,25,17,25,17,25,17,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1939  2D49  11 11 11 11 11 91 19 11 11 99 19 11 11 99 19 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,145,25,17,17,153,25,17,17,153,25,17,17,17,17,17,17,17,17,17
+1940  2D61  11 11 11 11 11 11 11 11 11 11 11 11 99 99 19 11 91 11 19 11 99 99 19 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,153,153,25,17,145,17,25,17,153,153,25,17
+1941  2D79  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1942  2D91  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1943  2DA9  11 11 11 11 11 11 11 15 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1944  2DC1  11 11 11 11 11 11 11 11 11 11 11 11 11 15 11 55 51 51 15 11 51 51 15 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,21,17,85,81,81,21,17,81,81,21,17
+1945  2DD9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 51 11 51 15  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,81,17,81,21
+1946  2DF1  15 11 51 15 15 11 51 15 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 21,17,81,21,21,17,81,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1947  2E09  11 11 11 11 55 51 11 11 11 15 11 11 11 15 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,85,81,17,17,17,21,17,17,17,21,17,17,17,17,17,17,17,17,17,17
+1948  2E21  11 11 11 11 11 11 11 11 11 11 11 11 55 55 11 15 51 11 51 15 51 11 51 15  .byte 17,17,17,17,17,17,17,17,17,17,17,17,85,85,17,21,81,17,81,21,81,17,81,21
+1949  2E39  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 55 51 55 55  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,85,81,85,85
+1950  2E51  11 11 51 11 55 51 55 55 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,81,17,85,81,85,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1951  2E69  11 11 11 11 15 55 51 51 15 11 11 55 15 55 51 55 11 11 11 11 11 11 11 11  .byte 17,17,17,17,21,85,81,81,21,17,17,85,21,85,81,85,17,17,17,17,17,17,17,17
+1952  2E81  11 11 11 11 11 11 11 11 11 11 11 11 15 11 55 51 15 11 51 11 15 11 15 51  .byte 17,17,17,17,17,17,17,17,17,17,17,17,21,17,85,81,21,17,81,17,21,17,21,81
+1953  2E99  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 55 55 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,85,85,17
+1954  2EB1  11 51 11 11 11 55 55 11 81 31 11 11 81 31 11 11 81 31 11 11 81 31 11 11  .byte 17,81,17,17,17,85,85,17,129,49,17,17,129,49,17,17,129,49,17,17,129,49,17,17
+1955  2EC9  81 31 11 11 81 31 11 11 81 31 11 11 81 31 11 11 11 11 11 19 11 11 11 19  .byte 129,49,17,17,129,49,17,17,129,49,17,17,129,49,17,17,17,17,17,25,17,17,17,25
+1956  2EE1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1957  2EF9  11 91 11 91 11 19 99 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,145,17,145,17,25,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1958  2F11  11 11 11 11 44 44 44 44 19 19 91 11 19 11 91 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,25,25,145,17,25,17,145,17,17,17,17,17,17,17,17,17
+1959  2F29  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 11 11 91 19 19 99 91 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,145,25,25,153,145,25
+1960  2F41  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1961  2F59  11 11 91 99 99 91 91 19 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,145,153,153,145,145,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1962  2F71  11 11 11 11 44 44 44 44 11 19 11 19 11 19 11 19 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,17,25,17,25,17,25,17,25,17,17,17,17,17,17,17,17
+1963  2F89  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 11 91 99 11 11 91 19 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,145,153,17,17,145,25,17
+1964  2FA1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1965  2FB9  91 11 19 11 99 99 19 99 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 145,17,25,17,153,153,25,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1966  2FD1  11 11 11 11 44 44 44 44 11 11 11 11 91 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,17,17,17,17,145,17,17,17,17,17,17,17,17,17,17,17
+1967  2FE9  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,17,17,17,17,17,17
+1968  3001  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1969  3019  51 51 15 11 15 11 11 55 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 81,81,21,17,21,17,17,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1970  3031  11 11 11 11 44 44 44 44 15 11 51 15 51 11 51 15 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,21,17,81,21,81,17,81,21,17,17,17,17,17,17,17,17
+1971  3049  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 11 15 11 11 55 51 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,21,17,17,85,81,17,17
+1972  3061  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1973  3079  51 11 51 15 55 55 11 15 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 81,17,81,21,85,85,17,21,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1974  3091  11 11 11 11 44 44 44 44 11 11 51 11 55 51 51 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,17,17,81,17,85,81,81,17,17,17,17,17,17,17,17,17
+1975  30A9  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 15 11 11 51 15 55 51 51  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,21,17,17,81,21,85,81,81
+1976  30C1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68
+1977  30D9  55 11 11 15 15 11 55 55 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 85,17,17,21,21,17,85,85,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1978  30F1  11 11 11 11 44 44 44 44 11 51 11 11 11 55 55 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,68,68,68,68,17,81,17,17,17,85,85,17,17,17,17,17,17,17,17,17
+1979  3109  11 11 11 11 11 11 11 11 11 11 11 11 44 44 44 44 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,68,68,68,68,17,17,17,17,17,17,17,17
+1980  3121  11 11 11 11 11 11 11 11 11 11 11 11 11 99 91 11 11 91 11 11 11 19 91 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,153,145,17,17,145,17,17,17,25,145,17
+1981  3139  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 99 11 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,153,17,25
+1982  3151  91 11 91 91 91 11 11 91 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 145,17,145,145,145,17,17,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1983  3169  11 11 11 11 99 11 19 99 11 91 19 11 11 91 19 99 11 11 11 11 11 11 11 11  .byte 17,17,17,17,153,17,25,153,17,145,25,17,17,145,25,153,17,17,17,17,17,17,17,17
+1984  3181  11 11 11 11 11 11 11 11 11 11 11 11 91 19 99 91 91 19 11 11 11 19 99 91  .byte 17,17,17,17,17,17,17,17,17,17,17,17,145,25,153,145,145,25,17,17,17,25,153,145
+1985  3199  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1986  31B1  00 00 63 00 00 00 30 00 11 11 19 11 11 99 99 11 11 11 11 11 11 11 11 11  .byte 0,0,99,0,0,0,48,0,17,17,25,17,17,153,153,17,17,17,17,17,17,17,17,17
+1987  31C9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 91 11 91 91 19 99 11 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,145,17,145,145,25,153,17,25
+1988  31E1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1989  31F9  11 91 19 11 99 11 19 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,145,25,17,153,17,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+1990  3211  11 11 11 11 11 11 11 11 91 19 11 11 91 19 99 91 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,145,25,17,17,145,25,153,145,17,17,17,17,17,17,17,17
+1991  3229  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+1992  3241  00 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1993  3259  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 40 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,64,0
+1994  3271  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1995  3289  00 00 00 00 00 00 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1996  32A1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 44 44  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,68,68
+1997  32B9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1998  32D1  44 22 22 22 44 11 11 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 68,34,34,34,68,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1999  32E9  00 00 00 00 00 00 00 00 22 22 00 00 11 11 22 22 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,34,34,0,0,17,17,34,34,0,0,0,0,0,0,0,0
+2000  3301  00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2001  3319  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 63 00 00 00 30 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,0,0,0,48,0,0,0
+2002  3331  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2003  3349  00 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11  .byte 0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17
+2004  3361  33 33 33 33 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 51,51,51,51,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2005  3379  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2006  3391  00 00 00 00 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00 44 00 00 44 44  .byte 0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,68,0,0,68,68
+2007  33A9  00 04 44 11 00 44 41 11 44 41 11 11 44 11 11 11 00 44 44 44 44 44 41 11  .byte 0,4,68,17,0,68,65,17,68,65,17,17,68,17,17,17,0,68,68,68,68,68,65,17
+2008  33C1  44 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 13 31 11 11 31 11 11 11  .byte 68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,19,49,17,17,49,17,17,17
+2009  33D9  41 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 65,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2010  33F1  11 11 11 11 11 11 11 11 22 00 00 00 11 22 00 00 11 11 22 00 11 11 11 22  .byte 17,17,17,17,17,17,17,17,34,0,0,0,17,34,0,0,17,17,34,0,17,17,17,34
+2011  3409  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+2012  3421  00 00 00 00 00 00 00 00 20 00 00 00 12 00 00 00 11 22 00 00 11 11 20 00  .byte 0,0,0,0,0,0,0,0,32,0,0,0,18,0,0,0,17,34,0,0,17,17,32,0
+2013  3439  00 00 00 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0,0,0,0,0
+2014  3451  00 00 00 00 00 00 00 00 00 63 00 00 00 30 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,99,0,0,0,48,0,0,0,0,0,0,0,0,0,0
+2015  3469  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2016  3481  00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0,0
+2017  3499  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 03 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,3,0,0,0,0
+2018  34B1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0
+2019  34C9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2020  34E1  00 00 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2021  34F9  06 30 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 6,48,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2022  3511  00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2023  3529  11 11 11 11 11 11 11 11 19 11 99 19 19 11 99 19 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,25,17,153,25,25,17,153,25,17,17,17,17,17,17,17,17
+2024  3541  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 11 91 11 91 91 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,17,145,145,25
+2025  3559  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2026  3571  11 91 99 99 19 11 91 11 00 00 00 44 00 00 00 44 00 00 04 41 00 00 44 11  .byte 17,145,153,153,25,17,145,17,0,0,0,68,0,0,0,68,0,0,4,65,0,0,68,17
+2027  3589  00 04 44 11 00 04 41 11 00 44 11 11 00 44 11 11 41 11 11 33 11 11 13 11  .byte 0,4,68,17,0,4,65,17,0,68,17,17,0,68,17,17,65,17,17,51,17,17,19,17
+2028  35A1  11 11 31 11 11 13 11 11 11 31 11 11 13 11 11 11 31 11 11 11 31 11 11 11  .byte 17,17,49,17,17,19,17,17,17,49,17,17,19,17,17,17,49,17,17,17,49,17,17,17
+2029  35B9  11 11 12 00 11 11 12 00 11 11 11 20 11 11 11 12 11 11 11 11 11 11 11 11  .byte 17,17,18,0,17,17,18,0,17,17,17,32,17,17,17,18,17,17,17,17,17,17,17,17
+2030  35D1  11 11 11 11 11 11 11 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2031  35E9  20 00 00 00 20 00 00 00 12 00 00 00 12 00 00 00 00 00 00 00 00 00 00 00  .byte 32,0,0,0,32,0,0,0,18,0,0,0,18,0,0,0,0,0,0,0,0,0,0,0
+2032  3601  00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0
+2033  3619  11 99 19 19 11 99 19 19 11 19 11 91 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,153,25,25,17,153,25,25,17,25,17,145,17,17,17,17,17,17,17,17,17,17,17,17
+2034  3631  11 11 11 11 11 11 11 11 11 99 91 19 19 11 91 19 19 11 19 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,153,145,25,25,17,145,25,25,17,25,17,17,17,17,17
+2035  3649  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 11 99 99 19 11 91 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,153,153,25,17,145,17
+2036  3661  91 11 99 99 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 145,17,153,153,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2037  3679  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00 04  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4
+2038  3691  00 00 00 04 00 00 00 04 04 41 11 13 04 41 11 31 44 11 11 31 44 11 13 11  .byte 0,0,0,4,0,0,0,4,4,65,17,19,4,65,17,49,68,17,17,49,68,17,19,17
+2039  36A9  44 11 13 11 41 11 13 11 41 11 31 11 41 11 31 11 11 20 00 00 11 20 00 00  .byte 68,17,19,17,65,17,19,17,65,17,49,17,65,17,49,17,17,32,0,0,17,32,0,0
+2040  36C1  11 12 00 00 11 12 00 00 11 11 20 00 11 11 20 00 11 11 20 00 11 11 20 00  .byte 17,18,0,0,17,18,0,0,17,17,32,0,17,17,32,0,17,17,32,0,17,17,32,0
+2041  36D9  00 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2042  36F1  00 00 00 00 00 00 00 00 00 00 00 44 00 00 00 44 00 00 00 44 00 00 00 44  .byte 0,0,0,0,0,0,0,0,0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68
+2043  3709  00 00 00 44 00 00 00 44 00 00 00 44 00 00 00 44 41 11 31 11 11 13 11 11  .byte 0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68,65,17,49,17,17,19,17,17
+2044  3721  11 13 11 11 11 13 11 11 11 13 11 11 11 13 11 11 11 13 11 11 11 13 11 11  .byte 17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17,17,19,17,17
+2045  3739  11 11 12 00 11 11 12 00 11 11 12 00 11 11 12 00 11 11 12 00 11 11 12 00  .byte 17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0
+2046  3751  11 11 12 00 11 11 12 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,18,0,17,17,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2047  3769  00 00 00 00 00 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2048  3781  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 20 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32,0,0,0,0,0,0,0,0
+2049  3799  11 11 11 11 11 11 11 11 11 11 11 11 33 33 33 33 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51,17,17,17,17,17,17,17,17
+2050  37B1  11 11 11 11 11 11 11 11 00 00 00 44 00 00 00 44 00 00 00 44 00 00 00 44  .byte 17,17,17,17,17,17,17,17,0,0,0,68,0,0,0,68,0,0,0,68,0,0,0,68
+2051  37C9  00 00 00 04 00 00 00 04 00 00 00 04 00 00 00 04 11 13 11 11 11 13 11 11  .byte 0,0,0,4,0,0,0,4,0,0,0,4,0,0,0,4,17,19,17,17,17,19,17,17
+2052  37E1  11 13 11 11 41 13 11 11 41 11 31 11 41 11 31 11 41 11 31 11 44 11 13 11  .byte 17,19,17,17,65,19,17,17,65,17,49,17,65,17,49,17,65,17,49,17,68,17,19,17
+2053  37F9  11 11 12 00 11 11 12 00 11 11 12 00 11 11 12 00 11 11 20 00 11 11 20 00  .byte 17,17,18,0,17,17,18,0,17,17,18,0,17,17,18,0,17,17,32,0,17,17,32,0
+2054  3811  11 11 20 00 11 11 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,32,0,17,17,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2055  3829  00 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2056  3841  04 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2057  3859  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2058  3871  11 11 11 11 11 91 11 91 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,145,17,145,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2059  3889  11 11 11 11 11 11 11 11 11 11 11 11 19 11 91 19 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,25,17,17,17,17,17,17,17,17
+2060  38A1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 91 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,145,17
+2061  38B9  44 11 13 11 44 11 13 11 04 41 11 31 04 41 11 31 00 44 11 13 00 44 11 11  .byte 68,17,19,17,68,17,19,17,4,65,17,49,4,65,17,49,0,68,17,19,0,68,17,17
+2062  38D1  00 04 41 11 00 04 44 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,4,65,17,0,4,68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2063  38E9  11 11 11 11 31 11 11 11 31 11 11 11 13 11 11 11 11 12 00 00 11 12 00 00  .byte 17,17,17,17,49,17,17,17,49,17,17,17,19,17,17,17,17,18,0,0,17,18,0,0
+2064  3901  11 20 00 00 11 20 00 00 12 00 00 00 12 00 00 00 20 00 00 00 20 00 00 00  .byte 17,32,0,0,17,32,0,0,18,0,0,0,18,0,0,0,32,0,0,0,32,0,0,0
+2065  3919  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2066  3931  00 00 00 00 00 00 00 20 11 91 11 91 11 99 99 91 11 91 11 91 11 91 11 91  .byte 0,0,0,0,0,0,0,32,17,145,17,145,17,153,153,145,17,145,17,145,17,145,17,145
+2067  3949  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 19 11 91 19 19 11 91 19  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,25,17,145,25,25,17,145,25
+2068  3961  19 11 91 19 19 99 91 19 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 25,17,145,25,25,153,145,25,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2069  3979  11 11 91 11 11 11 91 11 11 11 91 11 99 91 99 99 11 11 11 11 11 11 11 11  .byte 17,17,145,17,17,17,145,17,17,17,145,17,153,145,153,153,17,17,17,17,17,17,17,17
+2070  3991  11 11 11 11 11 11 11 11 00 02 00 00 00 00 22 00 00 00 00 22 00 00 00 00  .byte 17,17,17,17,17,17,17,17,0,2,0,0,0,0,34,0,0,0,0,34,0,0,0,0
+2071  39A9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 44 11 00 00 04 41  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,68,17,0,0,4,65
+2072  39C1  00 00 00 44 22 20 00 44 00 02 22 24 00 00 00 02 00 00 00 00 00 00 00 00  .byte 0,0,0,68,34,32,0,68,0,2,34,36,0,0,0,2,0,0,0,0,0,0,0,0
+2073  39D9  11 31 11 11 11 13 11 11 11 11 31 11 41 11 13 11 44 11 11 33 22 22 11 11  .byte 17,49,17,17,17,19,17,17,17,17,49,17,65,17,19,17,68,17,17,51,34,34,17,17
+2074  39F1  00 44 22 22 00 04 44 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,68,34,34,0,4,68,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2075  3A09  11 11 11 11 31 11 11 11 22 22 11 11 11 11 22 22 11 11 11 11 11 11 11 11  .byte 17,17,17,17,49,17,17,17,34,34,17,17,17,17,34,34,17,17,17,17,17,17,17,17
+2076  3A21  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 22 22 22 22  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,34,34,34,34
+2077  3A39  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2078  3A51  11 11 12 22 22 22 21 11 11 11 11 12 11 11 11 20 11 11 12 30 11 11 12 00  .byte 17,17,18,34,34,34,33,17,17,17,17,18,17,17,17,32,17,17,18,48,17,17,18,0
+2079  3A69  11 11 20 00 11 22 02 22 22 22 20 00 20 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,32,0,17,34,2,34,34,34,32,0,32,0,0,0,0,0,0,0,0,0,0,0
+2080  3A81  00 00 00 00 00 00 00 22 00 22 22 00 22 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,34,0,34,34,0,34,0,0,0,0,0,0,0,0,0,0,0
+2081  3A99  00 00 02 00 00 02 20 00 02 20 00 00 20 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,2,0,0,2,32,0,2,32,0,0,32,0,0,0,0,0,0,0,0,0,0,0
+2082  3AB1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2083  3AC9  00 00 00 00 00 00 00 50 00 00 00 00 00 00 00 00 00 00 44 44 00 00 00 44  .byte 0,0,0,0,0,0,0,80,0,0,0,0,0,0,0,0,0,0,68,68,0,0,0,68
+2084  3AE1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2085  3AF9  11 11 11 11 44 11 11 11 44 44 11 11 00 44 11 11 00 00 22 22 00 00 00 00  .byte 17,17,17,17,68,17,17,17,68,68,17,17,0,68,17,17,0,0,34,34,0,0,0,0
+2086  3B11  00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2087  3B29  11 11 11 11 22 22 22 22 00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11  .byte 17,17,17,17,34,34,34,34,0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17
+2088  3B41  11 11 11 11 11 11 11 11 11 11 22 22 22 22 00 00 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,17,17,34,34,34,34,0,0,0,0,0,0,0,0,0,0
+2089  3B59  11 11 11 22 11 11 22 00 11 22 00 00 22 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,17,34,17,17,34,0,17,34,0,0,34,0,0,0,0,0,0,0,0,0,0,0
+2090  3B71  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,0,0,0,0
+2091  3B89  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2092  3BA1  00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2093  3BB9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 33 33 33 33 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51,17,17,17,17
+2094  3BD1  11 11 11 11 11 11 11 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2095  3BE9  00 00 00 00 00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2096  3C01  00 00 00 40 00 00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 00  .byte 0,0,0,64,0,0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0
+2097  3C19  00 00 00 00 00 00 00 00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0
+2098  3C31  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0
+2099  3C49  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 99 11 99 11 99 11 99  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,153,17,153,17,153,17,153
+2100  3C61  11 99 19 19 11 91 99 19 11 91 99 19 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,153,25,25,17,145,153,25,17,145,153,25,17,17,17,17,17,17,17,17,17,17,17,17
+2101  3C79  11 91 19 99 11 91 19 11 11 91 11 99 11 91 11 11 11 91 19 99 11 11 11 11  .byte 17,145,25,153,17,145,25,17,17,145,17,153,17,145,17,17,17,145,25,153,17,17,17,17
+2102  3C91  11 11 11 11 11 11 11 11 11 19 99 11 11 19 11 11 11 11 99 11 91 11 11 91  .byte 17,17,17,17,17,17,17,17,17,25,153,17,17,25,17,17,17,17,153,17,145,17,17,145
+2103  3CA9  91 19 99 91 11 11 11 11 11 11 11 11 11 11 11 11 19 11 19 99 19 11 91 11  .byte 145,25,153,145,17,17,17,17,17,17,17,17,17,17,17,17,25,17,25,153,25,17,145,17
+2104  3CC1  19 11 91 11 19 11 91 11 19 11 19 99 11 11 11 11 11 11 11 11 11 11 11 11  .byte 25,17,145,17,25,17,145,17,25,17,25,153,17,17,17,17,17,17,17,17,17,17,17,17
+2105  3CD9  11 19 11 91 91 19 91 91 91 19 91 91 91 19 19 91 11 19 11 91 11 11 11 11  .byte 17,25,17,145,145,25,145,145,145,25,145,145,145,25,25,145,17,25,17,145,17,17,17,17
+2106  3CF1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2107  3D09  11 66 61 11 11 61 11 11 11 16 61 11 11 11 16 11 11 11 11 11 11 11 11 11  .byte 17,102,97,17,17,97,17,17,17,22,97,17,17,17,22,17,17,17,17,17,17,17,17,17
+2108  3D21  11 11 11 11 11 11 11 11 61 11 61 11 61 11 61 16 66 66 61 16 61 11 61 16  .byte 17,17,17,17,17,17,17,17,97,17,97,17,97,17,97,22,102,102,97,22,97,17,97,22
+2109  3D39  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 61 11 16 11 16 11 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,22,17,22,17,97
+2110  3D51  11 16 11 61 11 16 11 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,22,17,97,17,22,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2111  3D69  66 11 66 66 11 61 11 61 11 61 11 61 11 61 11 61 11 11 11 11 11 11 11 11  .byte 102,17,102,102,17,97,17,97,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17
+2112  3D81  11 11 11 11 11 11 11 11 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2113  3D99  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,48
+2114  3DB1  00 00 00 00 00 00 00 00 11 66 66 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,0,0,0,0,0,0,0,17,102,102,17,17,17,17,17,17,17,17,17,17,17,17,17
+2115  3DC9  11 11 11 11 11 11 11 11 11 11 11 11 11 66 66 11 61 11 61 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,97,17,97,17,17,17,17,17
+2116  3DE1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 11 61 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,97,17
+2117  3DF9  66 61 11 16 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 102,97,17,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2118  3E11  11 11 11 11 16 11 11 61 66 11 11 61 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,22,17,17,97,102,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17
+2119  3E29  11 11 11 11 11 11 11 11 11 11 11 11 16 11 61 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,22,17,97,17,17,17,17,17,17,17,17,17
+2120  3E41  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 61 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,17
+2121  3E59  11 61 11 16 11 66 66 16 11 61 11 61 11 61 11 61 11 11 11 11 11 11 11 11  .byte 17,97,17,22,17,102,102,22,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17
+2122  3E71  11 11 11 11 11 11 11 11 16 11 61 11 66 11 61 11 16 11 61 11 11 61 66 66  .byte 17,17,17,17,17,17,17,17,22,17,97,17,102,17,97,17,22,17,97,17,17,97,102,102
+2123  3E89  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 16 11 11 61 16 11 11 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,17,17,97,22,17,17,97
+2124  3EA1  16 11 11 61 16 66 61 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 22,17,17,97,22,102,97,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2125  3EB9  16 61 61 16 16 61 61 16 16 16 61 16 16 11 61 11 11 11 11 11 11 11 11 11  .byte 22,97,97,22,22,97,97,22,22,22,97,22,22,17,97,17,17,17,17,17,17,17,17,17
+2126  3ED1  11 11 11 11 11 11 11 11 11 16 11 11 11 66 11 11 11 16 11 11 66 66 11 11  .byte 17,17,17,17,17,17,17,17,17,22,17,17,17,102,17,17,17,22,17,17,102,102,17,17
+2127  3EE9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2128  3F01  11 16 66 11 11 61 11 61 11 61 11 61 11 61 11 61 11 16 66 11 11 11 11 11  .byte 17,22,102,17,17,97,17,97,17,97,17,97,17,97,17,97,17,22,102,17,17,17,17,17
+2129  3F19  11 11 11 11 11 11 11 11 16 66 61 11 16 11 61 11 16 66 61 11 16 11 61 16  .byte 17,17,17,17,17,17,17,17,22,102,97,17,22,17,97,17,22,102,97,17,22,17,97,22
+2130  3F31  16 66 61 16 11 11 11 11 11 11 11 11 11 11 11 11 11 61 16 66 11 61 16 11  .byte 22,102,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,102,17,97,22,17
+2131  3F49  11 61 16 66 11 61 16 11 66 61 16 66 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,97,22,102,17,97,22,17,102,97,22,102,17,17,17,17,17,17,17,17,17,17,17,17
+2132  3F61  61 16 66 16 11 61 11 61 61 61 11 11 11 61 11 61 61 16 66 11 11 11 11 11  .byte 97,22,102,22,17,97,17,97,97,97,17,17,17,97,17,97,97,22,102,17,17,17,17,17
+2133  3F79  11 11 11 11 11 11 11 11 66 66 16 66 16 11 16 11 16 11 11 66 16 11 11 11  .byte 17,17,17,17,17,17,17,17,102,102,22,102,22,17,22,17,22,17,17,102,22,17,17,17
+2134  3F91  16 11 16 66 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 22,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2135  3FA9  11 11 11 11 61 11 11 11 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,97,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2136  3FC1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 33 33 33 33  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,51,51,51,51
+2137  3FD9  00 00 00 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 02 00 00 00  .byte 0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0
+2138  3FF1  00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2139  4009  11 18 11 18 11 81 81 18 11 88 81 18 18 11 81 18 11 11 11 11 11 11 11 11  .byte 17,24,17,24,17,129,129,24,17,136,129,24,24,17,129,24,17,17,17,17,17,17,17,17
+2140  4021  11 11 11 11 11 11 11 11 11 18 11 81 11 18 11 88 88 88 11 88 11 18 11 81  .byte 17,17,17,17,17,17,17,17,17,24,17,129,17,24,17,136,136,136,17,136,17,24,17,129
+2141  4039  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 18 11 11 88 18 11 11 81  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,24,17,17,136,24,17,17,129
+2142  4051  18 18 81 18 88 11 11 81 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 24,24,129,24,136,17,17,129,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2143  4069  88 11 11 11 18 11 11 11 81 11 11 11 18 11 11 11 18 11 18 18 11 11 11 11  .byte 136,17,17,17,24,17,17,17,129,17,17,17,24,17,17,17,24,17,24,24,17,17,17,17
+2144  4081  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2145  4099  11 18 11 81 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,24,17,129,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2146  40B1  11 11 11 11 11 11 11 11 18 11 11 88 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,24,17,17,136,17,17,17,17,17,17,17,17,17,17,17,17
+2147  40C9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 88 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,136,17,17,17,17,17,17,17
+2148  40E1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2149  40F9  11 55 55 15 11 51 11 15 11 55 55 15 11 51 11 15 11 51 11 15 11 11 11 11  .byte 17,85,85,21,17,81,17,21,17,85,85,21,17,81,17,21,17,81,17,21,17,17,17,17
+2150  4111  11 11 11 11 11 11 11 11 51 15 51 11 51 15 51 11 51 51 51 11 15 51 51 11  .byte 17,17,17,17,17,17,17,17,81,21,81,17,81,21,81,17,81,81,81,17,21,81,81,17
+2151  4129  15 51 51 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 15 11 51 11 11  .byte 21,81,81,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,21,17,81,17,17
+2152  4141  15 55 11 11 11 51 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 21,85,17,17,17,81,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2153  4159  11 15 15 55 51 51 15 11 51 51 15 11 51 51 15 11 15 11 15 55 11 11 11 11  .byte 17,21,21,85,81,81,21,17,81,81,21,17,81,81,21,17,21,17,21,85,17,17,17,17
+2154  4171  11 11 11 11 11 11 11 11 51 11 55 55 15 11 51 15 15 11 55 51 15 11 51 11  .byte 17,17,17,17,17,17,17,17,81,17,85,85,21,17,81,21,21,17,85,81,21,17,81,17
+2155  4189  51 11 51 11 11 11 11 11 11 11 11 11 11 11 11 11 00 00 00 00 00 00 00 00  .byte 81,17,81,17,17,17,17,17,17,17,17,17,17,17,17,17,0,0,0,0,0,0,0,0
+2156  41A1  00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2157  41B9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0
+2158  41D1  00 00 00 00 00 00 00 00 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 0,0,0,0,0,0,0,0,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2159  41E9  11 11 11 11 11 11 11 11 11 66 61 16 11 61 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,102,97,22,17,97,17,17,17,17,17,17,17,17,17,17
+2160  4201  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 66 11 61 16 11 16 16  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,97,22,17,22,22
+2161  4219  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2162  4231  11 66 66 16 11 61 16 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,102,102,22,17,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2163  4249  11 11 11 11 11 11 11 11 66 66 11 11 16 11 11 11 00 00 00 00 00 00 00 00  .byte 17,17,17,17,17,17,17,17,102,102,17,17,22,17,17,17,0,0,0,0,0,0,0,0
+2164  4261  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 33 33 33 33  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,51,51,51
+2165  4279  00 00 63 00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,99,0,0,0,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2166  4291  00 00 00 00 33 33 33 33 11 16 61 11 11 11 16 11 11 66 66 11 11 11 11 11  .byte 0,0,0,0,51,51,51,51,17,22,97,17,17,17,22,17,17,102,102,17,17,17,17,17
+2167  42A9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 16 11 16 66 16 11 61 16  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,17,22,102,22,17,97,22
+2168  42C1  16 11 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 22,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2169  42D9  11 66 61 11 11 61 16 11 61 61 16 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,102,97,17,17,97,22,17,97,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17
+2170  42F1  11 11 11 11 11 11 11 11 16 11 11 11 16 11 11 11 16 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,22,17,17,17,22,17,17,17,22,17,17,17,17,17,17,17
+2171  4309  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2172  4321  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 11 66  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,102
+2173  4339  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2174  4351  11 11 11 11 66 11 66 66 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,102,17,102,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2175  4369  11 11 11 11 11 11 11 11 11 11 11 11 11 16 66 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,22,102,17,17,17,17,17,17,17,17,17
+2176  4381  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 16 61 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,97,97
+2177  4399  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2178  43B1  11 11 11 11 16 66 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2179  43C9  11 11 11 11 11 11 11 11 11 11 11 11 11 16 61 16 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,22,97,22,17,17,17,17,17,17,17,17
+2180  43E1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 11 66 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,102,97
+2181  43F9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2182  4411  11 11 11 11 16 11 16 16 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,22,17,22,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2183  4429  11 11 11 11 11 11 11 11 11 11 11 11 66 66 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,102,102,17,17,17,17,17,17,17,17,17,17
+2184  4441  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 66 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,17
+2185  4459  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2186  4471  11 11 11 11 16 11 11 66 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,22,17,17,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2187  4489  11 11 11 11 11 11 11 11 11 11 11 11 61 16 66 61 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,97,22,102,97,17,17,17,17,17,17,17,17
+2188  44A1  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 66  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102
+2189  44B9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2190  44D1  11 11 11 11 16 11 66 66 11 11 11 11 11 66 66 11 11 61 16 11 11 66 61 11  .byte 17,17,17,17,22,17,102,102,17,17,17,17,17,102,102,17,17,97,22,17,17,102,97,17
+2191  44E9  11 61 16 11 11 61 16 11 11 11 11 11 11 11 11 11 11 11 11 11 66 66 16 66  .byte 17,97,22,17,17,97,22,17,17,17,17,17,17,17,17,17,17,17,17,17,102,102,22,102
+2192  4501  61 11 16 11 66 66 11 66 61 11 11 11 66 66 16 66 11 11 11 11 11 11 11 11  .byte 97,17,22,17,102,102,17,102,97,17,17,17,102,102,22,102,17,17,17,17,17,17,17,17
+2193  4519  11 11 11 11 11 66 66 61 11 11 61 11 11 11 61 11 61 11 61 16 61 11 61 16  .byte 17,17,17,17,17,102,102,97,17,17,97,17,17,17,97,17,97,17,97,22,97,17,97,22
+2194  4531  11 11 11 11 11 11 11 11 11 11 11 11 16 11 16 66 61 61 16 11 66 61 16 66  .byte 17,17,17,17,17,17,17,17,17,17,17,17,22,17,22,102,97,97,22,17,102,97,22,102
+2195  4549  11 61 16 11 11 16 16 11 11 11 11 11 11 11 11 11 11 11 11 11 61 66 66 61  .byte 17,97,22,17,17,22,22,17,17,17,17,17,17,17,17,17,17,17,17,17,97,102,102,97
+2196  4561  61 11 61 11 11 11 61 11 61 11 61 11 61 11 61 11 11 11 11 11 11 11 11 11  .byte 97,17,97,17,17,17,97,17,97,17,97,17,97,17,97,17,17,17,17,17,17,17,17,17
+2197  4579  16 16 11 61 16 66 11 66 61 16 11 61 61 11 61 61 11 11 11 11 11 11 11 11  .byte 22,22,17,97,22,102,17,102,97,22,17,97,97,17,97,97,17,17,17,17,17,17,17,17
+2198  4591  11 11 11 11 11 11 11 11 16 11 61 16 61 11 66 61 16 11 61 16 16 11 61 16  .byte 17,17,17,17,17,17,17,17,22,17,97,22,97,17,102,97,22,17,97,22,22,17,97,22
+2199  45A9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 11 61 11 61 11 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,97,17,97,17,97
+2200  45C1  11 61 11 61 11 16 66 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,97,17,97,17,22,102,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2201  45D9  61 16 61 61 16 61 61 61 16 61 61 61 11 61 16 11 11 11 11 11 11 11 11 11  .byte 97,22,97,97,22,97,97,97,22,97,97,97,17,97,22,17,17,17,17,17,17,17,17,17
+2202  45F1  11 11 11 11 11 11 11 11 16 11 11 11 11 66 11 11 11 11 61 11 16 66 61 11  .byte 17,17,17,17,17,17,17,17,22,17,17,17,17,102,17,17,17,17,97,17,22,102,97,17
+2203  4609  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 16 61 16 11 16 61 61  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,22,97,22,17,22,97,97
+2204  4621  11 16 16 61 11 16 16 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,22,22,97,17,22,22,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2205  4639  61 16 11 16 61 16 11 16 61 16 11 16 61 11 66 61 11 11 11 11 11 11 11 11  .byte 97,22,17,22,97,22,17,22,97,22,17,22,97,17,102,97,17,17,17,17,17,17,17,17
+2206  4651  11 11 11 11 11 11 11 11 11 61 61 16 11 61 61 16 11 61 61 16 11 16 11 16  .byte 17,17,17,17,17,17,17,17,17,97,97,22,17,97,97,22,17,97,97,22,17,22,17,22
+2207  4669  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 66 61 11 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,102,97,17,17
+2208  4681  11 11 11 11 66 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,17,17,102,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2209  4699  11 61 11 11 16 11 11 11 16 11 11 16 66 66 11 16 11 11 11 11 11 11 11 11  .byte 17,97,17,17,22,17,17,17,22,17,17,22,102,102,17,22,17,17,17,17,17,17,17,17
+2210  46B1  11 11 11 11 11 11 11 11 61 11 61 11 61 11 16 61 11 11 11 16 11 11 66 66  .byte 17,17,17,17,17,17,17,17,97,17,97,17,97,17,22,97,17,17,17,22,17,17,102,102
+2211  46C9  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 16 11 11 66 61 11  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,22,17,17,102,97,17
+2212  46E1  11 61 11 16 11 61 11 16 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,97,17,22,17,97,17,22,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2213  46F9  61 61 16 11 66 61 16 11 11 61 16 11 11 16 11 66 11 11 11 11 11 11 11 11  .byte 97,97,22,17,102,97,22,17,17,97,22,17,17,22,17,102,17,17,17,17,17,17,17,17
+2214  4711  11 11 11 11 11 11 11 11 16 16 11 11 11 16 66 61 16 16 11 11 61 16 66 61  .byte 17,17,17,17,17,17,17,17,22,22,17,17,17,22,102,97,22,22,17,17,97,22,102,97
+2215  4729  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 61 11 11 11 66 66  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,97,17,17,17,102,102
+2216  4741  11 11 61 11 11 11 61 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11  .byte 17,17,97,17,17,17,97,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
+2217  4759  16 11 61 16 16 11 66 61 16 11 61 16 16 11 61 16 11 11 11 11 11 11 11 11  .byte 22,17,97,22,22,17,102,97,22,17,97,22,22,17,97,22,17,17,17,17,17,17,17,17
+2218  4771  11 11 11 11 11 11 11 11 11 61 11 11 11 66 66 11 11 61 11 11 11 66 66 11  .byte 17,17,17,17,17,17,17,17,17,97,17,17,17,102,102,17,17,97,17,17,17,102,102,17
+2219  4789  11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 88 88 88 88 88 88 88 88  .byte 17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,136,136,136,136,136,136,136,136
+2220  47A1  88 00 00 00 88 00 00 00 88 00 33 33 88 00 30 00 88 00 30 00 88 00 30 00  .byte 136,0,0,0,136,0,0,0,136,0,51,51,136,0,48,0,136,0,48,0,136,0,48,0
+2221  47B9  88 88 88 88 88 88 88 88 00 00 00 00 00 00 00 00 33 33 33 33 00 00 00 00  .byte 136,136,136,136,136,136,136,136,0,0,0,0,0,0,0,0,51,51,51,51,0,0,0,0
+2222  47D1  00 00 00 00 00 00 00 00 88 88 88 88 88 88 88 88 00 00 00 88 00 00 00 88  .byte 0,0,0,0,0,0,0,0,136,136,136,136,136,136,136,136,0,0,0,136,0,0,0,136
+2223  47E9  33 33 00 88 00 03 00 88 00 03 00 88 00 03 00 88 88 00 30 00 88 00 30 00  .byte 51,51,0,136,0,3,0,136,0,3,0,136,0,3,0,136,136,0,48,0,136,0,48,0
+2224  4801  88 00 30 00 88 00 30 00 88 00 30 00 88 00 30 00 88 00 30 00 88 00 30 00  .byte 136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0,136,0,48,0
+2225  4819  00 03 00 88 00 03 00 88 00 03 00 88 00 03 00 88 00 03 00 88 00 03 00 88  .byte 0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136,0,3,0,136
+2226  4831  00 03 00 88 00 03 00 88 00 00 09 00 00 00 09 00 00 00 09 00 00 00 09 00  .byte 0,3,0,136,0,3,0,136,0,0,9,0,0,0,9,0,0,0,9,0,0,0,9,0
+2227  4849  00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00 00 09 99 00 00 90 00 90  .byte 0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,153,0,0,144,0,144
+2228  4861  00 90 00 90 00 90 00 90 00 09 99 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,144,0,144,0,144,0,144,0,9,153,0,0,0,0,0,0,0,0,0,0,0,0,0
+2229  4879  00 09 00 90 00 09 90 90 00 09 90 90 00 09 09 90 00 09 00 90 00 00 00 00  .byte 0,9,0,144,0,9,144,144,0,9,144,144,0,9,9,144,0,9,0,144,0,0,0,0
+2230  4891  00 00 00 00 00 00 00 00 00 00 00 09 00 00 00 09 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0
+2231  48A9  00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 99 00 00 09 00 00 00 09  .byte 0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,0,9,0,0,0,9
+2232  48C1  99 00 00 09 00 90 00 09 99 90 00 09 00 00 00 00 00 00 00 00 00 00 00 00  .byte 153,0,0,9,0,144,0,9,153,144,0,9,0,0,0,0,0,0,0,0,0,0,0,0
+2233  48D9  99 90 00 90 00 00 00 99 99 90 00 99 00 00 00 90 99 90 00 90 00 00 00 00  .byte 153,144,0,144,0,0,0,153,153,144,0,153,0,0,0,144,153,144,0,144,0,0,0,0
+2234  48F1  00 00 00 00 00 00 00 00 09 00 09 99 09 00 00 09 09 00 00 09 99 00 00 09  .byte 0,0,0,0,0,0,0,0,9,0,9,153,9,0,0,9,9,0,0,9,153,0,0,9
+2235  4909  09 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 99 00 09 00 00 00 09 00  .byte 9,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,9,0,0,0,9,0
+2236  4921  00 00 09 00 00 00 09 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,9,0,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+2237  4939  00 90 09 00 00 99 09 00 00 99 09 00 00 90 99 00 00 90 09 00 00 00 00 00  .byte 0,144,9,0,0,153,9,0,0,153,9,0,0,144,153,0,0,144,9,0,0,0,0,0
+2238  4951  00 00 00 00 00 00 00 00 00 99 99 00 00 90 00 00 00 99 99 00 00 90 00 00  .byte 0,0,0,0,0,0,0,0,0,153,153,0,0,144,0,0,0,153,153,0,0,144,0,0
+2239  4969  00 99 99 00 00 00 00 00 00 00 00 00 00 00 00 00 09 00 00 00 09 00 00 00  .byte 0,153,153,0,0,0,0,0,0,0,0,0,0,0,0,0,9,0,0,0,9,0,0,0
+2240  4981  09 00 00 00 09 00 00 00 09 99 90 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 9,0,0,0,9,0,0,0,9,153,144,0,0,0,0,0,0,0,0,0,0,0,0,0
+2241  4999  00 00 00 00 00 00 00 00 00 00 00 07 00 00 00 07 00 00 00 07 00 00 00 07  .byte 0,0,0,0,0,0,0,0,0,0,0,7,0,0,0,7,0,0,0,7,0,0,0,7
+2242  49B1  00 00 00 07 00 00 00 00 00 00 00 00 00 00 00 00 77 70 00 77 00 07 00 70  .byte 0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,119,112,0,119,0,7,0,112
+2243  49C9  00 07 00 77 00 07 00 70 77 70 00 77 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,7,0,119,0,7,0,112,119,112,0,119,0,0,0,0,0,0,0,0,0,0,0,0
+2244  49E1  77 07 77 70 00 07 00 00 77 07 77 70 00 07 00 00 77 07 00 00 00 00 00 00  .byte 119,7,119,112,0,7,0,0,119,7,119,112,0,7,0,0,119,7,0,0,0,0,0,0
+2245  49F9  00 00 00 00 00 00 00 00 77 77 07 00 70 00 07 70 77 77 07 70 70 00 07 07  .byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,112,119,119,7,112,112,0,7,7
+2246  4A11  77 77 07 00 00 00 00 00 00 00 00 00 00 00 00 00 70 07 77 70 70 07 00 07  .byte 119,119,7,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,119,112,112,7,0,7
+2247  4A29  70 07 00 07 70 07 00 07 70 07 77 70 00 00 00 00 00 00 00 00 00 00 00 00  .byte 112,7,0,7,112,7,0,7,112,7,119,112,0,0,0,0,0,0,0,0,0,0,0,0
+2248  4A41  00 07 77 77 00 00 07 00 00 00 07 00 00 00 07 00 00 00 07 00 00 00 00 00  .byte 0,7,119,119,0,0,7,0,0,0,7,0,0,0,7,0,0,0,7,0,0,0,0,0
+2249  4A59  00 00 00 00 00 00 00 00 07 00 07 00 07 00 07 00 07 77 77 00 07 00 07 00  .byte 0,0,0,0,0,0,0,0,7,0,7,0,7,0,7,0,7,119,119,0,7,0,7,0
+2250  4A71  07 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 77 77 00 00 70 00 00 07  .byte 7,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,119,119,0,0,112,0,0,7
+2251  4A89  77 77 00 07 70 00 00 07 77 77 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,119,0,7,112,0,0,7,119,119,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2252  4AA1  77 70 00 70 00 07 00 70 00 07 00 70 00 07 00 70 77 70 00 77 00 00 00 00  .byte 119,112,0,112,0,7,0,112,0,7,0,112,0,7,0,112,119,112,0,119,0,0,0,0
+2253  4AB9  00 00 00 00 00 00 00 00 07 07 77 77 07 00 07 00 07 00 07 00 07 00 07 00  .byte 0,0,0,0,0,0,0,0,7,7,119,119,7,0,7,0,7,0,7,0,7,0,7,0
+2254  4AD1  77 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 07 77 70 00 07 00 70 07  .byte 119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,7,119,112,0,7,0,112,7
+2255  4AE9  07 77 00 07 07 00 00 07 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 7,119,0,7,7,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2256  4B01  77 70 00 77 00 07 00 70 00 07 00 07 00 07 00 00 77 70 00 77 00 00 00 00  .byte 119,112,0,119,0,7,0,112,0,7,0,7,0,7,0,0,119,112,0,119,0,0,0,0
+2257  4B19  00 00 00 00 00 00 00 00 70 07 77 77 00 00 07 00 70 00 07 00 07 00 07 00  .byte 0,0,0,0,0,0,0,0,112,7,119,119,0,0,7,0,112,0,7,0,7,0,7,0
+2258  4B31  77 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2259  4B49  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0
+2260  4B61  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 66 66 06 00 60 06  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,102,102,6,0,96,6
+2261  4B79  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2262  4B91  00 66 66 00 00 60 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,102,102,0,0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2263  4BA9  00 00 00 00 00 00 00 00 06 66 00 60 60 00 60 60 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,6,102,0,96,96,0,96,96,0,0,0,0,0,0,0,0
+2264  4BC1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 60 60 06 06 60 60 06  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,96,96,6,6,96,96,6
+2265  4BD9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2266  4BF1  66 00 00 00 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,0,0,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2267  4C09  00 00 00 00 00 00 00 00 06 60 06 60 06 60 06 60 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,6,96,6,96,6,96,6,96,0,0,0,0,0,0,0,0
+2268  4C21  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 60 06 06 00 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,6,0,6,0
+2269  4C39  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2270  4C51  00 06 06 66 60 60 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,6,6,102,96,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2271  4C69  00 00 00 00 00 00 00 00 60 00 00 66 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,0,0,102,0,0,0,0,0,0,0,0,0,0,0,0
+2272  4C81  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 60 66 60 00 60 60  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,96,102,96,0,96,96
+2273  4C99  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2274  4CB1  60 00 66 66 00 00 60 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 96,0,102,102,0,0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2275  4CC9  00 00 00 00 00 00 00 00 00 06 00 00 00 60 60 06 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,6,0,0,0,96,96,6,0,0,0,0,0,0,0,0
+2276  4CE1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 60 06 66 00 06 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,102,0,6,6,0
+2277  4CF9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2278  4D11  60 00 00 66 06 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 96,0,0,102,6,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2279  4D29  00 00 00 00 00 00 00 00 66 06 00 66 00 06 00 60 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,102,6,0,102,0,6,0,96,0,0,0,0,0,0,0,0
+2280  4D41  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 66 66 06 00 60 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,102,102,6,0,96,0
+2281  4D59  00 00 00 06 00 00 00 60 00 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,6,0,0,0,96,0,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0
+2282  4D71  00 00 00 00 00 00 00 00 66 00 66 60 06 00 60 06 00 60 60 06 00 00 00 00  .byte 0,0,0,0,0,0,0,0,102,0,102,96,6,0,96,6,0,96,96,6,0,0,0,0
+2283  4D89  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 60 00 00 60 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,0,0,96,6,0
+2284  4DA1  00 60 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2285  4DB9  60 00 60 06 60 00 60 06 06 66 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 96,0,96,6,96,0,96,6,6,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2286  4DD1  00 00 00 00 00 00 00 00 60 60 60 00 60 60 60 00 60 06 00 06 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,96,96,0,96,96,96,0,96,6,0,6,0,0,0,0
+2287  4DE9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 00 60 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,0,0,0,96,0,0
+2288  4E01  66 60 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,96,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2289  4E19  06 60 60 60 06 06 60 60 06 06 60 60 00 00 00 00 00 00 00 00 00 00 00 00  .byte 6,96,96,96,6,6,96,96,6,6,96,96,0,0,0,0,0,0,0,0,0,0,0,0
+2290  4E31  00 00 00 00 00 00 00 00 06 00 06 00 06 00 06 00 00 66 60 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,6,0,6,0,6,0,6,0,0,102,96,0,0,0,0,0
+2291  4E49  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 60 06 66 60 60 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,96,6,102,96,96,6,0
+2292  4E61  06 00 06 66 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 6,0,6,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2293  4E79  60 00 00 06 00 00 00 06 60 00 00 66 00 00 00 00 00 00 00 00 00 00 00 00  .byte 96,0,0,6,0,0,0,6,96,0,0,102,0,0,0,0,0,0,0,0,0,0,0,0
+2294  4E91  00 00 00 00 00 00 00 00 00 00 60 06 00 06 00 00 66 06 00 66 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,96,6,0,6,0,0,102,6,0,102,0,0,0,0
+2295  4EA9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 66 60 06 00 60 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,102,96,6,0,96,0
+2296  4EC1  66 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2297  4ED9  00 66 60 06 06 00 60 06 06 00 06 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,102,96,6,6,0,96,6,6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+2298  4EF1  00 00 00 00 00 00 00 00 00 00 06 66 00 06 06 00 66 60 06 66 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,6,102,0,6,6,0,102,96,6,102,0,0,0,0
+2299  4F09  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 60 00 00 66 00 00 00 60  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,96,0,0,102,0,0,0,96
+2300  4F21  66 00 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,0,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2301  4F39  66 06 00 66 00 06 00 60 00 06 00 60 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,6,0,102,0,6,0,96,0,6,0,96,0,0,0,0,0,0,0,0,0,0,0,0
+2302  4F51  00 00 00 00 00 00 00 00 60 00 66 66 06 00 60 00 06 00 66 66 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,0,102,102,6,0,96,0,6,0,102,102,0,0,0,0
+2303  4F69  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2304  4F81  00 00 00 0B 00 00 00 0B 00 00 00 0B 00 00 00 0B 00 00 00 0B 00 00 00 00  .byte 0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,11,0,0,0,0
+2305  4F99  00 00 00 00 00 00 00 00 BB B0 0B BB 00 B0 0B 00 BB 00 0B BB 00 00 0B 00  .byte 0,0,0,0,0,0,0,0,187,176,11,187,0,176,11,0,187,0,11,187,0,0,11,0
+2306  4FB1  00 00 0B 00 00 00 00 00 00 00 00 00 00 00 00 00 B0 0B BB B0 B0 0B 00 00  .byte 0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,176,11,187,176,176,11,0,0
+2307  4FC9  00 0B BB B0 B0 0B 00 00 B0 0B BB B0 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,11,187,176,176,11,0,0,176,11,187,176,0,0,0,0,0,0,0,0,0,0,0,0
+2308  4FE1  BB B0 00 BB B0 00 00 B0 0B B0 00 0B 00 0B 00 00 BB BB 00 BB 00 00 00 00  .byte 187,176,0,187,176,0,0,176,11,176,0,11,0,11,0,0,187,187,0,187,0,0,0,0
+2309  4FF9  00 00 00 00 00 00 00 00 B0 00 00 BB 00 00 00 B0 B0 00 00 BB 0B 00 00 B0  .byte 0,0,0,0,0,0,0,0,176,0,0,187,0,0,0,176,176,0,0,187,11,0,0,176
+2310  5011  BB 00 00 BB 00 00 00 00 00 00 00 00 00 00 00 00 BB 0B 00 B0 00 0B B0 B0  .byte 187,0,0,187,0,0,0,0,0,0,0,0,0,0,0,0,187,11,0,176,0,11,176,176
+2311  5029  BB 0B B0 B0 00 0B 0B B0 BB 0B 00 B0 00 00 00 00 00 00 00 00 00 00 00 00  .byte 187,11,176,176,0,11,11,176,187,11,0,176,0,0,0,0,0,0,0,0,0,0,0,0
+2312  5041  BB BB B0 BB 00 B0 00 B0 00 B0 00 BB 00 B0 00 B0 00 B0 00 BB 00 00 00 00  .byte 187,187,176,187,0,176,0,176,0,176,0,187,0,176,0,176,0,176,0,187,0,0,0,0
+2313  5059  00 00 00 00 00 00 00 00 BB 0B BB B0 00 0B 00 B0 BB 0B BB 00 00 0B 00 B0  .byte 0,0,0,0,0,0,0,0,187,11,187,176,0,11,0,176,187,11,187,0,0,11,0,176
+2314  5071  BB 0B 00 B0 00 00 00 00 00 00 00 00 00 00 00 00 00 0B 00 0B 00 0B 00 0B  .byte 187,11,0,176,0,0,0,0,0,0,0,0,0,0,0,0,0,11,0,11,0,11,0,11
+2315  5089  00 0B 00 00 00 B0 00 00 00 B0 00 0B 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,11,0,0,0,176,0,0,0,176,0,11,0,0,0,0,0,0,0,0,0,0,0,0
+2316  50A1  BB 00 BB BB 00 00 00 B0 BB 00 00 B0 00 B0 00 B0 BB B0 00 B0 00 00 00 00  .byte 187,0,187,187,0,0,0,176,187,0,0,176,0,176,0,176,187,176,0,176,0,0,0,0
+2317  50B9  00 00 00 00 00 00 00 00 B0 0B 00 0B 00 B0 B0 0B 00 BB B0 0B 0B 00 B0 0B  .byte 0,0,0,0,0,0,0,0,176,11,0,11,0,176,176,11,0,187,176,11,11,0,176,11
+2318  50D1  0B 00 0B 0B 00 00 00 00 00 00 00 00 00 00 00 00 BB B0 BB BB 00 B0 00 B0  .byte 11,0,11,11,0,0,0,0,0,0,0,0,0,0,0,0,187,176,187,187,0,176,0,176
+2319  50E9  BB 00 00 B0 00 B0 00 B0 00 B0 00 B0 00 00 00 00 00 00 00 00 00 00 00 00  .byte 187,0,0,176,0,176,0,176,0,176,0,176,0,0,0,0,0,0,0,0,0,0,0,0
+2320  5101  B0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 176,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2321  5119  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2322  5131  00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2323  5149  00 00 00 00 00 00 00 00 55 50 00 55 00 05 00 50 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,85,80,0,85,0,5,0,80,0,0,0,0,0,0,0,0
+2324  5161  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 00 50 00 05 00 50 05  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,0,80,0,5,0,80,5
+2325  5179  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2326  5191  55 50 00 50 00 05 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 85,80,0,80,0,5,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2327  51A9  00 00 00 00 00 00 00 00 05 00 50 00 05 50 50 05 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,5,0,80,0,5,80,80,5,0,0,0,0,0,0,0,0
+2328  51C1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 00 50 00 05 00 50 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,0,80,0,5,0,80,0
+2329  51D9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2330  51F1  00 05 55 50 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,5,85,80,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2331  5209  00 00 00 00 00 00 00 00 55 00 55 00 55 00 55 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,85,0,85,0,85,0,85,0,0,0,0,0,0,0,0,0
+2332  5221  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 50 00 00 50 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,80,0,0,80,0,0
+2333  5239  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2334  5251  05 55 00 05 50 00 50 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 5,85,0,5,80,0,80,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2335  5269  00 00 00 00 00 00 00 00 00 50 05 00 00 50 05 50 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,80,5,0,0,80,5,80,0,0,0,0,0,0,0,0
+2336  5281  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 05 55 50 50 05 00 05  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,5,85,80,80,5,0,5
+2337  5299  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2338  52B1  05 55 55 05 00 05 00 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 5,85,85,5,0,5,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2339  52C9  00 00 00 00 00 00 00 00 55 50 00 50 00 50 05 05 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,85,80,0,80,0,80,5,5,0,0,0,0,0,0,0,0
+2340  52E1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 55 00 00 50 00 50  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,85,0,0,80,0,80
+2341  52F9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2342  5311  50 05 00 00 50 50 00 00 00 00 00 05 00 00 00 05 00 00 00 00 00 00 00 00  .byte 80,5,0,0,80,80,0,0,0,0,0,5,0,0,0,5,0,0,0,0,0,0,0,0
+2343  5329  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 00 55 00 05 00 50  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,0,85,0,5,0,80
+2344  5341  55 50 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 85,80,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2345  5359  50 00 50 05 05 00 50 05 05 00 50 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 80,0,80,5,5,0,80,5,5,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0
+2346  5371  00 00 00 00 00 00 00 00 00 55 00 50 00 05 00 50 55 55 00 50 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,85,0,80,0,5,0,80,85,85,0,80,0,0,0,0
+2347  5389  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 05 50 50 05 05 05 50 50  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,80,80,5,5,5,80,80
+2348  53A1  05 00 50 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 5,0,80,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2349  53B9  55 00 50 00 05 00 50 00 00 50 55 55 00 00 00 00 00 00 00 00 00 00 00 00  .byte 85,0,80,0,5,0,80,0,0,80,85,85,0,0,0,0,0,0,0,0,0,0,0,0
+2350  53D1  00 00 00 00 00 00 00 00 00 05 55 50 00 05 00 00 00 05 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,5,85,80,0,5,0,0,0,5,0,0,0,0,0,0
+2351  53E9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 05 05 00 50 55 05 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,5,5,0,80,85,5,0
+2352  5401  50 55 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 80,85,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2353  5419  00 05 50 00 00 00 05 00 00 55 55 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,5,80,0,0,0,5,0,0,85,85,0,0,0,0,0,0,0,0,0,0,0,0,0
+2354  5431  00 00 00 00 00 00 00 00 50 00 50 05 50 00 50 05 05 55 00 05 00 00 00 00  .byte 0,0,0,0,0,0,0,0,80,0,80,5,80,0,80,5,5,85,0,5,0,0,0,0
+2355  5449  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 50 05 50 00 50 05 05  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,5,80,0,80,5,5
+2356  5461  55 50 05 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 85,80,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2357  5479  50 05 00 05 50 05 00 05 50 05 55 50 00 00 00 00 00 00 00 00 00 00 00 00  .byte 80,5,0,5,80,5,0,5,80,5,85,80,0,0,0,0,0,0,0,0,0,0,0,0
+2358  5491  00 00 00 00 00 00 00 00 00 05 00 05 00 05 00 05 00 05 00 05 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,5,0,5,0,5,0,5,0,5,0,5,0,0,0,0
+2359  54A9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 00 05 55 00 50 50 05  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,0,5,85,0,80,80,5
+2360  54C1  00 50 50 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,80,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2361  54D9  00 50 00 00 00 50 00 50 50 05 55 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,80,0,0,0,80,0,80,80,5,85,0,0,0,0,0,0,0,0,0,0,0,0,0
+2362  54F1  00 00 00 00 00 00 00 00 55 00 00 00 50 50 00 00 50 05 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,85,0,0,0,80,80,0,0,80,5,0,0,0,0,0,0
+2363  5509  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 88 00 30 00 88 00 30 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,136,0,48,0,136,0,48,0
+2364  5521  88 00 30 00 88 00 33 33 88 00 00 00 88 00 00 00 88 88 88 88 88 88 88 88  .byte 136,0,48,0,136,0,51,51,136,0,0,0,136,0,0,0,136,136,136,136,136,136,136,136
+2365  5539  00 00 00 00 00 00 00 00 00 00 00 00 33 33 33 33 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,51,51,51,51,0,0,0,0,0,0,0,0
+2366  5551  88 88 88 88 88 88 88 88 00 03 00 88 00 03 00 88 00 03 00 88 33 33 00 88  .byte 136,136,136,136,136,136,136,136,0,3,0,136,0,3,0,136,0,3,0,136,51,51,0,136
+2367  5569  00 00 00 88 00 00 00 88 88 88 88 88 88 88 88 88 00 00 00 99 00 00 09 00  .byte 0,0,0,136,0,0,0,136,136,136,136,136,136,136,136,136,0,0,0,153,0,0,9,0
+2368  5581  00 00 09 00 00 00 09 00 00 00 00 99 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,9,0,0,0,9,0,0,0,0,153,0,0,0,0,0,0,0,0,0,0,0,0
+2369  5599  90 00 00 90 09 00 00 90 09 00 00 90 09 00 00 90 90 00 00 99 00 00 00 00  .byte 144,0,0,144,9,0,0,144,9,0,0,144,9,0,0,144,144,0,0,153,0,0,0,0
+2370  55B1  00 00 00 00 00 00 00 00 09 00 09 99 09 00 00 09 09 00 00 09 09 00 00 09  .byte 0,0,0,0,0,0,0,0,9,0,9,153,9,0,0,9,9,0,0,9,9,0,0,9
+2371  55C9  99 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 99 00 09 99 00 00 09 00  .byte 153,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,153,0,9,153,0,0,9,0
+2372  55E1  00 00 09 99 00 00 09 00 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,9,153,0,0,9,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0
+2373  55F9  90 00 00 99 90 00 09 00 00 00 09 00 00 00 09 00 00 00 00 99 00 00 00 00  .byte 144,0,0,153,144,0,9,0,0,0,9,0,0,0,9,0,0,0,0,153,0,0,0,0
+2374  5611  00 00 00 00 00 00 00 00 90 00 00 99 09 00 00 90 09 00 00 09 09 00 00 00  .byte 0,0,0,0,0,0,0,0,144,0,0,153,9,0,0,144,9,0,0,9,9,0,0,0
+2375  5629  90 00 00 99 00 00 00 00 00 00 00 00 00 00 00 00 90 00 09 99 00 00 00 09  .byte 144,0,0,153,0,0,0,0,0,0,0,0,0,0,0,0,144,0,9,153,0,0,0,9
+2376  5641  90 00 00 09 09 00 00 09 99 00 00 09 00 00 00 00 00 00 00 00 00 00 00 00  .byte 144,0,0,9,9,0,0,9,153,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0
+2377  5659  99 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2378  5671  00 00 00 00 00 00 00 00 09 99 00 00 90 00 90 00 90 00 90 00 90 00 90 00  .byte 0,0,0,0,0,0,0,0,9,153,0,0,144,0,144,0,144,0,144,0,144,0,144,0
+2379  5689  09 99 00 00 00 00 00 00 00 00 00 00 00 00 00 00 09 99 00 00 09 00 00 00  .byte 9,153,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,153,0,0,9,0,0,0
+2380  56A1  00 99 00 00 00 00 90 00 09 99 90 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,153,0,0,0,0,144,0,9,153,144,0,0,0,0,0,0,0,0,0,0,0,0,0
+2381  56B9  99 99 90 00 00 90 00 00 00 90 00 00 00 90 00 00 00 90 00 00 00 00 00 00  .byte 153,153,144,0,0,144,0,0,0,144,0,0,0,144,0,0,0,144,0,0,0,0,0,0
+2382  56D1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0A 00 00 00 0A  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10
+2383  56E9  00 00 00 0A 00 00 00 0A 00 00 00 0A 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,10,0,0,0,10,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0
+2384  5701  00 0A 00 A0 00 0A 00 A0 AA AA 00 A0 00 0A 00 A0 00 0A 00 AA 00 00 00 00  .byte 0,10,0,160,0,10,0,160,170,170,0,160,0,10,0,160,0,10,0,170,0,0,0,0
+2385  5719  00 00 00 00 00 00 00 00 0A 00 A0 00 0A 00 A0 00 0A 00 A0 00 0A 00 A0 00  .byte 0,0,0,0,0,0,0,0,10,0,160,0,10,0,160,0,10,0,160,0,10,0,160,0
+2386  5731  AA 00 AA AA 00 00 00 00 00 00 00 00 00 00 00 00 0A 00 00 00 0A 00 00 00  .byte 170,0,170,170,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,10,0,0,0
+2387  5749  0A 00 00 00 0A 00 00 00 0A AA A0 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 10,0,0,0,10,0,0,0,10,170,160,0,0,0,0,0,0,0,0,0,0,0,0,0
+2388  5761  AA AA 00 0A A0 00 A0 0A A0 00 A0 0A A0 00 A0 0A AA AA 00 0A 00 00 00 00  .byte 170,170,0,10,160,0,160,10,160,0,160,10,160,0,160,10,170,170,0,10,0,0,0,0
+2389  5779  00 00 00 00 00 00 00 00 AA A0 AA AA 00 00 A0 0A AA A0 AA A0 00 00 A0 00  .byte 0,0,0,0,0,0,0,0,170,160,170,170,0,0,160,10,170,160,170,160,0,0,160,0
+2390  5791  AA A0 A0 00 00 00 00 00 00 00 00 00 00 00 00 00 00 A0 00 0A 00 A0 00 0A  .byte 170,160,160,0,0,0,0,0,0,0,0,0,0,0,0,0,0,160,0,10,0,160,0,10
+2391  57A9  00 A0 00 0A 00 A0 00 0A 00 AA AA 0A 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,160,0,10,0,160,0,10,0,170,170,10,0,0,0,0,0,0,0,0,0,0,0,0
+2392  57C1  AA AA AA AA 00 00 0A 00 AA A0 0A 00 00 00 0A 00 AA A0 0A 00 00 00 00 00  .byte 170,170,170,170,0,0,10,0,170,160,10,0,0,0,10,0,170,160,10,0,0,0,0,0
+2393  57D9  00 00 00 00 00 00 00 00 0A AA A0 AA 0A 00 00 A0 0A AA A0 A0 0A 00 00 A0  .byte 0,0,0,0,0,0,0,0,10,170,160,170,10,0,0,160,10,170,160,160,10,0,0,160
+2394  57F1  0A AA A0 AA 00 00 00 00 00 00 00 00 00 00 00 00 AA 00 00 00 00 A0 00 00  .byte 10,170,160,170,0,0,0,0,0,0,0,0,0,0,0,0,170,0,0,0,0,160,0,0
+2395  5809  00 A0 00 00 00 A0 00 00 AA 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,160,0,0,0,160,0,0,170,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2396  5821  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7
+2397  5839  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2398  5851  77 70 07 00 00 07 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,112,7,0,0,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2399  5869  00 00 00 00 00 00 00 00 07 00 77 77 07 00 70 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,7,0,119,119,7,0,112,0,0,0,0,0,0,0,0,0
+2400  5881  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 77 70 07 07 00 07 07  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,112,7,7,0,7,7
+2401  5899  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2402  58B1  00 70 07 00 07 00 00 70 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,112,7,0,7,0,0,112,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2403  58C9  00 00 00 00 00 00 00 00 07 00 77 70 70 07 00 07 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,7,0,119,112,112,7,0,7,0,0,0,0,0,0,0,0
+2404  58E1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 70 07 00 00 70 07 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,0,112,7,0
+2405  58F9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2406  5911  77 77 00 00 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,119,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2407  5929  00 00 00 00 00 00 00 00 77 77 07 00 70 00 07 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,0,0,0,0,0,0,0,0,0
+2408  5941  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 70 07 00 07 77 07 00 70  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,7,119,7,0,112
+2409  5959  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2410  5971  00 07 00 00 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,7,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2411  5989  00 00 00 00 00 00 00 00 00 77 70 00 00 70 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,119,112,0,0,112,0,0,0,0,0,0,0,0,0,0
+2412  59A1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07 77 00 07 70 00 70 70  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,119,0,7,112,0,112,112
+2413  59B9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2414  59D1  77 00 07 77 00 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,0,7,119,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2415  59E9  00 00 00 00 00 00 00 00 70 07 77 70 70 07 00 00 00 00 00 07 00 00 00 07  .byte 0,0,0,0,0,0,0,0,112,7,119,112,112,7,0,0,0,0,0,7,0,0,0,7
+2416  5A01  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2417  5A19  00 00 07 77 00 07 07 00 77 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,7,119,0,7,7,0,119,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+2418  5A31  00 00 00 00 00 00 00 00 77 00 77 77 07 00 70 00 07 00 77 77 00 00 00 00  .byte 0,0,0,0,0,0,0,0,119,0,119,119,7,0,112,0,7,0,119,119,0,0,0,0
+2419  5A49  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 07 00 00 07 07 00 07 07  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,0,0,7,7,0,7,7
+2420  5A61  00 77 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,119,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2421  5A79  70 00 00 07 07 00 00 07 00 70 00 07 00 00 00 00 00 00 00 00 00 00 00 00  .byte 112,0,0,7,7,0,0,7,0,112,0,7,0,0,0,0,0,0,0,0,0,0,0,0
+2422  5A91  00 00 00 00 00 00 00 00 00 07 00 07 00 07 00 07 00 00 77 70 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,7,0,7,0,7,0,7,0,0,119,112,0,0,0,0
+2423  5AA9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 70 07 00 00 70 07 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,7,0,0,112,7,0
+2424  5AC1  00 77 77 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,119,119,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2425  5AD9  77 70 00 00 70 07 00 00 70 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 119,112,0,0,112,7,0,0,112,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2426  5AF1  00 00 00 00 00 00 00 00 77 77 07 00 70 00 07 00 70 00 07 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,119,119,7,0,112,0,7,0,112,0,7,0,0,0,0,0
+2427  5B09  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 77 07 00 77 70 77 07 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,7,0,119,112,119,7,0
+2428  5B21  70 07 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 112,7,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2429  5B39  70 07 00 00 70 07 00 00 07 07 77 70 00 00 00 00 00 00 00 00 00 00 00 00  .byte 112,7,0,0,112,7,0,0,7,7,119,112,0,0,0,0,0,0,0,0,0,0,0,0
+2430  5B51  00 00 00 00 00 00 00 00 00 07 70 00 00 00 07 00 00 77 77 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,7,112,0,0,0,7,0,0,119,119,0,0,0,0,0
+2431  5B69  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 70 00 00 70 70 00 70 70  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,0,0,112,112,0,112,112
+2432  5B81  07 77 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 7,119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2433  5B99  00 70 07 77 00 70 07 00 77 00 07 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,112,7,119,0,112,7,0,119,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0
+2434  5BB1  00 00 00 00 00 00 00 00 00 07 77 70 70 07 00 00 70 07 77 70 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,7,119,112,112,7,0,0,112,7,119,112,0,0,0,0
+2435  5BC9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2436  5BE1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,0,0,0,0
+2437  5BF9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2438  5C11  66 60 06 66 60 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,96,6,102,96,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2439  5C29  00 00 00 00 00 00 00 00 00 00 06 00 60 00 06 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,6,0,96,0,6,0,0,0,0,0,0,0,0,0
+2440  5C41  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 06 00 60 60 06  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,0,96,96,6
+2441  5C59  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2442  5C71  00 60 06 00 00 60 06 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,96,6,0,0,96,6,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2443  5C89  00 00 00 00 00 00 00 00 60 00 66 60 60 06 00 06 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,0,102,96,96,6,0,6,0,0,0,0,0,0,0,0
+2444  5CA1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 06 00 06 00 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,6,0,6,0,6,0
+2445  5CB9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2446  5CD1  66 60 00 06 00 06 00 60 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,96,0,6,0,6,0,96,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2447  5CE9  00 00 00 00 00 00 00 00 00 06 00 60 60 06 00 66 00 00 00 00 00 00 00 00  .byte 0,0,0,0,0,0,0,0,0,6,0,96,96,6,0,102,0,0,0,0,0,0,0,0
+2448  5D01  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 06 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,6,0,0,0
+2449  5D19  60 00 60 00 60 00 60 00 60 00 06 66 00 00 00 00 00 00 00 00 00 00 00 00  .byte 96,0,96,0,96,0,96,0,96,0,6,102,0,0,0,0,0,0,0,0,0,0,0,0
+2450  5D31  00 00 00 00 00 00 00 00 60 00 06 00 60 00 06 00 00 00 06 66 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,0,6,0,96,0,6,0,0,0,6,102,0,0,0,0
+2451  5D49  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 66 60 06 06 00 60 06  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,96,6,6,0,96,6
+2452  5D61  66 00 06 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 102,0,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2453  5D79  00 60 06 60 00 60 06 06 66 60 06 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,96,6,96,0,96,6,6,102,96,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+2454  5D91  00 00 00 00 00 00 00 00 60 06 00 00 60 06 00 06 60 00 66 60 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,6,0,0,96,6,0,6,96,0,102,96,0,0,0,0
+2455  5DA9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 66 66 00 06 00 06 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,102,102,0,6,0,6,0
+2456  5DC1  06 00 06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 6,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2457  5DD9  00 66 00 66 00 06 06 00 66 66 06 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 0,102,0,102,0,6,6,0,102,102,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+2458  5DF1  00 00 00 00 00 00 00 00 60 06 00 66 60 06 00 60 06 06 00 60 00 00 00 00  .byte 0,0,0,0,0,0,0,0,96,6,0,102,96,6,0,96,6,6,0,96,0,0,0,0
+2459  5E09  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 06 00 00 00 66 00 00 00  .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,0,0,0,102,0,0,0
+2460  5E21  06 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .byte 6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2463  5E39  1F 00 20 00 21 00 22 00 23 00 24 00 25 00 26 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 28 00 29 00 2A 00  .word 31,32,33,34,35,36,37,38,39,39,39,39,39,39,39,39,39,40,41,42
+2464  5E61  2B 00 2C 00 2D 00 2E 00 2F 00 30 00 27 00 27 00 27 00 27 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 43,44,45,46,47,48,39,39,39,39,49,39,39,39,39,39,39,39,39,39
+2465  5E89  32 00 33 00 34 00 35 00 36 00 37 00 38 00 39 00 3A 00 3B 00 3B 00 3B 00 3B 00 3B 00 3B 00 3B 00 3B 00 3B 00 3C 00 3D 00  .word 50,51,52,53,54,55,56,57,58,59,59,59,59,59,59,59,59,59,60,61
+2466  5EB1  3E 00 3F 00 40 00 41 00 42 00 43 00 3B 00 3B 00 3B 00 3B 00 31 00 44 00 45 00 46 00 47 00 27 00 27 00 27 00 27 00 27 00  .word 62,63,64,65,66,67,59,59,59,59,49,68,69,70,71,39,39,39,39,39
+2467  5ED9  00 00 00 00 00 00 48 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2468  5F01  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 49 00 4A 00 4B 00 4C 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,73,74,75,76,39,39,39,39,39
+2469  5F29  00 00 00 00 00 00 4D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,0,77,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2470  5F51  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+2471  5F79  00 00 4E 00 4F 00 4E 00 50 00 51 00 52 00 00 00 53 00 00 00 54 00 00 00 00 00 00 00 4E 00 00 00 55 00 00 00 00 00 00 00  .word 0,78,79,78,80,81,82,0,83,0,84,0,0,0,78,0,85,0,0,0
+2472  5FA1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 56 00 56 00 56 00 56 00 56 00 56 00 56 00 56 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,86,86,86,86,86,86,86,86,39
+2473  5FC9  00 00 00 00 57 00 58 00 59 00 5A 00 27 00 5B 00 5C 00 00 00 5D 00 5E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5F 00  .word 0,0,87,88,89,90,39,91,92,0,93,94,0,0,0,0,0,0,0,95
+2474  5FF1  00 00 00 00 00 00 00 00 60 00 61 00 00 00 62 00 63 00 00 00 31 00 64 00 65 00 66 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,96,97,0,98,99,0,49,100,101,102,39,39,39,39,39,39
+2475  6019  00 00 00 00 67 00 68 00 27 00 27 00 27 00 27 00 69 00 6A 00 00 00 55 00 00 00 00 00 00 00 00 00 6B 00 00 00 00 00 00 00  .word 0,0,103,104,39,39,39,39,105,106,0,85,0,0,0,0,107,0,0,0
+2476  6041  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 6C 00 6D 00 6E 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,108,109,110,39,39,39,39,39,39
+2477  6069  00 00 6F 00 70 00 27 00 27 00 27 00 27 00 27 00 27 00 71 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,111,112,39,39,39,39,39,39,113,0,0,0,0,0,0,0,0,0,0
+2478  6091  00 00 72 00 6B 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,114,107,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+2479  60B9  00 00 73 00 74 00 27 00 27 00 27 00 27 00 27 00 27 00 75 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 76 00 00 00 00 00  .word 0,115,116,39,39,39,39,39,39,117,0,0,0,0,0,0,0,118,0,0
+2480  60E1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 77 00 00 00 31 00 78 00 78 00 78 00 78 00 78 00 78 00 78 00 78 00 27 00  .word 0,0,0,0,0,0,0,0,119,0,49,120,120,120,120,120,120,120,120,39
+2481  6109  00 00 79 00 7A 00 27 00 27 00 27 00 27 00 27 00 27 00 7B 00 6B 00 4F 00 00 00 00 00 00 00 7C 00 7D 00 00 00 00 00 00 00  .word 0,121,122,39,39,39,39,39,39,123,107,79,0,0,0,124,125,0,0,0
+2482  6131  00 00 00 00 00 00 55 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 7E 00 7F 00 80 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,85,0,0,0,0,0,0,49,126,127,128,39,39,39,39,39,39
+2483  6159  00 00 00 00 81 00 82 00 27 00 27 00 27 00 27 00 27 00 83 00 84 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,129,130,39,39,39,39,39,131,132,0,0,0,0,0,0,0,0,0
+2484  6181  00 00 00 00 00 00 00 00 00 00 00 00 00 00 4D 00 00 00 00 00 31 00 85 00 86 00 87 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,77,0,0,49,133,134,135,39,39,39,39,39,39
+2485  61A9  00 00 88 00 89 00 8A 00 8B 00 8C 00 8C 00 8D 00 8E 00 8F 00 90 00 00 00 00 00 00 00 91 00 00 00 00 00 00 00 00 00 00 00  .word 0,136,137,138,139,140,140,141,142,143,144,0,0,0,145,0,0,0,0,0
+2486  61D1  00 00 00 00 00 00 00 00 4E 00 00 00 00 00 55 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,78,0,0,85,0,0,49,39,39,39,39,39,39,39,39,39
+2487  61F9  00 00 00 00 00 00 92 00 93 00 94 00 95 00 96 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 4F 00 00 00 4D 00 6B 00 4D 00  .word 0,0,0,146,147,148,149,150,0,0,0,0,0,0,0,79,0,77,107,77
+2488  6221  00 00 97 00 00 00 00 00 00 00 00 00 98 00 00 00 00 00 00 00 31 00 99 00 99 00 99 00 99 00 99 00 99 00 99 00 99 00 27 00  .word 0,151,0,0,0,0,152,0,0,0,49,153,153,153,153,153,153,153,153,39
+2489  6249  00 00 00 00 00 00 00 00 00 00 00 00 9A 00 4F 00 00 00 77 00 62 00 00 00 7D 00 00 00 9B 00 00 00 53 00 00 00 72 00 00 00  .word 0,0,0,0,0,0,154,79,0,119,98,0,125,0,155,0,83,0,114,0
+2490  6271  00 00 00 00 00 00 00 00 00 00 77 00 9C 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,119,156,0,0,0,49,39,39,39,39,39,39,39,39,39
+2491  6299  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 5F 00 00 00 00 00 55 00 00 00 00 00 00 00 9D 00 00 00  .word 0,0,0,0,0,0,0,0,0,0,0,95,0,0,85,0,0,0,157,0
+2492  62C1  00 00 00 00 9C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 9E 00 9F 00 A0 00 A1 00 A2 00 27 00 27 00 27 00 27 00  .word 0,0,156,0,0,0,0,0,0,0,49,158,159,160,161,162,39,39,39,39
+2493  62E9  00 00 4D 00 00 00 00 00 00 00 55 00 00 00 00 00 00 00 00 00 4E 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,77,0,0,0,85,0,0,0,0,78,0,0,0,0,0,0,0,0,0
+2494  6311  00 00 00 00 00 00 5F 00 00 00 00 00 00 00 55 00 00 00 00 00 31 00 A3 00 A4 00 A5 00 A6 00 A7 00 27 00 27 00 27 00 27 00  .word 0,0,0,95,0,0,0,85,0,0,49,163,164,165,166,167,39,39,39,39
+2495  6339  00 00 A8 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 98 00 00 00 00 00 00 00 00 00 00 00 9D 00 00 00 7C 00 00 00  .word 0,168,0,0,0,0,0,0,0,0,152,0,0,0,0,0,157,0,124,0
+2496  6361  00 00 00 00 00 00 00 00 00 00 00 00 4E 00 00 00 00 00 00 00 31 00 A9 00 AA 00 AB 00 AC 00 AD 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,78,0,0,0,49,169,170,171,172,173,39,39,39,39
+2497  6389  00 00 00 00 00 00 00 00 00 00 9D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7D 00 00 00 00 00 00 00 00 00 9D 00  .word 0,0,0,0,0,157,0,0,0,0,0,0,0,0,125,0,0,0,0,157
+2498  63B1  4D 00 00 00 00 00 00 00 00 00 00 00 9C 00 00 00 00 00 00 00 31 00 AE 00 AF 00 B0 00 B1 00 B2 00 27 00 27 00 27 00 27 00  .word 77,0,0,0,0,0,156,0,0,0,49,174,175,176,177,178,39,39,39,39
+2499  63D9  00 00 00 00 00 00 00 00 00 00 00 00 7D 00 00 00 00 00 00 00 00 00 53 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,0,0,0,0,125,0,0,0,0,83,0,0,0,0,0,0,0,0
+2500  6401  00 00 00 00 00 00 00 00 00 00 00 00 97 00 00 00 00 00 00 00 31 00 B3 00 B4 00 B5 00 B6 00 B7 00 B8 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,151,0,0,0,49,179,180,181,182,183,184,39,39,39
+2501  6429  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 00  .word 0,0,0,0,0,0,0,0,0,0,157,0,0,0,0,0,0,0,0,85
+2502  6451  00 00 00 00 00 00 00 00 00 00 72 00 00 00 00 00 00 00 00 00 31 00 B9 00 B9 00 B9 00 B9 00 B9 00 B9 00 B9 00 B9 00 27 00  .word 0,0,0,0,0,114,0,0,0,0,49,185,185,185,185,185,185,185,185,39
+2503  6479  00 00 4D 00 00 00 00 00 4F 00 00 00 00 00 00 00 9A 00 00 00 91 00 00 00 00 00 00 00 00 00 BA 00 00 00 00 00 00 00 00 00  .word 0,77,0,0,79,0,0,0,154,0,145,0,0,0,0,186,0,0,0,0
+2504  64A1  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+2505  64C9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9A 00 00 00 00 00 00 00  .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,154,0,0,0
+2506  64F1  00 00 00 00 00 00 00 00 00 00 9A 00 00 00 00 00 00 00 00 00 31 00 BB 00 BC 00 BD 00 BE 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,154,0,0,0,0,49,187,188,189,190,39,39,39,39,39
+2507  6519  00 00 76 00 00 00 00 00 00 00 00 00 00 00 76 00 00 00 5F 00 00 00 00 00 00 00 00 00 4F 00 00 00 00 00 48 00 00 00 00 00  .word 0,118,0,0,0,0,0,118,0,95,0,0,0,0,79,0,0,72,0,0
+2508  6541  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 BF 00 C0 00 C1 00 C2 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,191,192,193,194,39,39,39,39,39
+2509  6569  00 00 00 00 00 00 00 00 00 00 00 00 00 00 76 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,0,0,0,0,0,118,0,0,0,0,0,0,0,0,0,0,0,0
+2510  6591  00 00 00 00 00 00 97 00 00 00 00 00 00 00 00 00 53 00 00 00 31 00 C3 00 C4 00 C5 00 C6 00 C7 00 27 00 27 00 27 00 27 00  .word 0,0,0,151,0,0,0,0,83,0,49,195,196,197,198,199,39,39,39,39
+2511  65B9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2512  65E1  00 00 53 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,83,0,0,0,0,0,0,0,0,49,39,39,39,39,39,39,39,39,39
+2513  6609  00 00 00 00 00 00 00 00 00 00 00 00 C8 00 00 00 00 00 00 00 9A 00 00 00 00 00 00 00 00 00 00 00 4F 00 4D 00 00 00 00 00  .word 0,0,0,0,0,0,200,0,0,0,154,0,0,0,0,0,79,77,0,0
+2514  6631  00 00 00 00 00 00 00 00 00 00 00 00 5D 00 00 00 00 00 00 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,93,0,0,0,49,39,39,39,39,39,39,39,39,39
+2515  6659  00 00 00 00 00 00 00 00 00 00 97 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 C9 00 00 00  .word 0,0,0,0,0,151,0,0,0,0,0,0,0,0,0,0,0,0,201,0
+2516  6681  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 31 00 CA 00 CB 00 CC 00 CD 00 27 00 27 00 27 00 27 00 27 00  .word 0,0,0,0,0,0,0,0,0,0,49,202,203,204,205,39,39,39,39,39
+2517  66A9  CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CF 00  .word 206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,206,207
+2518  66D1  CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 CE 00 31 00 D0 00 D1 00 D2 00 D3 00 27 00 27 00 27 00 27 00 27 00  .word 206,206,206,206,206,206,206,206,206,206,49,208,209,210,211,39,39,39,39,39
+2519  66F9  27 00 D4 00 D5 00 D6 00 D7 00 D8 00 D9 00 DA 00 DB 00 AD 00 27 00 27 00 27 00 27 00 DC 00 DA 00 DD 00 DE 00 DF 00 E0 00  .word 39,212,213,214,215,216,217,218,219,173,39,39,39,39,220,218,221,222,223,224
+2520  6721  E1 00 DD 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 31 00 E2 00 E3 00 E4 00 E5 00 E6 00 27 00 27 00 27 00 27 00  .word 225,221,39,39,39,39,39,39,39,39,49,226,227,228,229,230,39,39,39,39
+2521  6749  27 00 E7 00 E8 00 E9 00 EA 00 EB 00 EC 00 ED 00 EE 00 EF 00 27 00 27 00 27 00 27 00 F0 00 F1 00 F2 00 F3 00 F4 00 F5 00  .word 39,231,232,233,234,235,236,237,238,239,39,39,39,39,240,241,242,243,244,245
+2522  6771  F6 00 F7 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 31 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00 27 00  .word 246,247,39,39,39,39,39,39,39,39,49,39,39,39,39,39,39,39,39,39
+2524  6799  F8 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00  .word 248,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249
+2525  67C1  F9 00 F9 00 F9 00 FA 00 FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 249,249,249,250,251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2526  67E9  00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 00 00 FD 00 FE 00 FF 00 00 01 01 01 02 01 03 01 04 01 05 01 06 01  .word 0,0,0,0,0,0,0,252,251,0,253,254,255,256,257,258,259,260,261,262
+2527  6811  07 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 263,0,0,0,0,0,0,0,0,0,0,252,251,0,0,0,0,0,0,0
+2528  6839  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 08 01 09 01 0A 01  .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252,251,264,265,266
+2529  6861  0B 01 0C 01 0D 01 0E 01 0F 01 10 01 11 01 12 01 13 01 14 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00  .word 267,268,269,270,271,272,273,274,275,276,0,0,0,0,0,0,0,0,0,252
+2530  6889  FB 00 15 01 16 01 17 01 18 01 19 01 1A 01 1B 01 1C 01 1D 01 1E 01 1F 01 20 01 21 01 22 01 23 01 24 01 25 01 00 00 00 00  .word 251,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,0,0
+2531  68B1  00 00 00 00 00 00 FC 00 FB 00 26 01 27 01 28 01 29 01 2A 01 2B 01 2C 01 2D 01 2E 01 2F 01 30 01 31 01 32 01 33 01 34 01  .word 0,0,0,252,251,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308
+2532  68D9  35 01 36 01 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 37 01 38 01 39 01 3A 01 3B 01 3C 01 3D 01 3E 01 3F 01 40 01 41 01  .word 309,310,0,0,0,0,0,252,251,311,312,313,314,315,316,317,318,319,320,321
+2533  6901  42 01 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 44 01 45 01 46 01 47 01 48 01 49 01 4A 01  .word 322,323,0,0,0,0,0,0,0,0,0,252,251,324,325,326,327,328,329,330
+2534  6929  4B 01 4C 01 4D 01 4E 01 4F 01 50 01 51 01 52 01 53 01 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 54 01 55 01 56 01  .word 331,332,333,334,335,336,337,338,339,0,0,0,0,0,0,252,251,340,341,342
+2535  6951  57 01 58 01 59 01 5A 01 5B 01 5C 01 5D 01 5E 01 5F 01 60 01 61 01 62 01 63 01 00 00 00 00 00 00 00 00 00 00 00 00 FC 00  .word 343,344,345,346,347,348,349,350,351,352,353,354,355,0,0,0,0,0,0,252
+2536  6979  FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2537  69A1  00 00 00 00 00 00 FC 00 64 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01  .word 0,0,0,252,356,357,357,357,357,357,357,357,357,357,357,357,357,357,357,357
+2538  69C9  65 01 65 01 65 01 65 01 65 01 65 01 65 01 66 01  .word 357,357,357,357,357,357,357,358
+2540  69D9  F8 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00 F9 00  .word 248,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249,249
+2541  6A01  F9 00 F9 00 F9 00 FA 00 FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 249,249,249,250,251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2542  6A29  00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 00 00 67 01 68 01 69 01 6A 01 6B 01 6C 01 6D 01 6E 01 07 01 6F 01  .word 0,0,0,0,0,0,0,252,251,0,359,360,361,362,363,364,365,366,263,367
+2543  6A51  70 01 71 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 368,369,0,0,0,0,0,0,0,0,0,252,251,0,0,0,0,0,0,0
+2544  6A79  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 72 01 73 01 74 01  .word 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,252,251,370,371,372
+2545  6AA1  75 01 76 01 77 01 78 01 79 01 7A 01 7B 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00  .word 373,374,375,376,377,378,379,0,0,0,0,0,0,0,0,0,0,0,0,252
+2546  6AC9  FB 00 7C 01 7D 01 7E 01 7F 01 80 01 81 01 82 01 83 01 84 01 85 01 86 01 87 01 88 01 89 01 8A 01 00 00 00 00 00 00 00 00  .word 251,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,0,0,0,0
+2547  6AF1  00 00 00 00 00 00 FC 00 FB 00 8B 01 8C 01 8D 01 8E 01 8F 01 90 01 91 01 92 01 93 01 94 01 95 01 96 01 97 01 98 01 99 01  .word 0,0,0,252,251,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409
+2548  6B19  00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 37 01 38 01 39 01 3A 01 3B 01 3C 01 3D 01 3E 01 3F 01 40 01 41 01  .word 0,0,0,0,0,0,0,252,251,311,312,313,314,315,316,317,318,319,320,321
+2549  6B41  42 01 43 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 9A 01 9B 01 9C 01 9D 01 9E 01 9F 01 A0 01  .word 322,323,0,0,0,0,0,0,0,0,0,252,251,410,411,412,413,414,415,416
+2550  6B69  21 01 A1 01 A2 01 A3 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00 FB 00 00 00 A4 01 A5 01  .word 289,417,418,419,0,0,0,0,0,0,0,0,0,0,0,252,251,0,420,421
+2551  6B91  A6 01 A7 01 A8 01 A9 01 32 01 AA 01 AB 01 AC 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 FC 00  .word 422,423,424,425,306,426,427,428,0,0,0,0,0,0,0,0,0,0,0,252
+2552  6BB9  FB 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  .word 251,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+2553  6BE1  00 00 00 00 00 00 FC 00 64 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01 65 01  .word 0,0,0,252,356,357,357,357,357,357,357,357,357,357,357,357,357,357,357,357
+2554  6C09  65 01 65 01 65 01 65 01 65 01 65 01 65 01 66 01  .word 357,357,357,357,357,357,357,358
+
+Symbols
+B0A = 0x8027
+B0X = 0x8028
+B0Y = 0x8029
+B1A = 0x802A
+B1X = 0x802B
+B1Y = 0x802C
+B2A = 0x802D
+B2X = 0x802E
+B2Y = 0x802F
+B3A = 0x8030
+B3X = 0x8031
+B3Y = 0x8032
+base_map = 0x5E39
+bm0 = 0x13C6
+bm1 = 0x13E9
+bm2 = 0x140C
+bm3 = 0x142F
+boff0 = 0x13BF
+boff1 = 0x13E2
+boff2 = 0x1405
+boff3 = 0x1428
+breach0 = 0x1472
+breach1 = 0x14D5
+breach2 = 0x1538
+breach3 = 0x159B
+breach4 = 0x15FE
+burst_sfx = 0x243D
+carry_HUND = 0x1D8F
+carry_TENS = 0x1D73
+carry_THOU = 0x1DAB
+check_fire = 0x12DF
+clear_sprites = 0x105B
+collisions = 0x1706
+COOL = 0x8005
+damage = 0x1620
+damage_done = 0x1640
+damage_sfx = 0x244C
+draw_hud = 0x1F3E
+draw_map = 0x10F2
+draw_overlay = 0x1113
+E0A = 0x8018
+E0X = 0x8019
+E0Y = 0x801A
+E1A = 0x801B
+E1X = 0x801C
+E1Y = 0x801D
+E2A = 0x801E
+E2X = 0x801F
+E2Y = 0x8020
+E3A = 0x8021
+E3X = 0x8022
+E3Y = 0x8023
+E4A = 0x8024
+E4X = 0x8025
+E4Y = 0x8026
+em0 = 0x1493
+em1 = 0x14F6
+em2 = 0x1559
+em3 = 0x15BC
+em4 = 0x161F
+enemy_vis0 = 0x1E33
+enemy_vis1 = 0x1E4C
+enemy_vis2 = 0x1E65
+enemy_vis3 = 0x1E7E
+enemy_vis4 = 0x1E97
+explosion_vis = 0x1EF8
+EXPT = 0x800C
+EXPX = 0x800A
+EXPY = 0x800B
+exp_done = 0x1268
+fire = 0x12D0
+fire_find = 0x12F2
+fire_next0 = 0x131E
+fire_next1 = 0x134A
+fire_next2 = 0x1376
+fire_next3 = 0x13A2
+FRAME = 0x8000
+game_tick = 0x11FA
+game_tick_done = 0x12CF
+hide_loop = 0x1F35
+hide_sprites = 0x1F20
+hitbox = 0x1D33
+HITS = 0x8011
+HULL = 0x8008
+HUND = 0x800E
+IDX = 0x8007
+init_audio = 0x1FFE
+INTERVAL = 0x8013
+INV = 0x8009
+inv_done = 0x125A
+irq = 0x10D5
+lanes = 0x2839
+laser_sfx = 0x242E
+main_loop = 0x10BB
+map_row = 0x10F9
+move_bullets = 0x13A3
+move_enemies = 0x1430
+music = 0x24F9
+music_done = 0x24C4
+music_end = 0x2839
+music_step = 0x2468
+music_tick = 0x245B
+music_wrap_done = 0x24A3
+MUSPTR = 0x8015
+MUSPTRHI = 0x8016
+MUSTICK = 0x8014
+next_lane = 0x16ED
+nmi = 0x10D4
+note_off = 0x24F1
+not_left = 0x1283
+not_right = 0x129E
+no_hit = 0x1D53
+no_kick = 0x24B8
+no_start = 0x1240
+overlay_row = 0x111A
+over_map = 0x69D9
+PAD = 0x8003
+PADHI = 0x8004
+pair_0_0 = 0x1755
+pair_0_1 = 0x17A4
+pair_0_2 = 0x17F3
+pair_0_3 = 0x1842
+pair_0_4 = 0x1891
+pair_1_0 = 0x18E0
+pair_1_1 = 0x192F
+pair_1_2 = 0x197E
+pair_1_3 = 0x19CD
+pair_1_4 = 0x1A1C
+pair_2_0 = 0x1A6B
+pair_2_1 = 0x1ABA
+pair_2_2 = 0x1B09
+pair_2_3 = 0x1B58
+pair_2_4 = 0x1BA7
+pair_3_0 = 0x1BF6
+pair_3_1 = 0x1C45
+pair_3_2 = 0x1C94
+pair_3_3 = 0x1CE3
+pair_3_4 = 0x1D32
+palette = 0x2879
+palette_loop = 0x1021
+patterns = 0x2899
+patterns_end = 0x5E39
+playing = 0x124C
+play_note = 0x24C5
+put_sprite = 0x1EFC
+render_sprites = 0x1DF3
+reset_game = 0x1134
+score_done = 0x1DF2
+score_hit = 0x1D57
+score_HUND = 0x1D89
+score_TENS = 0x1D6D
+score_THOU = 0x1DA5
+SHIPX = 0x8002
+ship_vis = 0x1E1A
+SPAWN = 0x8006
+spawn_enemy = 0x1641
+spawn_find = 0x164E
+spawn_next0 = 0x1674
+spawn_next1 = 0x1692
+spawn_next2 = 0x16B0
+spawn_next3 = 0x16CE
+spawn_next4 = 0x16EC
+SPEED = 0x8012
+start = 0x1000
+STARTPREV = 0x8017
+STATE = 0x8001
+TENS = 0x800D
+THOU = 0x800F
+title_map = 0x6799
+upload = 0x10E5
+VD = 0xF106
+VH = 0xF105
+VL = 0xF104
+WAVE = 0x8010
+wave_hit = 0x1DAB

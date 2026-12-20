@@ -1,0 +1,400 @@
+{
+  "name": "font.c",
+  "text": "EwAAABNAAAATgPwAlMAiyCPARABEQEWAcwCVwAQBcQAOEREfERERHhERHhERHg4REBAQEQ4eEREREREeHxAQHhAQHx8QEB4QEBAOERAXEREPERERHxEREQ4EBAQEBA4HAgICEhIMERIUGBQSERAQEBAQEB8RGxUVERERERkVExEREQ4REREREQ4eEREeEBAQDhERERUSDR4RER4UEhEPEBAOAQEeHwQEBAQEBBEREREREQ4REREREQoEERERFRUbERERCgQKEREREQoEBAQEHwECBAgQHw4RExUZEQ4EDAQEBAQODhEBAgQIHx4BAQ4BAR4CBgoSHwICHxAQHgEBHg4QEB4REQ4fAQIECAgIDhERDhERDg4REQ8BAQ4=",
+  "bssSize": 252,
+  "symbols": [
+    {
+      "name": "c_666F6E745F726F7773",
+      "section": "Bss",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "L_1",
+      "section": "Text",
+      "value": 14,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 29,
+      "global": false
+    },
+    {
+      "name": "init_0",
+      "section": "Text",
+      "value": 32,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 2,
+      "kind": "Word",
+      "symbol": "c_666F6E745F726F7773",
+      "addend": 0,
+      "line": 9
+    },
+    {
+      "offset": 6,
+      "kind": "Word",
+      "symbol": "init_0",
+      "addend": 0,
+      "line": 10
+    },
+    {
+      "offset": 25,
+      "kind": "Relative",
+      "symbol": "L_1",
+      "addend": 0,
+      "line": 19
+    },
+    {
+      "offset": 31,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 24
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_666F6E745F726F7773",
+      "line": 9
+    },
+    {
+      "offset": 4,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,init_0",
+      "line": 10
+    },
+    {
+      "offset": 8,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,252",
+      "line": 11
+    },
+    {
+      "offset": 12,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP3",
+      "line": 12
+    },
+    {
+      "offset": 14,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R6,[RP1]",
+      "line": 14
+    },
+    {
+      "offset": 16,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP0],R6",
+      "line": 15
+    },
+    {
+      "offset": 18,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 16
+    },
+    {
+      "offset": 20,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP1",
+      "line": 17
+    },
+    {
+      "offset": 22,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP2",
+      "line": 18
+    },
+    {
+      "offset": 24,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE L_1",
+      "line": 19
+    },
+    {
+      "offset": 26,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP3",
+      "line": 20
+    },
+    {
+      "offset": 28,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 21
+    },
+    {
+      "offset": 29,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 23
+    },
+    {
+      "offset": 30,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 24
+    },
+    {
+      "offset": 32,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 14,17,17,31,17,17,17,30,17,17,30,17,17,30,14,17",
+      "line": 26
+    },
+    {
+      "offset": 48,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 16,16,16,17,14,30,17,17,17,17,17,30,31,16,16,30",
+      "line": 27
+    },
+    {
+      "offset": 64,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 16,16,31,31,16,16,30,16,16,16,14,17,16,23,17,17",
+      "line": 28
+    },
+    {
+      "offset": 80,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 15,17,17,17,31,17,17,17,14,4,4,4,4,4,14,7",
+      "line": 29
+    },
+    {
+      "offset": 96,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 2,2,2,18,18,12,17,18,20,24,20,18,17,16,16,16",
+      "line": 30
+    },
+    {
+      "offset": 112,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 16,16,16,31,17,27,21,21,17,17,17,17,25,21,19,17",
+      "line": 31
+    },
+    {
+      "offset": 128,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,17,14,17,17,17,17,17,14,30,17,17,30,16,16,16",
+      "line": 32
+    },
+    {
+      "offset": 144,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 14,17,17,17,21,18,13,30,17,17,30,20,18,17,15,16",
+      "line": 33
+    },
+    {
+      "offset": 160,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 16,14,1,1,30,31,4,4,4,4,4,4,17,17,17,17",
+      "line": 34
+    },
+    {
+      "offset": 176,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,17,14,17,17,17,17,17,10,4,17,17,17,21,21,27",
+      "line": 35
+    },
+    {
+      "offset": 192,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 17,17,17,10,4,10,17,17,17,17,10,4,4,4,4,31",
+      "line": 36
+    },
+    {
+      "offset": 208,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 1,2,4,8,16,31,14,17,19,21,25,17,14,4,12,4",
+      "line": 37
+    },
+    {
+      "offset": 224,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 4,4,4,14,14,17,1,2,4,8,31,30,1,1,14,1",
+      "line": 38
+    },
+    {
+      "offset": 240,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 1,30,2,6,10,18,31,2,2,31,16,16,30,1,1,30",
+      "line": 39
+    },
+    {
+      "offset": 256,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 14,16,16,30,17,17,14,31,1,2,4,8,8,8,14,17",
+      "line": 40
+    },
+    {
+      "offset": 272,
+      "size": 12,
+      "instruction": false,
+      "source": "    .byte 17,14,17,17,14,14,17,17,15,1,1,14",
+      "line": 41
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_666F6E745F726F7773",
+        "signature": "obj:byte:252"
+      }
+    ],
+    "variables": [
+      {
+        "name": "font_rows",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 252,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_666F6E745F726F7773",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "lines": {
+      "0": 2,
+      "4": 2,
+      "8": 2,
+      "12": 2,
+      "14": 2,
+      "16": 2,
+      "18": 2,
+      "20": 2,
+      "22": 2,
+      "24": 2,
+      "26": 2
+    },
+    "names": {
+      "font_rows": "c_666F6E745F726F7773"
+    },
+    "locations": {
+      "0": {
+        "file": "font.c",
+        "line": 2
+      },
+      "4": {
+        "file": "font.c",
+        "line": 2
+      },
+      "8": {
+        "file": "font.c",
+        "line": 2
+      },
+      "12": {
+        "file": "font.c",
+        "line": 2
+      },
+      "14": {
+        "file": "font.c",
+        "line": 2
+      },
+      "16": {
+        "file": "font.c",
+        "line": 2
+      },
+      "18": {
+        "file": "font.c",
+        "line": 2
+      },
+      "20": {
+        "file": "font.c",
+        "line": 2
+      },
+      "22": {
+        "file": "font.c",
+        "line": 2
+      },
+      "24": {
+        "file": "font.c",
+        "line": 2
+      },
+      "26": {
+        "file": "font.c",
+        "line": 2
+      }
+    },
+    "types": [
+      {
+        "name": "uint8_t[252]",
+        "kind": "array",
+        "size": 252,
+        "element": 1,
+        "length": 252,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "font_rows",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_666F6E745F726F7773",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 0
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_666F6E745F726F7773\n.section .bss\nc_666F6E745F726F7773:\n.space 252\n.section .text\n__module_init:\n; C font.c:2  uint8_t font_rows[252]={\n    LDI16 RP0,c_666F6E745F726F7773\n    LDI16 RP1,init_0\n    LDI16 RP2,252\n    PUSH16 RP3\nL_1:\n    LDX R6,[RP1]\n    STX [RP0],R6\n    INC16 RP0\n    INC16 RP1\n    DEC16 RP2\n    BNE L_1\n    POP16 RP3\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\ninit_0:\n    .byte 14,17,17,31,17,17,17,30,17,17,30,17,17,30,14,17\n    .byte 16,16,16,17,14,30,17,17,17,17,17,30,31,16,16,30\n    .byte 16,16,31,31,16,16,30,16,16,16,14,17,16,23,17,17\n    .byte 15,17,17,17,31,17,17,17,14,4,4,4,4,4,14,7\n    .byte 2,2,2,18,18,12,17,18,20,24,20,18,17,16,16,16\n    .byte 16,16,16,31,17,27,21,21,17,17,17,17,25,21,19,17\n    .byte 17,17,14,17,17,17,17,17,14,30,17,17,30,16,16,16\n    .byte 14,17,17,17,21,18,13,30,17,17,30,20,18,17,15,16\n    .byte 16,14,1,1,30,31,4,4,4,4,4,4,17,17,17,17\n    .byte 17,17,14,17,17,17,17,17,10,4,17,17,17,21,21,27\n    .byte 17,17,17,10,4,10,17,17,17,17,10,4,4,4,4,31\n    .byte 1,2,4,8,16,31,14,17,19,21,25,17,14,4,12,4\n    .byte 4,4,4,14,14,17,1,2,4,8,31,30,1,1,14,1\n    .byte 1,30,2,6,10,18,31,2,2,31,16,16,30,1,1,30\n    .byte 14,16,16,30,17,17,14,31,1,2,4,8,8,8,14,17\n    .byte 17,14,17,17,14,14,17,17,15,1,1,14\n",
+  "magic": "AHN8-A8O-1"
+}

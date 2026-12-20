@@ -1,0 +1,23 @@
+2.3.2 source validation — 2026-12-20
+
+PASS  Python instruction-level IRQ/overlay regression: 256 interrupt-mask combinations,
+      automatic/manual diagnostic checkpoints, IRQ/register/bank restoration,
+      nested two-bank trampoline with preserved arguments, and six FS copy lengths.
+PASS  XML well-formedness of all XAML, csproj, props and targets.
+PASS  byte-for-byte comparison against alpha.2 for Core, Compiler, Assembler,
+      runtime, firmware and boot-rom.bin.
+PASS  independent PCM FIFO index model: 350,000 operations across seven capacities,
+      equivalent reads, overflow, clear, counts and index progression.
+PASS  Solitaire 0.5.7 project text matches the corresponding standalone project files.
+      Changes limited to game version label, master level and release notes.
+
+Added (not executed): tests/Ahn8.Desktop.Tests/PlayModeTests.cs and --performance-only
+headless UI tests for trace suppression, breakpoints, coherent frozen debug state,
+live counters, pause and manual step, and identical guest execution/PCM.
+Existing live-debugging regression suite explicitly selects Debug.
+
+No .NET SDK or Windows build environment available in this authoring session.
+NOT EXECUTED: .NET build, official assembler/compiler, native UI and audio tests,
+native performance benchmarks, installer generation/installation and FPGA tests.
+Build-Release-v2.3.2.cmd / .ps1 runs the full Windows pipeline. Native acceptance
+remains required. The source version number is final 2.3.2.
