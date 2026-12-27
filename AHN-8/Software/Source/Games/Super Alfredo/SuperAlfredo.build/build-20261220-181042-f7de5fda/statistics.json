@@ -1,0 +1,158 @@
+{
+  "imageBytes": 32507,
+  "vectorBytes": 2,
+  "codeBytes": 21397,
+  "dataBytes": 7014,
+  "programBytes": 28411,
+  "romSpanBytes": 28411,
+  "bssBytes": 7260,
+  "instructions": 7276,
+  "optimizations": 791,
+  "optimization": "Os",
+  "modules": [
+    {
+      "name": "audio.c",
+      "romAddress": 4222,
+      "romBytes": 877,
+      "codeBytes": 877,
+      "dataBytes": 0,
+      "bssAddress": 32784,
+      "bssBytes": 23,
+      "relocations": 25,
+      "optimization": "Os"
+    },
+    {
+      "name": "audio_irq.asm",
+      "romAddress": 5099,
+      "romBytes": 6194,
+      "codeBytes": 6194,
+      "dataBytes": 0,
+      "bssAddress": 32807,
+      "bssBytes": 0,
+      "relocations": 223,
+      "optimization": null
+    },
+    {
+      "name": "font.c",
+      "romAddress": 11293,
+      "romBytes": 284,
+      "codeBytes": 32,
+      "dataBytes": 252,
+      "bssAddress": 32807,
+      "bssBytes": 252,
+      "relocations": 4,
+      "optimization": "Os"
+    },
+    {
+      "name": "landscape.c",
+      "romAddress": 11577,
+      "romBytes": 6013,
+      "codeBytes": 599,
+      "dataBytes": 5414,
+      "bssAddress": 33059,
+      "bssBytes": 5382,
+      "relocations": 36,
+      "optimization": "Os"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 17590,
+      "romBytes": 4293,
+      "codeBytes": 4257,
+      "dataBytes": 36,
+      "bssAddress": 38441,
+      "bssBytes": 108,
+      "relocations": 356,
+      "optimization": "Os"
+    },
+    {
+      "name": "terrain.c",
+      "romAddress": 21883,
+      "romBytes": 3008,
+      "codeBytes": 3008,
+      "dataBytes": 0,
+      "bssAddress": 38549,
+      "bssBytes": 132,
+      "relocations": 217,
+      "optimization": "Os"
+    },
+    {
+      "name": "video.c",
+      "romAddress": 24891,
+      "romBytes": 2612,
+      "codeBytes": 1556,
+      "dataBytes": 1056,
+      "bssAddress": 38681,
+      "bssBytes": 1024,
+      "relocations": 57,
+      "optimization": "Os"
+    },
+    {
+      "name": "world_draw.c",
+      "romAddress": 27503,
+      "romBytes": 403,
+      "codeBytes": 403,
+      "dataBytes": 0,
+      "bssAddress": 39705,
+      "bssBytes": 0,
+      "relocations": 21,
+      "optimization": "Os"
+    },
+    {
+      "name": "__overlay_dispatch.asm",
+      "romAddress": 27906,
+      "romBytes": 158,
+      "codeBytes": 158,
+      "dataBytes": 0,
+      "bssAddress": 39705,
+      "bssBytes": 65,
+      "relocations": 15,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_irq.asm",
+      "romAddress": 28064,
+      "romBytes": 4,
+      "codeBytes": 4,
+      "dataBytes": 0,
+      "bssAddress": 39770,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 28068,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 39770,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_hal.c",
+      "romAddress": 28068,
+      "romBytes": 843,
+      "codeBytes": 843,
+      "dataBytes": 0,
+      "bssAddress": 39770,
+      "bssBytes": 0,
+      "relocations": 41,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_input2.c",
+      "romAddress": 28911,
+      "romBytes": 3596,
+      "codeBytes": 3340,
+      "dataBytes": 256,
+      "bssAddress": 39770,
+      "bssBytes": 274,
+      "relocations": 384,
+      "optimization": "Os"
+    }
+  ],
+  "bootImage": true
+}

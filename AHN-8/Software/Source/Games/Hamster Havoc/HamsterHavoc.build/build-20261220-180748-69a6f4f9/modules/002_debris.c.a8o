@@ -1,0 +1,335 @@
+{
+  "name": "debris.c",
+  "text": "BAFxAA==",
+  "bssSize": 161,
+  "symbols": [
+    {
+      "name": "c_6578",
+      "section": "Bss",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6579",
+      "section": "Bss",
+      "value": 32,
+      "global": true
+    },
+    {
+      "name": "c_657678",
+      "section": "Bss",
+      "value": 64,
+      "global": true
+    },
+    {
+      "name": "c_657679",
+      "section": "Bss",
+      "value": 96,
+      "global": true
+    },
+    {
+      "name": "c_6C696665",
+      "section": "Bss",
+      "value": 128,
+      "global": true
+    },
+    {
+      "name": "c_6D6174657269616C",
+      "section": "Bss",
+      "value": 144,
+      "global": true
+    },
+    {
+      "name": "c_637572736F72",
+      "section": "Bss",
+      "value": 160,
+      "global": true
+    },
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 1,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 3,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 29
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 26
+    },
+    {
+      "offset": 1,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 28
+    },
+    {
+      "offset": 2,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 29
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_6578",
+        "signature": "obj:int:16"
+      },
+      {
+        "symbol": "c_6579",
+        "signature": "obj:int:16"
+      },
+      {
+        "symbol": "c_657678",
+        "signature": "obj:int:16"
+      },
+      {
+        "symbol": "c_657679",
+        "signature": "obj:int:16"
+      },
+      {
+        "symbol": "c_6C696665",
+        "signature": "obj:byte:16"
+      },
+      {
+        "symbol": "c_6D6174657269616C",
+        "signature": "obj:byte:16"
+      },
+      {
+        "symbol": "c_637572736F72",
+        "signature": "obj:byte:0"
+      }
+    ],
+    "variables": [
+      {
+        "name": "ex",
+        "type": "int16_t",
+        "width": 2,
+        "count": 16,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6578",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "ey",
+        "type": "int16_t",
+        "width": 2,
+        "count": 16,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6579",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "evx",
+        "type": "int16_t",
+        "width": 2,
+        "count": 16,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_657678",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "evy",
+        "type": "int16_t",
+        "width": 2,
+        "count": 16,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_657679",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "life",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 16,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6C696665",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "material",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 16,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D6174657269616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "cursor",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_637572736F72",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "lines": {},
+    "names": {
+      "ex": "c_6578",
+      "ey": "c_6579",
+      "evx": "c_657678",
+      "evy": "c_657679",
+      "life": "c_6C696665",
+      "material": "c_6D6174657269616C",
+      "cursor": "c_637572736F72"
+    },
+    "locations": {},
+    "types": [
+      {
+        "name": "int16_t[16]",
+        "kind": "array",
+        "size": 32,
+        "element": 1,
+        "length": 16,
+        "fields": null
+      },
+      {
+        "name": "int16_t",
+        "kind": "int",
+        "size": 2,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[16]",
+        "kind": "array",
+        "size": 16,
+        "element": 3,
+        "length": 16,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "ex",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6578",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "ey",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6579",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "evx",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_657678",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "evy",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_657679",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "life",
+        "type": 2,
+        "offset": 0,
+        "symbol": "c_6C696665",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "material",
+        "type": 2,
+        "offset": 0,
+        "symbol": "c_6D6174657269616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "cursor",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_637572736F72",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 0
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_6578\n.global c_6579\n.global c_657678\n.global c_657679\n.global c_6C696665\n.global c_6D6174657269616C\n.global c_637572736F72\n.section .bss\nc_6578:\n.space 32\nc_6579:\n.space 32\nc_657678:\n.space 32\nc_657679:\n.space 32\nc_6C696665:\n.space 16\nc_6D6174657269616C:\n.space 16\nc_637572736F72:\n.space 1\n.section .text\n__module_init:\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\n",
+  "magic": "AHN8-A8O-1"
+}

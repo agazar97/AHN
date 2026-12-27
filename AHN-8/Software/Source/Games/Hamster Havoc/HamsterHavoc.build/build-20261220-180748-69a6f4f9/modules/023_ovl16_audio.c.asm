@@ -1,0 +1,325 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F6972715F64697361626C65
+.extern c_61686E385F6972715F656E61626C65
+.extern c_61686E385F6972715F696E7374616C6C
+.extern c_61686E385F6972715F6D61736B
+.extern c_61686E385F617564696F5F73746F70
+.global c_617564696F5F696E6974
+.global c_617564696F5F73687574646F776E
+.extern c_617564696F5F68616E646C65725F61646472657373
+.global c_766F696365
+.extern c_68616E646C657273
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_617564696F5F696E6974:
+; C game.h:12  void audio_init(void);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+; C ovl16_audio.c:11  void audio_init(void){ahn8_irq_disable();ahn8_irq_mask(0);(*(volatile uint8_t*)0xF200)=1;voice(0,100,128,2,80);voice(1,8
+    CALL c_61686E385F6972715F64697361626C65
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F6972715F6D61736B
+    ADJSP +2
+    LDI16 RP0,0xF200
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0064
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0080
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_766F696365
+    ADJSP +10
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0080
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x002D
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_766F696365
+    ADJSP +10
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0078
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0080
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0064
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_766F696365
+    ADJSP +10
+    LDI16 RP0,c_68616E646C657273
+    LDI16 RP1,0x0004
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    CALL c_617564696F5F68616E646C65725F61646472657373
+    POP16 RP1
+    STX16 [RP1],RP0
+    LDI16 RP0,c_68616E646C657273
+    PUSH16 RP0
+    CALL c_61686E385F6972715F696E7374616C6C
+    ADJSP +2
+    OR R0,R1
+    BEQ L_4
+; relaxed conditional jump
+    LDI16 RP0,0
+    JR L_1
+L_4:
+    LDI16 RP0,0xF310
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF316
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF311
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF312
+    PUSH16 RP0
+    LDI16 RP0,0x0063
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF313
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF310
+    PUSH16 RP0
+    LDI16 RP0,0x0007
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0004
+    PUSH16 RP0
+    CALL c_61686E385F6972715F6D61736B
+    ADJSP +2
+    CALL c_61686E385F6972715F656E61626C65
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+
+c_617564696F5F73687574646F776E:
+; C game.h:13  void audio_shutdown(void);
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_7:
+; C ovl16_audio.c:12  void audio_shutdown(void){ahn8_irq_disable();ahn8_irq_mask(0);(*(volatile uint8_t*)0xF310)=0;(*(volatile uint8_t*)0xF316
+    CALL c_61686E385F6972715F64697361626C65
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F6972715F6D61736B
+    ADJSP +2
+    LDI16 RP0,0xF310
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF316
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F6972715F696E7374616C6C
+    ADJSP +2
+    CALL c_61686E385F617564696F5F73746F70
+L_8:
+    LDI16 RP0,0
+L_6:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+c_766F696365:
+; C ovl16_audio.c:5  void voice(uint8_t v,uint8_t volume,uint8_t pan,uint8_t ratio,uint8_t index) {
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+10]
+    STXI [RP3+0],R0
+    LDS16 RP0,[SP+8]
+    STXI [RP3+1],R0
+    LDS16 RP0,[SP+6]
+    STXI [RP3+2],R0
+    LDS16 RP0,[SP+4]
+    STXI [RP3+3],R0
+    LDS16 RP0,[SP+2]
+    STXI [RP3+4],R0
+L_10:
+; C ovl16_audio.c:6  AVOICE=v; (*(volatile uint8_t *)0xF214)=0; (*(volatile uint8_t *)0xF215)=volume; (*(volatile uint8_t *)0xF216)=pan;
+    LDI16 RP0,0xF202
+    PUSH16 RP0
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF214
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF215
+    PUSH16 RP0
+    LDXI R0,[RP3+1]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF216
+    PUSH16 RP0
+    LDXI R0,[RP3+2]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl16_audio.c:7  (*(volatile uint8_t *)0xF217)=ratio; (*(volatile uint8_t *)0xF218)=index; (*(volatile uint8_t *)0xF219)=160;
+    LDI16 RP0,0xF217
+    PUSH16 RP0
+    LDXI R0,[RP3+3]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF218
+    PUSH16 RP0
+    LDXI R0,[RP3+4]
+    LDI R1,0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF219
+    PUSH16 RP0
+    LDI16 RP0,0x00A0
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl16_audio.c:8  (*(volatile uint8_t *)0xF21A)=0; (*(volatile uint8_t *)0xF21B)=12; (*(volatile uint8_t *)0xF21C)=30; (*(volatile uint8_t
+    LDI16 RP0,0xF21A
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF21B
+    PUSH16 RP0
+    LDI16 RP0,0x000C
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF21C
+    PUSH16 RP0
+    LDI16 RP0,0x001E
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF21D
+    PUSH16 RP0
+    LDI16 RP0,0x0004
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+; C ovl16_audio.c:9  (*(volatile uint8_t *)0xF21E)=255; (*(volatile uint8_t *)0xF21F)=1; (*(volatile uint8_t *)0xF220)=18; (*(volatile uint8_
+    LDI16 RP0,0xF21E
+    PUSH16 RP0
+    LDI16 RP0,0x00FF
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF21F
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF220
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF221
+    PUSH16 RP0
+    LDI16 RP0,0x0078
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+    LDI16 RP0,0xF222
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    LDI R1,0
+    POP16 RP1
+    STX [RP1],R0
+L_11:
+    LDI16 RP0,0
+L_9:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault

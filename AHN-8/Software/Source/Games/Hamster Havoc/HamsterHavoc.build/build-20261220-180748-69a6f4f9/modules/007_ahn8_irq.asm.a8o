@@ -1,0 +1,53 @@
+{
+  "name": "ahn8_irq.asm",
+  "text": "AwQCBA==",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "c_61686E385F6972715F64697361626C65",
+      "section": "Text",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F6972715F656E61626C65",
+      "section": "Text",
+      "value": 2,
+      "global": true
+    }
+  ],
+  "relocations": [],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 1,
+      "instruction": true,
+      "source": "    DI",
+      "line": 5
+    },
+    {
+      "offset": 1,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 6
+    },
+    {
+      "offset": 2,
+      "size": 1,
+      "instruction": true,
+      "source": "    EI",
+      "line": 9
+    },
+    {
+      "offset": 3,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 10
+    }
+  ],
+  "c": null,
+  "assemblySource": "; Foreground CPU IRQ controls, ordinary C ABI, no global state.\n.text\n.global c_61686E385F6972715F64697361626C65\nc_61686E385F6972715F64697361626C65:\n    DI\n    RET\n.global c_61686E385F6972715F656E61626C65\nc_61686E385F6972715F656E61626C65:\n    EI\n    RET\n",
+  "magic": "AHN8-A8O-1"
+}

@@ -1,0 +1,500 @@
+; AHN-8 C relocatable module
+.extern c_66696C6C
+.extern c_626576656C
+.extern c_6C6162656C
+.extern c_627574746F6E
+.global c_7061696E745F706F707570
+.extern c_6D656E75
+.extern c_6D6F64616C
+.extern c_6E616D65
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_7061696E745F706F707570:
+; C gui.h:44  void paint_popup(void);
+    LDI16 RP1,16
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+; C ovl20_popup.c:3  if(menu){
+    LD R0,[c_6D656E75]
+    LDI R1,0
+    OR R0,R1
+    BNE +3
+    JMP L_4
+; C ovl20_popup.c:4  if(menu==1){
+    LD R0,[c_6D656E75]
+    LDI R1,0
+    LDI16 RP1,0x0001
+    CMP16 RP0,RP1
+    BEQ +3
+    JMP L_7
+; C ovl20_popup.c:5  bevel(2,16,116,76,0);label(8,22,"1 GUI demo",INK,FACE);
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDI16 RP0,0x0074
+    PUSH16 RP0
+    LDI16 RP0,0x004C
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_626576656C
+    ADJSP +10
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0016
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl20_popup.c:6  label(8,36,"2 Disk",INK,FACE);label(8,50,"3 About",INK,FACE);label(8,64,"4 Exit desktop",INK,FACE);
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0024
+    PUSH16 RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0032
+    PUSH16 RP0
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0040
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_9:
+    JMP L_8
+L_7:
+; C ovl20_popup.c:7  }else if(menu==2){
+    LD R0,[c_6D656E75]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    BEQ +3
+    JMP L_10
+; C ovl20_popup.c:8  bevel(46,16,116,86,0);label(52,22,"1 Move",INK,FACE);label(52,36,"2 Resize",INK,FACE);
+    LDI16 RP0,0x002E
+    PUSH16 RP0
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDI16 RP0,0x0074
+    PUSH16 RP0
+    LDI16 RP0,0x0056
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_626576656C
+    ADJSP +10
+    LDI16 RP0,0x0034
+    PUSH16 RP0
+    LDI16 RP0,0x0016
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x0034
+    PUSH16 RP0
+    LDI16 RP0,0x0024
+    PUSH16 RP0
+    LDI16 RP0,str_5
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl20_popup.c:9  label(52,50,"3 Minimize",INK,FACE);label(52,64,"4 Max / restore",INK,FACE);label(52,78,"5 Close",INK,FACE);
+    LDI16 RP0,0x0034
+    PUSH16 RP0
+    LDI16 RP0,0x0032
+    PUSH16 RP0
+    LDI16 RP0,str_6
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x0034
+    PUSH16 RP0
+    LDI16 RP0,0x0040
+    PUSH16 RP0
+    LDI16 RP0,str_7
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x0034
+    PUSH16 RP0
+    LDI16 RP0,0x004E
+    PUSH16 RP0
+    LDI16 RP0,str_8
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_12:
+    JR L_11
+L_10:
+; C ovl20_popup.c:11  bevel(102,16,132,34,0);label(108,22,"1 About AHN Desktop",INK,FACE);label(108,36,"2 Keyboard help",INK,FACE);
+    LDI16 RP0,0x0066
+    PUSH16 RP0
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDI16 RP0,0x0084
+    PUSH16 RP0
+    LDI16 RP0,0x0022
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_626576656C
+    ADJSP +10
+    LDI16 RP0,0x006C
+    PUSH16 RP0
+    LDI16 RP0,0x0016
+    PUSH16 RP0
+    LDI16 RP0,str_9
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x006C
+    PUSH16 RP0
+    LDI16 RP0,0x0024
+    PUSH16 RP0
+    LDI16 RP0,str_10
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_13:
+L_11:
+L_8:
+L_6:
+L_4:
+; C ovl20_popup.c:14  if(modal){
+    LD R0,[c_6D6F64616C]
+    LDI R1,0
+    OR R0,R1
+    BNE +3
+    JMP L_14
+; C ovl20_popup.c:15  fill(54,80,216,88,BLACK);bevel(50,76,216,88,0);fill(54,80,208,13,BLUE);
+    LDI16 RP0,0x0036
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    PUSH16 RP0
+    LDI16 RP0,0x00D8
+    PUSH16 RP0
+    LDI16 RP0,0x0058
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_66696C6C
+    ADJSP +10
+    LDI16 RP0,0x0032
+    PUSH16 RP0
+    LDI16 RP0,0x004C
+    PUSH16 RP0
+    LDI16 RP0,0x00D8
+    PUSH16 RP0
+    LDI16 RP0,0x0058
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_626576656C
+    ADJSP +10
+    LDI16 RP0,0x0036
+    PUSH16 RP0
+    LDI16 RP0,0x0050
+    PUSH16 RP0
+    LDI16 RP0,0x00D0
+    PUSH16 RP0
+    LDI16 RP0,0x000D
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_66696C6C
+    ADJSP +10
+; C ovl20_popup.c:16  label(60,83,modal==2?"Keyboard help":"AHN Desktop",WHITE,BLUE);
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0053
+    PUSH16 RP0
+    LD R0,[c_6D6F64616C]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    BNE L_17
+; relaxed conditional jump
+    LDI16 RP0,str_11
+    JR L_18
+L_17:
+    LDI16 RP0,str_12
+L_18:
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0006
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+; C ovl20_popup.c:17  if(modal==2){label(60,102,"Arrows move pointer",INK,FACE);label(60,113,"Enter click / Tab focus",INK,FACE);}
+    LD R0,[c_6D6F64616C]
+    LDI R1,0
+    LDI16 RP1,0x0002
+    CMP16 RP0,RP1
+    BNE L_19
+; relaxed conditional jump
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0066
+    PUSH16 RP0
+    LDI16 RP0,str_13
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0071
+    PUSH16 RP0
+    LDI16 RP0,str_14
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_21:
+    JMP L_20
+L_19:
+; C ovl20_popup.c:18  else if(modal==3){label(60,102,"Session settings applied",INK,FACE);label(60,114,"Not saved to disk.",INK,FACE);}
+    LD R0,[c_6D6F64616C]
+    LDI R1,0
+    LDI16 RP1,0x0003
+    CMP16 RP0,RP1
+    BNE L_22
+; relaxed conditional jump
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0066
+    PUSH16 RP0
+    LDI16 RP0,str_15
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0072
+    PUSH16 RP0
+    LDI16 RP0,str_16
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_24:
+    JR L_23
+L_22:
+; C ovl20_popup.c:19  else{label(60,102,"Hello from AHN Desktop!",INK,FACE);label(60,114,name,INK,FACE);}
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0066
+    PUSH16 RP0
+    LDI16 RP0,str_17
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+    LDI16 RP0,0x003C
+    PUSH16 RP0
+    LDI16 RP0,0x0072
+    PUSH16 RP0
+    LDI16 RP0,c_6E616D65
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6C6162656C
+    ADJSP +10
+L_25:
+L_23:
+L_20:
+; C ovl20_popup.c:20  button(130,140,56,"OK",1);
+    LDI16 RP0,0x0082
+    PUSH16 RP0
+    LDI16 RP0,0x008C
+    PUSH16 RP0
+    LDI16 RP0,0x0038
+    PUSH16 RP0
+    LDI16 RP0,str_18
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_627574746F6E
+    ADJSP +10
+L_16:
+L_14:
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,16
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+str_0:
+    .byte 49,32,71,85,73,32,100,101,109,111,0
+str_1:
+    .byte 50,32,68,105,115,107,0
+str_2:
+    .byte 51,32,65,98,111,117,116,0
+str_3:
+    .byte 52,32,69,120,105,116,32,100,101,115,107,116,111,112,0
+str_4:
+    .byte 49,32,77,111,118,101,0
+str_5:
+    .byte 50,32,82,101,115,105,122,101,0
+str_6:
+    .byte 51,32,77,105,110,105,109,105,122,101,0
+str_7:
+    .byte 52,32,77,97,120,32,47,32,114,101,115,116,111,114,101,0
+str_8:
+    .byte 53,32,67,108,111,115,101,0
+str_9:
+    .byte 49,32,65,98,111,117,116,32,65,72,78,32,68,101,115,107
+    .byte 116,111,112,0
+str_10:
+    .byte 50,32,75,101,121,98,111,97,114,100,32,104,101,108,112,0
+str_11:
+    .byte 75,101,121,98,111,97,114,100,32,104,101,108,112,0
+str_12:
+    .byte 65,72,78,32,68,101,115,107,116,111,112,0
+str_13:
+    .byte 65,114,114,111,119,115,32,109,111,118,101,32,112,111,105,110
+    .byte 116,101,114,0
+str_14:
+    .byte 69,110,116,101,114,32,99,108,105,99,107,32,47,32,84,97
+    .byte 98,32,102,111,99,117,115,0
+str_15:
+    .byte 83,101,115,115,105,111,110,32,115,101,116,116,105,110,103,115
+    .byte 32,97,112,112,108,105,101,100,0
+str_16:
+    .byte 78,111,116,32,115,97,118,101,100,32,116,111,32,100,105,115
+    .byte 107,46,0
+str_17:
+    .byte 72,101,108,108,111,32,102,114,111,109,32,65,72,78,32,68
+    .byte 101,115,107,116,111,112,33,0
+str_18:
+    .byte 79,75,0

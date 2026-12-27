@@ -1,0 +1,4100 @@
+{
+  "name": "browser.c",
+  "text": "BBNACABC0BNAAKBG0IADcAAAEwAAABEgACEAAAARIAAhAAAAEwAAAJQAkAAAoQITAAAAE0AIAEDQBBNACABC0BNAAKBG0IADcAAApAACKzAAEwAAABEgACkYAigYAhEgABNAEgBGEHwAKjAAKFgCEWAAQBAiABEgAFEEEwAAAHICRABxABMAAABRBHIAEwAAAChYAhFgAEAQlAAqMAAoWAIRYABAECIAESAAESAAlUAjCCgYAhEgABKARAARIAApGAISIHEAEwAAAChYAhFgAEAQlAATAAAAESAAlUAjCBMAAAATQAgAQNAEE0AIAELQE0AAoEbQgANwAAAgAAAAESAAUQRyABMAAACUACAAAAARIABFABJAlQCUABIQE0AWAJAAABJAlQBAEBNADgBAECYAcQATAAIAcQATAAAAE0AIAEDQBBNACABC0BNAAKBG0IEApAACKzAAKjAAlACQAAChAnEAEwAAABNACABA0AQBcQATgAAAYWBmQHUAQIBAAFdscwBXSHMAEiAEQ2FuY2VsbGVkAA==",
+  "bssSize": 913,
+  "symbols": [
+    {
+      "name": "c_6974656D73",
+      "section": "Bss",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_666F6C64657273",
+      "section": "Bss",
+      "value": 154,
+      "global": true
+    },
+    {
+      "name": "c_6D61726B6564",
+      "section": "Bss",
+      "value": 330,
+      "global": true
+    },
+    {
+      "name": "c_746F74616C",
+      "section": "Bss",
+      "value": 352,
+      "global": true
+    },
+    {
+      "name": "c_73656C6563746564",
+      "section": "Bss",
+      "value": 353,
+      "global": true
+    },
+    {
+      "name": "c_6465707468",
+      "section": "Bss",
+      "value": 354,
+      "global": true
+    },
+    {
+      "name": "c_6D6F7265",
+      "section": "Bss",
+      "value": 355,
+      "global": true
+    },
+    {
+      "name": "c_6D6F756E746564",
+      "section": "Bss",
+      "value": 356,
+      "global": true
+    },
+    {
+      "name": "c_656469745F6D6F6465",
+      "section": "Bss",
+      "value": 357,
+      "global": true
+    },
+    {
+      "name": "c_656469745F6C656E",
+      "section": "Bss",
+      "value": 358,
+      "global": true
+    },
+    {
+      "name": "c_636F6E6669726D5F64656C657465",
+      "section": "Bss",
+      "value": 359,
+      "global": true
+    },
+    {
+      "name": "c_6D61726B5F6D6F6465",
+      "section": "Bss",
+      "value": 360,
+      "global": true
+    },
+    {
+      "name": "c_6669727374",
+      "section": "Bss",
+      "value": 361,
+      "global": true
+    },
+    {
+      "name": "c_6572726F72",
+      "section": "Bss",
+      "value": 363,
+      "global": true
+    },
+    {
+      "name": "c_656E7472795F636F756E74",
+      "section": "Bss",
+      "value": 365,
+      "global": true
+    },
+    {
+      "name": "c_6D61726B5F646972",
+      "section": "Bss",
+      "value": 367,
+      "global": true
+    },
+    {
+      "name": "c_656469745F6E616D65",
+      "section": "Bss",
+      "value": 369,
+      "global": true
+    },
+    {
+      "name": "c_7374617475735F74657874",
+      "section": "Bss",
+      "value": 382,
+      "global": true
+    },
+    {
+      "name": "c_636F70795F627566666572",
+      "section": "Bss",
+      "value": 401,
+      "global": true
+    },
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F63616E63656C",
+      "section": "Text",
+      "value": 1,
+      "global": true
+    },
+    {
+      "name": "L_2",
+      "section": "Text",
+      "value": 18,
+      "global": false
+    },
+    {
+      "name": "L_3",
+      "section": "Text",
+      "value": 47,
+      "global": false
+    },
+    {
+      "name": "L_1",
+      "section": "Text",
+      "value": 51,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F737461747573",
+      "section": "Text",
+      "value": 58,
+      "global": true
+    },
+    {
+      "name": "L_5",
+      "section": "Text",
+      "value": 81,
+      "global": false
+    },
+    {
+      "name": "L_7",
+      "section": "Text",
+      "value": 81,
+      "global": false
+    },
+    {
+      "name": "L_9",
+      "section": "Text",
+      "value": 91,
+      "global": false
+    },
+    {
+      "name": "L_12",
+      "section": "Text",
+      "value": 133,
+      "global": false
+    },
+    {
+      "name": "L_13",
+      "section": "Text",
+      "value": 137,
+      "global": false
+    },
+    {
+      "name": "L_10",
+      "section": "Text",
+      "value": 178,
+      "global": false
+    },
+    {
+      "name": "L_11",
+      "section": "Text",
+      "value": 198,
+      "global": false
+    },
+    {
+      "name": "L_8",
+      "section": "Text",
+      "value": 198,
+      "global": false
+    },
+    {
+      "name": "L_6",
+      "section": "Text",
+      "value": 223,
+      "global": false
+    },
+    {
+      "name": "L_4",
+      "section": "Text",
+      "value": 227,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F646972",
+      "section": "Text",
+      "value": 234,
+      "global": true
+    },
+    {
+      "name": "L_15",
+      "section": "Text",
+      "value": 251,
+      "global": false
+    },
+    {
+      "name": "L_17",
+      "section": "Text",
+      "value": 308,
+      "global": false
+    },
+    {
+      "name": "L_18",
+      "section": "Text",
+      "value": 312,
+      "global": false
+    },
+    {
+      "name": "L_16",
+      "section": "Text",
+      "value": 314,
+      "global": false
+    },
+    {
+      "name": "L_14",
+      "section": "Text",
+      "value": 318,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F65786563",
+      "section": "Text",
+      "value": 325,
+      "global": true
+    },
+    {
+      "name": "L_20",
+      "section": "Text",
+      "value": 345,
+      "global": false
+    },
+    {
+      "name": "L_21",
+      "section": "Text",
+      "value": 357,
+      "global": false
+    },
+    {
+      "name": "L_19",
+      "section": "Text",
+      "value": 361,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 368,
+      "global": false
+    },
+    {
+      "name": "__mul",
+      "section": "Text",
+      "value": 371,
+      "global": false
+    },
+    {
+      "name": "__mul_loop",
+      "section": "Text",
+      "value": 375,
+      "global": false
+    },
+    {
+      "name": "__mul_next",
+      "section": "Text",
+      "value": 383,
+      "global": false
+    },
+    {
+      "name": "str_0",
+      "section": "Text",
+      "value": 396,
+      "global": false
+    },
+    {
+      "name": "c_61686E385F65786563",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 16,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 76
+    },
+    {
+      "offset": 27,
+      "kind": "Address",
+      "symbol": "c_636F6E6669726D5F64656C657465",
+      "addend": 0,
+      "line": 81
+    },
+    {
+      "offset": 34,
+      "kind": "Address",
+      "symbol": "c_656469745F6D6F6465",
+      "addend": 0,
+      "line": 83
+    },
+    {
+      "offset": 38,
+      "kind": "Word",
+      "symbol": "str_0",
+      "addend": 0,
+      "line": 84
+    },
+    {
+      "offset": 43,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F737461747573",
+      "addend": 0,
+      "line": 86
+    },
+    {
+      "offset": 73,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 102
+    },
+    {
+      "offset": 104,
+      "kind": "Relative",
+      "symbol": "L_12",
+      "addend": 0,
+      "line": 115
+    },
+    {
+      "offset": 132,
+      "kind": "Relative",
+      "symbol": "L_13",
+      "addend": 0,
+      "line": 127
+    },
+    {
+      "offset": 140,
+      "kind": "Relative",
+      "symbol": "L_11",
+      "addend": 0,
+      "line": 132
+    },
+    {
+      "offset": 143,
+      "kind": "Word",
+      "symbol": "c_7374617475735F74657874",
+      "addend": 0,
+      "line": 134
+    },
+    {
+      "offset": 197,
+      "kind": "Relative",
+      "symbol": "L_9",
+      "addend": 0,
+      "line": 156
+    },
+    {
+      "offset": 200,
+      "kind": "Word",
+      "symbol": "c_7374617475735F74657874",
+      "addend": 0,
+      "line": 159
+    },
+    {
+      "offset": 249,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 182
+    },
+    {
+      "offset": 253,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 184
+    },
+    {
+      "offset": 261,
+      "kind": "Relative",
+      "symbol": "L_17",
+      "addend": 0,
+      "line": 187
+    },
+    {
+      "offset": 264,
+      "kind": "Word",
+      "symbol": "c_666F6C64657273",
+      "addend": 0,
+      "line": 189
+    },
+    {
+      "offset": 270,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 191
+    },
+    {
+      "offset": 290,
+      "kind": "Address",
+      "symbol": "__mul",
+      "addend": 0,
+      "line": 199
+    },
+    {
+      "offset": 307,
+      "kind": "Relative",
+      "symbol": "L_18",
+      "addend": 0,
+      "line": 206
+    },
+    {
+      "offset": 313,
+      "kind": "Relative",
+      "symbol": "L_14",
+      "addend": 0,
+      "line": 210
+    },
+    {
+      "offset": 338,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 224
+    },
+    {
+      "offset": 351,
+      "kind": "Address",
+      "symbol": "c_61686E385F65786563",
+      "addend": 0,
+      "line": 231
+    },
+    {
+      "offset": 356,
+      "kind": "Relative",
+      "symbol": "L_19",
+      "addend": 0,
+      "line": 233
+    },
+    {
+      "offset": 370,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 242
+    },
+    {
+      "offset": 380,
+      "kind": "Relative",
+      "symbol": "__mul_next",
+      "addend": 0,
+      "line": 249
+    },
+    {
+      "offset": 388,
+      "kind": "Relative",
+      "symbol": "__mul_loop",
+      "addend": 0,
+      "line": 254
+    },
+    {
+      "offset": 392,
+      "kind": "Relative",
+      "symbol": "__mul_loop",
+      "addend": 0,
+      "line": 256
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 67
+    },
+    {
+      "offset": 1,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 71
+    },
+    {
+      "offset": 5,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 72
+    },
+    {
+      "offset": 7,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 73
+    },
+    {
+      "offset": 11,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 74
+    },
+    {
+      "offset": 13,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 75
+    },
+    {
+      "offset": 15,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 76
+    },
+    {
+      "offset": 18,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 79
+    },
+    {
+      "offset": 22,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 80
+    },
+    {
+      "offset": 25,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_636F6E6669726D5F64656C657465\u002B0],R0",
+      "line": 81
+    },
+    {
+      "offset": 29,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 82
+    },
+    {
+      "offset": 32,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_656469745F6D6F6465\u002B0],R0",
+      "line": 83
+    },
+    {
+      "offset": 36,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,str_0",
+      "line": 84
+    },
+    {
+      "offset": 40,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 85
+    },
+    {
+      "offset": 42,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F737461747573",
+      "line": 86
+    },
+    {
+      "offset": 45,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP \u002B2",
+      "line": 87
+    },
+    {
+      "offset": 47,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 89
+    },
+    {
+      "offset": 51,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 91
+    },
+    {
+      "offset": 55,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 92
+    },
+    {
+      "offset": 57,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 93
+    },
+    {
+      "offset": 58,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 97
+    },
+    {
+      "offset": 62,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 98
+    },
+    {
+      "offset": 64,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 99
+    },
+    {
+      "offset": 68,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 100
+    },
+    {
+      "offset": 70,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 101
+    },
+    {
+      "offset": 72,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 102
+    },
+    {
+      "offset": 75,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B2]",
+      "line": 103
+    },
+    {
+      "offset": 78,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B0],RP0",
+      "line": 104
+    },
+    {
+      "offset": 81,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 107
+    },
+    {
+      "offset": 85,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 108
+    },
+    {
+      "offset": 88,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B2],R0",
+      "line": 109
+    },
+    {
+      "offset": 91,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B2]",
+      "line": 111
+    },
+    {
+      "offset": 94,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 112
+    },
+    {
+      "offset": 97,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0012",
+      "line": 113
+    },
+    {
+      "offset": 101,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 114
+    },
+    {
+      "offset": 103,
+      "size": 2,
+      "instruction": true,
+      "source": "    BGE L_12",
+      "line": 115
+    },
+    {
+      "offset": 105,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B0]",
+      "line": 117
+    },
+    {
+      "offset": 108,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B2]",
+      "line": 118
+    },
+    {
+      "offset": 111,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 119
+    },
+    {
+      "offset": 114,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 120
+    },
+    {
+      "offset": 116,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 121
+    },
+    {
+      "offset": 118,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 122
+    },
+    {
+      "offset": 121,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 123
+    },
+    {
+      "offset": 123,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 124
+    },
+    {
+      "offset": 127,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ \u002B2",
+      "line": 125
+    },
+    {
+      "offset": 129,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 126
+    },
+    {
+      "offset": 131,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_13",
+      "line": 127
+    },
+    {
+      "offset": 133,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 129
+    },
+    {
+      "offset": 137,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 131
+    },
+    {
+      "offset": 139,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_11",
+      "line": 132
+    },
+    {
+      "offset": 141,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7374617475735F74657874",
+      "line": 134
+    },
+    {
+      "offset": 145,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B2]",
+      "line": 135
+    },
+    {
+      "offset": 148,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 136
+    },
+    {
+      "offset": 151,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 137
+    },
+    {
+      "offset": 153,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 138
+    },
+    {
+      "offset": 155,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B0]",
+      "line": 139
+    },
+    {
+      "offset": 158,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B2]",
+      "line": 140
+    },
+    {
+      "offset": 161,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 141
+    },
+    {
+      "offset": 164,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 142
+    },
+    {
+      "offset": 166,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 143
+    },
+    {
+      "offset": 168,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 144
+    },
+    {
+      "offset": 171,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 145
+    },
+    {
+      "offset": 174,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 146
+    },
+    {
+      "offset": 176,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 147
+    },
+    {
+      "offset": 178,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B2]",
+      "line": 149
+    },
+    {
+      "offset": 181,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 150
+    },
+    {
+      "offset": 184,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 151
+    },
+    {
+      "offset": 186,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 152
+    },
+    {
+      "offset": 188,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 153
+    },
+    {
+      "offset": 191,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B2],R0",
+      "line": 154
+    },
+    {
+      "offset": 194,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 155
+    },
+    {
+      "offset": 196,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_9",
+      "line": 156
+    },
+    {
+      "offset": 198,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7374617475735F74657874",
+      "line": 159
+    },
+    {
+      "offset": 202,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B2]",
+      "line": 160
+    },
+    {
+      "offset": 205,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 161
+    },
+    {
+      "offset": 208,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 162
+    },
+    {
+      "offset": 210,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 163
+    },
+    {
+      "offset": 212,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 164
+    },
+    {
+      "offset": 216,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 165
+    },
+    {
+      "offset": 219,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 166
+    },
+    {
+      "offset": 221,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 167
+    },
+    {
+      "offset": 223,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 169
+    },
+    {
+      "offset": 227,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 171
+    },
+    {
+      "offset": 231,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 172
+    },
+    {
+      "offset": 233,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 173
+    },
+    {
+      "offset": 234,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 177
+    },
+    {
+      "offset": 238,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 178
+    },
+    {
+      "offset": 240,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 179
+    },
+    {
+      "offset": 244,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 180
+    },
+    {
+      "offset": 246,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 181
+    },
+    {
+      "offset": 248,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 182
+    },
+    {
+      "offset": 251,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_6465707468]",
+      "line": 184
+    },
+    {
+      "offset": 255,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 185
+    },
+    {
+      "offset": 258,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 186
+    },
+    {
+      "offset": 260,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_17",
+      "line": 187
+    },
+    {
+      "offset": 262,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_666F6C64657273",
+      "line": 189
+    },
+    {
+      "offset": 266,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 190
+    },
+    {
+      "offset": 268,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_6465707468]",
+      "line": 191
+    },
+    {
+      "offset": 272,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 192
+    },
+    {
+      "offset": 275,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP0",
+      "line": 193
+    },
+    {
+      "offset": 277,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 194
+    },
+    {
+      "offset": 279,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 195
+    },
+    {
+      "offset": 281,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 196
+    },
+    {
+      "offset": 283,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP1",
+      "line": 197
+    },
+    {
+      "offset": 285,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,22",
+      "line": 198
+    },
+    {
+      "offset": 289,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL __mul",
+      "line": 199
+    },
+    {
+      "offset": 292,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 200
+    },
+    {
+      "offset": 294,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 201
+    },
+    {
+      "offset": 296,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 202
+    },
+    {
+      "offset": 298,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,14",
+      "line": 203
+    },
+    {
+      "offset": 302,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 204
+    },
+    {
+      "offset": 304,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX16 RP0,[RP0]",
+      "line": 205
+    },
+    {
+      "offset": 306,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_18",
+      "line": 206
+    },
+    {
+      "offset": 308,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0002",
+      "line": 208
+    },
+    {
+      "offset": 312,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_14",
+      "line": 210
+    },
+    {
+      "offset": 314,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 212
+    },
+    {
+      "offset": 318,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 214
+    },
+    {
+      "offset": 322,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 215
+    },
+    {
+      "offset": 324,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 216
+    },
+    {
+      "offset": 325,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 220
+    },
+    {
+      "offset": 329,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 221
+    },
+    {
+      "offset": 331,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 222
+    },
+    {
+      "offset": 335,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 223
+    },
+    {
+      "offset": 337,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLO __frame_fault",
+      "line": 224
+    },
+    {
+      "offset": 339,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B2]",
+      "line": 226
+    },
+    {
+      "offset": 342,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B0],RP0",
+      "line": 227
+    },
+    {
+      "offset": 345,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B0]",
+      "line": 229
+    },
+    {
+      "offset": 348,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 230
+    },
+    {
+      "offset": 350,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_61686E385F65786563",
+      "line": 231
+    },
+    {
+      "offset": 353,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP \u002B2",
+      "line": 232
+    },
+    {
+      "offset": 355,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_19",
+      "line": 233
+    },
+    {
+      "offset": 357,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 235
+    },
+    {
+      "offset": 361,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 237
+    },
+    {
+      "offset": 365,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 238
+    },
+    {
+      "offset": 367,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 239
+    },
+    {
+      "offset": 368,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 241
+    },
+    {
+      "offset": 369,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 242
+    },
+    {
+      "offset": 371,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,0",
+      "line": 245
+    },
+    {
+      "offset": 375,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHR R3",
+      "line": 247
+    },
+    {
+      "offset": 377,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCR R2",
+      "line": 248
+    },
+    {
+      "offset": 379,
+      "size": 2,
+      "instruction": true,
+      "source": "    BCC __mul_next",
+      "line": 249
+    },
+    {
+      "offset": 381,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP2,RP0",
+      "line": 250
+    },
+    {
+      "offset": 383,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP0",
+      "line": 252
+    },
+    {
+      "offset": 385,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R3,R3",
+      "line": 253
+    },
+    {
+      "offset": 387,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE __mul_loop",
+      "line": 254
+    },
+    {
+      "offset": 389,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R2,R2",
+      "line": 255
+    },
+    {
+      "offset": 391,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE __mul_loop",
+      "line": 256
+    },
+    {
+      "offset": 393,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 257
+    },
+    {
+      "offset": 395,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 258
+    },
+    {
+      "offset": 396,
+      "size": 10,
+      "instruction": false,
+      "source": "    .byte 67,97,110,99,101,108,108,101,100,0",
+      "line": 260
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_62726F777365725F63616E63656C",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_61686E385F65786563",
+        "signature": "fn:unsigned(pointer(struct:Ahn8FsEntry:const{name@0:array[13](byte);attributes@13:byte;cluster_low@14:unsigned;cluster_high@16:unsigned;size_low@18:unsigned;size_high@20:unsigned}))"
+      },
+      {
+        "symbol": "c_62726F777365725F737461747573",
+        "signature": "fn:void(pointer(byte:const))"
+      },
+      {
+        "symbol": "c_62726F777365725F646972",
+        "signature": "fn:unsigned()"
+      },
+      {
+        "symbol": "c_62726F777365725F65786563",
+        "signature": "fn:unsigned(pointer(struct:Ahn8FsEntry{name@0:array[13](byte);attributes@13:byte;cluster_low@14:unsigned;cluster_high@16:unsigned;size_low@18:unsigned;size_high@20:unsigned}))"
+      },
+      {
+        "symbol": "c_6974656D73",
+        "signature": "obj:struct:Ahn8FsEntry{name@0:array[13](byte);attributes@13:byte;cluster_low@14:unsigned;cluster_high@16:unsigned;size_low@18:unsigned;size_high@20:unsigned}:7"
+      },
+      {
+        "symbol": "c_666F6C64657273",
+        "signature": "obj:struct:Ahn8FsEntry{name@0:array[13](byte);attributes@13:byte;cluster_low@14:unsigned;cluster_high@16:unsigned;size_low@18:unsigned;size_high@20:unsigned}:8"
+      },
+      {
+        "symbol": "c_6D61726B6564",
+        "signature": "obj:struct:Ahn8FsEntry{name@0:array[13](byte);attributes@13:byte;cluster_low@14:unsigned;cluster_high@16:unsigned;size_low@18:unsigned;size_high@20:unsigned}:0"
+      },
+      {
+        "symbol": "c_746F74616C",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_73656C6563746564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6465707468",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6D6F7265",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6D6F756E746564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_656469745F6D6F6465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_656469745F6C656E",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_636F6E6669726D5F64656C657465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6D61726B5F6D6F6465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6669727374",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_6572726F72",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_656E7472795F636F756E74",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_6D61726B5F646972",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_656469745F6E616D65",
+        "signature": "obj:byte:13"
+      },
+      {
+        "symbol": "c_7374617475735F74657874",
+        "signature": "obj:byte:19"
+      },
+      {
+        "symbol": "c_636F70795F627566666572",
+        "signature": "obj:byte:512"
+      }
+    ],
+    "variables": [
+      {
+        "name": "items[0].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[0].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 13,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[0].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 14,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[0].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 16,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[0].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 18,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[0].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 20,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 22,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 35,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 36,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 38,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 40,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[1].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 42,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 44,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 57,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 58,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 60,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 62,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[2].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 64,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 66,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 79,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 80,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 82,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 84,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[3].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 86,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 88,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 101,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 102,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 104,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 106,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[4].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 108,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 110,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 123,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 124,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 126,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 128,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[5].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 130,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 132,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 145,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 146,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 148,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 150,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "items[6].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 152,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 13,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 14,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 16,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 18,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[0].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 20,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 22,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 35,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 36,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 38,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 40,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[1].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 42,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 44,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 57,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 58,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 60,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 62,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[2].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 64,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 66,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 79,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 80,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 82,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 84,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[3].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 86,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 88,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 101,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 102,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 104,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 106,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[4].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 108,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 110,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 123,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 124,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 126,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 128,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[5].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 130,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 132,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 145,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 146,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 148,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 150,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[6].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 152,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 154,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 167,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 168,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 170,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 172,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders[7].size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 174,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.attributes",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 13,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.cluster_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 14,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.cluster_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 16,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.size_low",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 18,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked.size_high",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 20,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "total",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_746F74616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "selected",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_73656C6563746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "depth",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6465707468",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "more",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D6F7265",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mounted",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D6F756E746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_mode",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_656469745F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_len",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_656469745F6C656E",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "confirm_delete",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_636F6E6669726D5F64656C657465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mark_mode",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D61726B5F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "first",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6669727374",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "error",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6572726F72",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "entry_count",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_656E7472795F636F756E74",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mark_dir",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_6D61726B5F646972",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_name",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 13,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_656469745F6E616D65",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "status_text",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 19,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_7374617475735F74657874",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "copy_buffer",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 512,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": "c_636F70795F627566666572",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "s",
+        "type": "uint8_t*",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": true,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_status",
+        "start": "L_5",
+        "end": "L_4"
+      },
+      {
+        "name": "i",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 2,
+        "symbol": null,
+        "function": "browser_status",
+        "start": "L_7",
+        "end": "L_6"
+      },
+      {
+        "name": "e",
+        "type": "struct Ahn8FsEntry*",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": true,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_exec",
+        "start": "L_20",
+        "end": "L_19"
+      }
+    ],
+    "lines": {
+      "1": 83,
+      "5": 83,
+      "7": 83,
+      "11": 83,
+      "13": 83,
+      "15": 83,
+      "18": 12,
+      "22": 12,
+      "25": 12,
+      "29": 12,
+      "32": 12,
+      "36": 12,
+      "40": 12,
+      "42": 12,
+      "45": 12,
+      "58": 10,
+      "62": 10,
+      "64": 10,
+      "68": 10,
+      "70": 10,
+      "72": 10,
+      "75": 10,
+      "78": 10,
+      "81": 10,
+      "85": 10,
+      "88": 10,
+      "91": 10,
+      "94": 10,
+      "97": 10,
+      "101": 10,
+      "103": 10,
+      "105": 10,
+      "108": 10,
+      "111": 10,
+      "114": 10,
+      "116": 10,
+      "118": 10,
+      "121": 10,
+      "123": 10,
+      "127": 10,
+      "129": 10,
+      "131": 10,
+      "133": 10,
+      "137": 10,
+      "139": 10,
+      "141": 10,
+      "145": 10,
+      "148": 10,
+      "151": 10,
+      "153": 10,
+      "155": 10,
+      "158": 10,
+      "161": 10,
+      "164": 10,
+      "166": 10,
+      "168": 10,
+      "171": 10,
+      "174": 10,
+      "176": 10,
+      "178": 10,
+      "181": 10,
+      "184": 10,
+      "186": 10,
+      "188": 10,
+      "191": 10,
+      "194": 10,
+      "196": 10,
+      "198": 10,
+      "202": 10,
+      "205": 10,
+      "208": 10,
+      "210": 10,
+      "212": 10,
+      "216": 10,
+      "219": 10,
+      "221": 10,
+      "234": 11,
+      "238": 11,
+      "240": 11,
+      "244": 11,
+      "246": 11,
+      "248": 11,
+      "251": 11,
+      "255": 11,
+      "258": 11,
+      "260": 11,
+      "262": 11,
+      "266": 11,
+      "268": 11,
+      "272": 11,
+      "275": 11,
+      "277": 11,
+      "279": 11,
+      "281": 11,
+      "283": 11,
+      "285": 11,
+      "289": 11,
+      "292": 11,
+      "294": 11,
+      "296": 11,
+      "298": 11,
+      "302": 11,
+      "304": 11,
+      "306": 11,
+      "308": 11,
+      "312": 11,
+      "325": 13,
+      "329": 13,
+      "331": 13,
+      "335": 13,
+      "337": 13,
+      "339": 13,
+      "342": 13,
+      "345": 13,
+      "348": 13,
+      "350": 13,
+      "353": 13,
+      "355": 13
+    },
+    "names": {
+      "browser_cancel": "c_62726F777365725F63616E63656C",
+      "browser_status": "c_62726F777365725F737461747573",
+      "browser_dir": "c_62726F777365725F646972",
+      "browser_exec": "c_62726F777365725F65786563",
+      "items": "c_6974656D73",
+      "folders": "c_666F6C64657273",
+      "marked": "c_6D61726B6564",
+      "total": "c_746F74616C",
+      "selected": "c_73656C6563746564",
+      "depth": "c_6465707468",
+      "more": "c_6D6F7265",
+      "mounted": "c_6D6F756E746564",
+      "edit_mode": "c_656469745F6D6F6465",
+      "edit_len": "c_656469745F6C656E",
+      "confirm_delete": "c_636F6E6669726D5F64656C657465",
+      "mark_mode": "c_6D61726B5F6D6F6465",
+      "first": "c_6669727374",
+      "error": "c_6572726F72",
+      "entry_count": "c_656E7472795F636F756E74",
+      "mark_dir": "c_6D61726B5F646972",
+      "edit_name": "c_656469745F6E616D65",
+      "status_text": "c_7374617475735F74657874",
+      "copy_buffer": "c_636F70795F627566666572"
+    },
+    "locations": {
+      "1": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "5": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "7": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "11": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "13": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "15": {
+        "file": "gui.h",
+        "line": 83
+      },
+      "18": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "22": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "25": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "29": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "32": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "36": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "40": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "42": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "45": {
+        "file": "browser.c",
+        "line": 12
+      },
+      "58": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "62": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "64": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "68": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "70": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "72": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "75": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "78": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "81": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "85": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "88": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "91": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "94": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "97": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "101": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "103": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "105": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "108": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "111": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "114": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "116": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "118": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "121": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "123": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "127": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "129": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "131": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "133": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "137": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "139": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "141": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "145": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "148": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "151": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "153": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "155": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "158": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "161": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "164": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "166": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "168": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "171": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "174": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "176": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "178": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "181": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "184": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "186": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "188": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "191": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "194": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "196": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "198": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "202": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "205": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "208": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "210": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "212": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "216": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "219": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "221": {
+        "file": "browser.c",
+        "line": 10
+      },
+      "234": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "238": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "240": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "244": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "246": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "248": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "251": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "255": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "258": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "260": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "262": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "266": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "268": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "272": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "275": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "277": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "279": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "281": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "283": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "285": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "289": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "292": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "294": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "296": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "298": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "302": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "304": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "306": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "308": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "312": {
+        "file": "browser.c",
+        "line": 11
+      },
+      "325": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "329": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "331": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "335": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "337": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "339": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "342": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "345": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "348": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "350": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "353": {
+        "file": "browser.c",
+        "line": 13
+      },
+      "355": {
+        "file": "browser.c",
+        "line": 13
+      }
+    },
+    "types": [
+      {
+        "name": "struct Ahn8FsEntry[7]",
+        "kind": "array",
+        "size": 154,
+        "element": 1,
+        "length": 7,
+        "fields": null
+      },
+      {
+        "name": "struct Ahn8FsEntry",
+        "kind": "struct",
+        "size": 22,
+        "element": -1,
+        "length": 0,
+        "fields": [
+          {
+            "name": "name",
+            "type": 2,
+            "offset": 0
+          },
+          {
+            "name": "attributes",
+            "type": 3,
+            "offset": 13
+          },
+          {
+            "name": "cluster_low",
+            "type": 4,
+            "offset": 14
+          },
+          {
+            "name": "cluster_high",
+            "type": 4,
+            "offset": 16
+          },
+          {
+            "name": "size_low",
+            "type": 4,
+            "offset": 18
+          },
+          {
+            "name": "size_high",
+            "type": 4,
+            "offset": 20
+          }
+        ]
+      },
+      {
+        "name": "uint8_t[13]",
+        "kind": "array",
+        "size": 13,
+        "element": 3,
+        "length": 13,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint16_t",
+        "kind": "unsigned",
+        "size": 2,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "struct Ahn8FsEntry[8]",
+        "kind": "array",
+        "size": 176,
+        "element": 1,
+        "length": 8,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[19]",
+        "kind": "array",
+        "size": 19,
+        "element": 3,
+        "length": 19,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[512]",
+        "kind": "array",
+        "size": 512,
+        "element": 3,
+        "length": 512,
+        "fields": null
+      },
+      {
+        "name": "uint8_t*",
+        "kind": "pointer",
+        "size": 2,
+        "element": 9,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "struct Ahn8FsEntry*",
+        "kind": "pointer",
+        "size": 2,
+        "element": 1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "items",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6974656D73",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "folders",
+        "type": 5,
+        "offset": 0,
+        "symbol": "c_666F6C64657273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "marked",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_6D61726B6564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "total",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_746F74616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "selected",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_73656C6563746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "depth",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_6465707468",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "more",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_6D6F7265",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mounted",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_6D6F756E746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_mode",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_656469745F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_len",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_656469745F6C656E",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "confirm_delete",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_636F6E6669726D5F64656C657465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mark_mode",
+        "type": 3,
+        "offset": 0,
+        "symbol": "c_6D61726B5F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "first",
+        "type": 4,
+        "offset": 0,
+        "symbol": "c_6669727374",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "error",
+        "type": 4,
+        "offset": 0,
+        "symbol": "c_6572726F72",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "entry_count",
+        "type": 4,
+        "offset": 0,
+        "symbol": "c_656E7472795F636F756E74",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mark_dir",
+        "type": 4,
+        "offset": 0,
+        "symbol": "c_6D61726B5F646972",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "edit_name",
+        "type": 2,
+        "offset": 0,
+        "symbol": "c_656469745F6E616D65",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "status_text",
+        "type": 6,
+        "offset": 0,
+        "symbol": "c_7374617475735F74657874",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "copy_buffer",
+        "type": 7,
+        "offset": 0,
+        "symbol": "c_636F70795F627566666572",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "s",
+        "type": 8,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_status",
+        "start": "L_5",
+        "end": "L_4"
+      },
+      {
+        "name": "i",
+        "type": 3,
+        "offset": 2,
+        "symbol": null,
+        "function": "browser_status",
+        "start": "L_7",
+        "end": "L_6"
+      },
+      {
+        "name": "e",
+        "type": 10,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_exec",
+        "start": "L_20",
+        "end": "L_19"
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 15
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_62726F777365725F63616E63656C\n.extern c_61686E385F65786563\n.global c_62726F777365725F737461747573\n.global c_62726F777365725F646972\n.global c_62726F777365725F65786563\n.global c_6974656D73\n.global c_666F6C64657273\n.global c_6D61726B6564\n.global c_746F74616C\n.global c_73656C6563746564\n.global c_6465707468\n.global c_6D6F7265\n.global c_6D6F756E746564\n.global c_656469745F6D6F6465\n.global c_656469745F6C656E\n.global c_636F6E6669726D5F64656C657465\n.global c_6D61726B5F6D6F6465\n.global c_6669727374\n.global c_6572726F72\n.global c_656E7472795F636F756E74\n.global c_6D61726B5F646972\n.global c_656469745F6E616D65\n.global c_7374617475735F74657874\n.global c_636F70795F627566666572\n.section .bss\nc_6974656D73:\n.space 154\nc_666F6C64657273:\n.space 176\nc_6D61726B6564:\n.space 22\nc_746F74616C:\n.space 1\nc_73656C6563746564:\n.space 1\nc_6465707468:\n.space 1\nc_6D6F7265:\n.space 1\nc_6D6F756E746564:\n.space 1\nc_656469745F6D6F6465:\n.space 1\nc_656469745F6C656E:\n.space 1\nc_636F6E6669726D5F64656C657465:\n.space 1\nc_6D61726B5F6D6F6465:\n.space 1\nc_6669727374:\n.space 2\nc_6572726F72:\n.space 2\nc_656E7472795F636F756E74:\n.space 2\nc_6D61726B5F646972:\n.space 2\nc_656469745F6E616D65:\n.space 13\nc_7374617475735F74657874:\n.space 19\nc_636F70795F627566666572:\n.space 512\n.section .text\n__module_init:\n    RET\n\nc_62726F777365725F63616E63656C:\n; C gui.h:83  void browser_cancel(void);\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\nL_2:\n; C browser.c:12  void browser_cancel(void){edit_mode=confirm_delete=0;browser_status(\u0022Cancelled\u0022);}\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_636F6E6669726D5F64656C657465\u002B0],R0\n    LDI R1,0\n    ST [c_656469745F6D6F6465\u002B0],R0\n    LDI16 RP0,str_0\n    PUSH16 RP0\n    CALL c_62726F777365725F737461747573\n    ADJSP \u002B2\nL_3:\n    LDI16 RP0,0\nL_1:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F737461747573:\n; C browser.c:10  void browser_status(const char *s){uint8_t i;for(i=0;i\u003C18\u0026\u0026s[i];i\u002B\u002B)status_text[i]=s[i];status_text[i]=0;}\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\n    LDS16 RP0,[SP\u002B2]\n    STXI16 [RP3\u002B0],RP0\nL_5:\nL_7:\n    LDI16 RP0,0x0000\n    LDI R1,0\n    STXI [RP3\u002B2],R0\nL_9:\n    LDXI R0,[RP3\u002B2]\n    LDI R1,0\n    LDI16 RP1,0x0012\n    CMP16 RP0,RP1\n    BGE L_12\n; relaxed conditional jump\n    LDXI16 RP0,[RP3\u002B0]\n    LDXI R2,[RP3\u002B2]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    OR R0,R1\n    LDI16 RP0,0\n    BEQ \u002B2\n    INC16 RP0\n    JR L_13\nL_12:\n    LDI16 RP0,0\nL_13:\n    OR R0,R1\n    BEQ L_11\n; relaxed conditional jump\n    LDI16 RP0,c_7374617475735F74657874\n    LDXI R2,[RP3\u002B2]\n    LDI R3,0\n    ADD16 RP0,RP1\n    PUSH16 RP0\n    LDXI16 RP0,[RP3\u002B0]\n    LDXI R2,[RP3\u002B2]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\nL_10:\n    LDXI R0,[RP3\u002B2]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    STXI [RP3\u002B2],R0\n    MOV16 RP0,RP2\n    JR L_9\nL_11:\nL_8:\n    LDI16 RP0,c_7374617475735F74657874\n    LDXI R2,[RP3\u002B2]\n    LDI R3,0\n    ADD16 RP0,RP1\n    PUSH16 RP0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\nL_6:\n    LDI16 RP0,0\nL_4:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F646972:\n; C browser.c:11  uint16_t browser_dir(void){return depth?folders[depth-1].cluster_low:2;}\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\nL_15:\n    LD R0,[c_6465707468]\n    LDI R1,0\n    OR R0,R1\n    BEQ L_17\n; relaxed conditional jump\n    LDI16 RP0,c_666F6C64657273\n    PUSH16 RP0\n    LD R0,[c_6465707468]\n    LDI R1,0\n    DEC16 RP0\n    MOV16 RP1,RP0\n    POP16 RP0\n    PUSH16 RP0\n    MOV16 RP0,RP1\n    LDI16 RP1,22\n    CALL __mul\n    MOV16 RP1,RP0\n    POP16 RP0\n    ADD16 RP0,RP1\n    LDI16 RP1,14\n    ADD16 RP0,RP1\n    LDX16 RP0,[RP0]\n    JR L_18\nL_17:\n    LDI16 RP0,0x0002\nL_18:\n    JR L_14\nL_16:\n    LDI16 RP0,0\nL_14:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F65786563:\n; C browser.c:13  uint16_t browser_exec(Ahn8FsEntry *e){return ahn8_exec(e);}\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BLO __frame_fault\n; relaxed conditional jump\n    LDS16 RP0,[SP\u002B2]\n    STXI16 [RP3\u002B0],RP0\nL_20:\n    LDXI16 RP0,[RP3\u002B0]\n    PUSH16 RP0\n    CALL c_61686E385F65786563\n    ADJSP \u002B2\n    JR L_19\nL_21:\n    LDI16 RP0,0\nL_19:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\n; 16-bit shift and add. Return low product in RP0.\n__mul:\n    LDI16 RP2,0\n__mul_loop:\n    SHR R3\n    RCR R2\n    BCC __mul_next\n    ADD16 RP2,RP0\n__mul_next:\n    ADD16 RP0,RP0\n    TEST R3,R3\n    BNE __mul_loop\n    TEST R2,R2\n    BNE __mul_loop\n    MOV16 RP0,RP2\n    RET\nstr_0:\n    .byte 67,97,110,99,101,108,108,101,100,0\n",
+  "magic": "AHN8-A8O-1"
+}

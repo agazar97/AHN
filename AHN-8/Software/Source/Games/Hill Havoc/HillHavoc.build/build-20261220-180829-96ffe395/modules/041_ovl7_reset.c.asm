@@ -1,0 +1,169 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F766964656F5F6D6F6465
+.extern c_61686E385F7363726F6C6C
+.extern c_636C6561725F73707269746573
+.extern c_67726F756E64
+.extern c_647261775F636F6C756D6E
+.global c_7265736574
+.extern c_6974656D735F7265736574
+.extern c_76656869636C655F617274
+.extern c_656E7669726F6E6D656E745F7365747570
+.extern c_78
+.extern c_79
+.extern c_7678
+.extern c_7679
+.extern c_74696C74
+.extern c_7370696E
+.extern c_72656172
+.extern c_66726F6E74
+.extern c_63616D657261
+.extern c_636F696E73
+.extern c_6675656C
+.extern c_64656164
+.extern c_7469636B
+.extern c_7570677261646573
+.extern c_6361706163697479
+.extern c_726964655F686569676874
+.extern c_70616964
+.section .bss
+.section .text
+__module_init:
+    RET
+
+c_7265736574:
+; C game.h:13  void reset(void);
+    LDI16 RP1,10
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_2:
+L_4:
+; C ovl7_reset.c:3  void reset(void){uint8_t i;ahn8_video_mode(0);clear_sprites();vehicle_art();environment_setup();x=40*8;y=(ground(40)-rid
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F766964656F5F6D6F6465
+    ADJSP +2
+    CALL c_636C6561725F73707269746573
+    CALL c_76656869636C655F617274
+    CALL c_656E7669726F6E6D656E745F7365747570
+    LDI16 RP0,0x0140
+    ST16 [c_78+0],RP0
+    LDI16 RP0,0x0028
+    PUSH16 RP0
+    CALL c_67726F756E64
+    ADJSP +2
+    LD16 RP1,[c_726964655F686569676874]
+    SUB16 RP0,RP1
+    DEC16 RP0
+    DEC16 RP0
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    SHL R0
+    RCL R1
+    ST16 [c_79+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_7678+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_7679+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_74696C74+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_7370696E+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_72656172+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_66726F6E74+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_63616D657261+0],RP0
+    LDI16 RP0,0x0000
+    ST16 [c_636F696E73+0],RP0
+    CALL c_6974656D735F7265736574
+    LDI16 RP0,0x03E8
+    PUSH16 RP0
+    LDI16 RP0,c_7570677261646573
+    LDI16 RP1,0x0003
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI16 RP1,0x00C8
+    CALL __mul
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    ST16 [c_6361706163697479+0],RP0
+    LD16 RP0,[c_6361706163697479]
+    ST16 [c_6675656C+0],RP0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [c_70616964+0],R0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [c_64656164+0],R0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    ST [c_7469636B+0],R0
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+0],R0
+L_6:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    LDI16 RP1,0x0040
+    CMP16 RP0,RP1
+    BGE L_8
+; relaxed conditional jump
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_647261775F636F6C756D6E
+    ADJSP +2
+L_7:
+    LDXI R0,[RP3+0]
+    LDI R1,0
+    MOV16 RP2,RP0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+0],R0
+    MOV16 RP0,RP2
+    JR L_6
+L_8:
+L_5:
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_61686E385F7363726F6C6C
+    ADJSP +4
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    CALL c_61686E385F766964656F5F6D6F6465
+    ADJSP +2
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,10
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+; 16-bit shift and add. Return low product in RP0.
+__mul:
+    LDI16 RP2,0
+__mul_loop:
+    SHR R3
+    RCR R2
+    BCC __mul_next
+    ADD16 RP2,RP0
+__mul_next:
+    ADD16 RP0,RP0
+    TEST R3,R3
+    BNE __mul_loop
+    TEST R2,R2
+    BNE __mul_loop
+    MOV16 RP0,RP2
+    RET

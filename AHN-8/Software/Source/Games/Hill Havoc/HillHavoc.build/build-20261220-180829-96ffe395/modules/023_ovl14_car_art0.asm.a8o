@@ -1,0 +1,298 @@
+{
+  "name": "ovl14_car_art0.asm",
+  "text": "EQAAIQAE8REArCEABfETAAAAE4BAAiJAIUAG8UQARYBzAAQAAAAAAAAAAAAAAAAAAAACAAAAAgAAACkAAAApAiIimQAAAAAiIiIiIzMzM5mZk6qZmZOqmZmTqpmZk6qZmZOqAAAAACIAAAAzIAAAqiAAAKqiAACqoyAAqqogAKqqogACREREAlMzMwIzMzMCMzMzAjMzMwZmZmYAAAZmAAAGZkREREQzMzMzMzMzMzMzMzMzMzMzZmZmZgAAAAAAAAAAREREQjMzM8IzMzMyMzMzMjMzMyJmZmZgBmYAAAZmAAAAAAAAAAAAAAAAAAIAAAACAAAAKQAAACkAAAApAAAAKQAAACICIiIzIzMzqjmZOqqZmTqqmZmTqpmZk6qZmZOkIAAAADIAAACiAAAAqiAAAKozIACqqqIAqqqkQkREQ8IAAiKZAiRERAJEMzMCUzMzACMzMwAjMzMAI2ZmAGYAZpRERENDMzMzMzMzMzMzMzMzMzM2M2ZmYGYAAABgAAAAMzMzMjMzMzIzMzMyMzM2ZmZmYAAAZmAAAGZgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIiACkCQiKZAlRERAIAAAACIiIgKTMzMimZmTOZmZk6mZmTqpmZk6pJmZOqAAAAAAAAAAAiIAAAMzIAAKqiAACqqiAAqqMgAKqqIAACMzMzAjMzMyMzMzNmYzMzAAZmZgAAZmAAAGZgAAAAADREREozMzM0MzMzMzMzMzNjMzMzBmZmMwAAAGYAAAAAqqqgAEREQgAzM0RCMzMzwjMzMyAzMzMgZmYyIGZgZgA=",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "c_6361725F61727430",
+      "section": "Text",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "upload_loop",
+      "section": "Text",
+      "value": 22,
+      "global": false
+    },
+    {
+      "name": "art_data",
+      "section": "Text",
+      "value": 35,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 16,
+      "kind": "Word",
+      "symbol": "art_data",
+      "addend": 0,
+      "line": 8
+    },
+    {
+      "offset": 33,
+      "kind": "Relative",
+      "symbol": "upload_loop",
+      "addend": 0,
+      "line": 15
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R0,0",
+      "line": 4
+    },
+    {
+      "offset": 3,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [0xF104],R0",
+      "line": 5
+    },
+    {
+      "offset": 7,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R0,172",
+      "line": 6
+    },
+    {
+      "offset": 10,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [0xF105],R0",
+      "line": 7
+    },
+    {
+      "offset": 14,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,art_data",
+      "line": 8
+    },
+    {
+      "offset": 18,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,576",
+      "line": 9
+    },
+    {
+      "offset": 22,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R2,[RP0]",
+      "line": 11
+    },
+    {
+      "offset": 24,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [0xF106],R2",
+      "line": 12
+    },
+    {
+      "offset": 28,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 13
+    },
+    {
+      "offset": 30,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP2",
+      "line": 14
+    },
+    {
+      "offset": 32,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE upload_loop",
+      "line": 15
+    },
+    {
+      "offset": 34,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 16
+    },
+    {
+      "offset": 35,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,41",
+      "line": 18
+    },
+    {
+      "offset": 59,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,0,41,2,34,34,153,0,0,0,0,34,34,34,34,35,51,51,51,153,153,147,170",
+      "line": 19
+    },
+    {
+      "offset": 83,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 153,153,147,170,153,153,147,170,153,153,147,170,153,153,147,170,0,0,0,0,34,0,0,0",
+      "line": 20
+    },
+    {
+      "offset": 107,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,32,0,0,170,32,0,0,170,162,0,0,170,163,32,0,170,170,32,0,170,170,162,0",
+      "line": 21
+    },
+    {
+      "offset": 131,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 2,68,68,68,2,83,51,51,2,51,51,51,2,51,51,51,2,51,51,51,6,102,102,102",
+      "line": 22
+    },
+    {
+      "offset": 155,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,6,102,0,0,6,102,68,68,68,68,51,51,51,51,51,51,51,51,51,51,51,51",
+      "line": 23
+    },
+    {
+      "offset": 179,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,51,51,51,102,102,102,102,0,0,0,0,0,0,0,0,68,68,68,66,51,51,51,194",
+      "line": 24
+    },
+    {
+      "offset": 203,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,51,51,50,51,51,51,50,51,51,51,34,102,102,102,96,6,102,0,0,6,102,0,0",
+      "line": 25
+    },
+    {
+      "offset": 227,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,41,0,0,0,41",
+      "line": 26
+    },
+    {
+      "offset": 251,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,0,41,0,0,0,41,0,0,0,34,2,34,34,51,35,51,51,170,57,153,58,170",
+      "line": 27
+    },
+    {
+      "offset": 275,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 153,153,58,170,153,153,147,170,153,153,147,170,153,153,147,164,32,0,0,0,50,0,0,0",
+      "line": 28
+    },
+    {
+      "offset": 299,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 162,0,0,0,170,32,0,0,170,51,32,0,170,170,162,0,170,170,164,66,68,68,67,194",
+      "line": 29
+    },
+    {
+      "offset": 323,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,2,34,153,2,36,68,68,2,68,51,51,2,83,51,51,0,35,51,51,0,35,51,51",
+      "line": 30
+    },
+    {
+      "offset": 347,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,35,102,102,0,102,0,102,148,68,68,67,67,51,51,51,51,51,51,51,51,51,51,51",
+      "line": 31
+    },
+    {
+      "offset": 371,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,51,51,54,51,102,102,96,102,0,0,0,96,0,0,0,51,51,51,50,51,51,51,50",
+      "line": 32
+    },
+    {
+      "offset": 395,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,51,51,50,51,51,54,102,102,102,96,0,0,102,96,0,0,102,96,0,0,0,0,0",
+      "line": 33
+    },
+    {
+      "offset": 419,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,34,0,41",
+      "line": 34
+    },
+    {
+      "offset": 443,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 2,66,34,153,2,84,68,68,2,0,0,0,2,34,34,32,41,51,51,50,41,153,153,51",
+      "line": 35
+    },
+    {
+      "offset": 467,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 153,153,153,58,153,153,147,170,153,153,147,170,73,153,147,170,0,0,0,0,0,0,0,0",
+      "line": 36
+    },
+    {
+      "offset": 491,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 34,32,0,0,51,50,0,0,170,162,0,0,170,170,32,0,170,163,32,0,170,170,32,0",
+      "line": 37
+    },
+    {
+      "offset": 515,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 2,51,51,51,2,51,51,51,35,51,51,51,102,99,51,51,0,6,102,102,0,0,102,96",
+      "line": 38
+    },
+    {
+      "offset": 539,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 0,0,102,96,0,0,0,0,52,68,68,74,51,51,51,52,51,51,51,51,51,51,51,51",
+      "line": 39
+    },
+    {
+      "offset": 563,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 99,51,51,51,6,102,102,51,0,0,0,102,0,0,0,0,170,170,160,0,68,68,66,0",
+      "line": 40
+    },
+    {
+      "offset": 587,
+      "size": 24,
+      "instruction": false,
+      "source": "    .byte 51,51,68,66,51,51,51,194,51,51,51,32,51,51,51,32,102,102,50,32,102,96,102,0",
+      "line": 41
+    }
+  ],
+  "c": null,
+  "assemblySource": ".text\n.global c_6361725F61727430\nc_6361725F61727430:\n    LDI R0,0\n    ST [0xF104],R0\n    LDI R0,172\n    ST [0xF105],R0\n    LDI16 RP0,art_data\n    LDI16 RP2,576\nupload_loop:\n    LDX R2,[RP0]\n    ST [0xF106],R2\n    INC16 RP0\n    DEC16 RP2\n    BNE upload_loop\n    RET\nart_data:\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,41\n    .byte 0,0,0,41,2,34,34,153,0,0,0,0,34,34,34,34,35,51,51,51,153,153,147,170\n    .byte 153,153,147,170,153,153,147,170,153,153,147,170,153,153,147,170,0,0,0,0,34,0,0,0\n    .byte 51,32,0,0,170,32,0,0,170,162,0,0,170,163,32,0,170,170,32,0,170,170,162,0\n    .byte 2,68,68,68,2,83,51,51,2,51,51,51,2,51,51,51,2,51,51,51,6,102,102,102\n    .byte 0,0,6,102,0,0,6,102,68,68,68,68,51,51,51,51,51,51,51,51,51,51,51,51\n    .byte 51,51,51,51,102,102,102,102,0,0,0,0,0,0,0,0,68,68,68,66,51,51,51,194\n    .byte 51,51,51,50,51,51,51,50,51,51,51,34,102,102,102,96,6,102,0,0,6,102,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,2,0,0,0,41,0,0,0,41\n    .byte 0,0,0,41,0,0,0,41,0,0,0,34,2,34,34,51,35,51,51,170,57,153,58,170\n    .byte 153,153,58,170,153,153,147,170,153,153,147,170,153,153,147,164,32,0,0,0,50,0,0,0\n    .byte 162,0,0,0,170,32,0,0,170,51,32,0,170,170,162,0,170,170,164,66,68,68,67,194\n    .byte 0,2,34,153,2,36,68,68,2,68,51,51,2,83,51,51,0,35,51,51,0,35,51,51\n    .byte 0,35,102,102,0,102,0,102,148,68,68,67,67,51,51,51,51,51,51,51,51,51,51,51\n    .byte 51,51,51,54,51,102,102,96,102,0,0,0,96,0,0,0,51,51,51,50,51,51,51,50\n    .byte 51,51,51,50,51,51,54,102,102,102,96,0,0,102,96,0,0,102,96,0,0,0,0,0\n    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,34,0,41\n    .byte 2,66,34,153,2,84,68,68,2,0,0,0,2,34,34,32,41,51,51,50,41,153,153,51\n    .byte 153,153,153,58,153,153,147,170,153,153,147,170,73,153,147,170,0,0,0,0,0,0,0,0\n    .byte 34,32,0,0,51,50,0,0,170,162,0,0,170,170,32,0,170,163,32,0,170,170,32,0\n    .byte 2,51,51,51,2,51,51,51,35,51,51,51,102,99,51,51,0,6,102,102,0,0,102,96\n    .byte 0,0,102,96,0,0,0,0,52,68,68,74,51,51,51,52,51,51,51,51,51,51,51,51\n    .byte 99,51,51,51,6,102,102,51,0,0,0,102,0,0,0,0,170,170,160,0,68,68,66,0\n    .byte 51,51,68,66,51,51,51,194,51,51,51,32,51,51,51,32,102,102,50,32,102,96,102,0\n",
+  "magic": "AHN8-A8O-1"
+}

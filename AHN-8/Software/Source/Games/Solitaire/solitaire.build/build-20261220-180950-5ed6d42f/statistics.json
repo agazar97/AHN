@@ -1,0 +1,103 @@
+{
+  "imageBytes": 26368,
+  "vectorBytes": 2,
+  "codeBytes": 18793,
+  "dataBytes": 3479,
+  "programBytes": 22272,
+  "romSpanBytes": 22272,
+  "bssBytes": 6859,
+  "instructions": 6830,
+  "optimizations": 766,
+  "optimization": "O3",
+  "modules": [
+    {
+      "name": "game.c",
+      "romAddress": 4210,
+      "romBytes": 6881,
+      "codeBytes": 6881,
+      "dataBytes": 0,
+      "bssAddress": 32784,
+      "bssBytes": 550,
+      "relocations": 390,
+      "optimization": "O3"
+    },
+    {
+      "name": "graphics.c",
+      "romAddress": 11091,
+      "romBytes": 4662,
+      "codeBytes": 3382,
+      "dataBytes": 1280,
+      "bssAddress": 33334,
+      "bssBytes": 6081,
+      "relocations": 114,
+      "optimization": "O3"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 15753,
+      "romBytes": 7408,
+      "codeBytes": 7045,
+      "dataBytes": 363,
+      "bssAddress": 39415,
+      "bssBytes": 66,
+      "relocations": 541,
+      "optimization": "O3"
+    },
+    {
+      "name": "music.c",
+      "romAddress": 23161,
+      "romBytes": 554,
+      "codeBytes": 434,
+      "dataBytes": 120,
+      "bssAddress": 39481,
+      "bssBytes": 121,
+      "relocations": 22,
+      "optimization": "O3"
+    },
+    {
+      "name": "music_irq.asm",
+      "romAddress": 23715,
+      "romBytes": 2364,
+      "codeBytes": 648,
+      "dataBytes": 1716,
+      "bssAddress": 39602,
+      "bssBytes": 41,
+      "relocations": 79,
+      "optimization": null
+    },
+    {
+      "name": "video.asm",
+      "romAddress": 26079,
+      "romBytes": 149,
+      "codeBytes": 149,
+      "dataBytes": 0,
+      "bssAddress": 39643,
+      "bssBytes": 0,
+      "relocations": 9,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 26228,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 39643,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_hal.c",
+      "romAddress": 26228,
+      "romBytes": 140,
+      "codeBytes": 140,
+      "dataBytes": 0,
+      "bssAddress": 39643,
+      "bssBytes": 0,
+      "relocations": 14,
+      "optimization": "O3"
+    }
+  ],
+  "bootImage": true
+}

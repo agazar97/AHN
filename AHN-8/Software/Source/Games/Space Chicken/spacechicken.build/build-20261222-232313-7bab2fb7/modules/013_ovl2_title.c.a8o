@@ -1,0 +1,4280 @@
+{
+  "name": "ovl2_title.c",
+  "text": "BBNADwBC0BNAAKBG0IADcAAApAAIKzAApAAGKzACpAAEKzAEpAACKRgGKjAEIgARIABRBHMDcAAAEwAAABEgACkYBxMAAAAoWAcRYABAECIAESAAUQRyABMAAAAoWAcRYABAECIAESAAlAAqMAQiABEgABJAlQBGEBMAAQBzBBMAAABRBBMAAAByAkQAcQATAAAAUQRyACgYBxEgABKARAARIAApGAcSIHEAEwAAAChYBxFgAEAQIgARIABRBHMDcAAAEwAAABEgACkYCCgYCBEgABNABwBGEHsDcAAAEwAAAJQAKBgHESAAE0AHAJAAAChYCBFgAEAQEkCVAEAQIgARIAARIAApGAwTAAAAESAAKRgKKBgKESAAE0AEAEYQewNwAAAqMAKUACgYCBEgAGAAZSBgAGUgEkCVAEAQKFgKEWAAQBATQKAAkAAAlAAqMABhIGYAEkCVAEAQKzANEwAE8ZQAKjANESAAESAAlUAjCBMABfGUACowDRAEESAAESAAESAAlUAjCBMAB/GUABMAAQARIACVQCMIEwAAABEgACkYCSgYCREgABNABQBGEHsDcAAAKBgMESAAlAATABAAKFgJEWAAVEAPcgBiIGYANUBzABJAlQBQCFAsUQRyACgYBhEgAHEAEwAAABEgACkYCxMABvGUACgYCxEgABNAEQCQAAARIACVQCMIEwAG8ZQAKBgLESAAE0ARAJAAABEgAJVAIwgoGAkRIAASgEQAESAAKRgJEiBwAAAoGAoRIAASgEQAESAAKRgKEiBwAAAoGAgRIAASgEQAESAAKRgIEiBwAAAqMAATQBgAQBArMAAqMAQSgEQAKzAEEiBwAAATAAAAE0APAEDQBBNADgBC0BNAAKBG0IEAEwBkAJQAEwAwAJQAEwAAAJQAEwAEABEgAJQAkAAAoQgTAEwAlAATAFQAlAATAAAAlAATAAMAESAAlACQAAChCBMAAAATQA4AQNAEAXEAE4AAAGFgZkB1AECAQABXbHMAV0hzABIgBFNQQUNFAENISUNLRU4A",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "fn_title_word_78",
+      "section": "Text",
+      "value": 1,
+      "global": false
+    },
+    {
+      "name": "L_2",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_4",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_5",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_6",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_7",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_8",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_9",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_10",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_12",
+      "section": "Text",
+      "value": 42,
+      "global": false
+    },
+    {
+      "name": "L_17",
+      "section": "Text",
+      "value": 67,
+      "global": false
+    },
+    {
+      "name": "L_20",
+      "section": "Text",
+      "value": 143,
+      "global": false
+    },
+    {
+      "name": "L_21",
+      "section": "Text",
+      "value": 147,
+      "global": false
+    },
+    {
+      "name": "L_18",
+      "section": "Text",
+      "value": 169,
+      "global": false
+    },
+    {
+      "name": "L_19",
+      "section": "Text",
+      "value": 171,
+      "global": false
+    },
+    {
+      "name": "L_16",
+      "section": "Text",
+      "value": 171,
+      "global": false
+    },
+    {
+      "name": "L_26",
+      "section": "Text",
+      "value": 205,
+      "global": false
+    },
+    {
+      "name": "L_31",
+      "section": "Text",
+      "value": 276,
+      "global": false
+    },
+    {
+      "name": "L_36",
+      "section": "Text",
+      "value": 421,
+      "global": false
+    },
+    {
+      "name": "L_42",
+      "section": "Text",
+      "value": 461,
+      "global": false
+    },
+    {
+      "name": "L_43",
+      "section": "Text",
+      "value": 469,
+      "global": false
+    },
+    {
+      "name": "L_40",
+      "section": "Text",
+      "value": 489,
+      "global": false
+    },
+    {
+      "name": "L_41",
+      "section": "Text",
+      "value": 493,
+      "global": false
+    },
+    {
+      "name": "L_39",
+      "section": "Text",
+      "value": 551,
+      "global": false
+    },
+    {
+      "name": "L_37",
+      "section": "Text",
+      "value": 551,
+      "global": false
+    },
+    {
+      "name": "L_38",
+      "section": "Text",
+      "value": 572,
+      "global": false
+    },
+    {
+      "name": "L_35",
+      "section": "Text",
+      "value": 572,
+      "global": false
+    },
+    {
+      "name": "L_34",
+      "section": "Text",
+      "value": 572,
+      "global": false
+    },
+    {
+      "name": "L_32",
+      "section": "Text",
+      "value": 572,
+      "global": false
+    },
+    {
+      "name": "L_33",
+      "section": "Text",
+      "value": 593,
+      "global": false
+    },
+    {
+      "name": "L_30",
+      "section": "Text",
+      "value": 593,
+      "global": false
+    },
+    {
+      "name": "L_29",
+      "section": "Text",
+      "value": 593,
+      "global": false
+    },
+    {
+      "name": "L_27",
+      "section": "Text",
+      "value": 593,
+      "global": false
+    },
+    {
+      "name": "L_28",
+      "section": "Text",
+      "value": 614,
+      "global": false
+    },
+    {
+      "name": "L_25",
+      "section": "Text",
+      "value": 614,
+      "global": false
+    },
+    {
+      "name": "L_24",
+      "section": "Text",
+      "value": 614,
+      "global": false
+    },
+    {
+      "name": "L_22",
+      "section": "Text",
+      "value": 614,
+      "global": false
+    },
+    {
+      "name": "L_15",
+      "section": "Text",
+      "value": 638,
+      "global": false
+    },
+    {
+      "name": "L_13",
+      "section": "Text",
+      "value": 638,
+      "global": false
+    },
+    {
+      "name": "L_14",
+      "section": "Text",
+      "value": 641,
+      "global": false
+    },
+    {
+      "name": "L_11",
+      "section": "Text",
+      "value": 641,
+      "global": false
+    },
+    {
+      "name": "L_3",
+      "section": "Text",
+      "value": 641,
+      "global": false
+    },
+    {
+      "name": "L_1",
+      "section": "Text",
+      "value": 645,
+      "global": false
+    },
+    {
+      "name": "c_67726170686963735F7469746C655F776F726473",
+      "section": "Text",
+      "value": 652,
+      "global": true
+    },
+    {
+      "name": "L_45",
+      "section": "Text",
+      "value": 666,
+      "global": false
+    },
+    {
+      "name": "L_46",
+      "section": "Text",
+      "value": 730,
+      "global": false
+    },
+    {
+      "name": "L_44",
+      "section": "Text",
+      "value": 734,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 741,
+      "global": false
+    },
+    {
+      "name": "__mul",
+      "section": "Text",
+      "value": 744,
+      "global": false
+    },
+    {
+      "name": "__mul_loop",
+      "section": "Text",
+      "value": 748,
+      "global": false
+    },
+    {
+      "name": "__mul_next",
+      "section": "Text",
+      "value": 756,
+      "global": false
+    },
+    {
+      "name": "str_0",
+      "section": "Text",
+      "value": 769,
+      "global": false
+    },
+    {
+      "name": "str_1",
+      "section": "Text",
+      "value": 775,
+      "global": false
+    },
+    {
+      "name": "c_7469746C655F6368617273",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_7469746C655F726F7773",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 16,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 17
+    },
+    {
+      "offset": 55,
+      "kind": "Address",
+      "symbol": "L_14",
+      "addend": 0,
+      "line": 41
+    },
+    {
+      "offset": 69,
+      "kind": "Word",
+      "symbol": "c_7469746C655F6368617273",
+      "addend": 0,
+      "line": 46
+    },
+    {
+      "offset": 87,
+      "kind": "Relative",
+      "symbol": "L_20",
+      "addend": 0,
+      "line": 53
+    },
+    {
+      "offset": 90,
+      "kind": "Word",
+      "symbol": "c_7469746C655F6368617273",
+      "addend": 0,
+      "line": 55
+    },
+    {
+      "offset": 142,
+      "kind": "Relative",
+      "symbol": "L_21",
+      "addend": 0,
+      "line": 75
+    },
+    {
+      "offset": 150,
+      "kind": "Relative",
+      "symbol": "L_19",
+      "addend": 0,
+      "line": 80
+    },
+    {
+      "offset": 170,
+      "kind": "Relative",
+      "symbol": "L_17",
+      "addend": 0,
+      "line": 90
+    },
+    {
+      "offset": 173,
+      "kind": "Word",
+      "symbol": "c_7469746C655F6368617273",
+      "addend": 0,
+      "line": 94
+    },
+    {
+      "offset": 193,
+      "kind": "Address",
+      "symbol": "L_22",
+      "addend": 0,
+      "line": 102
+    },
+    {
+      "offset": 220,
+      "kind": "Address",
+      "symbol": "L_28",
+      "addend": 0,
+      "line": 112
+    },
+    {
+      "offset": 224,
+      "kind": "Word",
+      "symbol": "c_7469746C655F726F7773",
+      "addend": 0,
+      "line": 113
+    },
+    {
+      "offset": 239,
+      "kind": "Address",
+      "symbol": "__mul",
+      "addend": 0,
+      "line": 118
+    },
+    {
+      "offset": 291,
+      "kind": "Address",
+      "symbol": "L_33",
+      "addend": 0,
+      "line": 138
+    },
+    {
+      "offset": 331,
+      "kind": "Address",
+      "symbol": "__mul",
+      "addend": 0,
+      "line": 154
+    },
+    {
+      "offset": 436,
+      "kind": "Address",
+      "symbol": "L_38",
+      "addend": 0,
+      "line": 194
+    },
+    {
+      "offset": 460,
+      "kind": "Relative",
+      "symbol": "L_43",
+      "addend": 0,
+      "line": 202
+    },
+    {
+      "offset": 468,
+      "kind": "Relative",
+      "symbol": "L_42",
+      "addend": 0,
+      "line": 207
+    },
+    {
+      "offset": 480,
+      "kind": "Relative",
+      "symbol": "L_40",
+      "addend": 0,
+      "line": 214
+    },
+    {
+      "offset": 488,
+      "kind": "Relative",
+      "symbol": "L_41",
+      "addend": 0,
+      "line": 218
+    },
+    {
+      "offset": 516,
+      "kind": "Address",
+      "symbol": "__mul",
+      "addend": 0,
+      "line": 229
+    },
+    {
+      "offset": 542,
+      "kind": "Address",
+      "symbol": "__mul",
+      "addend": 0,
+      "line": 238
+    },
+    {
+      "offset": 570,
+      "kind": "Address",
+      "symbol": "L_36",
+      "addend": 0,
+      "line": 251
+    },
+    {
+      "offset": 591,
+      "kind": "Address",
+      "symbol": "L_31",
+      "addend": 0,
+      "line": 263
+    },
+    {
+      "offset": 612,
+      "kind": "Address",
+      "symbol": "L_26",
+      "addend": 0,
+      "line": 275
+    },
+    {
+      "offset": 639,
+      "kind": "Address",
+      "symbol": "L_12",
+      "addend": 0,
+      "line": 293
+    },
+    {
+      "offset": 665,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 309
+    },
+    {
+      "offset": 680,
+      "kind": "Word",
+      "symbol": "str_0",
+      "addend": 0,
+      "line": 316
+    },
+    {
+      "offset": 694,
+      "kind": "Address",
+      "symbol": "fn_title_word_78",
+      "addend": 0,
+      "line": 321
+    },
+    {
+      "offset": 712,
+      "kind": "Word",
+      "symbol": "str_1",
+      "addend": 0,
+      "line": 327
+    },
+    {
+      "offset": 726,
+      "kind": "Address",
+      "symbol": "fn_title_word_78",
+      "addend": 0,
+      "line": 332
+    },
+    {
+      "offset": 743,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 342
+    },
+    {
+      "offset": 753,
+      "kind": "Relative",
+      "symbol": "__mul_next",
+      "addend": 0,
+      "line": 349
+    },
+    {
+      "offset": 761,
+      "kind": "Relative",
+      "symbol": "__mul_loop",
+      "addend": 0,
+      "line": 354
+    },
+    {
+      "offset": 765,
+      "kind": "Relative",
+      "symbol": "__mul_loop",
+      "addend": 0,
+      "line": 356
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 8
+    },
+    {
+      "offset": 1,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,15",
+      "line": 12
+    },
+    {
+      "offset": 5,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 13
+    },
+    {
+      "offset": 7,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 14
+    },
+    {
+      "offset": 11,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 15
+    },
+    {
+      "offset": 13,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 16
+    },
+    {
+      "offset": 15,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 17
+    },
+    {
+      "offset": 18,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B8]",
+      "line": 18
+    },
+    {
+      "offset": 21,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B0],RP0",
+      "line": 19
+    },
+    {
+      "offset": 24,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B6]",
+      "line": 20
+    },
+    {
+      "offset": 27,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B2],RP0",
+      "line": 21
+    },
+    {
+      "offset": 30,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B4]",
+      "line": 22
+    },
+    {
+      "offset": 33,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B4],RP0",
+      "line": 23
+    },
+    {
+      "offset": 36,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B2]",
+      "line": 24
+    },
+    {
+      "offset": 39,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B6],R0",
+      "line": 25
+    },
+    {
+      "offset": 42,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B4]",
+      "line": 36
+    },
+    {
+      "offset": 45,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 37
+    },
+    {
+      "offset": 47,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 38
+    },
+    {
+      "offset": 50,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 39
+    },
+    {
+      "offset": 52,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE \u002B3",
+      "line": 40
+    },
+    {
+      "offset": 54,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_14",
+      "line": 41
+    },
+    {
+      "offset": 57,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 42
+    },
+    {
+      "offset": 61,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 43
+    },
+    {
+      "offset": 64,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B7],R0",
+      "line": 44
+    },
+    {
+      "offset": 67,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7469746C655F6368617273",
+      "line": 46
+    },
+    {
+      "offset": 71,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B7]",
+      "line": 47
+    },
+    {
+      "offset": 74,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 48
+    },
+    {
+      "offset": 77,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 49
+    },
+    {
+      "offset": 79,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 50
+    },
+    {
+      "offset": 81,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 51
+    },
+    {
+      "offset": 84,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 52
+    },
+    {
+      "offset": 86,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_20",
+      "line": 53
+    },
+    {
+      "offset": 88,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7469746C655F6368617273",
+      "line": 55
+    },
+    {
+      "offset": 92,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B7]",
+      "line": 56
+    },
+    {
+      "offset": 95,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 57
+    },
+    {
+      "offset": 98,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 58
+    },
+    {
+      "offset": 100,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 59
+    },
+    {
+      "offset": 102,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 60
+    },
+    {
+      "offset": 105,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 61
+    },
+    {
+      "offset": 107,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B4]",
+      "line": 62
+    },
+    {
+      "offset": 110,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 63
+    },
+    {
+      "offset": 112,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 64
+    },
+    {
+      "offset": 115,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 65
+    },
+    {
+      "offset": 117,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 66
+    },
+    {
+      "offset": 119,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 67
+    },
+    {
+      "offset": 121,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,1",
+      "line": 68
+    },
+    {
+      "offset": 125,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE \u002B4",
+      "line": 69
+    },
+    {
+      "offset": 127,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 70
+    },
+    {
+      "offset": 131,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 71
+    },
+    {
+      "offset": 133,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 72
+    },
+    {
+      "offset": 137,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ \u002B2",
+      "line": 73
+    },
+    {
+      "offset": 139,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 74
+    },
+    {
+      "offset": 141,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_21",
+      "line": 75
+    },
+    {
+      "offset": 143,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 77
+    },
+    {
+      "offset": 147,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 79
+    },
+    {
+      "offset": 149,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_19",
+      "line": 80
+    },
+    {
+      "offset": 151,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B7]",
+      "line": 82
+    },
+    {
+      "offset": 154,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 83
+    },
+    {
+      "offset": 157,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 84
+    },
+    {
+      "offset": 159,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 85
+    },
+    {
+      "offset": 161,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 86
+    },
+    {
+      "offset": 164,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B7],R0",
+      "line": 87
+    },
+    {
+      "offset": 167,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 88
+    },
+    {
+      "offset": 169,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_17",
+      "line": 90
+    },
+    {
+      "offset": 171,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7469746C655F6368617273",
+      "line": 94
+    },
+    {
+      "offset": 175,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B7]",
+      "line": 95
+    },
+    {
+      "offset": 178,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 96
+    },
+    {
+      "offset": 181,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 97
+    },
+    {
+      "offset": 183,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 98
+    },
+    {
+      "offset": 185,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 99
+    },
+    {
+      "offset": 188,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 100
+    },
+    {
+      "offset": 190,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE \u002B3",
+      "line": 101
+    },
+    {
+      "offset": 192,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_22",
+      "line": 102
+    },
+    {
+      "offset": 195,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 103
+    },
+    {
+      "offset": 199,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 104
+    },
+    {
+      "offset": 202,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B8],R0",
+      "line": 105
+    },
+    {
+      "offset": 205,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B8]",
+      "line": 107
+    },
+    {
+      "offset": 208,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 108
+    },
+    {
+      "offset": 211,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0007",
+      "line": 109
+    },
+    {
+      "offset": 215,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 110
+    },
+    {
+      "offset": 217,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLT \u002B3",
+      "line": 111
+    },
+    {
+      "offset": 219,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_28",
+      "line": 112
+    },
+    {
+      "offset": 222,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,c_7469746C655F726F7773",
+      "line": 113
+    },
+    {
+      "offset": 226,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 114
+    },
+    {
+      "offset": 228,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B7]",
+      "line": 115
+    },
+    {
+      "offset": 231,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 116
+    },
+    {
+      "offset": 234,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0007",
+      "line": 117
+    },
+    {
+      "offset": 238,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL __mul",
+      "line": 118
+    },
+    {
+      "offset": 241,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B8]",
+      "line": 119
+    },
+    {
+      "offset": 244,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 120
+    },
+    {
+      "offset": 247,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 121
+    },
+    {
+      "offset": 249,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 122
+    },
+    {
+      "offset": 251,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 123
+    },
+    {
+      "offset": 253,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 124
+    },
+    {
+      "offset": 255,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R0,[RP0]",
+      "line": 125
+    },
+    {
+      "offset": 257,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 126
+    },
+    {
+      "offset": 260,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 127
+    },
+    {
+      "offset": 263,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B12],R0",
+      "line": 128
+    },
+    {
+      "offset": 266,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 129
+    },
+    {
+      "offset": 270,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 130
+    },
+    {
+      "offset": 273,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B10],R0",
+      "line": 131
+    },
+    {
+      "offset": 276,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B10]",
+      "line": 133
+    },
+    {
+      "offset": 279,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 134
+    },
+    {
+      "offset": 282,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0004",
+      "line": 135
+    },
+    {
+      "offset": 286,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 136
+    },
+    {
+      "offset": 288,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLT \u002B3",
+      "line": 137
+    },
+    {
+      "offset": 290,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_33",
+      "line": 138
+    },
+    {
+      "offset": 293,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B2]",
+      "line": 139
+    },
+    {
+      "offset": 296,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 140
+    },
+    {
+      "offset": 298,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B8]",
+      "line": 141
+    },
+    {
+      "offset": 301,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 142
+    },
+    {
+      "offset": 304,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHL R0",
+      "line": 143
+    },
+    {
+      "offset": 306,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCL R1",
+      "line": 144
+    },
+    {
+      "offset": 308,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHL R0",
+      "line": 145
+    },
+    {
+      "offset": 310,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCL R1",
+      "line": 146
+    },
+    {
+      "offset": 312,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 147
+    },
+    {
+      "offset": 314,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 148
+    },
+    {
+      "offset": 316,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 149
+    },
+    {
+      "offset": 318,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B10]",
+      "line": 150
+    },
+    {
+      "offset": 321,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 151
+    },
+    {
+      "offset": 324,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 152
+    },
+    {
+      "offset": 326,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x00A0",
+      "line": 153
+    },
+    {
+      "offset": 330,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL __mul",
+      "line": 154
+    },
+    {
+      "offset": 333,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 155
+    },
+    {
+      "offset": 335,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B0]",
+      "line": 156
+    },
+    {
+      "offset": 338,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHR R1",
+      "line": 157
+    },
+    {
+      "offset": 340,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCR R0",
+      "line": 158
+    },
+    {
+      "offset": 342,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 159
+    },
+    {
+      "offset": 344,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 160
+    },
+    {
+      "offset": 346,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 161
+    },
+    {
+      "offset": 348,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B13],RP0",
+      "line": 162
+    },
+    {
+      "offset": 351,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0xF104",
+      "line": 163
+    },
+    {
+      "offset": 355,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 164
+    },
+    {
+      "offset": 357,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B13]",
+      "line": 165
+    },
+    {
+      "offset": 360,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 166
+    },
+    {
+      "offset": 363,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 167
+    },
+    {
+      "offset": 366,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 168
+    },
+    {
+      "offset": 368,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 169
+    },
+    {
+      "offset": 370,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0xF105",
+      "line": 170
+    },
+    {
+      "offset": 374,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 171
+    },
+    {
+      "offset": 376,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B13]",
+      "line": 172
+    },
+    {
+      "offset": 379,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV R0,R1",
+      "line": 173
+    },
+    {
+      "offset": 381,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 174
+    },
+    {
+      "offset": 384,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 175
+    },
+    {
+      "offset": 387,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 176
+    },
+    {
+      "offset": 390,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 177
+    },
+    {
+      "offset": 392,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 178
+    },
+    {
+      "offset": 394,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0xF107",
+      "line": 179
+    },
+    {
+      "offset": 398,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 180
+    },
+    {
+      "offset": 400,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0001",
+      "line": 181
+    },
+    {
+      "offset": 404,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 182
+    },
+    {
+      "offset": 407,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 183
+    },
+    {
+      "offset": 409,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 184
+    },
+    {
+      "offset": 411,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 185
+    },
+    {
+      "offset": 415,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 186
+    },
+    {
+      "offset": 418,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B9],R0",
+      "line": 187
+    },
+    {
+      "offset": 421,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B9]",
+      "line": 189
+    },
+    {
+      "offset": 424,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 190
+    },
+    {
+      "offset": 427,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0005",
+      "line": 191
+    },
+    {
+      "offset": 431,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 192
+    },
+    {
+      "offset": 433,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLT \u002B3",
+      "line": 193
+    },
+    {
+      "offset": 435,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_38",
+      "line": 194
+    },
+    {
+      "offset": 438,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B12]",
+      "line": 195
+    },
+    {
+      "offset": 441,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 196
+    },
+    {
+      "offset": 444,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 197
+    },
+    {
+      "offset": 446,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0010",
+      "line": 198
+    },
+    {
+      "offset": 450,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R2,[RP3\u002B9]",
+      "line": 199
+    },
+    {
+      "offset": 453,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 200
+    },
+    {
+      "offset": 456,
+      "size": 3,
+      "instruction": true,
+      "source": "    ANDI R2,15",
+      "line": 201
+    },
+    {
+      "offset": 459,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_43",
+      "line": 202
+    },
+    {
+      "offset": 461,
+      "size": 2,
+      "instruction": true,
+      "source": "    SAR R1",
+      "line": 204
+    },
+    {
+      "offset": 463,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCR R0",
+      "line": 205
+    },
+    {
+      "offset": 465,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC R2",
+      "line": 206
+    },
+    {
+      "offset": 467,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE L_42",
+      "line": 207
+    },
+    {
+      "offset": 469,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP1,RP0",
+      "line": 209
+    },
+    {
+      "offset": 471,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP0",
+      "line": 210
+    },
+    {
+      "offset": 473,
+      "size": 2,
+      "instruction": true,
+      "source": "    AND R0,R2",
+      "line": 211
+    },
+    {
+      "offset": 475,
+      "size": 2,
+      "instruction": true,
+      "source": "    AND R1,R3",
+      "line": 212
+    },
+    {
+      "offset": 477,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 213
+    },
+    {
+      "offset": 479,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_40",
+      "line": 214
+    },
+    {
+      "offset": 481,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B6]",
+      "line": 216
+    },
+    {
+      "offset": 484,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 217
+    },
+    {
+      "offset": 487,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_41",
+      "line": 218
+    },
+    {
+      "offset": 489,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 220
+    },
+    {
+      "offset": 493,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 222
+    },
+    {
+      "offset": 496,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B11],R0",
+      "line": 223
+    },
+    {
+      "offset": 499,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0xF106",
+      "line": 224
+    },
+    {
+      "offset": 503,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 225
+    },
+    {
+      "offset": 505,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B11]",
+      "line": 226
+    },
+    {
+      "offset": 508,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 227
+    },
+    {
+      "offset": 511,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0011",
+      "line": 228
+    },
+    {
+      "offset": 515,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL __mul",
+      "line": 229
+    },
+    {
+      "offset": 518,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 230
+    },
+    {
+      "offset": 521,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 231
+    },
+    {
+      "offset": 523,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 232
+    },
+    {
+      "offset": 525,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0xF106",
+      "line": 233
+    },
+    {
+      "offset": 529,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 234
+    },
+    {
+      "offset": 531,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B11]",
+      "line": 235
+    },
+    {
+      "offset": 534,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 236
+    },
+    {
+      "offset": 537,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0011",
+      "line": 237
+    },
+    {
+      "offset": 541,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL __mul",
+      "line": 238
+    },
+    {
+      "offset": 544,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 239
+    },
+    {
+      "offset": 547,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP1",
+      "line": 240
+    },
+    {
+      "offset": 549,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R0",
+      "line": 241
+    },
+    {
+      "offset": 551,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B9]",
+      "line": 244
+    },
+    {
+      "offset": 554,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 245
+    },
+    {
+      "offset": 557,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 246
+    },
+    {
+      "offset": 559,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 247
+    },
+    {
+      "offset": 561,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 248
+    },
+    {
+      "offset": 564,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B9],R0",
+      "line": 249
+    },
+    {
+      "offset": 567,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 250
+    },
+    {
+      "offset": 569,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_36",
+      "line": 251
+    },
+    {
+      "offset": 572,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B10]",
+      "line": 256
+    },
+    {
+      "offset": 575,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 257
+    },
+    {
+      "offset": 578,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 258
+    },
+    {
+      "offset": 580,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 259
+    },
+    {
+      "offset": 582,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 260
+    },
+    {
+      "offset": 585,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B10],R0",
+      "line": 261
+    },
+    {
+      "offset": 588,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 262
+    },
+    {
+      "offset": 590,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_31",
+      "line": 263
+    },
+    {
+      "offset": 593,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B8]",
+      "line": 268
+    },
+    {
+      "offset": 596,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 269
+    },
+    {
+      "offset": 599,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 270
+    },
+    {
+      "offset": 601,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 271
+    },
+    {
+      "offset": 603,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 272
+    },
+    {
+      "offset": 606,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B8],R0",
+      "line": 273
+    },
+    {
+      "offset": 609,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 274
+    },
+    {
+      "offset": 611,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_26",
+      "line": 275
+    },
+    {
+      "offset": 614,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B0]",
+      "line": 281
+    },
+    {
+      "offset": 617,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0018",
+      "line": 282
+    },
+    {
+      "offset": 621,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 283
+    },
+    {
+      "offset": 623,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B0],RP0",
+      "line": 284
+    },
+    {
+      "offset": 626,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI16 RP0,[RP3\u002B4]",
+      "line": 285
+    },
+    {
+      "offset": 629,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 286
+    },
+    {
+      "offset": 631,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 287
+    },
+    {
+      "offset": 633,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI16 [RP3\u002B4],RP0",
+      "line": 288
+    },
+    {
+      "offset": 636,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 289
+    },
+    {
+      "offset": 638,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP L_12",
+      "line": 293
+    },
+    {
+      "offset": 641,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 297
+    },
+    {
+      "offset": 645,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,15",
+      "line": 299
+    },
+    {
+      "offset": 649,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 300
+    },
+    {
+      "offset": 651,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 301
+    },
+    {
+      "offset": 652,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,14",
+      "line": 305
+    },
+    {
+      "offset": 656,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 306
+    },
+    {
+      "offset": 658,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 307
+    },
+    {
+      "offset": 662,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 308
+    },
+    {
+      "offset": 664,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLO __frame_fault",
+      "line": 309
+    },
+    {
+      "offset": 666,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0064",
+      "line": 312
+    },
+    {
+      "offset": 670,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 313
+    },
+    {
+      "offset": 672,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0030",
+      "line": 314
+    },
+    {
+      "offset": 676,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 315
+    },
+    {
+      "offset": 678,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,str_0",
+      "line": 316
+    },
+    {
+      "offset": 682,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 317
+    },
+    {
+      "offset": 684,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0004",
+      "line": 318
+    },
+    {
+      "offset": 688,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 319
+    },
+    {
+      "offset": 691,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 320
+    },
+    {
+      "offset": 693,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL fn_title_word_78",
+      "line": 321
+    },
+    {
+      "offset": 696,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP \u002B8",
+      "line": 322
+    },
+    {
+      "offset": 698,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x004C",
+      "line": 323
+    },
+    {
+      "offset": 702,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 324
+    },
+    {
+      "offset": 704,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0054",
+      "line": 325
+    },
+    {
+      "offset": 708,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 326
+    },
+    {
+      "offset": 710,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,str_1",
+      "line": 327
+    },
+    {
+      "offset": 714,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 328
+    },
+    {
+      "offset": 716,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0003",
+      "line": 329
+    },
+    {
+      "offset": 720,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 330
+    },
+    {
+      "offset": 723,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 331
+    },
+    {
+      "offset": 725,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL fn_title_word_78",
+      "line": 332
+    },
+    {
+      "offset": 728,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP \u002B8",
+      "line": 333
+    },
+    {
+      "offset": 730,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 335
+    },
+    {
+      "offset": 734,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,14",
+      "line": 337
+    },
+    {
+      "offset": 738,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 338
+    },
+    {
+      "offset": 740,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 339
+    },
+    {
+      "offset": 741,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 341
+    },
+    {
+      "offset": 742,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 342
+    },
+    {
+      "offset": 744,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP2,0",
+      "line": 345
+    },
+    {
+      "offset": 748,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHR R3",
+      "line": 347
+    },
+    {
+      "offset": 750,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCR R2",
+      "line": 348
+    },
+    {
+      "offset": 752,
+      "size": 2,
+      "instruction": true,
+      "source": "    BCC __mul_next",
+      "line": 349
+    },
+    {
+      "offset": 754,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP2,RP0",
+      "line": 350
+    },
+    {
+      "offset": 756,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP0",
+      "line": 352
+    },
+    {
+      "offset": 758,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R3,R3",
+      "line": 353
+    },
+    {
+      "offset": 760,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE __mul_loop",
+      "line": 354
+    },
+    {
+      "offset": 762,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R2,R2",
+      "line": 355
+    },
+    {
+      "offset": 764,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE __mul_loop",
+      "line": 356
+    },
+    {
+      "offset": 766,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 357
+    },
+    {
+      "offset": 768,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 358
+    },
+    {
+      "offset": 769,
+      "size": 6,
+      "instruction": false,
+      "source": "    .byte 83,80,65,67,69,0",
+      "line": 360
+    },
+    {
+      "offset": 775,
+      "size": 8,
+      "instruction": false,
+      "source": "    .byte 67,72,73,67,75,69,78,0",
+      "line": 362
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_67726170686963735F7469746C655F776F726473",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_7469746C655F6368617273",
+        "signature": "obj:byte:const:10"
+      },
+      {
+        "symbol": "c_7469746C655F726F7773",
+        "signature": "obj:byte:const:63"
+      }
+    ],
+    "variables": [
+      {
+        "name": "x",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 0,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "y",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 2,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "t",
+        "type": "uint8_t*",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": true,
+        "offset": 4,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "color",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 6,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "g",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 7,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_4",
+        "end": "L_3"
+      },
+      {
+        "name": "r",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 8,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_5",
+        "end": "L_3"
+      },
+      {
+        "name": "c",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 9,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_6",
+        "end": "L_3"
+      },
+      {
+        "name": "k",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 10,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_7",
+        "end": "L_3"
+      },
+      {
+        "name": "j",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 11,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_8",
+        "end": "L_3"
+      },
+      {
+        "name": "b",
+        "type": "uint8_t",
+        "width": 1,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 12,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_9",
+        "end": "L_3"
+      },
+      {
+        "name": "pos",
+        "type": "uint16_t",
+        "width": 2,
+        "count": 0,
+        "signed": false,
+        "pointer": false,
+        "offset": 13,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_10",
+        "end": "L_3"
+      }
+    ],
+    "lines": {
+      "1": 8,
+      "5": 8,
+      "7": 8,
+      "11": 8,
+      "13": 8,
+      "15": 8,
+      "18": 8,
+      "21": 8,
+      "24": 8,
+      "27": 8,
+      "30": 8,
+      "33": 8,
+      "36": 8,
+      "39": 8,
+      "42": 10,
+      "45": 10,
+      "47": 10,
+      "50": 10,
+      "52": 10,
+      "54": 10,
+      "57": 10,
+      "61": 10,
+      "64": 10,
+      "67": 10,
+      "71": 10,
+      "74": 10,
+      "77": 10,
+      "79": 10,
+      "81": 10,
+      "84": 10,
+      "86": 10,
+      "88": 10,
+      "92": 10,
+      "95": 10,
+      "98": 10,
+      "100": 10,
+      "102": 10,
+      "105": 10,
+      "107": 10,
+      "110": 10,
+      "112": 10,
+      "115": 10,
+      "117": 10,
+      "119": 10,
+      "121": 10,
+      "125": 10,
+      "127": 10,
+      "131": 10,
+      "133": 10,
+      "137": 10,
+      "139": 10,
+      "141": 10,
+      "143": 10,
+      "147": 10,
+      "149": 10,
+      "151": 10,
+      "154": 10,
+      "157": 10,
+      "159": 10,
+      "161": 10,
+      "164": 10,
+      "167": 10,
+      "169": 10,
+      "171": 11,
+      "175": 11,
+      "178": 11,
+      "181": 11,
+      "183": 11,
+      "185": 11,
+      "188": 11,
+      "190": 11,
+      "192": 11,
+      "195": 11,
+      "199": 11,
+      "202": 11,
+      "205": 11,
+      "208": 11,
+      "211": 11,
+      "215": 11,
+      "217": 11,
+      "219": 11,
+      "222": 11,
+      "226": 11,
+      "228": 11,
+      "231": 11,
+      "234": 11,
+      "238": 11,
+      "241": 11,
+      "244": 11,
+      "247": 11,
+      "249": 11,
+      "251": 11,
+      "253": 11,
+      "255": 11,
+      "257": 11,
+      "260": 11,
+      "263": 11,
+      "266": 11,
+      "270": 11,
+      "273": 11,
+      "276": 11,
+      "279": 11,
+      "282": 11,
+      "286": 11,
+      "288": 11,
+      "290": 11,
+      "293": 11,
+      "296": 11,
+      "298": 11,
+      "301": 11,
+      "304": 11,
+      "306": 11,
+      "308": 11,
+      "310": 11,
+      "312": 11,
+      "314": 11,
+      "316": 11,
+      "318": 11,
+      "321": 11,
+      "324": 11,
+      "326": 11,
+      "330": 11,
+      "333": 11,
+      "335": 11,
+      "338": 11,
+      "340": 11,
+      "342": 11,
+      "344": 11,
+      "346": 11,
+      "348": 11,
+      "351": 11,
+      "355": 11,
+      "357": 11,
+      "360": 11,
+      "363": 11,
+      "366": 11,
+      "368": 11,
+      "370": 11,
+      "374": 11,
+      "376": 11,
+      "379": 11,
+      "381": 11,
+      "384": 11,
+      "387": 11,
+      "390": 11,
+      "392": 11,
+      "394": 11,
+      "398": 11,
+      "400": 11,
+      "404": 11,
+      "407": 11,
+      "409": 11,
+      "411": 11,
+      "415": 11,
+      "418": 11,
+      "421": 11,
+      "424": 11,
+      "427": 11,
+      "431": 11,
+      "433": 11,
+      "435": 11,
+      "438": 11,
+      "441": 11,
+      "444": 11,
+      "446": 11,
+      "450": 11,
+      "453": 11,
+      "456": 11,
+      "459": 11,
+      "461": 11,
+      "463": 11,
+      "465": 11,
+      "467": 11,
+      "469": 11,
+      "471": 11,
+      "473": 11,
+      "475": 11,
+      "477": 11,
+      "479": 11,
+      "481": 11,
+      "484": 11,
+      "487": 11,
+      "489": 11,
+      "493": 11,
+      "496": 11,
+      "499": 11,
+      "503": 11,
+      "505": 11,
+      "508": 11,
+      "511": 11,
+      "515": 11,
+      "518": 11,
+      "521": 11,
+      "523": 11,
+      "525": 11,
+      "529": 11,
+      "531": 11,
+      "534": 11,
+      "537": 11,
+      "541": 11,
+      "544": 11,
+      "547": 11,
+      "549": 11,
+      "551": 11,
+      "554": 11,
+      "557": 11,
+      "559": 11,
+      "561": 11,
+      "564": 11,
+      "567": 11,
+      "569": 11,
+      "572": 11,
+      "575": 11,
+      "578": 11,
+      "580": 11,
+      "582": 11,
+      "585": 11,
+      "588": 11,
+      "590": 11,
+      "593": 11,
+      "596": 11,
+      "599": 11,
+      "601": 11,
+      "603": 11,
+      "606": 11,
+      "609": 11,
+      "611": 11,
+      "614": 12,
+      "617": 12,
+      "621": 12,
+      "623": 12,
+      "626": 12,
+      "629": 12,
+      "631": 12,
+      "633": 12,
+      "636": 12,
+      "638": 10,
+      "652": 14,
+      "656": 14,
+      "658": 14,
+      "662": 14,
+      "664": 14,
+      "666": 14,
+      "670": 14,
+      "672": 14,
+      "676": 14,
+      "678": 14,
+      "682": 14,
+      "684": 14,
+      "688": 14,
+      "691": 14,
+      "693": 14,
+      "696": 14,
+      "698": 14,
+      "702": 14,
+      "704": 14,
+      "708": 14,
+      "710": 14,
+      "714": 14,
+      "716": 14,
+      "720": 14,
+      "723": 14,
+      "725": 14,
+      "728": 14
+    },
+    "names": {
+      "title_word": "fn_title_word_78",
+      "graphics_title_words": "c_67726170686963735F7469746C655F776F726473"
+    },
+    "locations": {
+      "1": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "5": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "7": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "11": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "13": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "15": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "18": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "21": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "24": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "27": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "30": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "33": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "36": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "39": {
+        "file": "ovl2_title.c",
+        "line": 8
+      },
+      "42": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "45": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "47": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "50": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "52": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "54": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "57": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "61": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "64": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "67": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "71": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "74": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "77": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "79": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "81": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "84": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "86": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "88": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "92": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "95": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "98": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "100": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "102": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "105": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "107": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "110": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "112": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "115": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "117": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "119": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "121": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "125": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "127": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "131": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "133": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "137": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "139": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "141": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "143": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "147": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "149": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "151": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "154": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "157": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "159": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "161": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "164": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "167": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "169": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "171": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "175": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "178": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "181": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "183": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "185": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "188": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "190": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "192": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "195": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "199": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "202": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "205": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "208": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "211": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "215": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "217": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "219": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "222": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "226": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "228": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "231": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "234": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "238": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "241": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "244": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "247": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "249": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "251": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "253": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "255": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "257": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "260": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "263": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "266": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "270": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "273": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "276": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "279": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "282": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "286": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "288": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "290": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "293": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "296": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "298": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "301": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "304": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "306": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "308": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "310": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "312": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "314": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "316": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "318": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "321": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "324": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "326": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "330": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "333": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "335": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "338": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "340": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "342": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "344": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "346": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "348": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "351": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "355": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "357": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "360": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "363": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "366": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "368": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "370": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "374": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "376": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "379": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "381": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "384": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "387": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "390": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "392": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "394": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "398": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "400": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "404": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "407": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "409": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "411": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "415": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "418": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "421": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "424": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "427": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "431": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "433": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "435": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "438": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "441": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "444": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "446": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "450": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "453": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "456": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "459": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "461": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "463": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "465": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "467": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "469": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "471": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "473": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "475": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "477": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "479": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "481": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "484": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "487": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "489": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "493": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "496": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "499": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "503": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "505": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "508": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "511": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "515": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "518": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "521": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "523": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "525": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "529": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "531": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "534": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "537": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "541": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "544": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "547": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "549": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "551": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "554": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "557": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "559": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "561": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "564": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "567": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "569": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "572": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "575": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "578": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "580": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "582": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "585": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "588": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "590": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "593": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "596": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "599": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "601": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "603": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "606": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "609": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "611": {
+        "file": "ovl2_title.c",
+        "line": 11
+      },
+      "614": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "617": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "621": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "623": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "626": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "629": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "631": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "633": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "636": {
+        "file": "ovl2_title.c",
+        "line": 12
+      },
+      "638": {
+        "file": "ovl2_title.c",
+        "line": 10
+      },
+      "652": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "656": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "658": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "662": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "664": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "666": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "670": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "672": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "676": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "678": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "682": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "684": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "688": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "691": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "693": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "696": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "698": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "702": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "704": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "708": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "710": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "714": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "716": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "720": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "723": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "725": {
+        "file": "ovl2_title.c",
+        "line": 14
+      },
+      "728": {
+        "file": "ovl2_title.c",
+        "line": 14
+      }
+    },
+    "types": [
+      {
+        "name": "uint8_t[10]",
+        "kind": "array",
+        "size": 10,
+        "element": 1,
+        "length": 10,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t[63]",
+        "kind": "array",
+        "size": 63,
+        "element": 1,
+        "length": 63,
+        "fields": null
+      },
+      {
+        "name": "uint16_t",
+        "kind": "unsigned",
+        "size": 2,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t*",
+        "kind": "pointer",
+        "size": 2,
+        "element": 1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "title_chars",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_7469746C655F6368617273",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "title_rows",
+        "type": 2,
+        "offset": 0,
+        "symbol": "c_7469746C655F726F7773",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "x",
+        "type": 3,
+        "offset": 0,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "y",
+        "type": 3,
+        "offset": 2,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "t",
+        "type": 4,
+        "offset": 4,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "color",
+        "type": 5,
+        "offset": 6,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_2",
+        "end": "L_1"
+      },
+      {
+        "name": "g",
+        "type": 5,
+        "offset": 7,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_4",
+        "end": "L_3"
+      },
+      {
+        "name": "r",
+        "type": 5,
+        "offset": 8,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_5",
+        "end": "L_3"
+      },
+      {
+        "name": "c",
+        "type": 5,
+        "offset": 9,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_6",
+        "end": "L_3"
+      },
+      {
+        "name": "k",
+        "type": 5,
+        "offset": 10,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_7",
+        "end": "L_3"
+      },
+      {
+        "name": "j",
+        "type": 5,
+        "offset": 11,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_8",
+        "end": "L_3"
+      },
+      {
+        "name": "b",
+        "type": 5,
+        "offset": 12,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_9",
+        "end": "L_3"
+      },
+      {
+        "name": "pos",
+        "type": 3,
+        "offset": 13,
+        "symbol": null,
+        "function": "title_word",
+        "start": "L_10",
+        "end": "L_3"
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 19
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.global c_67726170686963735F7469746C655F776F726473\n.extern c_7469746C655F6368617273\n.extern c_7469746C655F726F7773\n.section .bss\n.section .text\n__module_init:\n    RET\n\nfn_title_word_78:\n; C ovl2_title.c:8  static void title_word(uint16_t x,uint16_t y,const char *t,uint8_t color){\n    LDI16 RP1,15\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\n    LDS16 RP0,[SP\u002B8]\n    STXI16 [RP3\u002B0],RP0\n    LDS16 RP0,[SP\u002B6]\n    STXI16 [RP3\u002B2],RP0\n    LDS16 RP0,[SP\u002B4]\n    STXI16 [RP3\u002B4],RP0\n    LDS16 RP0,[SP\u002B2]\n    STXI [RP3\u002B6],R0\nL_2:\nL_4:\nL_5:\nL_6:\nL_7:\nL_8:\nL_9:\nL_10:\nL_12:\n; C ovl2_title.c:10  while(*t){g=0;while(title_chars[g]\u0026\u0026title_chars[g]!=*t)g\u002B\u002B;\n    LDXI16 RP0,[RP3\u002B4]\n    LDX R0,[RP0]\n    LDI R1,0\n    OR R0,R1\n    BNE \u002B3\n    JMP L_14\n    LDI16 RP0,0x0000\n    LDI R1,0\n    STXI [RP3\u002B7],R0\nL_17:\n    LDI16 RP0,c_7469746C655F6368617273\n    LDXI R2,[RP3\u002B7]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    OR R0,R1\n    BEQ L_20\n; relaxed conditional jump\n    LDI16 RP0,c_7469746C655F6368617273\n    LDXI R2,[RP3\u002B7]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    PUSH16 RP0\n    LDXI16 RP0,[RP3\u002B4]\n    LDX R0,[RP0]\n    LDI R1,0\n    MOV16 RP1,RP0\n    POP16 RP0\n    CMP16 RP0,RP1\n    LDI16 RP0,1\n    BNE \u002B4\n    LDI16 RP0,0\n    OR R0,R1\n    LDI16 RP0,0\n    BEQ \u002B2\n    INC16 RP0\n    JR L_21\nL_20:\n    LDI16 RP0,0\nL_21:\n    OR R0,R1\n    BEQ L_19\n; relaxed conditional jump\n    LDXI R0,[RP3\u002B7]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    STXI [RP3\u002B7],R0\n    MOV16 RP0,RP2\nL_18:\n    JR L_17\nL_19:\nL_16:\n; C ovl2_title.c:11  if(title_chars[g]){for(r=0;r\u003C7;r\u002B\u002B){b=title_rows[g*7\u002Br];for(k=0;k\u003C4;k\u002B\u002B){pos=(y\u002Br*4\u002Bk)*160\u002Bx/2;VLO=(uint8_t)pos;VHI=(uin\n    LDI16 RP0,c_7469746C655F6368617273\n    LDXI R2,[RP3\u002B7]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    OR R0,R1\n    BNE \u002B3\n    JMP L_22\n    LDI16 RP0,0x0000\n    LDI R1,0\n    STXI [RP3\u002B8],R0\nL_26:\n    LDXI R0,[RP3\u002B8]\n    LDI R1,0\n    LDI16 RP1,0x0007\n    CMP16 RP0,RP1\n    BLT \u002B3\n    JMP L_28\n    LDI16 RP0,c_7469746C655F726F7773\n    PUSH16 RP0\n    LDXI R0,[RP3\u002B7]\n    LDI R1,0\n    LDI16 RP1,0x0007\n    CALL __mul\n    LDXI R2,[RP3\u002B8]\n    LDI R3,0\n    ADD16 RP0,RP1\n    MOV16 RP1,RP0\n    POP16 RP0\n    ADD16 RP0,RP1\n    LDX R0,[RP0]\n    LDI R1,0\n    LDI R1,0\n    STXI [RP3\u002B12],R0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    STXI [RP3\u002B10],R0\nL_31:\n    LDXI R0,[RP3\u002B10]\n    LDI R1,0\n    LDI16 RP1,0x0004\n    CMP16 RP0,RP1\n    BLT \u002B3\n    JMP L_33\n    LDXI16 RP0,[RP3\u002B2]\n    PUSH16 RP0\n    LDXI R0,[RP3\u002B8]\n    LDI R1,0\n    SHL R0\n    RCL R1\n    SHL R0\n    RCL R1\n    MOV16 RP1,RP0\n    POP16 RP0\n    ADD16 RP0,RP1\n    LDXI R2,[RP3\u002B10]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LDI16 RP1,0x00A0\n    CALL __mul\n    PUSH16 RP0\n    LDXI16 RP0,[RP3\u002B0]\n    SHR R1\n    RCR R0\n    MOV16 RP1,RP0\n    POP16 RP0\n    ADD16 RP0,RP1\n    STXI16 [RP3\u002B13],RP0\n    LDI16 RP0,0xF104\n    PUSH16 RP0\n    LDXI16 RP0,[RP3\u002B13]\n    LDI R1,0\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\n    LDI16 RP0,0xF105\n    PUSH16 RP0\n    LDXI16 RP0,[RP3\u002B13]\n    MOV R0,R1\n    LDI R1,0\n    LDI R1,0\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\n    LDI16 RP0,0xF107\n    PUSH16 RP0\n    LDI16 RP0,0x0001\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    STXI [RP3\u002B9],R0\nL_36:\n    LDXI R0,[RP3\u002B9]\n    LDI R1,0\n    LDI16 RP1,0x0005\n    CMP16 RP0,RP1\n    BLT \u002B3\n    JMP L_38\n    LDXI R0,[RP3\u002B12]\n    LDI R1,0\n    PUSH16 RP0\n    LDI16 RP0,0x0010\n    LDXI R2,[RP3\u002B9]\n    LDI R3,0\n    ANDI R2,15\n    BEQ L_43\nL_42:\n    SAR R1\n    RCR R0\n    DEC R2\n    BNE L_42\nL_43:\n    MOV16 RP1,RP0\n    POP16 RP0\n    AND R0,R2\n    AND R1,R3\n    OR R0,R1\n    BEQ L_40\n; relaxed conditional jump\n    LDXI R0,[RP3\u002B6]\n    LDI R1,0\n    JR L_41\nL_40:\n    LDI16 RP0,0x0000\nL_41:\n    LDI R1,0\n    STXI [RP3\u002B11],R0\n    LDI16 RP0,0xF106\n    PUSH16 RP0\n    LDXI R0,[RP3\u002B11]\n    LDI R1,0\n    LDI16 RP1,0x0011\n    CALL __mul\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\n    LDI16 RP0,0xF106\n    PUSH16 RP0\n    LDXI R0,[RP3\u002B11]\n    LDI R1,0\n    LDI16 RP1,0x0011\n    CALL __mul\n    LDI R1,0\n    POP16 RP1\n    STX [RP1],R0\nL_39:\nL_37:\n    LDXI R0,[RP3\u002B9]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    STXI [RP3\u002B9],R0\n    MOV16 RP0,RP2\n    JMP L_36\nL_38:\nL_35:\nL_34:\nL_32:\n    LDXI R0,[RP3\u002B10]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    STXI [RP3\u002B10],R0\n    MOV16 RP0,RP2\n    JMP L_31\nL_33:\nL_30:\nL_29:\nL_27:\n    LDXI R0,[RP3\u002B8]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    STXI [RP3\u002B8],R0\n    MOV16 RP0,RP2\n    JMP L_26\nL_28:\nL_25:\nL_24:\nL_22:\n; C ovl2_title.c:12  x\u002B=24;t\u002B\u002B;}\n    LDXI16 RP0,[RP3\u002B0]\n    LDI16 RP1,0x0018\n    ADD16 RP0,RP1\n    STXI16 [RP3\u002B0],RP0\n    LDXI16 RP0,[RP3\u002B4]\n    MOV16 RP2,RP0\n    INC16 RP0\n    STXI16 [RP3\u002B4],RP0\n    MOV16 RP0,RP2\nL_15:\nL_13:\n; C ovl2_title.c:10  while(*t){g=0;while(title_chars[g]\u0026\u0026title_chars[g]!=*t)g\u002B\u002B;\n    JMP L_12\nL_14:\nL_11:\nL_3:\n    LDI16 RP0,0\nL_1:\n    LDI16 RP1,15\n    ADD16 RP3,RP1\n    RET\n\nc_67726170686963735F7469746C655F776F726473:\n; C ovl2_title.c:14  void graphics_title_words(void){title_word(100,48,\u0022SPACE\u0022,4);title_word(76,84,\u0022CHICKEN\u0022,3);}\n    LDI16 RP1,14\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BLO __frame_fault\n; relaxed conditional jump\nL_45:\n    LDI16 RP0,0x0064\n    PUSH16 RP0\n    LDI16 RP0,0x0030\n    PUSH16 RP0\n    LDI16 RP0,str_0\n    PUSH16 RP0\n    LDI16 RP0,0x0004\n    LDI R1,0\n    PUSH16 RP0\n    CALL fn_title_word_78\n    ADJSP \u002B8\n    LDI16 RP0,0x004C\n    PUSH16 RP0\n    LDI16 RP0,0x0054\n    PUSH16 RP0\n    LDI16 RP0,str_1\n    PUSH16 RP0\n    LDI16 RP0,0x0003\n    LDI R1,0\n    PUSH16 RP0\n    CALL fn_title_word_78\n    ADJSP \u002B8\nL_46:\n    LDI16 RP0,0\nL_44:\n    LDI16 RP1,14\n    ADD16 RP3,RP1\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\n; 16-bit shift and add. Return low product in RP0.\n__mul:\n    LDI16 RP2,0\n__mul_loop:\n    SHR R3\n    RCR R2\n    BCC __mul_next\n    ADD16 RP2,RP0\n__mul_next:\n    ADD16 RP0,RP0\n    TEST R3,R3\n    BNE __mul_loop\n    TEST R2,R2\n    BNE __mul_loop\n    MOV16 RP0,RP2\n    RET\nstr_0:\n    .byte 83,80,65,67,69,0\nstr_1:\n    .byte 67,72,73,67,75,69,78,0\n",
+  "magic": "AHN8-A8O-1"
+}

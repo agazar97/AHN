@@ -1,0 +1,136 @@
+{
+  "imageBytes": 31981,
+  "vectorBytes": 2,
+  "codeBytes": 25136,
+  "dataBytes": 2749,
+  "programBytes": 27885,
+  "romSpanBytes": 27885,
+  "bssBytes": 2075,
+  "instructions": 9042,
+  "optimizations": 1170,
+  "optimization": "Os",
+  "modules": [
+    {
+      "name": "audio.c",
+      "romAddress": 4219,
+      "romBytes": 571,
+      "codeBytes": 571,
+      "dataBytes": 0,
+      "bssAddress": 32784,
+      "bssBytes": 24,
+      "relocations": 34,
+      "optimization": "Os"
+    },
+    {
+      "name": "audio_irq.asm",
+      "romAddress": 4790,
+      "romBytes": 2301,
+      "codeBytes": 1195,
+      "dataBytes": 1106,
+      "bssAddress": 32808,
+      "bssBytes": 0,
+      "relocations": 45,
+      "optimization": null
+    },
+    {
+      "name": "boss.c",
+      "romAddress": 7091,
+      "romBytes": 1892,
+      "codeBytes": 1892,
+      "dataBytes": 0,
+      "bssAddress": 32808,
+      "bssBytes": 12,
+      "relocations": 164,
+      "optimization": "Os"
+    },
+    {
+      "name": "effects.c",
+      "romAddress": 8983,
+      "romBytes": 1556,
+      "codeBytes": 1556,
+      "dataBytes": 0,
+      "bssAddress": 32820,
+      "bssBytes": 56,
+      "relocations": 81,
+      "optimization": "Os"
+    },
+    {
+      "name": "game.c",
+      "romAddress": 10539,
+      "romBytes": 7040,
+      "codeBytes": 7040,
+      "dataBytes": 0,
+      "bssAddress": 32876,
+      "bssBytes": 240,
+      "relocations": 465,
+      "optimization": "Os"
+    },
+    {
+      "name": "graphics.c",
+      "romAddress": 17579,
+      "romBytes": 7544,
+      "codeBytes": 6251,
+      "dataBytes": 1293,
+      "bssAddress": 33116,
+      "bssBytes": 1404,
+      "relocations": 375,
+      "optimization": "Os"
+    },
+    {
+      "name": "main.c",
+      "romAddress": 25123,
+      "romBytes": 2208,
+      "codeBytes": 2114,
+      "dataBytes": 94,
+      "bssAddress": 34520,
+      "bssBytes": 0,
+      "relocations": 194,
+      "optimization": "Os"
+    },
+    {
+      "name": "__overlay_dispatch.asm",
+      "romAddress": 27331,
+      "romBytes": 208,
+      "codeBytes": 208,
+      "dataBytes": 0,
+      "bssAddress": 34520,
+      "bssBytes": 65,
+      "relocations": 20,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_bios.asm",
+      "romAddress": 27539,
+      "romBytes": 0,
+      "codeBytes": 0,
+      "dataBytes": 0,
+      "bssAddress": 34585,
+      "bssBytes": 0,
+      "relocations": 0,
+      "optimization": null
+    },
+    {
+      "name": "ahn8_hal.c",
+      "romAddress": 27539,
+      "romBytes": 846,
+      "codeBytes": 846,
+      "dataBytes": 0,
+      "bssAddress": 34585,
+      "bssBytes": 0,
+      "relocations": 32,
+      "optimization": "Os"
+    },
+    {
+      "name": "ahn8_input2.c",
+      "romAddress": 28385,
+      "romBytes": 3596,
+      "codeBytes": 3340,
+      "dataBytes": 256,
+      "bssAddress": 34585,
+      "bssBytes": 274,
+      "relocations": 384,
+      "optimization": "Os"
+    }
+  ],
+  "bootImage": true
+}
