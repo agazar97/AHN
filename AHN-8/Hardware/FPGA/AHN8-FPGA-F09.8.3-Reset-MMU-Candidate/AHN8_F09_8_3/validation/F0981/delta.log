@@ -1,0 +1,4 @@
+PASS sole hardware file delta: rtl/ahn8_audio_sprite_demo_rom.v
+PASS 4096-byte generated synchronous ROM exact zero-padded image
+PASS identical Gowin project contents, constraints, IP, PLL, other RTL
+PASS original audio sprite regression image preserved outside synthesis

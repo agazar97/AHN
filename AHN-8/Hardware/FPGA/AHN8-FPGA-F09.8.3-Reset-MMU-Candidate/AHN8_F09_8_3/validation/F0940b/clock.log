@@ -1,0 +1,6 @@
+PASS 37 distinct active project files
+PASS 22 matching rPLL parameters, PHY 81.0 MHz, D3 27.0 MHz
+PASS nominal D3 rise/fall/next rise (ns) 6.173 24.691 43.21
+PASS requested placement of shared TMDS reset at R2C40 and three PSRAM cells at R18C3
+PASS primary network request for exact 752 reset loads (39 DDR RESET, 2 BSRAM RESETB, 701 CLEAR, 10 PRESET)
+PASS SD and input sources and nine non-overlapping pin assignments

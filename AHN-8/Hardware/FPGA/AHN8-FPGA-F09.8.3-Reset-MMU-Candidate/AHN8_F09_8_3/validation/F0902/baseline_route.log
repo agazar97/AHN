@@ -1,0 +1,12 @@
+Build AHN8_F09_0_1
+Logic      7988/8640    652 free   +317 saved vs F09.0.0     +0 saved vs F09.0.1
+CLS        4242/4320     78 free    +39 saved vs F09.0.0     +0 saved vs F09.0.1
+Register   3553/6771   3218 free    +38 saved vs F09.0.0     +0 saved vs F09.0.1
+BSRAM        25/  26      1 free     +0 saved vs F09.0.0     +0 saved vs F09.0.1
+Setup      2 violated endpoints (including recovery)
+Hold       0 violated endpoints (including removal)
+Setup      worst reported slack +0.237 ns
+Hold       worst reported slack +0.396 ns
+Recovery   worst reported slack -0.868 ns
+Removal    worst reported slack +1.494 ns
+INCOMPLETE OR FAILED: Setup endpoints, Recovery slack

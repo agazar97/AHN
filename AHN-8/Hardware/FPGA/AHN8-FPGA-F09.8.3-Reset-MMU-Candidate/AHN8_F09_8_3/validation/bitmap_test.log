@@ -1,0 +1,4 @@
+PASS guest ROM diagnostic and 38400-byte bitmap generation; sys cycles 4871788, retired 124358
+PASS one full bitmap frame, 307200 active physical pixels, 112799 control periods, exact TMDS decode; CPU retired 8153, debug completions 10337
+PASS no dropped lines, max render 1018 sys cycles / 1600; max accepted burst response 27 sys cycles, 4810 VDP bursts
+PASS forced deadline miss, 1280 black physical pixels and recovery on next row

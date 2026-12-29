@@ -1,0 +1,2 @@
+PASS timer/PIC register, countdown, periodic, W1C, mask and VDP source
+PASS F06.1.7 versus F06.1.3 and F06.0.0: 1095184 cycles, max pending age 18

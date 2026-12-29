@@ -1,0 +1,1 @@
+PASS: all active RTL, SDC, project contents, vendor IP and Pico firmware byte-identical to F09.4.0a; CST differs only by one documented CLOCK_LOC request and comments. No new timing exceptions.

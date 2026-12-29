@@ -1,0 +1,5 @@
+# Standalone resource cross-check. This does not predict Gowin placement.
+read_verilog rtl/ahn8_input.v
+synth_gowin -top ahn8_input -noiopads
+check -assert
+stat

@@ -1,0 +1,17 @@
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+synth_gowin -family gw1n -noiopads -nowidelut
+Module         version    LUT1-4   ALU     FF   RAM16   BSRAM   MUX5-8   DSP stubs
+memory         F08.0.0      629   154    638       0       0        0           0
+memory         F08.1.0      494   154    637       0       0        0           0
+video          F08.0.0      188   129     71       0       0        0           0
+video          F08.1.0      110    69     65       0       0        0           0
+audio          F08.0.0     1432   268    631       0       3        0           2
+audio          F08.1.0     1325   281    536       0       3        0           2
+synth_gowin -family gw1n -noiopads 
+Module         version    LUT1-4   ALU     FF   RAM16   BSRAM   MUX5-8   DSP stubs
+memory         F08.0.0      770   154    638       0       0      183           0
+memory         F08.1.0      667   154    637       0       0      211           0
+video          F08.0.0      175   120     71       0       0       18           0
+video          F08.1.0      236    69     65       0       0      171           0
+audio          F08.0.0     1453   268    631       0       3      169           2
+audio          F08.1.0     1343   266    536       0       3      167           2

@@ -1,0 +1,2924 @@
+{
+  "name": "ovl22_browsernav.c",
+  "text": "BBNACABC0BNAAKBG0IADcAAAEwAAABEgACEAAAATAAAAESAAIQAAABMAAAARIAAhAAAAJQAAABMAAAARIAAhAAAAESAAIQAAABEgACEAAAATAAAAlACQAAChApAAACUAAAAkAAAAUQQTAAAAcwJEAFEEcgATAAEAESAAIQAAAJAAABMAAAATQAgAQNAEE0AIAELQE0AAoEbQgANwAAAgAAAAESAAUQQTAAAAcwJEAFEEcgCQAAATAAAAcQCQAAATAAAAE0AIAEDQBBNACABC0BNAAKBG0IADcAAAIAAAABEgAFEEcgAgAAAAESAAEoBFABEgACEAAAASIBMAAAARIAAhAAAAJQAAAJAAABMAAAATQAgAQNAEE0AIAELQE0AAoEbQgANwAACkAAIpGAAoGAARIABXAHcDESD/E0AAAEYQfAAgAAAAESAAUQRyACAAAAARIAASgEUAESAAIQAAABIgcQAkAAAAUQRyACQAAAASgEUAJQAAABIgkAAAKBgAESAAVwB3AxEg/xNAAABGEH0AIAAAABEgAEQAIEAAABFgAEYQfAAgAAAAESAAEoBEABEgACEAAAASIHEAJAAAACBAAAARYABAECRAAABGEIAAJAAAABKARAAlAAAAEiCQAAATAAAAE0AIAEDQBAFxAEFycm93cyBFbnRlciBCYWNrIFIA",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "__module_init",
+      "section": "Text",
+      "value": 0,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F6F70656E",
+      "section": "Text",
+      "value": 1,
+      "global": true
+    },
+    {
+      "name": "L_2",
+      "section": "Text",
+      "value": 18,
+      "global": false
+    },
+    {
+      "name": "L_6",
+      "section": "Text",
+      "value": 130,
+      "global": false
+    },
+    {
+      "name": "L_4",
+      "section": "Text",
+      "value": 130,
+      "global": false
+    },
+    {
+      "name": "L_3",
+      "section": "Text",
+      "value": 130,
+      "global": false
+    },
+    {
+      "name": "L_1",
+      "section": "Text",
+      "value": 134,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F72656672657368",
+      "section": "Text",
+      "value": 141,
+      "global": true
+    },
+    {
+      "name": "L_8",
+      "section": "Text",
+      "value": 158,
+      "global": false
+    },
+    {
+      "name": "L_12",
+      "section": "Text",
+      "value": 188,
+      "global": false
+    },
+    {
+      "name": "L_10",
+      "section": "Text",
+      "value": 188,
+      "global": false
+    },
+    {
+      "name": "L_9",
+      "section": "Text",
+      "value": 191,
+      "global": false
+    },
+    {
+      "name": "L_7",
+      "section": "Text",
+      "value": 195,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F7570",
+      "section": "Text",
+      "value": 202,
+      "global": true
+    },
+    {
+      "name": "L_14",
+      "section": "Text",
+      "value": 219,
+      "global": false
+    },
+    {
+      "name": "L_18",
+      "section": "Text",
+      "value": 268,
+      "global": false
+    },
+    {
+      "name": "L_16",
+      "section": "Text",
+      "value": 268,
+      "global": false
+    },
+    {
+      "name": "L_15",
+      "section": "Text",
+      "value": 268,
+      "global": false
+    },
+    {
+      "name": "L_13",
+      "section": "Text",
+      "value": 272,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F6D6F7665",
+      "section": "Text",
+      "value": 279,
+      "global": true
+    },
+    {
+      "name": "L_20",
+      "section": "Text",
+      "value": 302,
+      "global": false
+    },
+    {
+      "name": "L_25",
+      "section": "Text",
+      "value": 356,
+      "global": false
+    },
+    {
+      "name": "L_29",
+      "section": "Text",
+      "value": 381,
+      "global": false
+    },
+    {
+      "name": "L_27",
+      "section": "Text",
+      "value": 381,
+      "global": false
+    },
+    {
+      "name": "L_26",
+      "section": "Text",
+      "value": 381,
+      "global": false
+    },
+    {
+      "name": "L_24",
+      "section": "Text",
+      "value": 381,
+      "global": false
+    },
+    {
+      "name": "L_22",
+      "section": "Text",
+      "value": 381,
+      "global": false
+    },
+    {
+      "name": "L_33",
+      "section": "Text",
+      "value": 444,
+      "global": false
+    },
+    {
+      "name": "L_37",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_35",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_34",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_32",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_30",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_21",
+      "section": "Text",
+      "value": 482,
+      "global": false
+    },
+    {
+      "name": "L_19",
+      "section": "Text",
+      "value": 486,
+      "global": false
+    },
+    {
+      "name": "__frame_fault",
+      "section": "Text",
+      "value": 493,
+      "global": false
+    },
+    {
+      "name": "str_0",
+      "section": "Text",
+      "value": 496,
+      "global": false
+    },
+    {
+      "name": "c_62726F777365725F7363616E",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_61686E385F66735F6D6F756E74",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_62726F777365725F737461747573",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_656469745F6D6F6465",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_636F6E6669726D5F64656C657465",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6D61726B5F6D6F6465",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6D6F756E746564",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6465707468",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_73656C6563746564",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_746F74616C",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6669727374",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_6572726F72",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "c_656E7472795F636F756E74",
+      "section": "Undefined",
+      "value": 0,
+      "global": true
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 16,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 31
+    },
+    {
+      "offset": 27,
+      "kind": "Address",
+      "symbol": "c_6D6F756E746564",
+      "addend": 0,
+      "line": 36
+    },
+    {
+      "offset": 38,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 39
+    },
+    {
+      "offset": 49,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 42
+    },
+    {
+      "offset": 53,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 43
+    },
+    {
+      "offset": 64,
+      "kind": "Address",
+      "symbol": "c_6D61726B5F6D6F6465",
+      "addend": 0,
+      "line": 46
+    },
+    {
+      "offset": 71,
+      "kind": "Address",
+      "symbol": "c_636F6E6669726D5F64656C657465",
+      "addend": 0,
+      "line": 48
+    },
+    {
+      "offset": 78,
+      "kind": "Address",
+      "symbol": "c_656469745F6D6F6465",
+      "addend": 0,
+      "line": 50
+    },
+    {
+      "offset": 82,
+      "kind": "Word",
+      "symbol": "str_0",
+      "addend": 0,
+      "line": 51
+    },
+    {
+      "offset": 87,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F737461747573",
+      "addend": 0,
+      "line": 53
+    },
+    {
+      "offset": 92,
+      "kind": "Address",
+      "symbol": "c_61686E385F66735F6D6F756E74",
+      "addend": 0,
+      "line": 55
+    },
+    {
+      "offset": 96,
+      "kind": "Address",
+      "symbol": "c_6572726F72",
+      "addend": 0,
+      "line": 56
+    },
+    {
+      "offset": 100,
+      "kind": "Address",
+      "symbol": "c_6572726F72",
+      "addend": 0,
+      "line": 57
+    },
+    {
+      "offset": 115,
+      "kind": "Relative",
+      "symbol": "L_4",
+      "addend": 0,
+      "line": 63
+    },
+    {
+      "offset": 125,
+      "kind": "Address",
+      "symbol": "c_6D6F756E746564",
+      "addend": 0,
+      "line": 67
+    },
+    {
+      "offset": 128,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F7363616E",
+      "addend": 0,
+      "line": 68
+    },
+    {
+      "offset": 156,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 85
+    },
+    {
+      "offset": 160,
+      "kind": "Address",
+      "symbol": "c_6D6F756E746564",
+      "addend": 0,
+      "line": 88
+    },
+    {
+      "offset": 178,
+      "kind": "Relative",
+      "symbol": "L_10",
+      "addend": 0,
+      "line": 95
+    },
+    {
+      "offset": 180,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F6F70656E",
+      "addend": 0,
+      "line": 97
+    },
+    {
+      "offset": 187,
+      "kind": "Relative",
+      "symbol": "L_7",
+      "addend": 0,
+      "line": 99
+    },
+    {
+      "offset": 189,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F7363616E",
+      "addend": 0,
+      "line": 102
+    },
+    {
+      "offset": 217,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 117
+    },
+    {
+      "offset": 221,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 120
+    },
+    {
+      "offset": 229,
+      "kind": "Relative",
+      "symbol": "L_16",
+      "addend": 0,
+      "line": 123
+    },
+    {
+      "offset": 232,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 125
+    },
+    {
+      "offset": 246,
+      "kind": "Address",
+      "symbol": "c_6465707468",
+      "addend": 0,
+      "line": 130
+    },
+    {
+      "offset": 259,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 134
+    },
+    {
+      "offset": 263,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 135
+    },
+    {
+      "offset": 266,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F7363616E",
+      "addend": 0,
+      "line": 136
+    },
+    {
+      "offset": 294,
+      "kind": "Address",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 153
+    },
+    {
+      "offset": 322,
+      "kind": "Relative",
+      "symbol": "L_22",
+      "addend": 0,
+      "line": 165
+    },
+    {
+      "offset": 325,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 167
+    },
+    {
+      "offset": 333,
+      "kind": "Relative",
+      "symbol": "L_25",
+      "addend": 0,
+      "line": 170
+    },
+    {
+      "offset": 336,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 172
+    },
+    {
+      "offset": 350,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 177
+    },
+    {
+      "offset": 355,
+      "kind": "Relative",
+      "symbol": "L_26",
+      "addend": 0,
+      "line": 179
+    },
+    {
+      "offset": 358,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 181
+    },
+    {
+      "offset": 363,
+      "kind": "Relative",
+      "symbol": "L_27",
+      "addend": 0,
+      "line": 183
+    },
+    {
+      "offset": 366,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 185
+    },
+    {
+      "offset": 374,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 188
+    },
+    {
+      "offset": 379,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F7363616E",
+      "addend": 0,
+      "line": 190
+    },
+    {
+      "offset": 401,
+      "kind": "Relative",
+      "symbol": "L_30",
+      "addend": 0,
+      "line": 204
+    },
+    {
+      "offset": 404,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 206
+    },
+    {
+      "offset": 413,
+      "kind": "Address",
+      "symbol": "c_746F74616C",
+      "addend": 0,
+      "line": 209
+    },
+    {
+      "offset": 421,
+      "kind": "Relative",
+      "symbol": "L_33",
+      "addend": 0,
+      "line": 212
+    },
+    {
+      "offset": 424,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 214
+    },
+    {
+      "offset": 438,
+      "kind": "Address",
+      "symbol": "c_73656C6563746564",
+      "addend": 0,
+      "line": 219
+    },
+    {
+      "offset": 443,
+      "kind": "Relative",
+      "symbol": "L_34",
+      "addend": 0,
+      "line": 221
+    },
+    {
+      "offset": 446,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 223
+    },
+    {
+      "offset": 450,
+      "kind": "Address",
+      "symbol": "c_746F74616C",
+      "addend": 0,
+      "line": 224
+    },
+    {
+      "offset": 459,
+      "kind": "Address",
+      "symbol": "c_656E7472795F636F756E74",
+      "addend": 0,
+      "line": 227
+    },
+    {
+      "offset": 464,
+      "kind": "Relative",
+      "symbol": "L_35",
+      "addend": 0,
+      "line": 229
+    },
+    {
+      "offset": 467,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 231
+    },
+    {
+      "offset": 475,
+      "kind": "Address",
+      "symbol": "c_6669727374",
+      "addend": 0,
+      "line": 234
+    },
+    {
+      "offset": 480,
+      "kind": "Address",
+      "symbol": "c_62726F777365725F7363616E",
+      "addend": 0,
+      "line": 236
+    },
+    {
+      "offset": 495,
+      "kind": "Relative",
+      "symbol": "__frame_fault",
+      "addend": 0,
+      "line": 250
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 22
+    },
+    {
+      "offset": 1,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 26
+    },
+    {
+      "offset": 5,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 27
+    },
+    {
+      "offset": 7,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 28
+    },
+    {
+      "offset": 11,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 29
+    },
+    {
+      "offset": 13,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 30
+    },
+    {
+      "offset": 15,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 31
+    },
+    {
+      "offset": 18,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 34
+    },
+    {
+      "offset": 22,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 35
+    },
+    {
+      "offset": 25,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6D6F756E746564\u002B0],R0",
+      "line": 36
+    },
+    {
+      "offset": 29,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 37
+    },
+    {
+      "offset": 33,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 38
+    },
+    {
+      "offset": 36,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6465707468\u002B0],R0",
+      "line": 39
+    },
+    {
+      "offset": 40,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 40
+    },
+    {
+      "offset": 44,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 41
+    },
+    {
+      "offset": 47,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_73656C6563746564\u002B0],R0",
+      "line": 42
+    },
+    {
+      "offset": 51,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_6669727374\u002B0],RP0",
+      "line": 43
+    },
+    {
+      "offset": 55,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 44
+    },
+    {
+      "offset": 59,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 45
+    },
+    {
+      "offset": 62,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6D61726B5F6D6F6465\u002B0],R0",
+      "line": 46
+    },
+    {
+      "offset": 66,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 47
+    },
+    {
+      "offset": 69,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_636F6E6669726D5F64656C657465\u002B0],R0",
+      "line": 48
+    },
+    {
+      "offset": 73,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 49
+    },
+    {
+      "offset": 76,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_656469745F6D6F6465\u002B0],R0",
+      "line": 50
+    },
+    {
+      "offset": 80,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,str_0",
+      "line": 51
+    },
+    {
+      "offset": 84,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP0",
+      "line": 52
+    },
+    {
+      "offset": 86,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F737461747573",
+      "line": 53
+    },
+    {
+      "offset": 89,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP \u002B2",
+      "line": 54
+    },
+    {
+      "offset": 91,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_61686E385F66735F6D6F756E74",
+      "line": 55
+    },
+    {
+      "offset": 94,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_6572726F72\u002B0],RP0",
+      "line": 56
+    },
+    {
+      "offset": 98,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP0,[c_6572726F72]",
+      "line": 57
+    },
+    {
+      "offset": 102,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 58
+    },
+    {
+      "offset": 104,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 59
+    },
+    {
+      "offset": 108,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE \u002B2",
+      "line": 60
+    },
+    {
+      "offset": 110,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 61
+    },
+    {
+      "offset": 112,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 62
+    },
+    {
+      "offset": 114,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_4",
+      "line": 63
+    },
+    {
+      "offset": 116,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0001",
+      "line": 65
+    },
+    {
+      "offset": 120,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 66
+    },
+    {
+      "offset": 123,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6D6F756E746564\u002B0],R0",
+      "line": 67
+    },
+    {
+      "offset": 127,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F7363616E",
+      "line": 68
+    },
+    {
+      "offset": 130,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 72
+    },
+    {
+      "offset": 134,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 74
+    },
+    {
+      "offset": 138,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 75
+    },
+    {
+      "offset": 140,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 76
+    },
+    {
+      "offset": 141,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 80
+    },
+    {
+      "offset": 145,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 81
+    },
+    {
+      "offset": 147,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 82
+    },
+    {
+      "offset": 151,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 83
+    },
+    {
+      "offset": 153,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 84
+    },
+    {
+      "offset": 155,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 85
+    },
+    {
+      "offset": 158,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_6D6F756E746564]",
+      "line": 88
+    },
+    {
+      "offset": 162,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 89
+    },
+    {
+      "offset": 165,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 90
+    },
+    {
+      "offset": 167,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 91
+    },
+    {
+      "offset": 171,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE \u002B2",
+      "line": 92
+    },
+    {
+      "offset": 173,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 93
+    },
+    {
+      "offset": 175,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 94
+    },
+    {
+      "offset": 177,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_10",
+      "line": 95
+    },
+    {
+      "offset": 179,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F6F70656E",
+      "line": 97
+    },
+    {
+      "offset": 182,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 98
+    },
+    {
+      "offset": 186,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_7",
+      "line": 99
+    },
+    {
+      "offset": 188,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F7363616E",
+      "line": 102
+    },
+    {
+      "offset": 191,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 104
+    },
+    {
+      "offset": 195,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 106
+    },
+    {
+      "offset": 199,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 107
+    },
+    {
+      "offset": 201,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 108
+    },
+    {
+      "offset": 202,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 112
+    },
+    {
+      "offset": 206,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 113
+    },
+    {
+      "offset": 208,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 114
+    },
+    {
+      "offset": 212,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 115
+    },
+    {
+      "offset": 214,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 116
+    },
+    {
+      "offset": 216,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 117
+    },
+    {
+      "offset": 219,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_6465707468]",
+      "line": 120
+    },
+    {
+      "offset": 223,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 121
+    },
+    {
+      "offset": 226,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 122
+    },
+    {
+      "offset": 228,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_16",
+      "line": 123
+    },
+    {
+      "offset": 230,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_6465707468]",
+      "line": 125
+    },
+    {
+      "offset": 234,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 126
+    },
+    {
+      "offset": 237,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 127
+    },
+    {
+      "offset": 239,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP0",
+      "line": 128
+    },
+    {
+      "offset": 241,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 129
+    },
+    {
+      "offset": 244,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_6465707468\u002B0],R0",
+      "line": 130
+    },
+    {
+      "offset": 248,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 131
+    },
+    {
+      "offset": 250,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0x0000",
+      "line": 132
+    },
+    {
+      "offset": 254,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 133
+    },
+    {
+      "offset": 257,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_73656C6563746564\u002B0],R0",
+      "line": 134
+    },
+    {
+      "offset": 261,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_6669727374\u002B0],RP0",
+      "line": 135
+    },
+    {
+      "offset": 265,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F7363616E",
+      "line": 136
+    },
+    {
+      "offset": 268,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 140
+    },
+    {
+      "offset": 272,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 142
+    },
+    {
+      "offset": 276,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 143
+    },
+    {
+      "offset": 278,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 144
+    },
+    {
+      "offset": 279,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 148
+    },
+    {
+      "offset": 283,
+      "size": 2,
+      "instruction": true,
+      "source": "    SUB16 RP3,RP1",
+      "line": 149
+    },
+    {
+      "offset": 285,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0xA000",
+      "line": 150
+    },
+    {
+      "offset": 289,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP3,RP1",
+      "line": 151
+    },
+    {
+      "offset": 291,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS \u002B3",
+      "line": 152
+    },
+    {
+      "offset": 293,
+      "size": 3,
+      "instruction": true,
+      "source": "    JMP __frame_fault",
+      "line": 153
+    },
+    {
+      "offset": 296,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B2]",
+      "line": 154
+    },
+    {
+      "offset": 299,
+      "size": 3,
+      "instruction": true,
+      "source": "    STXI [RP3\u002B0],R0",
+      "line": 155
+    },
+    {
+      "offset": 302,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B0]",
+      "line": 158
+    },
+    {
+      "offset": 305,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 159
+    },
+    {
+      "offset": 308,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R0,R0",
+      "line": 160
+    },
+    {
+      "offset": 310,
+      "size": 2,
+      "instruction": true,
+      "source": "    BPL \u002B3",
+      "line": 161
+    },
+    {
+      "offset": 312,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,255",
+      "line": 162
+    },
+    {
+      "offset": 315,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0000",
+      "line": 163
+    },
+    {
+      "offset": 319,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 164
+    },
+    {
+      "offset": 321,
+      "size": 2,
+      "instruction": true,
+      "source": "    BGE L_22",
+      "line": 165
+    },
+    {
+      "offset": 323,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_73656C6563746564]",
+      "line": 167
+    },
+    {
+      "offset": 327,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 168
+    },
+    {
+      "offset": 330,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 169
+    },
+    {
+      "offset": 332,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_25",
+      "line": 170
+    },
+    {
+      "offset": 334,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_73656C6563746564]",
+      "line": 172
+    },
+    {
+      "offset": 338,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 173
+    },
+    {
+      "offset": 341,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 174
+    },
+    {
+      "offset": 343,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP0",
+      "line": 175
+    },
+    {
+      "offset": 345,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 176
+    },
+    {
+      "offset": 348,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_73656C6563746564\u002B0],R0",
+      "line": 177
+    },
+    {
+      "offset": 352,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 178
+    },
+    {
+      "offset": 354,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_26",
+      "line": 179
+    },
+    {
+      "offset": 356,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP0,[c_6669727374]",
+      "line": 181
+    },
+    {
+      "offset": 360,
+      "size": 2,
+      "instruction": true,
+      "source": "    OR R0,R1",
+      "line": 182
+    },
+    {
+      "offset": 362,
+      "size": 2,
+      "instruction": true,
+      "source": "    BEQ L_27",
+      "line": 183
+    },
+    {
+      "offset": 364,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP0,[c_6669727374]",
+      "line": 185
+    },
+    {
+      "offset": 368,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 186
+    },
+    {
+      "offset": 370,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC16 RP0",
+      "line": 187
+    },
+    {
+      "offset": 372,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_6669727374\u002B0],RP0",
+      "line": 188
+    },
+    {
+      "offset": 376,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 189
+    },
+    {
+      "offset": 378,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F7363616E",
+      "line": 190
+    },
+    {
+      "offset": 381,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDXI R0,[RP3\u002B0]",
+      "line": 197
+    },
+    {
+      "offset": 384,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 198
+    },
+    {
+      "offset": 387,
+      "size": 2,
+      "instruction": true,
+      "source": "    TEST R0,R0",
+      "line": 199
+    },
+    {
+      "offset": 389,
+      "size": 2,
+      "instruction": true,
+      "source": "    BPL \u002B3",
+      "line": 200
+    },
+    {
+      "offset": 391,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,255",
+      "line": 201
+    },
+    {
+      "offset": 394,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,0x0000",
+      "line": 202
+    },
+    {
+      "offset": 398,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 203
+    },
+    {
+      "offset": 400,
+      "size": 2,
+      "instruction": true,
+      "source": "    BLE L_30",
+      "line": 204
+    },
+    {
+      "offset": 402,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_73656C6563746564]",
+      "line": 206
+    },
+    {
+      "offset": 406,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 207
+    },
+    {
+      "offset": 409,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 208
+    },
+    {
+      "offset": 411,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R2,[c_746F74616C]",
+      "line": 209
+    },
+    {
+      "offset": 415,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 210
+    },
+    {
+      "offset": 418,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 211
+    },
+    {
+      "offset": 420,
+      "size": 2,
+      "instruction": true,
+      "source": "    BGE L_33",
+      "line": 212
+    },
+    {
+      "offset": 422,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R0,[c_73656C6563746564]",
+      "line": 214
+    },
+    {
+      "offset": 426,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 215
+    },
+    {
+      "offset": 429,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 216
+    },
+    {
+      "offset": 431,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 217
+    },
+    {
+      "offset": 433,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R1,0",
+      "line": 218
+    },
+    {
+      "offset": 436,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST [c_73656C6563746564\u002B0],R0",
+      "line": 219
+    },
+    {
+      "offset": 440,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 220
+    },
+    {
+      "offset": 442,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR L_34",
+      "line": 221
+    },
+    {
+      "offset": 444,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP0,[c_6669727374]",
+      "line": 223
+    },
+    {
+      "offset": 448,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD R2,[c_746F74616C]",
+      "line": 224
+    },
+    {
+      "offset": 452,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R3,0",
+      "line": 225
+    },
+    {
+      "offset": 455,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP0,RP1",
+      "line": 226
+    },
+    {
+      "offset": 457,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP1,[c_656E7472795F636F756E74]",
+      "line": 227
+    },
+    {
+      "offset": 461,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP1",
+      "line": 228
+    },
+    {
+      "offset": 463,
+      "size": 2,
+      "instruction": true,
+      "source": "    BHS L_35",
+      "line": 229
+    },
+    {
+      "offset": 465,
+      "size": 4,
+      "instruction": true,
+      "source": "    LD16 RP0,[c_6669727374]",
+      "line": 231
+    },
+    {
+      "offset": 469,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP2,RP0",
+      "line": 232
+    },
+    {
+      "offset": 471,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 233
+    },
+    {
+      "offset": 473,
+      "size": 4,
+      "instruction": true,
+      "source": "    ST16 [c_6669727374\u002B0],RP0",
+      "line": 234
+    },
+    {
+      "offset": 477,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV16 RP0,RP2",
+      "line": 235
+    },
+    {
+      "offset": 479,
+      "size": 3,
+      "instruction": true,
+      "source": "    CALL c_62726F777365725F7363616E",
+      "line": 236
+    },
+    {
+      "offset": 482,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP0,0",
+      "line": 243
+    },
+    {
+      "offset": 486,
+      "size": 4,
+      "instruction": true,
+      "source": "    LDI16 RP1,8",
+      "line": 245
+    },
+    {
+      "offset": 490,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP3,RP1",
+      "line": 246
+    },
+    {
+      "offset": 492,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 247
+    },
+    {
+      "offset": 493,
+      "size": 1,
+      "instruction": true,
+      "source": "    HALT",
+      "line": 249
+    },
+    {
+      "offset": 494,
+      "size": 2,
+      "instruction": true,
+      "source": "    JR __frame_fault",
+      "line": 250
+    },
+    {
+      "offset": 496,
+      "size": 16,
+      "instruction": false,
+      "source": "    .byte 65,114,114,111,119,115,32,69,110,116,101,114,32,66,97,99",
+      "line": 252
+    },
+    {
+      "offset": 512,
+      "size": 4,
+      "instruction": false,
+      "source": "    .byte 107,32,82,0",
+      "line": 253
+    }
+  ],
+  "c": {
+    "entry": null,
+    "init": "__module_init",
+    "contracts": [
+      {
+        "symbol": "c_62726F777365725F7363616E",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_62726F777365725F6F70656E",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_62726F777365725F72656672657368",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_62726F777365725F7570",
+        "signature": "fn:void()"
+      },
+      {
+        "symbol": "c_62726F777365725F6D6F7665",
+        "signature": "fn:void(sbyte)"
+      },
+      {
+        "symbol": "c_61686E385F66735F6D6F756E74",
+        "signature": "fn:unsigned()"
+      },
+      {
+        "symbol": "c_62726F777365725F737461747573",
+        "signature": "fn:void(pointer(byte:const))"
+      },
+      {
+        "symbol": "c_656469745F6D6F6465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_636F6E6669726D5F64656C657465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6D61726B5F6D6F6465",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6D6F756E746564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6465707468",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_73656C6563746564",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_746F74616C",
+        "signature": "obj:byte:0"
+      },
+      {
+        "symbol": "c_6669727374",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_6572726F72",
+        "signature": "obj:unsigned:0"
+      },
+      {
+        "symbol": "c_656E7472795F636F756E74",
+        "signature": "obj:unsigned:0"
+      }
+    ],
+    "variables": [
+      {
+        "name": "delta",
+        "type": "int8_t",
+        "width": 1,
+        "count": 0,
+        "signed": true,
+        "pointer": false,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_move",
+        "start": "L_20",
+        "end": "L_19"
+      }
+    ],
+    "lines": {
+      "1": 75,
+      "5": 75,
+      "7": 75,
+      "11": 75,
+      "13": 75,
+      "15": 75,
+      "18": 6,
+      "22": 6,
+      "25": 6,
+      "29": 6,
+      "33": 6,
+      "36": 6,
+      "40": 6,
+      "44": 6,
+      "47": 6,
+      "51": 6,
+      "55": 6,
+      "59": 6,
+      "62": 6,
+      "66": 6,
+      "69": 6,
+      "73": 6,
+      "76": 6,
+      "80": 6,
+      "84": 6,
+      "86": 6,
+      "89": 6,
+      "91": 6,
+      "94": 6,
+      "98": 6,
+      "102": 6,
+      "104": 6,
+      "108": 6,
+      "110": 6,
+      "112": 6,
+      "114": 6,
+      "116": 6,
+      "120": 6,
+      "123": 6,
+      "127": 6,
+      "141": 76,
+      "145": 76,
+      "147": 76,
+      "151": 76,
+      "153": 76,
+      "155": 76,
+      "158": 7,
+      "162": 7,
+      "165": 7,
+      "167": 7,
+      "171": 7,
+      "173": 7,
+      "175": 7,
+      "177": 7,
+      "179": 7,
+      "182": 7,
+      "186": 7,
+      "188": 7,
+      "202": 77,
+      "206": 77,
+      "208": 77,
+      "212": 77,
+      "214": 77,
+      "216": 77,
+      "219": 8,
+      "223": 8,
+      "226": 8,
+      "228": 8,
+      "230": 8,
+      "234": 8,
+      "237": 8,
+      "239": 8,
+      "241": 8,
+      "244": 8,
+      "248": 8,
+      "250": 8,
+      "254": 8,
+      "257": 8,
+      "261": 8,
+      "265": 8,
+      "279": 78,
+      "283": 78,
+      "285": 78,
+      "289": 78,
+      "291": 78,
+      "293": 78,
+      "296": 78,
+      "299": 78,
+      "302": 10,
+      "305": 10,
+      "308": 10,
+      "310": 10,
+      "312": 10,
+      "315": 10,
+      "319": 10,
+      "321": 10,
+      "323": 10,
+      "327": 10,
+      "330": 10,
+      "332": 10,
+      "334": 10,
+      "338": 10,
+      "341": 10,
+      "343": 10,
+      "345": 10,
+      "348": 10,
+      "352": 10,
+      "354": 10,
+      "356": 10,
+      "360": 10,
+      "362": 10,
+      "364": 10,
+      "368": 10,
+      "370": 10,
+      "372": 10,
+      "376": 10,
+      "378": 10,
+      "381": 11,
+      "384": 11,
+      "387": 11,
+      "389": 11,
+      "391": 11,
+      "394": 11,
+      "398": 11,
+      "400": 11,
+      "402": 11,
+      "406": 11,
+      "409": 11,
+      "411": 11,
+      "415": 11,
+      "418": 11,
+      "420": 11,
+      "422": 11,
+      "426": 11,
+      "429": 11,
+      "431": 11,
+      "433": 11,
+      "436": 11,
+      "440": 11,
+      "442": 11,
+      "444": 11,
+      "448": 11,
+      "452": 11,
+      "455": 11,
+      "457": 11,
+      "461": 11,
+      "463": 11,
+      "465": 11,
+      "469": 11,
+      "471": 11,
+      "473": 11,
+      "477": 11,
+      "479": 11
+    },
+    "names": {
+      "browser_open": "c_62726F777365725F6F70656E",
+      "browser_refresh": "c_62726F777365725F72656672657368",
+      "browser_up": "c_62726F777365725F7570",
+      "browser_move": "c_62726F777365725F6D6F7665"
+    },
+    "locations": {
+      "1": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "5": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "7": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "11": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "13": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "15": {
+        "file": "gui.h",
+        "line": 75
+      },
+      "18": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "22": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "25": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "29": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "33": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "36": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "40": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "44": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "47": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "51": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "55": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "59": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "62": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "66": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "69": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "73": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "76": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "80": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "84": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "86": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "89": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "91": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "94": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "98": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "102": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "104": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "108": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "110": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "112": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "114": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "116": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "120": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "123": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "127": {
+        "file": "ovl22_browsernav.c",
+        "line": 6
+      },
+      "141": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "145": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "147": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "151": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "153": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "155": {
+        "file": "gui.h",
+        "line": 76
+      },
+      "158": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "162": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "165": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "167": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "171": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "173": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "175": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "177": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "179": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "182": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "186": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "188": {
+        "file": "ovl22_browsernav.c",
+        "line": 7
+      },
+      "202": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "206": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "208": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "212": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "214": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "216": {
+        "file": "gui.h",
+        "line": 77
+      },
+      "219": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "223": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "226": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "228": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "230": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "234": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "237": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "239": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "241": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "244": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "248": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "250": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "254": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "257": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "261": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "265": {
+        "file": "ovl22_browsernav.c",
+        "line": 8
+      },
+      "279": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "283": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "285": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "289": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "291": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "293": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "296": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "299": {
+        "file": "gui.h",
+        "line": 78
+      },
+      "302": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "305": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "308": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "310": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "312": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "315": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "319": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "321": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "323": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "327": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "330": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "332": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "334": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "338": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "341": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "343": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "345": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "348": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "352": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "354": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "356": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "360": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "362": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "364": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "368": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "370": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "372": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "376": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "378": {
+        "file": "ovl22_browsernav.c",
+        "line": 10
+      },
+      "381": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "384": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "387": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "389": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "391": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "394": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "398": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "400": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "402": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "406": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "409": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "411": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "415": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "418": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "420": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "422": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "426": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "429": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "431": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "433": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "436": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "440": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "442": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "444": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "448": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "452": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "455": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "457": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "461": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "463": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "465": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "469": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "471": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "473": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "477": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      },
+      "479": {
+        "file": "ovl22_browsernav.c",
+        "line": 11
+      }
+    },
+    "types": [
+      {
+        "name": "uint8_t",
+        "kind": "byte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "uint16_t",
+        "kind": "unsigned",
+        "size": 2,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      },
+      {
+        "name": "int8_t",
+        "kind": "sbyte",
+        "size": 1,
+        "element": -1,
+        "length": 0,
+        "fields": null
+      }
+    ],
+    "roots": [
+      {
+        "name": "edit_mode",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_656469745F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "confirm_delete",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_636F6E6669726D5F64656C657465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mark_mode",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6D61726B5F6D6F6465",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "mounted",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6D6F756E746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "depth",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_6465707468",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "selected",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_73656C6563746564",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "total",
+        "type": 0,
+        "offset": 0,
+        "symbol": "c_746F74616C",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "first",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_6669727374",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "error",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_6572726F72",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "entry_count",
+        "type": 1,
+        "offset": 0,
+        "symbol": "c_656E7472795F636F756E74",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "name": "delta",
+        "type": 2,
+        "offset": 0,
+        "symbol": null,
+        "function": "browser_move",
+        "start": "L_20",
+        "end": "L_19"
+      }
+    ],
+    "constants": {},
+    "optimization": "Os",
+    "optimizations": 20
+  },
+  "assemblySource": "; AHN-8 C relocatable module\n.extern c_62726F777365725F7363616E\n.global c_62726F777365725F6F70656E\n.global c_62726F777365725F72656672657368\n.global c_62726F777365725F7570\n.global c_62726F777365725F6D6F7665\n.extern c_61686E385F66735F6D6F756E74\n.extern c_62726F777365725F737461747573\n.extern c_656469745F6D6F6465\n.extern c_636F6E6669726D5F64656C657465\n.extern c_6D61726B5F6D6F6465\n.extern c_6D6F756E746564\n.extern c_6465707468\n.extern c_73656C6563746564\n.extern c_746F74616C\n.extern c_6669727374\n.extern c_6572726F72\n.extern c_656E7472795F636F756E74\n.section .bss\n.section .text\n__module_init:\n    RET\n\nc_62726F777365725F6F70656E:\n; C gui.h:75  void browser_open(void);\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\nL_2:\n; C ovl22_browsernav.c:6  void browser_open(void){mounted=0;depth=0;first=selected=0;edit_mode=confirm_delete=mark_mode=0;browser_status(\u0022Arrows E\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_6D6F756E746564\u002B0],R0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_6465707468\u002B0],R0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_73656C6563746564\u002B0],R0\n    ST16 [c_6669727374\u002B0],RP0\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_6D61726B5F6D6F6465\u002B0],R0\n    LDI R1,0\n    ST [c_636F6E6669726D5F64656C657465\u002B0],R0\n    LDI R1,0\n    ST [c_656469745F6D6F6465\u002B0],R0\n    LDI16 RP0,str_0\n    PUSH16 RP0\n    CALL c_62726F777365725F737461747573\n    ADJSP \u002B2\n    CALL c_61686E385F66735F6D6F756E74\n    ST16 [c_6572726F72\u002B0],RP0\n    LD16 RP0,[c_6572726F72]\n    OR R0,R1\n    LDI16 RP0,0\n    BNE \u002B2\n    INC16 RP0\n    OR R0,R1\n    BEQ L_4\n; relaxed conditional jump\n    LDI16 RP0,0x0001\n    LDI R1,0\n    ST [c_6D6F756E746564\u002B0],R0\n    CALL c_62726F777365725F7363616E\nL_6:\nL_4:\nL_3:\n    LDI16 RP0,0\nL_1:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F72656672657368:\n; C gui.h:76  void browser_refresh(void);\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\nL_8:\n; C ovl22_browsernav.c:7  void browser_refresh(void){if(!mounted){browser_open();return;}browser_scan();}\n    LD R0,[c_6D6F756E746564]\n    LDI R1,0\n    OR R0,R1\n    LDI16 RP0,0\n    BNE \u002B2\n    INC16 RP0\n    OR R0,R1\n    BEQ L_10\n; relaxed conditional jump\n    CALL c_62726F777365725F6F70656E\n    LDI16 RP0,0\n    JR L_7\nL_12:\nL_10:\n    CALL c_62726F777365725F7363616E\nL_9:\n    LDI16 RP0,0\nL_7:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F7570:\n; C gui.h:77  void browser_up(void);\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\nL_14:\n; C ovl22_browsernav.c:8  void browser_up(void){if(depth){depth--;first=selected=0;browser_scan();}}\n    LD R0,[c_6465707468]\n    LDI R1,0\n    OR R0,R1\n    BEQ L_16\n; relaxed conditional jump\n    LD R0,[c_6465707468]\n    LDI R1,0\n    MOV16 RP2,RP0\n    DEC16 RP0\n    LDI R1,0\n    ST [c_6465707468\u002B0],R0\n    MOV16 RP0,RP2\n    LDI16 RP0,0x0000\n    LDI R1,0\n    ST [c_73656C6563746564\u002B0],R0\n    ST16 [c_6669727374\u002B0],RP0\n    CALL c_62726F777365725F7363616E\nL_18:\nL_16:\nL_15:\n    LDI16 RP0,0\nL_13:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n\nc_62726F777365725F6D6F7665:\n; C gui.h:78  void browser_move(int8_t delta);\n    LDI16 RP1,8\n    SUB16 RP3,RP1\n    LDI16 RP1,0xA000\n    CMP16 RP3,RP1\n    BHS \u002B3\n    JMP __frame_fault\n    LDS16 RP0,[SP\u002B2]\n    STXI [RP3\u002B0],R0\nL_20:\n; C ovl22_browsernav.c:10  if(delta\u003C0){if(selected)selected--;else if(first){first--;browser_scan();}}\n    LDXI R0,[RP3\u002B0]\n    LDI R1,0\n    TEST R0,R0\n    BPL \u002B3\n    LDI R1,255\n    LDI16 RP1,0x0000\n    CMP16 RP0,RP1\n    BGE L_22\n; relaxed conditional jump\n    LD R0,[c_73656C6563746564]\n    LDI R1,0\n    OR R0,R1\n    BEQ L_25\n; relaxed conditional jump\n    LD R0,[c_73656C6563746564]\n    LDI R1,0\n    MOV16 RP2,RP0\n    DEC16 RP0\n    LDI R1,0\n    ST [c_73656C6563746564\u002B0],R0\n    MOV16 RP0,RP2\n    JR L_26\nL_25:\n    LD16 RP0,[c_6669727374]\n    OR R0,R1\n    BEQ L_27\n; relaxed conditional jump\n    LD16 RP0,[c_6669727374]\n    MOV16 RP2,RP0\n    DEC16 RP0\n    ST16 [c_6669727374\u002B0],RP0\n    MOV16 RP0,RP2\n    CALL c_62726F777365725F7363616E\nL_29:\nL_27:\nL_26:\nL_24:\nL_22:\n; C ovl22_browsernav.c:11  if(delta\u003E0){if(selected\u002B1\u003Ctotal)selected\u002B\u002B;else if(first\u002Btotal\u003Centry_count){first\u002B\u002B;browser_scan();}}\n    LDXI R0,[RP3\u002B0]\n    LDI R1,0\n    TEST R0,R0\n    BPL \u002B3\n    LDI R1,255\n    LDI16 RP1,0x0000\n    CMP16 RP0,RP1\n    BLE L_30\n; relaxed conditional jump\n    LD R0,[c_73656C6563746564]\n    LDI R1,0\n    INC16 RP0\n    LD R2,[c_746F74616C]\n    LDI R3,0\n    CMP16 RP0,RP1\n    BGE L_33\n; relaxed conditional jump\n    LD R0,[c_73656C6563746564]\n    LDI R1,0\n    MOV16 RP2,RP0\n    INC16 RP0\n    LDI R1,0\n    ST [c_73656C6563746564\u002B0],R0\n    MOV16 RP0,RP2\n    JR L_34\nL_33:\n    LD16 RP0,[c_6669727374]\n    LD R2,[c_746F74616C]\n    LDI R3,0\n    ADD16 RP0,RP1\n    LD16 RP1,[c_656E7472795F636F756E74]\n    CMP16 RP0,RP1\n    BHS L_35\n; relaxed conditional jump\n    LD16 RP0,[c_6669727374]\n    MOV16 RP2,RP0\n    INC16 RP0\n    ST16 [c_6669727374\u002B0],RP0\n    MOV16 RP0,RP2\n    CALL c_62726F777365725F7363616E\nL_37:\nL_35:\nL_34:\nL_32:\nL_30:\nL_21:\n    LDI16 RP0,0\nL_19:\n    LDI16 RP1,8\n    ADD16 RP3,RP1\n    RET\n__frame_fault:\n    HALT\n    JR __frame_fault\nstr_0:\n    .byte 65,114,114,111,119,115,32,69,110,116,101,114,32,66,97,99\n    .byte 107,32,82,0\n",
+  "magic": "AHN8-A8O-1"
+}

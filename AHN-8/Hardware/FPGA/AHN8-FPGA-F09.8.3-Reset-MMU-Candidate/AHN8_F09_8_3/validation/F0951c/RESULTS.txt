@@ -1,0 +1,20 @@
+Fresh final-source results, Verilator 5.054
+PASS exact F09.5.1b I2S comparison: 16,797,024 events, 28 offsets,
+     2,800 requests, 56 underrun assertions and 21,105 data rises.
+PASS independent F06.1.4 comparison: same number of events and offsets.
+PASS independent reset/clock-stop stress: 2,999,880 checked ticks,
+     378 serial reset pulses, arbitrary sample data.
+PASS 160 exact I2S frames, 10,239 BCLK half periods, 2,625 clocks/frame,
+     LRCLK one-bit lead, dropout silence/recovery.
+PASS APU-I2S: 1,600 stereo frames, no underruns, max 503/562 clocks.
+PASS 27,844 top-level audio/HDMI reset checks, 504 asynchronous losses,
+     162 PSRAM reset scenarios.
+PASS 4,203 differential PSRAM transactions, three clock ratios.
+PASS full 8 MiB PSRAM, four integrated CPU/MMU/PSRAM clock configurations.
+PASS end-to-end debugger all 11 register selectors and both memory
+     channels, CRC, bounds, halt and neighbor protection.
+PASS static project checks and ten host CLI tests.
+PASS standalone local mapping (both narrow and default), direct LRCLK D.
+PASS prior F09.5.1b physical report checks (not this candidate).
+Existing MMU width and timer incomplete-case lint warnings unchanged.
+No Gowin synthesis/PnR or physical-board testing of F09.5.1c.

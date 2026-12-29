@@ -1,0 +1,3 @@
+PASS exactly six changed RTL modules: rtl/ahn8_cpu.v, rtl/ahn8_debug_uart.v, rtl/ahn8_f03_core.v, rtl/ahn8_memory_system.v, rtl/ahn8_tang9k_f04_top.v, rtl/ahn8_tang9k_psram_top.v
+PASS constraints, generated IP, src, pico, and project contents byte-identical to F09.4.1
+PASS fresh regression log markers checked; four core clock configurations

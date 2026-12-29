@@ -1,0 +1,1871 @@
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+1. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top mux_miter; sat -verify -prove mismatch 0 -show-inputs' --
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \mux_miter
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \mux_miter
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removed 7 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $/tmp/tmpqafg3h0i/miter.v:8$proc$4 in module mux_miter.
+Marked 2 switch rules as full_case in process $/tmp/tmpqafg3h0i/miter.v:8$proc$4 in module mux_miter.
+Removed a total of 1 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 1 assignment to connection.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mux_miter.$/tmp/tmpqafg3h0i/miter.v:8$proc$4'.
+     1/2: $2\old_data[7:0]
+     2/2: $1\old_data[7:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mux_miter.\old_data' from process `\mux_miter.$/tmp/tmpqafg3h0i/miter.v:8$proc$4'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\mux_miter.$/tmp/tmpqafg3h0i/miter.v:8$proc$4'.
+Removing empty process `mux_miter.$/tmp/tmpqafg3h0i/miter.v:8$proc$4'.
+Cleaned up 2 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+<suppressed ~4 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module mux_miter...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mux_miter..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mux_miter'.
+Computing hashes of 60 cells of `\mux_miter'.
+Finding duplicate cells in `\mux_miter'.
+Computing hashes of 49 cells of `\mux_miter'.
+Finding duplicate cells in `\mux_miter'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mux_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$99.
+Removed 1 multiplexer ports.
+<suppressed ~8 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mux_miter.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mux_miter'.
+Computing hashes of 48 cells of `\mux_miter'.
+Finding duplicate cells in `\mux_miter'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mux_miter..
+Removed 0 unused cells and 12 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mux_miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mux_miter.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mux_miter'.
+Computing hashes of 48 cells of `\mux_miter'.
+Finding duplicate cells in `\mux_miter'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mux_miter..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell mux_miter.$procmux$97_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mux_miter.$procmux$103_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell mux_miter.$procmux$109_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell mux_miter.$procmux$110_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell mux_miter.$procmux$111_CMP0 ($eq).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mux_miter..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mux_miter.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mux_miter'.
+Computing hashes of 48 cells of `\mux_miter'.
+Finding duplicate cells in `\mux_miter'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mux_miter..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== mux_miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       61 wires
+      395 wire bits
+       17 public wires
+      134 public wire bits
+       14 ports
+      110 port bits
+       48 cells
+        9   $and
+       12   $eq
+        2   $logic_not
+        3   $mux
+        1   $ne
+       10   $not
+        9   $or
+        2   $pmux
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module mux_miter...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 48 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \BANKS
+Import show expression: \addr
+Import show expression: \apu_rdata
+Import show expression: \bank
+Import show expression: \ext_io_rdata
+Import show expression: \input_data
+Import show expression: \overlay
+Import show expression: \program_byte
+Import show expression: \region
+Import show expression: \rom_byte
+Import show expression: \sd_rdata
+Import show expression: \timer_pic_rdata
+Import show expression: \vdp_rdata
+
+Solving problem with 1809 variables and 4566 clauses..
+PASS mux_miter
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+4. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter1; sat -verify -prove mismatch 0 -show-inputs' --
+
+5. Executing PREP pass.
+
+5.1. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1.1. Analyzing design hierarchy..
+Top module:  \address_miter1
+
+5.1.2. Analyzing design hierarchy..
+Top module:  \address_miter1
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+5.2. Executing PROC pass (convert processes to netlists).
+
+5.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+5.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.2.4. Executing PROC_INIT pass (extract init attributes).
+
+5.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+5.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+5.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+5.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter1.
+
+5.3. Executing FUTURE pass.
+
+5.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter1.
+
+5.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter1...
+Found and reported 0 problems.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter1..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+5.7. Executing OPT pass (performing simple optimizations).
+
+5.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter1.
+
+5.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter1'.
+Computing hashes of 6 cells of `\address_miter1'.
+Finding duplicate cells in `\address_miter1'.
+Removed a total of 0 cells.
+
+5.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter1..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter1.
+Performed a total of 0 changes.
+
+5.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter1'.
+Computing hashes of 6 cells of `\address_miter1'.
+Finding duplicate cells in `\address_miter1'.
+Removed a total of 0 cells.
+
+5.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter1..
+
+5.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter1.
+
+5.7.8. Finished fast OPT passes. (There is nothing left to do.)
+
+5.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 2 bits (of 15) from port B of cell address_miter1.$/tmp/tmpqafg3h0i/miter.v:41$sub$45 ($sub).
+Removed top 3 bits (of 16) from port B of cell address_miter1.$/tmp/tmpqafg3h0i/miter.v:43$ge$46 ($ge).
+Removed top 2 bits (of 16) from port B of cell address_miter1.$/tmp/tmpqafg3h0i/miter.v:43$lt$47 ($lt).
+Removed top 3 bits (of 15) from port B of cell address_miter1.$/tmp/tmpqafg3h0i/miter.v:43$ne$49 ($ne).
+Removed top 3 bits (of 15) from wire address_miter1.new_addr.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter1..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing OPT pass (performing simple optimizations).
+
+5.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter1.
+
+5.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter1'.
+Computing hashes of 6 cells of `\address_miter1'.
+Finding duplicate cells in `\address_miter1'.
+Removed a total of 0 cells.
+
+5.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter1..
+
+5.11.4. Finished fast OPT passes.
+
+5.12. Executing SORT pass.
+
+5.13. Printing statistics.
+
+=== address_miter1 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+       48 wire bits
+        4 public wires
+       44 public wire bits
+        2 ports
+       17 port bits
+        6 cells
+        1   $ge
+        2   $logic_and
+        1   $lt
+        1   $ne
+        1   $sub
+
+5.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter1...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 6 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 227 variables and 604 clauses..
+PASS address_miter1
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+7. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter2; sat -verify -prove mismatch 0 -show-inputs' --
+
+8. Executing PREP pass.
+
+8.1. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1.1. Analyzing design hierarchy..
+Top module:  \address_miter2
+
+8.1.2. Analyzing design hierarchy..
+Top module:  \address_miter2
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+8.2. Executing PROC pass (convert processes to netlists).
+
+8.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+8.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+8.2.4. Executing PROC_INIT pass (extract init attributes).
+
+8.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+8.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+8.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+8.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+8.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.3. Executing FUTURE pass.
+
+8.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter2...
+Found and reported 0 problems.
+
+8.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+8.7. Executing OPT pass (performing simple optimizations).
+
+8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter2'.
+Computing hashes of 7 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+Computing hashes of 6 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter2..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter2.
+Performed a total of 0 changes.
+
+8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter2'.
+Computing hashes of 6 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+Removed a total of 0 cells.
+
+8.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+
+8.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+<suppressed ~2 debug messages>
+
+8.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter2..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter2.
+Performed a total of 0 changes.
+
+8.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter2'.
+Computing hashes of 4 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+Removed a total of 0 cells.
+
+8.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+8.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter2..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter2.
+Performed a total of 0 changes.
+
+8.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter2'.
+Computing hashes of 0 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+Removed a total of 0 cells.
+
+8.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+
+8.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+8.8. Executing WREDUCE pass (reducing word size of cells).
+
+8.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+
+8.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8.11. Executing OPT pass (performing simple optimizations).
+
+8.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter2.
+
+8.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter2'.
+Computing hashes of 0 cells of `\address_miter2'.
+Finding duplicate cells in `\address_miter2'.
+Removed a total of 0 cells.
+
+8.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter2..
+
+8.11.4. Finished fast OPT passes.
+
+8.12. Executing SORT pass.
+
+8.13. Printing statistics.
+
+=== address_miter2 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+8.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter2...
+Found and reported 0 problems.
+
+9. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter2
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+10. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter3; sat -verify -prove mismatch 0 -show-inputs' --
+
+11. Executing PREP pass.
+
+11.1. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1.1. Analyzing design hierarchy..
+Top module:  \address_miter3
+
+11.1.2. Analyzing design hierarchy..
+Top module:  \address_miter3
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+11.2. Executing PROC pass (convert processes to netlists).
+
+11.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+11.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+11.2.4. Executing PROC_INIT pass (extract init attributes).
+
+11.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+11.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+11.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+11.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+11.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+11.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+11.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+11.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.3. Executing FUTURE pass.
+
+11.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter3...
+Found and reported 0 problems.
+
+11.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+11.7. Executing OPT pass (performing simple optimizations).
+
+11.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter3'.
+Computing hashes of 7 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+Computing hashes of 6 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+11.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter3..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter3.
+Performed a total of 0 changes.
+
+11.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter3'.
+Computing hashes of 6 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+Removed a total of 0 cells.
+
+11.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+
+11.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+<suppressed ~2 debug messages>
+
+11.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter3..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter3.
+Performed a total of 0 changes.
+
+11.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter3'.
+Computing hashes of 4 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+Removed a total of 0 cells.
+
+11.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+11.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter3..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter3.
+Performed a total of 0 changes.
+
+11.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter3'.
+Computing hashes of 0 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+Removed a total of 0 cells.
+
+11.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+
+11.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+11.8. Executing WREDUCE pass (reducing word size of cells).
+
+11.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+
+11.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+11.11. Executing OPT pass (performing simple optimizations).
+
+11.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter3.
+
+11.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter3'.
+Computing hashes of 0 cells of `\address_miter3'.
+Finding duplicate cells in `\address_miter3'.
+Removed a total of 0 cells.
+
+11.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter3..
+
+11.11.4. Finished fast OPT passes.
+
+11.12. Executing SORT pass.
+
+11.13. Printing statistics.
+
+=== address_miter3 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+11.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter3...
+Found and reported 0 problems.
+
+12. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter3
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+13. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter4; sat -verify -prove mismatch 0 -show-inputs' --
+
+14. Executing PREP pass.
+
+14.1. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1.1. Analyzing design hierarchy..
+Top module:  \address_miter4
+
+14.1.2. Analyzing design hierarchy..
+Top module:  \address_miter4
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+14.2. Executing PROC pass (convert processes to netlists).
+
+14.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+14.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+14.2.4. Executing PROC_INIT pass (extract init attributes).
+
+14.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+14.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+14.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+14.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+14.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+14.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+14.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+14.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.3. Executing FUTURE pass.
+
+14.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter4...
+Found and reported 0 problems.
+
+14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+14.7. Executing OPT pass (performing simple optimizations).
+
+14.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter4'.
+Computing hashes of 7 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+Computing hashes of 6 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+14.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+14.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter4.
+Performed a total of 0 changes.
+
+14.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter4'.
+Computing hashes of 6 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+Removed a total of 0 cells.
+
+14.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+
+14.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+<suppressed ~2 debug messages>
+
+14.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+14.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter4.
+Performed a total of 0 changes.
+
+14.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter4'.
+Computing hashes of 4 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+Removed a total of 0 cells.
+
+14.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+14.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+14.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter4.
+Performed a total of 0 changes.
+
+14.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter4'.
+Computing hashes of 0 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+Removed a total of 0 cells.
+
+14.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+
+14.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+14.8. Executing WREDUCE pass (reducing word size of cells).
+
+14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+
+14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+14.11. Executing OPT pass (performing simple optimizations).
+
+14.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter4.
+
+14.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter4'.
+Computing hashes of 0 cells of `\address_miter4'.
+Finding duplicate cells in `\address_miter4'.
+Removed a total of 0 cells.
+
+14.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter4..
+
+14.11.4. Finished fast OPT passes.
+
+14.12. Executing SORT pass.
+
+14.13. Printing statistics.
+
+=== address_miter4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+14.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter4...
+Found and reported 0 problems.
+
+15. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter4
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+16. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter5; sat -verify -prove mismatch 0 -show-inputs' --
+
+17. Executing PREP pass.
+
+17.1. Executing HIERARCHY pass (managing design hierarchy).
+
+17.1.1. Analyzing design hierarchy..
+Top module:  \address_miter5
+
+17.1.2. Analyzing design hierarchy..
+Top module:  \address_miter5
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+17.2. Executing PROC pass (convert processes to netlists).
+
+17.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+17.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+17.2.4. Executing PROC_INIT pass (extract init attributes).
+
+17.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+17.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+17.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+17.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+17.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+17.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+17.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.3. Executing FUTURE pass.
+
+17.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter5...
+Found and reported 0 problems.
+
+17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+17.7. Executing OPT pass (performing simple optimizations).
+
+17.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter5'.
+Computing hashes of 7 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+Computing hashes of 6 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+17.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+17.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter5.
+Performed a total of 0 changes.
+
+17.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter5'.
+Computing hashes of 6 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+Removed a total of 0 cells.
+
+17.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+
+17.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+<suppressed ~2 debug messages>
+
+17.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+17.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter5.
+Performed a total of 0 changes.
+
+17.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter5'.
+Computing hashes of 4 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+Removed a total of 0 cells.
+
+17.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+17.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter5..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+17.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter5.
+Performed a total of 0 changes.
+
+17.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter5'.
+Computing hashes of 0 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+Removed a total of 0 cells.
+
+17.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+
+17.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+17.8. Executing WREDUCE pass (reducing word size of cells).
+
+17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+
+17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+17.11. Executing OPT pass (performing simple optimizations).
+
+17.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter5.
+
+17.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter5'.
+Computing hashes of 0 cells of `\address_miter5'.
+Finding duplicate cells in `\address_miter5'.
+Removed a total of 0 cells.
+
+17.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter5..
+
+17.11.4. Finished fast OPT passes.
+
+17.12. Executing SORT pass.
+
+17.13. Printing statistics.
+
+=== address_miter5 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+17.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter5...
+Found and reported 0 problems.
+
+18. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter5
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+19. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter6; sat -verify -prove mismatch 0 -show-inputs' --
+
+20. Executing PREP pass.
+
+20.1. Executing HIERARCHY pass (managing design hierarchy).
+
+20.1.1. Analyzing design hierarchy..
+Top module:  \address_miter6
+
+20.1.2. Analyzing design hierarchy..
+Top module:  \address_miter6
+Removing unused module `\address_miter7'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+20.2. Executing PROC pass (convert processes to netlists).
+
+20.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+20.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+20.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+20.2.4. Executing PROC_INIT pass (extract init attributes).
+
+20.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+20.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+20.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+20.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+20.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+20.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+20.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+20.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.3. Executing FUTURE pass.
+
+20.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter6...
+Found and reported 0 problems.
+
+20.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+20.7. Executing OPT pass (performing simple optimizations).
+
+20.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter6'.
+Computing hashes of 7 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+Computing hashes of 6 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+20.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter6..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter6.
+Performed a total of 0 changes.
+
+20.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter6'.
+Computing hashes of 6 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+Removed a total of 0 cells.
+
+20.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+
+20.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+<suppressed ~2 debug messages>
+
+20.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter6..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter6.
+Performed a total of 0 changes.
+
+20.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter6'.
+Computing hashes of 4 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+Removed a total of 0 cells.
+
+20.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+20.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter6..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter6.
+Performed a total of 0 changes.
+
+20.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter6'.
+Computing hashes of 0 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+Removed a total of 0 cells.
+
+20.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+
+20.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+20.8. Executing WREDUCE pass (reducing word size of cells).
+
+20.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+
+20.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+20.11. Executing OPT pass (performing simple optimizations).
+
+20.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter6.
+
+20.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter6'.
+Computing hashes of 0 cells of `\address_miter6'.
+Finding duplicate cells in `\address_miter6'.
+Removed a total of 0 cells.
+
+20.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter6..
+
+20.11.4. Finished fast OPT passes.
+
+20.12. Executing SORT pass.
+
+20.13. Printing statistics.
+
+=== address_miter6 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+20.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter6...
+Found and reported 0 problems.
+
+21. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter6
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+
+-- Running command `read_verilog -noautowire "/tmp/tmpqafg3h0i/miter.v"' --
+
+22. Executing Verilog-2005 frontend: /tmp/tmpqafg3h0i/miter.v
+Parsing Verilog input from `/tmp/tmpqafg3h0i/miter.v' to AST representation.
+Generating RTLIL representation for module `\mux_miter'.
+Generating RTLIL representation for module `\address_miter1'.
+Generating RTLIL representation for module `\address_miter2'.
+Generating RTLIL representation for module `\address_miter3'.
+Generating RTLIL representation for module `\address_miter4'.
+Generating RTLIL representation for module `\address_miter5'.
+Generating RTLIL representation for module `\address_miter6'.
+Generating RTLIL representation for module `\address_miter7'.
+Successfully finished Verilog frontend.
+
+-- Running command `prep -top address_miter7; sat -verify -prove mismatch 0 -show-inputs' --
+
+23. Executing PREP pass.
+
+23.1. Executing HIERARCHY pass (managing design hierarchy).
+
+23.1.1. Analyzing design hierarchy..
+Top module:  \address_miter7
+
+23.1.2. Analyzing design hierarchy..
+Top module:  \address_miter7
+Removing unused module `\address_miter6'.
+Removing unused module `\address_miter5'.
+Removing unused module `\address_miter4'.
+Removing unused module `\address_miter3'.
+Removing unused module `\address_miter2'.
+Removing unused module `\address_miter1'.
+Removing unused module `\mux_miter'.
+Removed 7 unused modules.
+
+23.2. Executing PROC pass (convert processes to netlists).
+
+23.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+23.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+23.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+23.2.4. Executing PROC_INIT pass (extract init attributes).
+
+23.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+23.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+23.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+23.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+23.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+23.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+23.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+23.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.3. Executing FUTURE pass.
+
+23.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.5. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter7...
+Found and reported 0 problems.
+
+23.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+23.7. Executing OPT pass (performing simple optimizations).
+
+23.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter7'.
+Computing hashes of 7 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+Computing hashes of 6 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+23.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter7..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter7.
+Performed a total of 0 changes.
+
+23.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter7'.
+Computing hashes of 6 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+Removed a total of 0 cells.
+
+23.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+
+23.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+<suppressed ~2 debug messages>
+
+23.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+23.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter7..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter7.
+Performed a total of 0 changes.
+
+23.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter7'.
+Computing hashes of 4 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+Removed a total of 0 cells.
+
+23.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+Removed 4 unused cells and 6 unused wires.
+<suppressed ~7 debug messages>
+
+23.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+23.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \address_miter7..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+23.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \address_miter7.
+Performed a total of 0 changes.
+
+23.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter7'.
+Computing hashes of 0 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+Removed a total of 0 cells.
+
+23.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+
+23.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+23.8. Executing WREDUCE pass (reducing word size of cells).
+
+23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+
+23.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+23.11. Executing OPT pass (performing simple optimizations).
+
+23.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module address_miter7.
+
+23.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\address_miter7'.
+Computing hashes of 0 cells of `\address_miter7'.
+Finding duplicate cells in `\address_miter7'.
+Removed a total of 0 cells.
+
+23.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \address_miter7..
+
+23.11.4. Finished fast OPT passes.
+
+23.12. Executing SORT pass.
+
+23.13. Printing statistics.
+
+=== address_miter7 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        2 wires
+       17 wire bits
+        2 public wires
+       17 public wire bits
+        2 ports
+       17 port bits
+
+23.14. Executing CHECK pass (checking for obvious problems).
+Checking module address_miter7...
+Found and reported 0 problems.
+
+24. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 0 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+Import show expression: \addr
+
+Solving problem with 18 variables and 4 clauses..
+PASS address_miter7
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+

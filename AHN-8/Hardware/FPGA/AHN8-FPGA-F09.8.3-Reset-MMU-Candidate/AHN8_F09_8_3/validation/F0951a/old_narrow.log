@@ -1,0 +1,2181 @@
+
+-- Running command `read_verilog stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v stage/AHN8_F09_5_0a/sim/map_memory.v' --
+
+1. Executing Verilog-2005 frontend: stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v
+Parsing Verilog input from `stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_psram_engine'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v
+Parsing Verilog input from `stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_mem_cdc'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: stage/AHN8_F09_5_0a/sim/map_memory.v
+Parsing Verilog input from `stage/AHN8_F09_5_0a/sim/map_memory.v' to AST representation.
+Generating RTLIL representation for module `\map_memory'.
+Successfully finished Verilog frontend.
+
+-- Running command `synth_gowin -top map_memory -noiopads -nowidelut' --
+
+4. Executing SYNTH_GOWIN pass.
+
+4.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+4.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF_HS'.
+Generating RTLIL representation for module `\MIPI_IBUF_LP'.
+Generating RTLIL representation for module `\MIPI_OBUF'.
+Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Generating RTLIL representation for module `\DLL'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\FLASH96K'.
+Generating RTLIL representation for module `\FLASH256K'.
+Generating RTLIL representation for module `\FLASH608K'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\DHCENC'.
+Generating RTLIL representation for module `\FLASH64K'.
+Generating RTLIL representation for module `\FLASH64KZ'.
+Successfully finished Verilog frontend.
+
+4.3. Executing HIERARCHY pass (managing design hierarchy).
+
+4.3.1. Analyzing design hierarchy..
+Top module:  \map_memory
+Used module:     \ahn8_psram_engine
+Used module:     \ahn8_mem_cdc
+Parameter \RAW_LINE = 1
+
+4.3.2. Executing AST frontend in derive mode using pre-parsed AST for module `\ahn8_psram_engine'.
+Parameter \RAW_LINE = 1
+Generating RTLIL representation for module `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001'.
+Parameter \RAW_LINE = 1
+
+4.3.3. Executing AST frontend in derive mode using pre-parsed AST for module `\ahn8_mem_cdc'.
+Parameter \RAW_LINE = 1
+Generating RTLIL representation for module `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001'.
+
+4.3.4. Analyzing design hierarchy..
+Top module:  \map_memory
+Used module:     $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001
+Used module:     $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001
+
+4.3.5. Analyzing design hierarchy..
+Top module:  \map_memory
+Used module:     $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001
+Used module:     $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001
+Removing unused module `\ahn8_mem_cdc'.
+Removing unused module `\ahn8_psram_engine'.
+Removed 2 unused modules.
+
+4.4. Executing PROC pass (convert processes to netlists).
+
+4.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732 in module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.
+Marked 1 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:85$proc$731 in module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.
+Marked 8 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701 in module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.
+Marked 25 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586 in module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.
+Marked 3 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:80$proc$575 in module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.
+Marked 1 switch rules as full_case in process $stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552 in module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.
+Removed a total of 0 dead cases.
+
+4.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 12 redundant assignments.
+Promoted 8 assignments to connections.
+
+4.4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~63 debug messages>
+
+4.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+     1/8: $0\req_sync[1:0]
+     2/8: $0\command[32:0]
+     3/8: $0\capture_settle[1:0]
+     4/8: $0\waiting[0:0]
+     5/8: $0\pending[0:0]
+     6/8: $0\mem_seen[0:0]
+     7/8: $0\response_toggle[0:0]
+     8/8: $0\response_payload[128:128]
+Creating decoders for process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:85$proc$731'.
+     1/1: $0\response_payload[127:0]
+Creating decoders for process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+     1/13: $0\s_rsp_error[0:0]
+     2/13: $0\s_rsp_valid[0:0]
+     3/13: $0\fault_sync[1:0]
+     4/13: $0\init_sync[1:0]
+     5/13: $0\rsp_sync[1:0]
+     6/13: $0\init_seen[0:0]
+     7/13: $0\watchdog[31:0]
+     8/13: $0\response_settle[1:0]
+     9/13: $0\request_active[0:0]
+    10/13: $0\request_toggle[0:0]
+    11/13: $0\request_payload[32:0]
+    12/13: $0\s_fault[0:0]
+    13/13: $0\s_rsp_data[127:0]
+Creating decoders for process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$proc$687'.
+Creating decoders for process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+     1/40: $0\line_data[127:0] [127:96]
+     2/40: $0\line_data[127:0] [95:64]
+     3/40: $0\line_data[127:0] [63:32]
+     4/40: $0\line_data[127:0] [31:0]
+     5/40: $6\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$658
+     6/40: $6\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$657
+     7/40: $5\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$653
+     8/40: $5\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$652
+     9/40: $5\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$651
+    10/40: $4\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$617
+    11/40: $4\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$616
+    12/40: $4\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$615
+    13/40: $3\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$612
+    14/40: $3\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$611
+    15/40: $3\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$610
+    16/40: $2\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$600
+    17/40: $2\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$599
+    18/40: $2\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$598
+    19/40: $0\publish_line[0:0]
+    20/40: $0\rsp_error[0:0]
+    21/40: $0\rsp_valid[0:0]
+    22/40: $1\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b[1:0]$592
+    23/40: $1\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l[18:0]$591
+    24/40: $1\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$590
+    25/40: $0\cache_tag[18:0]
+    26/40: $0\cache_valid[0:0]
+    27/40: $6\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result[31:0]$656
+    28/40: $0\age[11:0]
+    29/40: $0\beat[1:0]
+    30/40: $0\write_op[0:0]
+    31/40: $0\byte_value[7:0]
+    32/40: $0\byte_offset[3:0]
+    33/40: $0\op_line[18:0]
+    34/40: $0\line_index[18:0]
+    35/40: $0\state[3:0]
+    36/40: $0\phase[2:0]
+    37/40: $0\fault_addr[22:0]
+    38/40: $0\fault_code[3:0]
+    39/40: $0\fault[0:0]
+    40/40: $0\initialized[0:0]
+Creating decoders for process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:80$proc$575'.
+     1/3: $3\ip_mask[3:0]
+     2/3: $2\ip_mask[3:0]
+     3/3: $1\ip_mask[3:0]
+Creating decoders for process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+     1/3: $0\other_valid[0:0]
+     2/3: $0\rd_valid[0:0]
+     3/3: $0\rd_word[31:0]
+
+4.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result' from process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$proc$687'.
+No latch inferred for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\ip_mask' from process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:80$proc$575'.
+
+4.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\response_payload [128]' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2175' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\response_toggle' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2176' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\req_sync' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2177' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\mem_seen' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2178' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\pending' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2179' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\waiting' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2180' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\capture_settle' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2181' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\command' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+  created $dff cell `$procdff$2182' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\response_payload [127:0]' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:85$proc$731'.
+  created $dff cell `$procdff$2183' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\s_rsp_valid' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2184' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\s_rsp_error' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2185' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\s_rsp_data' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2186' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\s_fault' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2187' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\request_payload' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2188' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\request_toggle' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2189' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\rsp_sync' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2190' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\init_sync' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2191' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\fault_sync' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2192' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\request_active' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2193' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\response_settle' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2194' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\watchdog' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2195' with positive edge clock.
+Creating register for signal `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.\init_seen' using process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+  created $dff cell `$procdff$2196' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\rsp_valid' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2197' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\rsp_error' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2198' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\initialized' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2199' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\fault' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2200' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\fault_code' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2201' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\fault_addr' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2202' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\phase' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2203' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\state' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2204' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\line_index' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2205' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\op_line' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2206' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\byte_offset' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2207' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\byte_value' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2208' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\write_op' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2209' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\beat' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2210' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\age' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2211' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\line_data' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2212' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\publish_line' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2213' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\cache_valid' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2214' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\cache_tag' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2215' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.$result' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2216' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.l' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2217' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$546.b' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+  created $dff cell `$procdff$2218' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\rd_word' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+  created $dff cell `$procdff$2219' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\rd_valid' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+  created $dff cell `$procdff$2220' with positive edge clock.
+Creating register for signal `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.\other_valid' using process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+  created $dff cell `$procdff$2221' with positive edge clock.
+
+4.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+Removing empty process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:89$proc$732'.
+Found and cleaned up 2 empty switches in `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:85$proc$731'.
+Removing empty process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:85$proc$731'.
+Found and cleaned up 11 empty switches in `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+Removing empty process `$paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:40$proc$701'.
+Removing empty process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$proc$687'.
+Found and cleaned up 39 empty switches in `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+Removing empty process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:97$proc$586'.
+Found and cleaned up 3 empty switches in `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:80$proc$575'.
+Removing empty process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:80$proc$575'.
+Found and cleaned up 1 empty switch in `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+Removing empty process `$paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:60$proc$552'.
+Cleaned up 63 empty switches.
+
+4.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+Optimizing module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.
+<suppressed ~9 debug messages>
+Optimizing module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.
+<suppressed ~49 debug messages>
+
+4.5. Executing CHECK pass (checking for obvious problems).
+Checking module map_memory...
+Checking module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001...
+Checking module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001...
+Found and reported 0 problems.
+
+4.6. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\ahn8_mem_cdc\RAW_LINE=s32'00000000000000000000000000000001.
+Deleting now unused module $paramod\ahn8_psram_engine\RAW_LINE=s32'00000000000000000000000000000001.
+<suppressed ~2 debug messages>
+
+4.7. Executing TRIBUF pass.
+
+4.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+4.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.10. Executing CHECK pass (checking for obvious problems).
+Checking module map_memory...
+Found and reported 0 problems.
+
+4.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 139 unused cells and 635 unused wires.
+<suppressed ~145 debug messages>
+
+4.12. Executing OPT pass (performing simple optimizations).
+
+4.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 606 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 509 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 499 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~321 debug messages>
+Removed a total of 107 cells.
+
+4.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\mailbox.$procmux$859: \mailbox.init_seen -> 1'1
+      Replacing known input bits on port A of cell $flatten\mailbox.$procmux$857: \mailbox.init_seen -> 1'0
+      Replacing known input bits on port A of cell $flatten\mailbox.$procmux$920: \mailbox.request_active -> 1'1
+      Replacing known input bits on port A of cell $flatten\mailbox.$procmux$916: \mailbox.request_active -> 1'0
+      Replacing known input bits on port B of cell $flatten\mailbox.$procmux$974: \mailbox.s_fault -> 1'1
+      Replacing known input bits on port A of cell $flatten\mailbox.$procmux$971: \mailbox.s_fault -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\engine.$procmux$2153.
+    dead port 2/2 on $mux $flatten\engine.$procmux$2155.
+    dead port 2/2 on $mux $flatten\engine.$procmux$2161.
+Removed 3 multiplexer ports.
+<suppressed ~390 debug messages>
+
+4.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1432: { $auto$opt_reduce.cc:137:opt_pmux$2229 $flatten\engine.$procmux$1356_CMP $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1095_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP $flatten\engine.$procmux$1415_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1541: { $auto$opt_reduce.cc:137:opt_pmux$2231 $flatten\engine.$procmux$1356_CMP $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1095_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP $flatten\engine.$procmux$1415_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1640: { $flatten\engine.$procmux$1365_CMP $auto$opt_reduce.cc:137:opt_pmux$2233 $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP $flatten\engine.$procmux$1415_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2042: { $auto$opt_reduce.cc:137:opt_pmux$2235 $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1095_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2101: { $flatten\engine.$procmux$1356_CMP $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1095_CMP $flatten\engine.$procmux$1393_CMP $auto$opt_reduce.cc:137:opt_pmux$2237 $flatten\engine.$procmux$1403_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1354: { $auto$opt_reduce.cc:137:opt_pmux$2239 $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1095_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP $flatten\engine.$procmux$1415_CMP }
+  Optimizing cells in module \map_memory.
+Performed a total of 6 changes.
+
+4.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 502 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 472 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 461 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 456 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 455 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 454 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~144 debug messages>
+Removed a total of 48 cells.
+
+4.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 158 unused wires.
+<suppressed ~1 debug messages>
+
+4.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~437 debug messages>
+
+4.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1541: { $flatten\engine.$procmux$1415_CMP $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2241 $flatten\engine.$procmux$1014_CMP $flatten\engine.$procmux$1356_CMP $auto$opt_reduce.cc:137:opt_pmux$2229 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1640: { $flatten\engine.$procmux$1415_CMP $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2243 $auto$opt_reduce.cc:137:opt_pmux$2233 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1844: { $flatten\engine.$procmux$1355_CMP $flatten\engine.$procmux$1356_CMP $auto$opt_reduce.cc:137:opt_pmux$2245 $flatten\engine.$procmux$1014_CMP $flatten\engine.$procmux$1394_CMP $flatten\engine.$procmux$1403_CMP $flatten\engine.$procmux$1415_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1432: { $flatten\engine.$procmux$1415_CMP $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2247 $flatten\engine.$procmux$1014_CMP $flatten\engine.$procmux$1356_CMP $auto$opt_reduce.cc:137:opt_pmux$2229 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2042: { $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2249 $flatten\engine.$procmux$1014_CMP $auto$opt_reduce.cc:137:opt_pmux$2235 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2101: { $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2237 $auto$opt_reduce.cc:137:opt_pmux$2251 $flatten\engine.$procmux$1014_CMP $flatten\engine.$procmux$1356_CMP }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1354: { $flatten\engine.$procmux$1415_CMP $flatten\engine.$procmux$1403_CMP $auto$opt_reduce.cc:137:opt_pmux$2253 $flatten\engine.$procmux$1014_CMP $auto$opt_reduce.cc:137:opt_pmux$2239 }
+  Optimizing cells in module \map_memory.
+Performed a total of 7 changes.
+
+4.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 461 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 455 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~18 debug messages>
+Removed a total of 6 cells.
+
+4.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 6 unused wires.
+<suppressed ~1 debug messages>
+
+4.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~406 debug messages>
+
+4.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 455 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.12.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.13. Executing FSM pass (extract and optimize FSM).
+
+4.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register map_memory.mailbox.response_settle.
+Found FSM state register map_memory.mailbox.capture_settle.
+Not marking map_memory.engine.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+
+4.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\mailbox.response_settle' from module `\map_memory'.
+  found $dff cell for state register: $flatten\mailbox.$procdff$2194
+  root of input selection tree: $flatten\mailbox.$0\response_settle[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \s_rst
+  found ctrl input: \mailbox.s_fault
+  found ctrl input: $flatten\mailbox.$procmux$819_CMP
+  found ctrl input: \mailbox.init_seen
+  found ctrl input: \mailbox.request_active
+  found ctrl input: $flatten\mailbox.$procmux$809_CMP
+  found ctrl input: $flatten\mailbox.$procmux$898_CMP
+  found ctrl input: $flatten\mailbox.$procmux$895_CMP
+  found state code: 2'01
+  found state code: 2'10
+  found state code: 2'00
+  found ctrl output: $flatten\mailbox.$procmux$898_CMP
+  found ctrl output: $flatten\mailbox.$procmux$809_CMP
+  ctrl inputs: { \mailbox.s_fault \mailbox.request_active \mailbox.init_seen $flatten\mailbox.$procmux$819_CMP $flatten\mailbox.$procmux$895_CMP \s_rst }
+  ctrl outputs: { $flatten\mailbox.$0\response_settle[1:0] $flatten\mailbox.$procmux$809_CMP $flatten\mailbox.$procmux$898_CMP }
+  transition:       2'00 6'0-00-0 ->       2'00 4'0000
+  transition:       2'00 6'0010-0 ->       2'00 4'0000
+  transition:       2'00 6'011000 ->       2'00 4'0000
+  transition:       2'00 6'011010 ->       2'01 4'0100
+  transition:       2'00 6'0--1-0 ->       2'00 4'0000
+  transition:       2'00 6'1----0 ->       2'00 4'0000
+  transition:       2'00 6'-----1 ->       2'00 4'0000
+  transition:       2'10 6'0-00-0 ->       2'10 4'1010
+  transition:       2'10 6'0010-0 ->       2'10 4'1010
+  transition:       2'10 6'0110-0 ->       2'00 4'0010
+  transition:       2'10 6'0--1-0 ->       2'00 4'0010
+  transition:       2'10 6'1----0 ->       2'10 4'1010
+  transition:       2'10 6'-----1 ->       2'00 4'0010
+  transition:       2'01 6'0-00-0 ->       2'01 4'0101
+  transition:       2'01 6'0010-0 ->       2'01 4'0101
+  transition:       2'01 6'0110-0 ->       2'10 4'1001
+  transition:       2'01 6'0--1-0 ->       2'00 4'0001
+  transition:       2'01 6'1----0 ->       2'01 4'0101
+  transition:       2'01 6'-----1 ->       2'00 4'0001
+Extracting FSM `\mailbox.capture_settle' from module `\map_memory'.
+  found $dff cell for state register: $flatten\mailbox.$procdff$2181
+  root of input selection tree: $flatten\mailbox.$0\capture_settle[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \m_rst
+  found ctrl input: $flatten\mailbox.$procmux$747_CMP
+  found ctrl input: $flatten\mailbox.$procmux$745_CMP
+  found ctrl input: $flatten\mailbox.$procmux$755_CMP
+  found ctrl input: $flatten\mailbox.$procmux$752_CMP
+  found state code: 2'01
+  found state code: 2'10
+  found state code: 2'00
+  found ctrl output: $flatten\mailbox.$procmux$755_CMP
+  found ctrl output: $flatten\mailbox.$procmux$745_CMP
+  ctrl inputs: { $flatten\mailbox.$procmux$747_CMP $flatten\mailbox.$procmux$752_CMP \m_rst }
+  ctrl outputs: { $flatten\mailbox.$0\capture_settle[1:0] $flatten\mailbox.$procmux$745_CMP $flatten\mailbox.$procmux$755_CMP }
+  transition:       2'00 3'0-0 ->       2'00 4'0000
+  transition:       2'00 3'100 ->       2'00 4'0000
+  transition:       2'00 3'110 ->       2'01 4'0100
+  transition:       2'00 3'--1 ->       2'00 4'0000
+  transition:       2'10 3'0-0 ->       2'10 4'1010
+  transition:       2'10 3'1-0 ->       2'00 4'0010
+  transition:       2'10 3'--1 ->       2'00 4'0010
+  transition:       2'01 3'0-0 ->       2'01 4'0101
+  transition:       2'01 3'1-0 ->       2'10 4'1001
+  transition:       2'01 3'--1 ->       2'00 4'0001
+
+4.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\mailbox.capture_settle$2258' from module `\map_memory'.
+Optimizing FSM `$fsm$\mailbox.response_settle$2254' from module `\map_memory'.
+
+4.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 19 unused cells and 19 unused wires.
+<suppressed ~20 debug messages>
+
+4.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\mailbox.response_settle$2254' from module `\map_memory'.
+  Removing unused output signal $flatten\mailbox.$procmux$898_CMP.
+  Removing unused output signal $flatten\mailbox.$0\response_settle[1:0] [0].
+  Removing unused output signal $flatten\mailbox.$0\response_settle[1:0] [1].
+Optimizing FSM `$fsm$\mailbox.capture_settle$2258' from module `\map_memory'.
+  Removing unused output signal $flatten\mailbox.$procmux$755_CMP.
+  Removing unused output signal $flatten\mailbox.$0\capture_settle[1:0] [0].
+  Removing unused output signal $flatten\mailbox.$0\capture_settle[1:0] [1].
+
+4.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\mailbox.response_settle$2254' from module `\map_memory' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+Recoding FSM `$fsm$\mailbox.capture_settle$2258' from module `\map_memory' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+4.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\mailbox.response_settle$2254' from module `map_memory':
+-------------------------------------
+
+  Information on FSM $fsm$\mailbox.response_settle$2254 (\mailbox.response_settle):
+
+  Number of input signals:    6
+  Number of output signals:   1
+  Number of state bits:       3
+
+  Input signals:
+    0: \s_rst
+    1: $flatten\mailbox.$procmux$895_CMP
+    2: $flatten\mailbox.$procmux$819_CMP
+    3: \mailbox.init_seen
+    4: \mailbox.request_active
+    5: \mailbox.s_fault
+
+  Output signals:
+    0: $flatten\mailbox.$procmux$809_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 6'011000   ->     0 1'0
+      1:     0 6'0-00-0   ->     0 1'0
+      2:     0 6'0010-0   ->     0 1'0
+      3:     0 6'0--1-0   ->     0 1'0
+      4:     0 6'1----0   ->     0 1'0
+      5:     0 6'-----1   ->     0 1'0
+      6:     0 6'011010   ->     2 1'0
+      7:     1 6'0110-0   ->     0 1'1
+      8:     1 6'0--1-0   ->     0 1'1
+      9:     1 6'-----1   ->     0 1'1
+     10:     1 6'0-00-0   ->     1 1'1
+     11:     1 6'0010-0   ->     1 1'1
+     12:     1 6'1----0   ->     1 1'1
+     13:     2 6'0--1-0   ->     0 1'0
+     14:     2 6'-----1   ->     0 1'0
+     15:     2 6'0110-0   ->     1 1'0
+     16:     2 6'0-00-0   ->     2 1'0
+     17:     2 6'0010-0   ->     2 1'0
+     18:     2 6'1----0   ->     2 1'0
+
+-------------------------------------
+
+FSM `$fsm$\mailbox.capture_settle$2258' from module `map_memory':
+-------------------------------------
+
+  Information on FSM $fsm$\mailbox.capture_settle$2258 (\mailbox.capture_settle):
+
+  Number of input signals:    3
+  Number of output signals:   1
+  Number of state bits:       3
+
+  Input signals:
+    0: \m_rst
+    1: $flatten\mailbox.$procmux$752_CMP
+    2: $flatten\mailbox.$procmux$747_CMP
+
+  Output signals:
+    0: $flatten\mailbox.$procmux$745_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'100   ->     0 1'0
+      1:     0 3'0-0   ->     0 1'0
+      2:     0 3'--1   ->     0 1'0
+      3:     0 3'110   ->     2 1'0
+      4:     1 3'1-0   ->     0 1'1
+      5:     1 3'--1   ->     0 1'1
+      6:     1 3'0-0   ->     1 1'1
+      7:     2 3'--1   ->     0 1'0
+      8:     2 3'1-0   ->     1 1'0
+      9:     2 3'0-0   ->     2 1'0
+
+-------------------------------------
+
+4.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\mailbox.response_settle$2254' from module `\map_memory'.
+Mapping FSM `$fsm$\mailbox.capture_settle$2258' from module `\map_memory'.
+
+4.14. Executing OPT pass (performing simple optimizations).
+
+4.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+<suppressed ~8 debug messages>
+
+4.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 485 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 475 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+4.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~391 debug messages>
+
+4.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 475 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\mailbox.$procdff$2196 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$865_Y, Q = \mailbox.init_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2362 ($sdff) from module map_memory (D = $flatten\mailbox.$procmux$859_Y, Q = \mailbox.init_seen).
+Adding SRST signal on $flatten\mailbox.$procdff$2195 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$888_Y, Q = \mailbox.watchdog, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$2370 ($sdff) from module map_memory (D = $flatten\mailbox.$procmux$882_Y, Q = \mailbox.watchdog).
+Adding SRST signal on $flatten\mailbox.$procdff$2193 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$931_Y, Q = \mailbox.request_active, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2380 ($sdff) from module map_memory (D = $flatten\mailbox.$procmux$928_Y, Q = \mailbox.request_active).
+Adding SRST signal on $flatten\mailbox.$procdff$2192 ($dff) from module map_memory (D = { \mailbox.fault_sync [0] \engine.fault }, Q = \mailbox.fault_sync, rval = 2'00).
+Adding SRST signal on $flatten\mailbox.$procdff$2191 ($dff) from module map_memory (D = { \mailbox.init_sync [0] \engine.initialized }, Q = \mailbox.init_sync, rval = 2'00).
+Adding SRST signal on $flatten\mailbox.$procdff$2190 ($dff) from module map_memory (D = { \mailbox.rsp_sync [0] \mailbox.response_toggle }, Q = \mailbox.rsp_sync, rval = 2'00).
+Adding SRST signal on $flatten\mailbox.$procdff$2189 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$948_Y, Q = \mailbox.request_toggle, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2391 ($sdff) from module map_memory (D = $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:69$not$721_Y, Q = \mailbox.request_toggle).
+Adding SRST signal on $flatten\mailbox.$procdff$2188 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$965_Y, Q = \mailbox.request_payload, rval = 33'000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2401 ($sdff) from module map_memory (D = { \s_write \s_line \s_addr \s_wdata }, Q = \mailbox.request_payload).
+Adding SRST signal on $flatten\mailbox.$procdff$2187 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$974_Y, Q = \mailbox.s_fault, rval = 1'0).
+Adding SRST signal on $flatten\mailbox.$procdff$2186 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$991_Y, Q = \mailbox.s_rsp_data, rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2412 ($sdff) from module map_memory (D = $flatten\mailbox.$procmux$991_Y, Q = \mailbox.s_rsp_data).
+Adding SRST signal on $flatten\mailbox.$procdff$2185 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$818_Y, Q = \mailbox.s_rsp_error, rval = 1'0).
+Adding SRST signal on $flatten\mailbox.$procdff$2184 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$838_Y, Q = \mailbox.s_rsp_valid, rval = 1'0).
+Adding SRST signal on $flatten\mailbox.$procdff$2183 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$801_Y, Q = \mailbox.response_payload [127:0], rval = 128'00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2430 ($sdff) from module map_memory (D = \engine.line_data, Q = \mailbox.response_payload [127:0]).
+Adding SRST signal on $flatten\mailbox.$procdff$2182 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$746_Y, Q = \mailbox.command, rval = 33'000000000000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2432 ($sdff) from module map_memory (D = \mailbox.request_payload, Q = \mailbox.command).
+Adding SRST signal on $flatten\mailbox.$procdff$2180 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$764_Y, Q = \mailbox.waiting, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2436 ($sdff) from module map_memory (D = 1'1, Q = \mailbox.waiting).
+Adding SRST signal on $flatten\mailbox.$procdff$2179 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$774_Y, Q = \mailbox.pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2440 ($sdff) from module map_memory (D = 1'1, Q = \mailbox.pending).
+Adding SRST signal on $flatten\mailbox.$procdff$2178 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$786_Y, Q = \mailbox.mem_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2446 ($sdff) from module map_memory (D = \mailbox.req_sync [1], Q = \mailbox.mem_seen).
+Adding SRST signal on $flatten\mailbox.$procdff$2177 ($dff) from module map_memory (D = { \mailbox.req_sync [0] \mailbox.request_toggle }, Q = \mailbox.req_sync, rval = 2'00).
+Adding SRST signal on $flatten\mailbox.$procdff$2176 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$791_Y, Q = \mailbox.response_toggle, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2451 ($sdff) from module map_memory (D = \mailbox.mem_seen, Q = \mailbox.response_toggle).
+Adding SRST signal on $flatten\mailbox.$procdff$2175 ($dff) from module map_memory (D = $flatten\mailbox.$procmux$796_Y, Q = \mailbox.response_payload [128], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2453 ($sdff) from module map_memory (D = \engine.rsp_error, Q = \mailbox.response_payload [128]).
+Adding SRST signal on $flatten\engine.$procdff$2221 ($dff) from module map_memory (D = $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:65$shiftx$556_Y, Q = \engine.other_valid, rval = 1'0).
+Adding SRST signal on $flatten\engine.$procdff$2220 ($dff) from module map_memory (D = $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:64$shiftx$554_Y, Q = \engine.rd_valid, rval = 1'0).
+Adding SRST signal on $flatten\engine.$procdff$2219 ($dff) from module map_memory (D = $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:63$ternary$553_Y, Q = \engine.rd_word, rval = 0).
+Adding SRST signal on $flatten\engine.$procdff$2215 ($dff) from module map_memory (D = $flatten\engine.$procmux$1535_Y, Q = \engine.cache_tag, rval = 19'0000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2458 ($sdff) from module map_memory (D = \engine.op_line, Q = \engine.cache_tag).
+Adding SRST signal on $flatten\engine.$procdff$2214 ($dff) from module map_memory (D = $flatten\engine.$procmux$1541_Y, Q = \engine.cache_valid, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2468 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1541_Y, Q = \engine.cache_valid).
+Adding EN signal on $flatten\engine.$procdff$2212 ($dff) from module map_memory (D = \engine.rd_word, Q = \engine.line_data [31:0]).
+Adding EN signal on $flatten\engine.$procdff$2212 ($dff) from module map_memory (D = \engine.rd_word, Q = \engine.line_data [63:32]).
+Adding EN signal on $flatten\engine.$procdff$2212 ($dff) from module map_memory (D = \engine.rd_word, Q = \engine.line_data [95:64]).
+Adding EN signal on $flatten\engine.$procdff$2212 ($dff) from module map_memory (D = \engine.rd_word, Q = \engine.line_data [127:96]).
+Adding SRST signal on $flatten\engine.$procdff$2211 ($dff) from module map_memory (D = $flatten\engine.$procmux$1663_Y, Q = \engine.age, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2544 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1640_Y, Q = \engine.age).
+Adding SRST signal on $flatten\engine.$procdff$2210 ($dff) from module map_memory (D = $flatten\engine.$procmux$1705_Y, Q = \engine.beat, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$2556 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1687_Y, Q = \engine.beat).
+Adding SRST signal on $flatten\engine.$procdff$2209 ($dff) from module map_memory (D = $flatten\engine.$procmux$1732_Y, Q = \engine.write_op, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2576 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1721_Y, Q = \engine.write_op).
+Adding SRST signal on $flatten\engine.$procdff$2208 ($dff) from module map_memory (D = $flatten\engine.$procmux$1759_Y, Q = \engine.byte_value, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$2588 ($sdff) from module map_memory (D = \mailbox.command [7:0], Q = \engine.byte_value).
+Adding SRST signal on $flatten\engine.$procdff$2207 ($dff) from module map_memory (D = $flatten\engine.$procmux$1786_Y, Q = \engine.byte_offset, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$2598 ($sdff) from module map_memory (D = \mailbox.command [11:8], Q = \engine.byte_offset).
+Adding SRST signal on $flatten\engine.$procdff$2206 ($dff) from module map_memory (D = $flatten\engine.$procmux$1813_Y, Q = \engine.op_line, rval = 19'0000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2608 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1802_Y, Q = \engine.op_line).
+Adding SRST signal on $flatten\engine.$procdff$2205 ($dff) from module map_memory (D = $flatten\engine.$procmux$1838_Y, Q = \engine.line_index, rval = 19'0000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$2620 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1826_Y, Q = \engine.line_index).
+Adding SRST signal on $flatten\engine.$procdff$2204 ($dff) from module map_memory (D = $flatten\engine.$procmux$1910_Y [2:0], Q = \engine.state [2:0], rval = 3'000).
+Adding SRST signal on $flatten\engine.$procdff$2204 ($dff) from module map_memory (D = $flatten\engine.$procmux$1844_Y [3], Q = \engine.state [3], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2637 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1844_Y [3], Q = \engine.state [3]).
+Adding EN signal on $auto$ff.cc:337:slice$2636 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1910_Y [2:0], Q = \engine.state [2:0]).
+Adding SRST signal on $flatten\engine.$procdff$2203 ($dff) from module map_memory (D = $flatten\engine.$procmux$1938_Y, Q = \engine.phase, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$2678 ($sdff) from module map_memory (D = $flatten\engine.$procmux$1926_Y, Q = \engine.phase).
+Adding SRST signal on $flatten\engine.$procdff$2200 ($dff) from module map_memory (D = $flatten\engine.$procmux$2085_Y, Q = \engine.fault, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2696 ($sdff) from module map_memory (D = $flatten\engine.$procmux$2085_Y, Q = \engine.fault).
+Adding SRST signal on $flatten\engine.$procdff$2199 ($dff) from module map_memory (D = $flatten\engine.$procmux$2101_Y, Q = \engine.initialized, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$2710 ($sdff) from module map_memory (D = $flatten\engine.$procmux$2101_Y, Q = \engine.initialized).
+Adding SRST signal on $flatten\engine.$procdff$2198 ($dff) from module map_memory (D = $flatten\engine.$procmux$1424_Y, Q = \engine.rsp_error, rval = 1'0).
+Adding SRST signal on $flatten\engine.$procdff$2197 ($dff) from module map_memory (D = $flatten\engine.$procmux$1508_Y, Q = \engine.rsp_valid, rval = 1'0).
+
+4.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 138 unused cells and 157 unused wires.
+<suppressed ~139 debug messages>
+
+4.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+<suppressed ~11 debug messages>
+
+4.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~232 debug messages>
+
+4.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 491 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 427 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 423 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 422 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 421 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~210 debug messages>
+Removed a total of 70 cells.
+
+4.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 71 unused wires.
+<suppressed ~1 debug messages>
+
+4.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~237 debug messages>
+
+4.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 421 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 13 bits (of 32) from port B of cell map_memory.$flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$711 ($ge).
+Removed top 3 bits (of 32) from port B of cell map_memory.$flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$708 ($ge).
+Removed top 20 bits (of 32) from port A of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:165$ge$675 ($ge).
+Removed top 21 bits (of 32) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:165$ge$675 ($ge).
+Removed top 20 bits (of 32) from port A of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:164$ge$672 ($ge).
+Removed top 27 bits (of 32) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:164$ge$672 ($ge).
+Removed top 1 bits (of 3) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:156$eq$660 ($eq).
+Removed top 1 bits (of 3) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:113$eq$621 ($eq).
+Removed top 2 bits (of 3) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:113$eq$620 ($eq).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:106$ne$606 ($ne).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:106$ne$603 ($ne).
+Removed top 3 bits (of 4) from port A of cell map_memory.$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:84$shl$578 ($shl).
+Removed top 1 bits (of 4) from mux cell map_memory.$flatten\engine.$procmux$1910 ($mux).
+Removed top 1 bits (of 4) from mux cell map_memory.$flatten\engine.$procmux$1907 ($mux).
+Removed top 1 bits (of 4) from mux cell map_memory.$flatten\engine.$procmux$1886 ($mux).
+Removed top 1 bits (of 2) from mux cell map_memory.$flatten\engine.$procmux$1695 ($mux).
+Removed top 3 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1403_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1394_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1393_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1365_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1356_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1355_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell map_memory.$flatten\engine.$procmux$1095_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell map_memory.$flatten\engine.$procmux$1058_CMP0 ($eq).
+Removed top 4 bits (of 16) from port A of cell map_memory.$flatten\engine.$auto$opt_expr.cc:728:replace_const_cells$2222 ($not).
+Removed top 1 bits (of 6) from port B of cell map_memory.$auto$fsm_map.cc:77:implement_pattern_cache$2267 ($eq).
+Removed top 1 bits (of 3) from port B of cell map_memory.$auto$fsm_map.cc:77:implement_pattern_cache$2283 ($eq).
+Removed top 1 bits (of 5) from port B of cell map_memory.$auto$fsm_map.cc:77:implement_pattern_cache$2300 ($eq).
+Removed top 1 bits (of 6) from port B of cell map_memory.$auto$fsm_map.cc:77:implement_pattern_cache$2309 ($eq).
+Removed top 2 bits (of 5) from port B of cell map_memory.$auto$fsm_map.cc:77:implement_pattern_cache$2317 ($eq).
+Removed top 1 bits (of 3) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2373 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2477 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2483 ($ne).
+Removed top 1 bits (of 4) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2487 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2491 ($ne).
+Removed top 2 bits (of 3) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2495 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2561 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2569 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2625 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2627 ($ne).
+Removed top 1 bits (of 2) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2650 ($ne).
+Removed top 2 bits (of 5) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2652 ($ne).
+Removed top 2 bits (of 4) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2661 ($ne).
+Removed top 3 bits (of 4) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2669 ($ne).
+Removed top 2 bits (of 7) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2671 ($ne).
+Removed top 2 bits (of 3) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2673 ($ne).
+Removed top 2 bits (of 5) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2675 ($ne).
+Removed top 2 bits (of 4) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2699 ($ne).
+Removed top 1 bits (of 6) from port B of cell map_memory.$auto$simple.cc:214:make_patterns_logic$2701 ($ne).
+Removed top 1 bits (of 4) from wire map_memory.$flatten\engine.$procmux$1886_Y.
+Removed top 1 bits (of 2) from wire map_memory.$flatten\engine.$procmux$1695_Y.
+Removed top 1 bits (of 4) from wire map_memory.$flatten\engine.$procmux$1910_Y.
+Removed top 1 bits (of 4) from wire map_memory.$flatten\engine.$procmux$1907_Y.
+
+4.16. Executing PEEPOPT pass (run peephole optimizers).
+
+4.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.18. Executing SHARE pass (SAT-based resource sharing).
+
+4.19. Executing TECHMAP pass (map to technology primitives).
+
+4.19.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.20. Executing TECHMAP pass (map to technology primitives).
+
+4.20.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.21. Executing TECHMAP pass (map to technology primitives).
+
+4.21.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.22. Executing TECHMAP pass (map to technology primitives).
+
+4.22.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+4.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+4.23. Executing TECHMAP pass (map to technology primitives).
+
+4.23.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+4.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+4.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module map_memory:
+  creating $macc model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:177$add$684 ($add).
+  creating $macc model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:176$add$683 ($add).
+  creating $macc model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:166$add$678 ($add).
+  creating $macc model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:159$add$671 ($add).
+  creating $macc model for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:60$add$715 ($add).
+  creating $alu model for $macc $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:60$add$715.
+  creating $alu model for $macc $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:159$add$671.
+  creating $alu model for $macc $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:166$add$678.
+  creating $alu model for $macc $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:176$add$683.
+  creating $alu model for $macc $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:177$add$684.
+  creating $alu model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:165$ge$675 ($ge): new $alu
+  creating $alu model for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:164$ge$672 ($ge): new $alu
+  creating $alu model for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$708 ($ge): new $alu
+  creating $alu model for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$711 ($ge): new $alu
+  creating $alu cell for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$711: $auto$alumacc.cc:578:replace_alu$2742
+  creating $alu cell for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:54$ge$708: $auto$alumacc.cc:578:replace_alu$2755
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:164$ge$672: $auto$alumacc.cc:578:replace_alu$2768
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:165$ge$675: $auto$alumacc.cc:578:replace_alu$2781
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:177$add$684: $auto$alumacc.cc:578:replace_alu$2794
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:176$add$683: $auto$alumacc.cc:578:replace_alu$2797
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:166$add$678: $auto$alumacc.cc:578:replace_alu$2800
+  creating $alu cell for $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:159$add$671: $auto$alumacc.cc:578:replace_alu$2803
+  creating $alu cell for $flatten\mailbox.$stage/AHN8_F09_5_0a/rtl/ahn8_mem_cdc.v:60$add$715: $auto$alumacc.cc:578:replace_alu$2806
+  created 9 $alu and 0 $macc cells.
+
+4.25. Executing OPT pass (performing simple optimizations).
+
+4.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 441 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~237 debug messages>
+
+4.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 441 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+4.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~237 debug messages>
+
+4.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 441 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.26. Executing MEMORY pass.
+
+4.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+4.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+4.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+4.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+4.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+4.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+4.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+4.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+4.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+4.29. Executing TECHMAP pass (map to technology primitives).
+
+4.29.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+4.29.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/brams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+4.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+4.30. Executing OPT pass (performing simple optimizations).
+
+4.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+<suppressed ~77 debug messages>
+
+4.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 377 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 66 unused wires.
+<suppressed ~1 debug messages>
+
+4.30.5. Finished fast OPT passes.
+
+4.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4.32. Executing OPT pass (performing simple optimizations).
+
+4.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 377 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~138 debug messages>
+
+4.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+    Consolidated identical input bits for $mux cell $flatten\engine.$procmux$1859:
+      Old ports: A=4'0101, B=4'0111, Y=$flatten\engine.$procmux$1859_Y
+      New ports: A=1'0, B=1'1, Y=$flatten\engine.$procmux$1859_Y [1]
+      New connections: { $flatten\engine.$procmux$1859_Y [3:2] $flatten\engine.$procmux$1859_Y [0] } = 3'011
+    Consolidated identical input bits for $mux cell $flatten\engine.$procmux$1886:
+      Old ports: A=3'100, B=3'010, Y=$auto$wreduce.cc:514:run$2734 [2:0]
+      New ports: A=2'10, B=2'01, Y=$auto$wreduce.cc:514:run$2734 [2:1]
+      New connections: $auto$wreduce.cc:514:run$2734 [0] = 1'0
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1687: { $auto$opt_reduce.cc:137:opt_pmux$2814 $flatten\engine.$procmux$1403_CMP }
+    Consolidated identical input bits for $mux cell $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573:
+      Old ports: A=0, B={ 9'101001010 \engine.op_line [18] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [21:18] \engine.op_line [13:11] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [14:13] \engine.op_line [8] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [11] \engine.op_line [6:5] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [8:6] \engine.op_line [1] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [4] \engine.beat 2'10 }, Y=$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y
+      New ports: A=22'0000000000000000000000, B={ \engine.op_line [18] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [21:18] \engine.op_line [13:11] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [14:13] \engine.op_line [8] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [11] \engine.op_line [6:5] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [8:6] \engine.op_line [1] \engine.pattern$func$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$540.$result [4] \engine.beat 1'1 }, Y=$flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [22:1]
+      New connections: { $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [31:23] $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [0] } = { $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [1] 1'0 $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [1] 2'00 $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [1] 1'0 $flatten\engine.$stage/AHN8_F09_5_0a/rtl/ahn8_psram_engine.v:79$ternary$573_Y [1] 2'00 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2042: $auto$opt_reduce.cc:137:opt_pmux$2816
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$2101: { $flatten\engine.$procmux$1356_CMP $auto$opt_reduce.cc:137:opt_pmux$2818 }
+    New ctrl vector for $pmux cell $flatten\engine.$procmux$1541: { $flatten\engine.$procmux$1356_CMP $auto$opt_reduce.cc:137:opt_pmux$2820 }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2815: { $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2817: { $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP }
+    New input vector for $reduce_or cell $auto$opt_reduce.cc:131:opt_pmux$2819: { $flatten\engine.$procmux$1365_CMP $flatten\engine.$procmux$1393_CMP $flatten\engine.$procmux$1403_CMP }
+  Optimizing cells in module \map_memory.
+    Consolidated identical input bits for $mux cell $flatten\engine.$procmux$1862:
+      Old ports: A=$flatten\engine.$procmux$1859_Y, B=4'0111, Y=$flatten\engine.$procmux$1862_Y
+      New ports: A=$flatten\engine.$procmux$1859_Y [1], B=1'1, Y=$flatten\engine.$procmux$1862_Y [1]
+      New connections: { $flatten\engine.$procmux$1862_Y [3:2] $flatten\engine.$procmux$1862_Y [0] } = 3'011
+  Optimizing cells in module \map_memory.
+    Consolidated identical input bits for $mux cell $flatten\engine.$procmux$1867:
+      Old ports: A=$flatten\engine.$procmux$1862_Y, B=4'0111, Y=$flatten\engine.$procmux$1867_Y
+      New ports: A=$flatten\engine.$procmux$1862_Y [1], B=1'1, Y=$flatten\engine.$procmux$1867_Y [1]
+      New connections: { $flatten\engine.$procmux$1867_Y [3:2] $flatten\engine.$procmux$1867_Y [0] } = 3'011
+  Optimizing cells in module \map_memory.
+Performed a total of 12 changes.
+
+4.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 381 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 378 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $auto$ff.cc:337:slice$2471 ($sdffe) from module map_memory (D = $flatten\engine.$procmux$1541_Y, Q = \engine.cache_valid).
+Adding EN signal on $auto$ff.cc:337:slice$2557 ($sdffe) from module map_memory (D = $flatten\engine.$procmux$1687_Y, Q = \engine.beat).
+Adding EN signal on $auto$ff.cc:337:slice$2697 ($sdffe) from module map_memory (D = $flatten\engine.$procmux$2085_Y, Q = \engine.fault).
+Adding EN signal on $auto$ff.cc:337:slice$2713 ($sdffe) from module map_memory (D = $flatten\engine.$procmux$2101_Y, Q = \engine.initialized).
+
+4.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~126 debug messages>
+
+4.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$2825: { $auto$simple.cc:213:make_patterns_logic$2822 $auto$simple.cc:213:make_patterns_logic$2496 $auto$simple.cc:213:make_patterns_logic$2494 $auto$simple.cc:213:make_patterns_logic$2492 $auto$simple.cc:213:make_patterns_logic$2490 $auto$simple.cc:213:make_patterns_logic$2488 $auto$simple.cc:213:make_patterns_logic$2486 $auto$simple.cc:213:make_patterns_logic$2484 $auto$simple.cc:213:make_patterns_logic$2482 $auto$simple.cc:213:make_patterns_logic$2480 $auto$simple.cc:213:make_patterns_logic$2478 $auto$simple.cc:213:make_patterns_logic$2476 $auto$simple.cc:213:make_patterns_logic$2474 $auto$simple.cc:213:make_patterns_logic$2472 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$2830: { $auto$simple.cc:213:make_patterns_logic$2827 $auto$simple.cc:213:make_patterns_logic$2568 $auto$simple.cc:213:make_patterns_logic$2566 $auto$simple.cc:213:make_patterns_logic$2564 $auto$simple.cc:213:make_patterns_logic$2562 $auto$simple.cc:213:make_patterns_logic$2560 $auto$simple.cc:213:make_patterns_logic$2558 $auto$rtlil.cc:3198:Not$2463 $auto$rtlil.cc:3198:Not$2461 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$2835: { $auto$simple.cc:213:make_patterns_logic$2832 $auto$simple.cc:213:make_patterns_logic$2706 $auto$simple.cc:213:make_patterns_logic$2702 $auto$simple.cc:213:make_patterns_logic$2700 $auto$simple.cc:213:make_patterns_logic$2698 $auto$simple.cc:213:make_patterns_logic$2674 }
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$2840: { $auto$simple.cc:213:make_patterns_logic$2837 $auto$simple.cc:213:make_patterns_logic$2728 $auto$simple.cc:213:make_patterns_logic$2714 $auto$simple.cc:213:make_patterns_logic$2680 $auto$simple.cc:213:make_patterns_logic$2628 $auto$simple.cc:213:make_patterns_logic$2494 $auto$simple.cc:213:make_patterns_logic$2488 $auto$simple.cc:213:make_patterns_logic$2486 $auto$simple.cc:213:make_patterns_logic$2484 }
+  Optimizing cells in module \map_memory.
+Performed a total of 4 changes.
+
+4.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 386 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 384 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 383 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 4 unused cells and 7 unused wires.
+<suppressed ~5 debug messages>
+
+4.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~123 debug messages>
+
+4.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 379 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.32.23. Finished fast OPT passes. (There is nothing left to do.)
+
+4.33. Executing TECHMAP pass (map to technology primitives).
+
+4.33.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.33.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/arith_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+4.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using template $paramod$constmap:8a8f5786820067bd9f2a8c221a40f622190bf1b3$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx for cells of type $shiftx.
+Using template $paramod$constmap:574a95964644c704a7e64c257267b27c2c48aa52$paramod$77562a466236eb4a6d905351a0995599b75075cb\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $reduce_and.
+Analyzing pattern of constant bits for this cell:
+Creating constmapped module `$paramod$constmap:de554f9cc18e049d5b7dc95f0bcf8e03e57019ff$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx'.
+
+4.33.14. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:de554f9cc18e049d5b7dc95f0bcf8e03e57019ff$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$3223.
+Removed 1 multiplexer ports.
+<suppressed ~406 debug messages>
+
+4.33.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:de554f9cc18e049d5b7dc95f0bcf8e03e57019ff$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx.
+<suppressed ~3 debug messages>
+Removed 0 unused cells and 8 unused wires.
+Using template $paramod$constmap:de554f9cc18e049d5b7dc95f0bcf8e03e57019ff$paramod$1e265d9719406ee45a570be27d6567e3eeff81e5\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$9c98f54c0d496c6b5c45f9b386704e21584d4d6b\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$a75b8bfa628b7b3930e36834183f1f7cac7aa78f\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$71fad7bdfcce7438e38ffafbff83c73c41041074\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$c28ee2be3bc0e7d385fb566edd796bc91d15f849\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$20b1d0597707d55efcb9664e40f63985956d7680\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$8f780356cb6cdb52f6a744190131b65634639c4e\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~746 debug messages>
+
+4.34. Executing OPT pass (performing simple optimizations).
+
+4.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+<suppressed ~999 debug messages>
+
+4.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 2338 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 2174 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 2140 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Computing hashes of 2137 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+<suppressed ~603 debug messages>
+Removed a total of 201 cells.
+
+4.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 18 unused cells and 852 unused wires.
+<suppressed ~19 debug messages>
+
+4.34.5. Finished fast OPT passes.
+
+4.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+4.37. Executing TECHMAP pass (map to technology primitives).
+
+4.37.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+4.37.2. Continuing TECHMAP pass.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
+No more expansions possible.
+<suppressed ~660 debug messages>
+
+4.38. Executing TECHMAP pass (map to technology primitives).
+
+4.38.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Successfully finished Verilog frontend.
+
+4.38.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~8 debug messages>
+
+4.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+<suppressed ~9 debug messages>
+
+4.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4.41. Executing SORT pass.
+
+4.42. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+4.43. Executing ABC9 pass.
+
+4.43.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.3. Executing PROC pass (convert processes to netlists).
+
+4.43.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$7726'.
+Cleaned up 1 empty switch.
+
+4.43.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.43.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+4.43.3.4. Executing PROC_INIT pass (extract init attributes).
+
+4.43.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.43.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+4.43.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$7726'.
+
+4.43.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$7726'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$7726'.
+
+4.43.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+4.43.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.43.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$7726'.
+Cleaned up 0 empty switches.
+
+4.43.4. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module map_memory.
+Found 0 SCCs.
+
+4.43.5. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.6. Executing TECHMAP pass (map to technology primitives).
+
+4.43.6.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.43.6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~232 debug messages>
+
+4.43.7. Executing OPT pass (performing simple optimizations).
+
+4.43.7.1. Executing OPT_EXPR pass (perform const folding).
+
+4.43.7.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.43.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+4.43.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+4.43.7.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+4.43.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.43.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+4.43.7.8. Executing OPT_EXPR pass (perform const folding).
+
+4.43.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+4.43.8. Executing TECHMAP pass (map to technology primitives).
+
+4.43.8.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /tmp/ahn_hdl/pyosys/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+4.43.8.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+4.43.9. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Replacing existing blackbox module `$__ABC9_DELAY' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:2.1-9.10.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Replacing existing blackbox module `$__ABC9_BARRIER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:12.1-18.10.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Replacing existing blackbox module `$__ABC9_SCC_BREAKER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:20.1-22.10.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Replacing existing module `$__DFF_N__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:25.1-33.10.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Replacing existing module `$__DFF_P__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:36.1-44.10.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+4.43.10. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~1726 debug messages>
+
+4.43.11. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.12. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+4.43.13. Executing TECHMAP pass (map to technology primitives).
+
+4.43.13.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+4.43.13.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~241 debug messages>
+
+4.43.14. Executing OPT pass (performing simple optimizations).
+
+4.43.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.43.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 14 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.43.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.43.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.43.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 14 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.43.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.43.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+4.43.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.43.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.43.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \map_memory..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+4.43.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \map_memory.
+Performed a total of 0 changes.
+
+4.43.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\map_memory'.
+Computing hashes of 14 cells of `\map_memory'.
+Finding duplicate cells in `\map_memory'.
+Removed a total of 0 cells.
+
+4.43.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.43.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \map_memory..
+
+4.43.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module map_memory.
+
+4.43.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+4.43.15. Executing AIGMAP pass (map logic to AIG).
+Module map_memory: replaced 894 cells with 5268 new cells, skipped 2940 cells.
+  replaced 3 cell types:
+     519 $_MUX_
+     330 $_OR_
+      45 $_XOR_
+  not replaced 10 cell types:
+     270 $_AND_
+     153 $_NOT_
+       2 $scopeinfo
+       6 DFF
+     128 DFFE
+      47 DFFR
+     456 DFFRE
+     154 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
+     637 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+    1087 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
+
+4.43.15.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+4.43.15.3. Executing XAIGER2 backend.
+<suppressed ~2525 debug messages>
+Extracted 4336 AND gates and 0 wires from module `map_memory' to a netlist network with 2777 inputs and 4896 outputs.
+
+4.43.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+4.43.15.5. Executing ABC9.
+Running ABC command: "/tmp/ahn_hdl/pyosys/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    745/   2556  and =    1522  lev =   23 (2.01)  mem = 0.14 MB  box = 1878  bb = 1724
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    745/   2556  and =    1560  lev =   14 (1.44)  mem = 0.14 MB  ch =  186  box = 1878  bb = 1724
+ABC: cst =       0  cls =    171  lit =     186  unused =    3980  proof =     0
+ABC: + &if -W 500 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   64. Obj =  144. Set =  672. CutMin = no
+ABC: Node =    1560.  Ch =   171.  Total mem =    1.41 MB. Peak cut mem =    0.04 MB.
+ABC: P:  Del = 10106.00.  Ar =     593.0.  Edge =     2046.  Cut =     7579.  T =     0.00 sec
+ABC: P:  Del = 10106.00.  Ar =     585.0.  Edge =     2055.  Cut =     7170.  T =     0.00 sec
+ABC: P:  Del = 10106.00.  Ar =     507.0.  Edge =     1488.  Cut =     7482.  T =     0.00 sec
+ABC: F:  Del = 10106.00.  Ar =     499.0.  Edge =     1473.  Cut =     5943.  T =     0.00 sec
+ABC: A:  Del = 10106.00.  Ar =     494.0.  Edge =     1382.  Cut =     6337.  T =     0.00 sec
+ABC: A:  Del = 10106.00.  Ar =     494.0.  Edge =     1380.  Cut =     5899.  T =     0.00 sec
+ABC: Total time =     0.01 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    745/   2556  and =    1026  lev =   15 (1.50)  mem = 0.13 MB  box = 1878  bb = 1724
+ABC: Mapping (K=4)  :  lut =    493  edge =    1368  lev =    6 (0.90)  levB =   37  mem = 0.04 MB
+ABC: LUT = 493 : 2=240 48.7 %  3=124 25.2 %  4=129 26.2 %  Ave = 2.77
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.04 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.17 seconds, total: 0.17 seconds
+
+4.43.15.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 1210 unused cells and 8093 unused wires.
+
+4.43.15.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      494
+ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:      154
+ABC RESULTS:           input signals:       56
+ABC RESULTS:          output signals:       12
+<suppressed ~3301 debug messages>
+Removing temp directory.
+
+4.43.16. Executing TECHMAP pass (map to technology primitives).
+
+4.43.16.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_unmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+4.43.16.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+No more expansions possible.
+<suppressed ~161 debug messages>
+Removed 61 unused cells and 6972 unused wires.
+
+4.44. Executing TECHMAP pass (map to technology primitives).
+
+4.44.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+4.44.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$011998c9bc40e79d3b9378981668ce5683b7cfe4$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$8c11a155773d2e4aba9b1022fc059160b55313e8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001100 for cells of type $lut.
+Using template $paramod$f626b575273537b3090dbe5d04b27b283ec9a192$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$4133fe00eb18442862a284ccc67a95f8194d041c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000101 for cells of type $lut.
+Using template $paramod$ce56ef3cd635ab10f24c48b829a9c23913bdb858$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01100000 for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101000 for cells of type $lut.
+Using template $paramod$ff58554493773336c4e06dc62f25c37448f98c7b$lut for cells of type $lut.
+Using template $paramod$09e47bac4a372b3f1872607fbb89d1f53789de83$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$b4d0f4738a5ce50c7f36c2aa2ecc09cfb874f2b6$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$037be5c00d8a02858cdb1ab049b58a0133287ff1$lut for cells of type $lut.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11011000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010001 for cells of type $lut.
+Using template $paramod$526e4703e3f9e5bf75da836fd3d4410dd76747a6$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
+Using template $paramod$8e44661def013b6bf9fe6f8b049ef2c838d749f9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
+Using template $paramod$161491d8314cab9d5d32db4aa31f31f4ef4f6dc6$lut for cells of type $lut.
+Using template $paramod$6b7c9c56fc2a32a479d463d5f3b0d3f4673b67f1$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$d9922e15eb5da1acc26e937540cc16b16c2ad42c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001100 for cells of type $lut.
+Using template $paramod$1816ab9d89d34338423e92baed3cee854d70815a$lut for cells of type $lut.
+Using template $paramod$edc5a73130589b9210f4bdf92e14bdcacac8945d$lut for cells of type $lut.
+Using template $paramod$93785b9c731eec5233cca020cc98b38141190c08$lut for cells of type $lut.
+Using template $paramod$a067ca065a0e8fdac308d6893e69914865d54ec4$lut for cells of type $lut.
+Using template $paramod$c28a8b7ce0535d090c4cfb52e9c74affd52b110c$lut for cells of type $lut.
+Using template $paramod$59f2a3e232df3029c8bc36978b9bbe72a71dfb5a$lut for cells of type $lut.
+Using template $paramod$60e0a526d5120cb853aa823aea6dcb02645a9f39$lut for cells of type $lut.
+Using template $paramod$52d96bfa17866bab828b9f1286c638d27fce0ef0$lut for cells of type $lut.
+Using template $paramod$cad45b6c9da81941161a13849773fe2ed4bc1c6f$lut for cells of type $lut.
+Using template $paramod$0331e023d83b8009e60defb446ce9fa640b122c7$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$b40ed8783cd24943f4c31bddb9063d9895eb569a$lut for cells of type $lut.
+Using template $paramod$873c285bdccf0ac2b60d2304ea5cd14bf211d2a6$lut for cells of type $lut.
+Using template $paramod$66caeb00a39d236782a97659e3bd99621b74681b$lut for cells of type $lut.
+Using template $paramod$fa874836ac64420bb7d9c67e99a0912e16a50ef2$lut for cells of type $lut.
+Using template $paramod$20235ca863361fbc253329cfc7eeea38c77404dc$lut for cells of type $lut.
+Using template $paramod$0e7ce19e5da99c6675c7a5220f7cc55270b24ac0$lut for cells of type $lut.
+Using template $paramod$04b674496422df8889c01c3744b94097628ccfbc$lut for cells of type $lut.
+Using template $paramod$bc6d01f51985970ce48d7659a0b4231b48a43b59$lut for cells of type $lut.
+Using template $paramod$c217e185eb8e6463ca272982ba8c5940fa90d81f$lut for cells of type $lut.
+Using template $paramod$3b56205e0e57b3ea26d80fc7983017f83663129e$lut for cells of type $lut.
+Using template $paramod$89f931611b66d827751f4a175a88569d5ab95376$lut for cells of type $lut.
+Using template $paramod$608f40069c27841a5b3bdf03643a34bdc8974072$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10110000 for cells of type $lut.
+Using template $paramod$f85f1073c412d406200a6a72283f918c8b751314$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110010 for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000110 for cells of type $lut.
+Using template $paramod$4976b5f7a7b9f6e596e742c7d9dd919d8c62448f$lut for cells of type $lut.
+Using template $paramod$ea79e410ad0f4fc3326666c891e1f3992816d636$lut for cells of type $lut.
+Using template $paramod$c4a4cf1f67c598049dd5cb5cdb183838e000e772$lut for cells of type $lut.
+Using template $paramod$b7685cb0c8a6753256bc84bc31d36a443c15fab7$lut for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
+Using template $paramod$b4410865e8124402796f9dfbf73ef8d279fdbd08$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111000 for cells of type $lut.
+Using template $paramod$f3b603d1450c2c61ce732232fcb5fe1f2884aa83$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110100 for cells of type $lut.
+Using template $paramod$5dc745bb48e2cf535179547ba13f0fe5364d6d54$lut for cells of type $lut.
+Using template $paramod$eb72ac66d35cc284ec8acea77b6b3b6efa831923$lut for cells of type $lut.
+Using template $paramod$0f9fad4d9e066f9e2fd93b03d6482e7e7052beb5$lut for cells of type $lut.
+Using template $paramod$b419810ab1d51da1962917a1949cecc5f27935eb$lut for cells of type $lut.
+Using template $paramod$176a6ceafa512d807921d7dfc76320dfbbfb5fe4$lut for cells of type $lut.
+Using template $paramod$bb4fff1cc3b827238aa40993cafede1c5beecbe3$lut for cells of type $lut.
+Using template $paramod$60096d1cdb5f7f55fdf4ed3aab322b5c7375f61e$lut for cells of type $lut.
+Using template $paramod$d86fec1d6fbb4cbc9c28270d4cc304383c8ff17a$lut for cells of type $lut.
+Using template $paramod$c6a4cb050ad360e59d1c8f87e48c264aa96c40a5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110010 for cells of type $lut.
+Using template $paramod$ad8ef0d69fdbc0bc7c3f0c3d5c9853096f461699$lut for cells of type $lut.
+Using template $paramod$c1e4179198d86bbaf8ac5c0cd5967e4052e49ffe$lut for cells of type $lut.
+Using template $paramod$fe9a0158d0352193457c4f5b6282ac86d35fb3ee$lut for cells of type $lut.
+Using template $paramod$452071dd5b4d2cf3c491a87328b95851097aed44$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
+Using template $paramod$e77dca5e1fc847f9005cbcedebcb6de355499010$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11110001 for cells of type $lut.
+Using template $paramod$4f6a9110b984fac12ee9b2a084d4659ba3f56c08$lut for cells of type $lut.
+Using template $paramod$87d995c9509899eb095b19b358f1d0ee4e974b2d$lut for cells of type $lut.
+Using template $paramod$f7e977e4ab769956ecac4448595a773db86c44e8$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1761 debug messages>
+
+4.45. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in map_memory.
+
+4.46. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 1066 unused wires.
+
+4.47. Executing AUTONAME pass.
+Renamed 1976 objects in module map_memory.
+<suppressed ~1976 debug messages>
+
+4.48. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `map_memory'. Setting top module to map_memory.
+
+4.48.1. Analyzing design hierarchy..
+Top module:  \map_memory
+
+4.48.2. Analyzing design hierarchy..
+Top module:  \map_memory
+Removed 0 unused modules.
+
+4.49. Printing statistics.
+
+=== map_memory ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      778 wires
+     2037 wire bits
+      778 public wires
+     2037 public wire bits
+       27 ports
+      302 port bits
+      499 cells
+        2   $scopeinfo
+        1   GND
+        1   LUT1
+      241   LUT2
+      124   LUT3
+      129   LUT4
+        1   VCC
+      791 submodules
+      154   ALU
+        6   DFF
+      128   DFFE
+       47   DFFR
+      456   DFFRE
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      499 map_memory
+
+        +----------Count including submodules.
+        | 
+      778 wires
+     2037 wire bits
+      778 public wires
+     2037 public wire bits
+       27 ports
+      302 port bits
+        - memories
+        - memory bits
+        - processes
+      499 cells
+        2   $scopeinfo
+        1   GND
+        1   LUT1
+      241   LUT2
+      124   LUT3
+      129   LUT4
+        1   VCC
+      791 submodules
+      154   ALU
+        6   DFF
+      128   DFFE
+       47   DFFR
+      456   DFFRE
+
+4.50. Executing CHECK pass (checking for obvious problems).
+Checking module map_memory...
+Found and reported 0 problems.
+
+-- Running command `write_json experiments/F0951a/old_narrow.json' --
+
+5. Executing JSON backend.

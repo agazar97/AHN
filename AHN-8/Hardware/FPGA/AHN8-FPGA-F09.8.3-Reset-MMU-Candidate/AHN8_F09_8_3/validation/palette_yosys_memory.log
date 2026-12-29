@@ -1,0 +1,425 @@
+Preparing to run yowasp-yosys. This might take a while...
+
+-- Running command `read_verilog rtl/ahn8_vdp_mmio.v; hierarchy -top ahn8_vdp_mmio; proc; opt; memory -nomap; stat; write_json /tmp/ahn8_palette_042a.json' --
+
+1. Executing Verilog-2005 frontend: rtl/ahn8_vdp_mmio.v
+Parsing Verilog input from `rtl/ahn8_vdp_mmio.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_vdp_mmio'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_mmio
+
+2.2. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_mmio
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/ahn8_vdp_mmio.v:101$proc$75 in module ahn8_vdp_mmio.
+Marked 1 switch rules as full_case in process $rtl/ahn8_vdp_mmio.v:78$proc$71 in module ahn8_vdp_mmio.
+Marked 4 switch rules as full_case in process $rtl/ahn8_vdp_mmio.v:58$proc$50 in module ahn8_vdp_mmio.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 13 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$87'.
+  Set init value: \clear_done = 1'0
+Found init rule in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$86'.
+  Set init value: \clear_busy = 1'0
+Found init rule in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:25$proc$85'.
+  Set init value: \clear_addr = 9'000000000
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~18 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$87'.
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$86'.
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:25$proc$85'.
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+     1/19: $0\palette_pointer[8:0] [8]
+     2/19: $0\palette_pointer[8:0] [7:0]
+     3/19: $0\scroll_y[8:0] [7:0]
+     4/19: $0\scroll_x[8:0] [7:0]
+     5/19: $0\vram_pointer[15:0] [7:0]
+     6/19: $0\line[9:0]
+     7/19: $0\compare[7:0]
+     8/19: $0\bitmap_palette[3:0]
+     9/19: $0\scroll_y[8:0] [8]
+    10/19: $0\scroll_x[8:0] [8]
+    11/19: $0\vram_pointer[15:0] [15:8]
+    12/19: $0\inc[2:0]
+    13/19: $0\enable[2:0]
+    14/19: $0\control[2:0]
+    15/19: $0\active_bitmap_palette[3:0]
+    16/19: $0\active_scroll_y[8:0]
+    17/19: $0\active_scroll_x[8:0]
+    18/19: $0\active_control[2:0]
+    19/19: $0\pending[2:0]
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:78$proc$71'.
+     1/1: $1\rdata[7:0]
+Creating decoders for process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+     1/15: $1$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_EN[3:0]$65
+     2/15: $1$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_DATA[3:0]$64
+     3/15: $1$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_ADDR[7:0]$63
+     4/15: $1$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_EN[7:0]$61
+     5/15: $1$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_DATA[7:0]$60
+     6/15: $1$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_ADDR[7:0]$59
+     7/15: $0\forward_high[3:0]
+     8/15: $0\render_high_q[3:0]
+     9/15: $0\forward_low[7:0]
+    10/15: $0\render_low_q[7:0]
+    11/15: $0\high_q[3:0]
+    12/15: $0\low_q[7:0]
+    13/15: $0\clear_done[0:0]
+    14/15: $0\clear_busy[0:0]
+    15/15: $0\clear_addr[8:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ahn8_vdp_mmio.\rdata' from process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:78$proc$71'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahn8_vdp_mmio.\vram_pointer' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$402' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\active_control' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$403' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\active_scroll_x' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$404' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\active_scroll_y' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$405' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\active_bitmap_palette' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$406' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\control' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$407' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\pending' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$408' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\enable' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$409' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\inc' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$410' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\scroll_x' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$411' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\scroll_y' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$412' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\palette_pointer' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$413' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\bitmap_palette' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$414' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\compare' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$415' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\line' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+  created $dff cell `$procdff$416' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\clear_addr' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$417' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\clear_busy' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$418' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\clear_done' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$419' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\palette_read_high' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$420' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\low_q' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$421' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\high_q' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$422' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\render_low_q' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$423' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\forward_low' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$424' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\render_high_q' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$425' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\forward_high' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$426' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\forward_low_valid' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$427' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.\forward_high_valid' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$428' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_ADDR' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$429' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_DATA' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$430' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_low$rtl/ahn8_vdp_mmio.v:66$1_EN' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$431' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_ADDR' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$432' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_DATA' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$433' with positive edge clock.
+Creating register for signal `\ahn8_vdp_mmio.$memwr$\palette_high$rtl/ahn8_vdp_mmio.v:68$2_EN' using process `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+  created $dff cell `$procdff$434' with positive edge clock.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$87'.
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:26$proc$86'.
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:25$proc$85'.
+Found and cleaned up 8 empty switches in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:101$proc$75'.
+Found and cleaned up 1 empty switch in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:78$proc$71'.
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:78$proc$71'.
+Found and cleaned up 9 empty switches in `\ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+Removing empty process `ahn8_vdp_mmio.$rtl/ahn8_vdp_mmio.v:58$proc$50'.
+Cleaned up 18 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_mmio.
+<suppressed ~5 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_mmio.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_mmio'.
+Computing hashes of 225 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+Computing hashes of 205 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+<suppressed ~60 debug messages>
+Removed a total of 20 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_mmio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$389: \clear_busy -> 1'0
+      Replacing known input bits on port A of cell $procmux$387: \clear_busy -> 1'1
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~164 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_mmio.
+    Consolidated identical input bits for $mux cell $procmux$356:
+      Old ports: A=8'00000000, B=8'11111111, Y=$procmux$356_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$356_Y [0]
+      New connections: $procmux$356_Y [7:1] = { $procmux$356_Y [0] $procmux$356_Y [0] $procmux$356_Y [0] $procmux$356_Y [0] $procmux$356_Y [0] $procmux$356_Y [0] $procmux$356_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$347:
+      Old ports: A=4'0000, B=4'1111, Y=$procmux$347_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$347_Y [0]
+      New connections: $procmux$347_Y [3:1] = { $procmux$347_Y [0] $procmux$347_Y [0] $procmux$347_Y [0] }
+  Optimizing cells in module \ahn8_vdp_mmio.
+Performed a total of 2 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_mmio'.
+Computing hashes of 205 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$417 ($dff) from module ahn8_vdp_mmio (D = $procmux$397_Y, Q = \clear_addr, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$437 ($sdff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:62$add$58_Y, Q = \clear_addr).
+Adding SRST signal on $procdff$418 ($dff) from module ahn8_vdp_mmio (D = $procmux$389_Y, Q = \clear_busy, rval = 1'1).
+Adding SRST signal on $procdff$419 ($dff) from module ahn8_vdp_mmio (D = $procmux$381_Y, Q = \clear_done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$444 ($sdff) from module ahn8_vdp_mmio (D = 1'1, Q = \clear_done).
+Adding EN signal on $procdff$421 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:67$memrd$62$\palette_low_DATA, Q = \low_q).
+Adding EN signal on $procdff$422 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:69$memrd$66$\palette_high_DATA, Q = \high_q).
+Adding EN signal on $procdff$423 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:71$memrd$68$\palette_low_DATA, Q = \render_low_q).
+Adding EN signal on $procdff$424 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:38$ternary$16_Y, Q = \forward_low).
+Adding EN signal on $procdff$425 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:72$memrd$70$\palette_high_DATA, Q = \render_high_q).
+Adding EN signal on $procdff$426 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:39$ternary$17_Y, Q = \forward_high).
+Adding SRST signal on $procdff$402 ($dff) from module ahn8_vdp_mmio (D = $procmux$157_Y, Q = \vram_pointer [7:0], rval = 8'00000000).
+Adding SRST signal on $procdff$402 ($dff) from module ahn8_vdp_mmio (D = $procmux$233_Y, Q = \vram_pointer [15:8], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$455 ($sdff) from module ahn8_vdp_mmio (D = $procmux$231_Y, Q = \vram_pointer [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$454 ($sdff) from module ahn8_vdp_mmio (D = $procmux$155_Y, Q = \vram_pointer [7:0]).
+Adding SRST signal on $procdff$403 ($dff) from module ahn8_vdp_mmio (D = $procmux$319_Y, Q = \active_control, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$458 ($sdff) from module ahn8_vdp_mmio (D = \control, Q = \active_control).
+Adding SRST signal on $procdff$404 ($dff) from module ahn8_vdp_mmio (D = $procmux$312_Y, Q = \active_scroll_x, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$462 ($sdff) from module ahn8_vdp_mmio (D = \scroll_x, Q = \active_scroll_x).
+Adding SRST signal on $procdff$405 ($dff) from module ahn8_vdp_mmio (D = $procmux$305_Y, Q = \active_scroll_y, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$466 ($sdff) from module ahn8_vdp_mmio (D = \scroll_y, Q = \active_scroll_y).
+Adding SRST signal on $procdff$406 ($dff) from module ahn8_vdp_mmio (D = $procmux$298_Y, Q = \active_bitmap_palette, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$470 ($sdff) from module ahn8_vdp_mmio (D = \bitmap_palette, Q = \active_bitmap_palette).
+Adding SRST signal on $procdff$407 ($dff) from module ahn8_vdp_mmio (D = $procmux$291_Y, Q = \control, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$474 ($sdff) from module ahn8_vdp_mmio (D = \wdata [2:0], Q = \control).
+Adding SRST signal on $procdff$408 ($dff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:108$or$77_Y, Q = \pending, rval = 3'000).
+Adding SRST signal on $procdff$409 ($dff) from module ahn8_vdp_mmio (D = $procmux$270_Y, Q = \enable, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$479 ($sdff) from module ahn8_vdp_mmio (D = \wdata [2:0], Q = \enable).
+Adding SRST signal on $procdff$410 ($dff) from module ahn8_vdp_mmio (D = $procmux$250_Y, Q = \inc, rval = 3'001).
+Adding EN signal on $auto$ff.cc:337:slice$483 ($sdff) from module ahn8_vdp_mmio (D = $rtl/ahn8_vdp_mmio.v:124$ternary$84_Y, Q = \inc).
+Adding SRST signal on $procdff$411 ($dff) from module ahn8_vdp_mmio (D = $procmux$136_Y, Q = \scroll_x [7:0], rval = 8'00000000).
+Adding SRST signal on $procdff$411 ($dff) from module ahn8_vdp_mmio (D = $procmux$213_Y, Q = \scroll_x [8], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$488 ($sdff) from module ahn8_vdp_mmio (D = \wdata [0], Q = \scroll_x [8]).
+Adding EN signal on $auto$ff.cc:337:slice$487 ($sdff) from module ahn8_vdp_mmio (D = \wdata, Q = \scroll_x [7:0]).
+Adding SRST signal on $procdff$412 ($dff) from module ahn8_vdp_mmio (D = $procmux$120_Y, Q = \scroll_y [7:0], rval = 8'00000000).
+Adding SRST signal on $procdff$412 ($dff) from module ahn8_vdp_mmio (D = $procmux$198_Y, Q = \scroll_y [8], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$496 ($sdff) from module ahn8_vdp_mmio (D = \wdata [0], Q = \scroll_y [8]).
+Adding EN signal on $auto$ff.cc:337:slice$495 ($sdff) from module ahn8_vdp_mmio (D = \wdata, Q = \scroll_y [7:0]).
+Adding SRST signal on $procdff$413 ($dff) from module ahn8_vdp_mmio (D = $procmux$94_Y, Q = \palette_pointer [8], rval = 1'0).
+Adding SRST signal on $procdff$413 ($dff) from module ahn8_vdp_mmio (D = $procmux$106_Y, Q = \palette_pointer [7:0], rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$504 ($sdff) from module ahn8_vdp_mmio (D = $procmux$104_Y, Q = \palette_pointer [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$503 ($sdff) from module ahn8_vdp_mmio (D = $procmux$92_Y, Q = \palette_pointer [8]).
+Adding SRST signal on $procdff$414 ($dff) from module ahn8_vdp_mmio (D = $procmux$185_Y, Q = \bitmap_palette, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$507 ($sdff) from module ahn8_vdp_mmio (D = \wdata [3:0], Q = \bitmap_palette).
+Adding SRST signal on $procdff$415 ($dff) from module ahn8_vdp_mmio (D = $procmux$173_Y, Q = \compare, rval = 8'11111111).
+Adding EN signal on $auto$ff.cc:337:slice$511 ($sdff) from module ahn8_vdp_mmio (D = \wdata, Q = \compare).
+Adding SRST signal on $procdff$416 ($dff) from module ahn8_vdp_mmio (D = $procmux$162_Y, Q = \line, rval = 10'0000000000).
+Adding EN signal on $auto$ff.cc:337:slice$515 ($sdff) from module ahn8_vdp_mmio (D = \raster_line, Q = \line).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_mmio..
+Removed 80 unused cells and 241 unused wires.
+<suppressed ~81 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_mmio.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_mmio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_mmio.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$447: { \clear_busy \clear_addr }
+  Optimizing cells in module \ahn8_vdp_mmio.
+Performed a total of 1 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_mmio'.
+Computing hashes of 145 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+Computing hashes of 142 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_mmio..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_mmio.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_mmio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_mmio.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_mmio'.
+Computing hashes of 142 cells of `\ahn8_vdp_mmio'.
+Finding duplicate cells in `\ahn8_vdp_mmio'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_mmio..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_mmio.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing ahn8_vdp_mmio.palette_high write port 0.
+  Analyzing ahn8_vdp_mmio.palette_low write port 0.
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\palette_high'[0] in module `\ahn8_vdp_mmio':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\palette_high'[1] in module `\ahn8_vdp_mmio':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\palette_low'[0] in module `\ahn8_vdp_mmio':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\palette_low'[1] in module `\ahn8_vdp_mmio':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_mmio..
+Removed 4 unused cells and 28 unused wires.
+<suppressed ~5 debug messages>
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating read ports of memory ahn8_vdp_mmio.palette_high by address:
+Consolidating read ports of memory ahn8_vdp_mmio.palette_low by address:
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_mmio..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6. Printing statistics.
+
+=== ahn8_vdp_mmio ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      144 wires
+      551 wire bits
+       53 public wires
+      270 public wire bits
+       19 ports
+      103 port bits
+      138 cells
+        3   $add
+        2   $and
+        3   $dff
+        2   $dffe
+       24   $eq
+        1   $ge
+        1   $le
+       14   $logic_and
+       10   $logic_not
+        2   $logic_or
+        1   $lt
+        2   $mem_v2
+       33   $mux
+        2   $not
+        1   $or
+        1   $pmux
+       13   $reduce_and
+        1   $reduce_or
+        2   $sdff
+       20   $sdffe
+
+7. Executing JSON backend.

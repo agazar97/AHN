@@ -1,0 +1,16 @@
+User archive res_f04_2.zip, 2026-12-19, Gowin Education V1.9.11.03.
+F04.2.0a synthesis, placement, route and bitstream generation completed.
+Logic 5475/8640 (64%), CLS 3462/4320 (81%), registers 2602/6771,
+BSRAM 17/26 (including 2 palette BSRAM and 1 scanout BSRAM), rPLL 2/2,
+LW 8/8. No synthesis/P&R errors. Netlist is encrypted; successful
+netlist processing and DPB count prove the earlier PA2122 no longer blocks
+build, but the exact primitive parameter text cannot be inspected.
+Clock Fmax (MHz): system 36.085, PSRAM user 42.344, pixel 40.109,
+serializer 525.802. Worst ordinary setup +1.075 ns, hold +0.128 ns,
+removal +0.868 ns. 43 setup-class recovery endpoints in vendor PSRAM
+remain unresolved (worst -2.551 ns). No ordinary setup/hold violations.
+All 8 explicit max-delay constraints active, with real reported paths:
+mailbox request 10.110 ns, response 12.565 ns, response toggle 9.771 ns;
+raster payload 13.293 ns, toggle 9.284 ns, sync-up 6.729 ns;
+scanout publish tag 10.108 ns, publish toggle 5.589 ns.
+This is the most recent validated Gowin development baseline.

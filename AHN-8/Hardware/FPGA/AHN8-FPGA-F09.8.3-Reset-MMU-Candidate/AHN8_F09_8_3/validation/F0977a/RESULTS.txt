@@ -1,0 +1,13 @@
+F09.7.7a local verification
+Baseline F09.7.7: 4237/4320 CLS, 25/26 BSRAM, 7.5/10 DSP;
+setup -1.897 ns, 18 setup-violating endpoints.
+Candidate production changes limited to ahn8_cpu.v / ahn8_alu.v.
+PASS source-derived CPU lane-swap arithmetic:
+104,236,160 vectors; 938,125,440 old/new individual result comparisons;
+521,180,800 independent arithmetic oracle comparisons. Zero mismatches.
+PASS CPU bus handshake/state logic unchanged; stack lane isolated.
+PASS unchanged F09.7.7 timer and F09.7.5 APU arithmetic subset regressions.
+PASS static clock, pin, project and MMU declaration checks.
+NOT RUN: full CPU RTL regression (Verilator unavailable); vendor ALU54D
+simulation (vendor model and Icarus unavailable); Gowin synthesis/P&R.
+Behavioral arithmetic tests are not full RTL or vendor simulation.

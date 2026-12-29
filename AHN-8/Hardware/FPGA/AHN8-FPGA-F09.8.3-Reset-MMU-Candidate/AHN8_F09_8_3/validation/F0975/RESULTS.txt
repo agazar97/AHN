@@ -1,0 +1,14 @@
+F09.7.5 local verification
+Baseline F09.7.3: user Gowin reports pass; 4307/4320 CLS, 25/26 BSRAM.
+Candidate: only APU production RTL modified.
+PASS source-derived packed arithmetic: 4,366,796 vectors,
+21,833,980 individual result comparisons, including all 20-bit mix inputs,
+all 17-bit gain base values with both increment values, directed lane
+boundaries and 2,000,000 randomized tuples.
+PASS historical baseline envelope DDA subset: 75,400,320 update comparisons,
+plus 499,712 other shared adder comparisons (F09.7.3 vs F09.7.0).
+PASS static clock, pin, project and MMU declaration checks.
+NOT RUN: full RTL regression (Verilator unavailable); vendor ALU54D
+simulation (vendor model and Icarus unavailable); Gowin synthesis/P&R.
+Behavioral packed arithmetic model is not a vendor model or full RTL simulation.
+See accompanying logs, reference RTL, test sources and run scripts.

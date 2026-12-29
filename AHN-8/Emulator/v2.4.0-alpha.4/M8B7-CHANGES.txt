@@ -1,7 +1,0 @@
-AHN-8 Studio v2.0.0-beta.1 / M8B.7
-- Core: eight digital GPIO pins, edge detection, W1C pending, local mask, PIC IRQ7, virtual sampling, reset and debugger-safe peek.
-- Studio: GPIO switch/lamp panel and consolidated system monitor, explicit terminal-HALT continuation, 512 KiB / 1 MiB expansion profiles with confirmed cold boot, dynamic physical-bank inspection.
-- CLI: --banks 128|256, gpio [HEX], updated memory map.
-- Examples: interrupt-driven ASM GPIO panel and polling C mirror.
-- Tests: direct GPIO register, sample and tie semantics; integrated guest across all eight interrupt sources and both memory configurations; desktop input/lamp and profile checks.
-- No new ISA, ABI, video resolution, physical adapters, filesystem or firmware.

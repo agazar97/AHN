@@ -1,0 +1,262 @@
+{
+  "name": "ahn8_stage.asm",
+  "text": "pAAIpEAGpIAEQICUwKTABJSAIoAjiCKIUvARoAhgwGXgdQBWwCFW4BA1oHMARABEQKSAAEYgcwChAhAYEDyVwAQ=",
+  "bssSize": 0,
+  "symbols": [
+    {
+      "name": "c_61686E385F73746167655F637263",
+      "section": "Text",
+      "value": 0,
+      "global": true
+    },
+    {
+      "name": "stage_byte",
+      "section": "Text",
+      "value": 18,
+      "global": false
+    },
+    {
+      "name": "stage_bit",
+      "section": "Text",
+      "value": 29,
+      "global": false
+    },
+    {
+      "name": "stage_no_xor",
+      "section": "Text",
+      "value": 41,
+      "global": false
+    }
+  ],
+  "relocations": [
+    {
+      "offset": 34,
+      "kind": "Relative",
+      "symbol": "stage_no_xor",
+      "addend": 0,
+      "line": 21
+    },
+    {
+      "offset": 44,
+      "kind": "Relative",
+      "symbol": "stage_bit",
+      "addend": 0,
+      "line": 26
+    },
+    {
+      "offset": 55,
+      "kind": "Relative",
+      "symbol": "stage_byte",
+      "addend": 0,
+      "line": 31
+    }
+  ],
+  "listing": [
+    {
+      "offset": 0,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP0,[SP\u002B8]",
+      "line": 5
+    },
+    {
+      "offset": 3,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP1,[SP\u002B6]",
+      "line": 6
+    },
+    {
+      "offset": 6,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP2,[SP\u002B4]",
+      "line": 7
+    },
+    {
+      "offset": 9,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADD16 RP2,RP0",
+      "line": 8
+    },
+    {
+      "offset": 11,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP3",
+      "line": 9
+    },
+    {
+      "offset": 13,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP3,[SP\u002B4]",
+      "line": 10
+    },
+    {
+      "offset": 16,
+      "size": 2,
+      "instruction": true,
+      "source": "    PUSH16 RP2",
+      "line": 11
+    },
+    {
+      "offset": 18,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R4,[RP0]",
+      "line": 13
+    },
+    {
+      "offset": 20,
+      "size": 2,
+      "instruction": true,
+      "source": "    STX [RP1],R4",
+      "line": 14
+    },
+    {
+      "offset": 22,
+      "size": 2,
+      "instruction": true,
+      "source": "    LDX R4,[RP1]",
+      "line": 15
+    },
+    {
+      "offset": 24,
+      "size": 2,
+      "instruction": true,
+      "source": "    XOR R7,R4",
+      "line": 16
+    },
+    {
+      "offset": 26,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDI R5,8",
+      "line": 17
+    },
+    {
+      "offset": 29,
+      "size": 2,
+      "instruction": true,
+      "source": "    SHL R6",
+      "line": 19
+    },
+    {
+      "offset": 31,
+      "size": 2,
+      "instruction": true,
+      "source": "    RCL R7",
+      "line": 20
+    },
+    {
+      "offset": 33,
+      "size": 2,
+      "instruction": true,
+      "source": "    BCC stage_no_xor",
+      "line": 21
+    },
+    {
+      "offset": 35,
+      "size": 3,
+      "instruction": true,
+      "source": "    XORI R6,0x21",
+      "line": 22
+    },
+    {
+      "offset": 38,
+      "size": 3,
+      "instruction": true,
+      "source": "    XORI R7,0x10",
+      "line": 23
+    },
+    {
+      "offset": 41,
+      "size": 2,
+      "instruction": true,
+      "source": "    DEC R5",
+      "line": 25
+    },
+    {
+      "offset": 43,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE stage_bit",
+      "line": 26
+    },
+    {
+      "offset": 45,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP0",
+      "line": 27
+    },
+    {
+      "offset": 47,
+      "size": 2,
+      "instruction": true,
+      "source": "    INC16 RP1",
+      "line": 28
+    },
+    {
+      "offset": 49,
+      "size": 3,
+      "instruction": true,
+      "source": "    LDS16 RP2,[SP\u002B0]",
+      "line": 29
+    },
+    {
+      "offset": 52,
+      "size": 2,
+      "instruction": true,
+      "source": "    CMP16 RP0,RP2",
+      "line": 30
+    },
+    {
+      "offset": 54,
+      "size": 2,
+      "instruction": true,
+      "source": "    BNE stage_byte",
+      "line": 31
+    },
+    {
+      "offset": 56,
+      "size": 2,
+      "instruction": true,
+      "source": "    ADJSP 2",
+      "line": 32
+    },
+    {
+      "offset": 58,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV R0,R6",
+      "line": 33
+    },
+    {
+      "offset": 60,
+      "size": 2,
+      "instruction": true,
+      "source": "    MOV R1,R7",
+      "line": 34
+    },
+    {
+      "offset": 62,
+      "size": 2,
+      "instruction": true,
+      "source": "    POP16 RP3",
+      "line": 35
+    },
+    {
+      "offset": 64,
+      "size": 1,
+      "instruction": true,
+      "source": "    RET",
+      "line": 36
+    }
+  ],
+  "c": null,
+  "assemblySource": "; Private C ABI helper: src, dst, n\u003E0, CRC. Preserve RP3.\n.text\n.global c_61686E385F73746167655F637263\nc_61686E385F73746167655F637263:\n    LDS16 RP0,[SP\u002B8]\n    LDS16 RP1,[SP\u002B6]\n    LDS16 RP2,[SP\u002B4]\n    ADD16 RP2,RP0\n    PUSH16 RP3\n    LDS16 RP3,[SP\u002B4]\n    PUSH16 RP2\nstage_byte:\n    LDX R4,[RP0]\n    STX [RP1],R4\n    LDX R4,[RP1]\n    XOR R7,R4\n    LDI R5,8\nstage_bit:\n    SHL R6\n    RCL R7\n    BCC stage_no_xor\n    XORI R6,0x21\n    XORI R7,0x10\nstage_no_xor:\n    DEC R5\n    BNE stage_bit\n    INC16 RP0\n    INC16 RP1\n    LDS16 RP2,[SP\u002B0]\n    CMP16 RP0,RP2\n    BNE stage_byte\n    ADJSP 2\n    MOV R0,R6\n    MOV R1,R7\n    POP16 RP3\n    RET\n",
+  "magic": "AHN8-A8O-1"
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="ahn8_tang9k_f04_top" Register="787" Alu="74" Lut="1169" Bsram="4" T_Register="3618(787)" T_Alu="460(74)" T_Lut="7611(1169)" T_MULT18X18="1(0)" T_MULTALU36X18="1(0)" T_ALU54D="7(0)" T_Bsram="25(4)" T_Ssram="38(0)">
+ <SubModule name="pll"/>
+ <SubModule name="debugger" Register="144" Alu="46" Lut="592" T_Register="144(144)" T_Alu="46(46)" T_Lut="592(592)"/>
+ <SubModule name="core" Register="33" Alu="22" Lut="22" T_Register="2119(33)" T_Alu="259(22)" T_Lut="5127(22)" T_MULT18X18="1(0)" T_MULTALU36X18="1(0)" T_ALU54D="7(0)" T_Bsram="19(0)" T_Ssram="38(0)">
+  <SubModule name="reset_control" Register="4" Lut="7" T_Register="4(4)" T_Lut="7(7)"/>
+  <SubModule name="system_core" Register="1" Lut="2" T_Register="1508(1)" T_Alu="185(0)" T_Lut="4522(2)" T_MULT18X18="1(0)" T_MULTALU36X18="1(0)" T_ALU54D="7(0)" T_Bsram="10(0)" T_Ssram="38(0)">
+   <SubModule name="scheduler" Register="6" Lut="12" T_Register="6(6)" T_Lut="12(12)"/>
+   <SubModule name="cpu" Register="197" Lut="1084" T_Register="197(197)" T_Lut="1135(1084)" T_ALU54D="2(0)">
+    <SubModule name="alu" Lut="51" T_Lut="51(51)" T_ALU54D="1(0)">
+     <SubModule name="datapath_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+    </SubModule>
+    <SubModule name="addr_math" T_ALU54D="1(0)">
+     <SubModule name="address_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+    </SubModule>
+   </SubModule>
+   <SubModule name="mmu" Register="105" Alu="11" Lut="554" Ssram="2" T_Register="1304(105)" T_Alu="185(11)" T_Lut="3373(554)" T_MULT18X18="1(0)" T_MULTALU36X18="1(0)" T_ALU54D="5(0)" T_Bsram="10(0)" T_Ssram="38(2)">
+    <SubModule name="audio_sprite_demo.rom" Bsram="2" T_Bsram="2(2)"/>
+    <SubModule name="program_ram" Bsram="2" T_Bsram="2(2)"/>
+    <SubModule name="exp_spi.master" Register="71" Lut="108" T_Register="71(71)" T_Lut="108(108)"/>
+    <SubModule name="exp_uart.serial" Register="105" Lut="128" T_Register="105(105)" T_Lut="128(128)" T_ALU54D="1(0)">
+     <SubModule name="baud_math" ALU54D="1" T_ALU54D="1(1)"/>
+    </SubModule>
+    <SubModule name="vdp" Register="123" Alu="39" Lut="129" Bsram="2" T_Register="123(123)" T_Alu="39(39)" T_Lut="129(129)" T_Bsram="2(2)"/>
+    <SubModule name="audio.apu" Register="398" Alu="32" Lut="1337" MULT18X18="1" MULTALU36X18="1" Bsram="2" T_Register="398(398)" T_Alu="32(32)" T_Lut="1371(1337)" T_MULT18X18="1(1)" T_MULTALU36X18="1(1)" T_ALU54D="2(0)" T_Bsram="3(2)">
+     <SubModule name="rom" Lut="34" Bsram="1" T_Lut="34(34)" T_Bsram="1(1)"/>
+     <SubModule name="gain_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+     <SubModule name="phase_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+    </SubModule>
+    <SubModule name="bridge" Register="204" Alu="62" Lut="284" Ssram="8" T_Register="204(204)" T_Alu="62(62)" T_Lut="284(284)" T_Ssram="8(8)"/>
+    <SubModule name="storage" Register="124" Alu="41" Lut="379" Bsram="1" T_Register="148(124)" T_Alu="41(41)" T_Lut="479(379)" T_Bsram="1(1)">
+     <SubModule name="spi" Register="24" Lut="100" T_Register="24(24)" T_Lut="100(100)"/>
+    </SubModule>
+    <SubModule name="timer_pic" Register="150" Lut="320" Ssram="28" T_Register="150(150)" T_Lut="320(320)" T_ALU54D="2(0)" T_Ssram="28(28)">
+     <SubModule name="timebase_math" T_ALU54D="1(0)">
+      <SubModule name="timebase_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+     </SubModule>
+     <SubModule name="countdown_math" T_ALU54D="1(0)">
+      <SubModule name="countdown_dsp" ALU54D="1" T_ALU54D="1(1)"/>
+     </SubModule>
+    </SubModule>
+   </SubModule>
+  </SubModule>
+  <SubModule name="local_vram" Register="26" Alu="33" Lut="93" Bsram="9" T_Register="26(26)" T_Alu="33(33)" T_Lut="93(93)" T_Bsram="9(9)"/>
+  <SubModule name="arbiter" Register="41" Lut="79" T_Register="41(41)" T_Lut="79(79)"/>
+  <SubModule name="mailbox" Register="250" Lut="107" T_Register="250(250)" T_Lut="107(107)"/>
+  <SubModule name="engine" Register="257" Alu="19" Lut="297" T_Register="257(257)" T_Alu="19(19)" T_Lut="297(297)"/>
+ </SubModule>
+ <SubModule name="video_pll"/>
+ <SubModule name="audio_link" Register="105" Lut="60" T_Register="105(105)" T_Lut="60(60)"/>
+ <SubModule name="video" Register="23" Alu="9" Lut="14" T_Register="65(23)" T_Alu="21(9)" T_Lut="103(14)">
+  <SubModule name="b" Register="14" Alu="4" Lut="35" T_Register="14(14)" T_Alu="4(4)" T_Lut="35(35)"/>
+  <SubModule name="g" Register="14" Alu="4" Lut="27" T_Register="14(14)" T_Alu="4(4)" T_Lut="27(27)"/>
+  <SubModule name="r" Register="14" Alu="4" Lut="27" T_Register="14(14)" T_Alu="4(4)" T_Lut="27(27)"/>
+ </SubModule>
+ <SubModule name="raster_bridge" Register="19" Lut="10" T_Register="19(19)" T_Lut="10(10)"/>
+ <SubModule name="scanout" Register="379" Alu="60" Lut="550" Bsram="2" T_Register="379(379)" T_Alu="60(60)" T_Lut="550(550)" T_Bsram="2(2)"/>
+ <SubModule name="vb"/>
+ <SubModule name="vg"/>
+ <SubModule name="vr"/>
+ <SubModule name="vc"/>
+</Module>

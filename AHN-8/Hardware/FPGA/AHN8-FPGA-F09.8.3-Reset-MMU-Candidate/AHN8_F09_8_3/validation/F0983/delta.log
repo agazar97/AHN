@@ -1,0 +1,5 @@
+rtl : rtl/ahn8_tang9k_psram_top.v, rtl/ahn8_debug_uart.v, rtl/ahn8_f03_core.v, rtl/ahn8_memory_system.v, rtl/ahn8_tang9k_f04_top.v, rtl/ahn8_warm_reset.v
+constraints : byte-identical
+ip : byte-identical
+src : byte-identical
+demo : byte-identical

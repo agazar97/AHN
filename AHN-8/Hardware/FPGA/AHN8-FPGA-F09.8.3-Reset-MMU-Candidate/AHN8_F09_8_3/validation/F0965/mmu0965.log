@@ -1,0 +1,8 @@
+make: Entering directory '/workspace/scratch/dfbed4d5befe/work/AHN8_F09_6_5/build_mmu0965'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vmmu_compare0965.h>"   -std=c++20   -Os  -c -o mmu_compare0965.o ../sim/mmu_compare0965.cpp
+c++    mmu_compare0965.o verilated.o verilated_threads.o Vmmu_compare0965__ALL.a       -o Vmmu_compare0965
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/work/AHN8_F09_6_5/build_mmu0965'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 1.841 s (elab=0.000, cvt=0.000, bld=1.840); cpu 0.001 s on 4 threads; allocated 5.320 MB
+PASS F09.6.3 MMU/commit/bridge/expansion comparison: 1899757 clocks, 181820 transactions, 11289 timer/PIC writes, 1304 during APU busy, 3736 unused reservations, 123026 IRQ-high clocks, max pending age 3, readiness loss and cold restart, 16 CRC + CPU pop coincidences

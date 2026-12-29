@@ -1,0 +1,6 @@
+PASS CPU state machine, bus handshake and DSP configuration unchanged; stack lane isolated
+PASS exhaustive opcode/byte pairs with C and I and max outer lane carry: 67108864 vectors
+PASS word arithmetic boundary patterns: 18350080 vectors
+PASS every signed displacement, both stack directions, all PC/address values and INT vectors: 16777216 vectors
+PASS randomized all lanes: 2000000 vectors
+TOTAL 104236160 vectors; 938125440 old/new result comparisons; 521180800 arithmetic oracle comparisons

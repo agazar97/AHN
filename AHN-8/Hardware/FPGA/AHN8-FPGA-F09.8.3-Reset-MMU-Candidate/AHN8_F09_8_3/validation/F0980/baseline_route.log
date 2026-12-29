@@ -1,0 +1,15 @@
+Build AHN8_F09_7_7a
+PASS ten expansion I/O pin bindings
+Logic      8096/8640    544 free     +0 used vs F09.7.7a
+CLS        4226/4320     94 free     +0 used vs F09.7.7a
+Register   3491/6771   3280 free     +0 used vs F09.7.7a
+BSRAM        25/  26      1 free     +0 used vs F09.7.7a
+Setup      0 violated endpoints (including recovery)
+Hold       0 violated endpoints (including removal)
+Setup      worst reported slack +0.207 ns
+Hold       worst reported slack +0.570 ns
+Recovery   worst reported slack +0.524 ns
+Removal    worst reported slack +1.134 ns
+PASS 40 active SDC commands
+PASS DDR reset and five existing clock nets on PRIMARY
+PASS selected report checks. Inspect clock coverage and exceptions in Gowin.

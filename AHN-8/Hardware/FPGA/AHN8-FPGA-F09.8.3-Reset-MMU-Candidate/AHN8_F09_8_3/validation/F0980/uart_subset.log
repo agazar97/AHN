@@ -1,0 +1,1 @@
+PASS 1293 valid test frames, 19664599 cycles; all 256 TX/RX values at three divisors; endpoints, commit races, overflow, framing, break, reset

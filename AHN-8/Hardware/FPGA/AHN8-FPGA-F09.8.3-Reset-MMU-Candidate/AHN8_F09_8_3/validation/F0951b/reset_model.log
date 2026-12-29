@@ -1,0 +1,2 @@
+PASS: 1008 model transitions, 9 reachable states; audio reset equals inverted divider enable.
+Behavioral Python model only; not RTL simulation or physical timing verification.

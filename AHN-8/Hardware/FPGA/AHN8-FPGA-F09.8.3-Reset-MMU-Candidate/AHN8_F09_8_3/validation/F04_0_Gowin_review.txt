@@ -1,0 +1,15 @@
+User-supplied F04.0 local Gowin 1.9.11.03 Education reports (2026-12-18).
+Synthesis, placement/routing and bitstream generation completed; no log warnings/errors.
+Logic 4648/8640, registers 2247/6771, CLS 2988/4320, BSRAM 13/26.
+OSER10 4, primary clocks 6/8, LW 8/8, rPLL 2/2, CLKDIV 2/8.
+Both video generated clocks active, 126MHz serial and 25.2MHz pixel.
+Reported Fmax MHz: sys 27.507, PSRAM user 46.001, video serial 437.197,
+video pixel 34.033. Ordinary setup worst +0.684ns; hold +0.434ns.
+Recovery worst -3.151ns (vendor PSRAM reset); removal +0.864ns.
+43 setup-class violating endpoints, zero hold; worst listed recovery
+paths are vendor PSRAM IDES4/OSER4 RESET inputs. Full list not presented.
+Mailbox explicit bounded paths: request +10.094ns, response +13.381ns,
+response toggle +9.771ns. All three are represented by actual paths.
+Critical system setup path: POR counter output through MMU/CPU reset and
+CPU register-file datapath (12 logic levels). F04.1 registers reset
+distribution and POR release; actual improvement remains to be measured.

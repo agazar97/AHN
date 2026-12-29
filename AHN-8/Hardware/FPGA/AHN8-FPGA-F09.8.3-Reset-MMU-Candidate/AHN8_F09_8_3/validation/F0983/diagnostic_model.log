@@ -1,0 +1,29 @@
+PASS no fixtures: 241372 instructions, LED 2A, [1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 1]
+                                        
+  AHN-8 SYSTEM DIAGNOSTICS              
+  F09.8.1 - READ ONLY SD TEST           
+  ------------------------------------  
+                                        
+  CPU AND STACK            PASS         
+  PROGRAM RAM 4K           PASS         
+  FIXED PSRAM              PASS         
+  128 BANKS                PASS         
+  VIDEO RAM                PASS         
+  TIMER IRQ                PASS         
+  SD BUFFER                PASS         
+  SD READ LBA 0            CHECK        
+  GPIO0 PIN                PASS         
+  SPI LOOPBACK             CHECK        
+  UART LOOPBACK            CHECK        
+  RTC / EEPROM ACK         CHECK        
+  USB INPUT REPORT         CHECK        
+  APU GATE                 PASS         
+                                        
+                                        
+  CHECK - FIXTURE OR DEVICE REQUIRED    
+  RESET TO REPEAT TESTS                 
+  VERIFY VIDEO AND SOUND MANUALLY       
+PASS all fixtures: 241348 instructions, LED 2B, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PASS local RAM corruption: 209591 instructions, LED 15, [1, 3, 1, 1, 1, 1, 1, 2, 1, 2, 2, 2, 2, 1]
+PASS timer IRQ timeout: 568933 instructions, LED 15, [1, 1, 1, 1, 1, 3, 1, 2, 1, 2, 2, 2, 2, 1]
+PASS SD read error: 241349 instructions, LED 15, [1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]

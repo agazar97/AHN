@@ -1,0 +1,33 @@
+F09.6.3 local validation, 2026-12-28
+----------------------------------
+PASS A25 XML netlist and F09.6.2a pin report cross-check: verified
+     8 GPIO, 2 I2C pins, all unused in baseline and 3.3V banks.
+PASS existing clock bindings, no duplicate pin constraints, open drain.
+PASS strict production memory system no-implicit-net elaboration,
+     flattened check -assert, 0 problems.
+PASS local_commit declaration guard.
+PASS GPIO/MMU direct test across 256 output/direction patterns; raw pin
+     readback, commit delay, exact address decode, reserved/RO writes.
+PASS I2C direct digital line test, address/data, ACK/NACK, repeated START,
+     read, stretch, warm/cold reset release; 26785 sys clocks.
+     This is a line-level test with emulated slave drives, not a physical
+     DS3231/EEPROM device or a complete software driver qualification.
+PASS core full 8 MiB PSRAM and four CPU/PSRAM scenarios, VDP, physical
+     debugger clients/step/halt, warm reset, clock loss; expansion enabled.
+PASS HDMI and PSRAM reset probes with actual production top expanded.
+PASS SD/MMU legacy regression (new expansion disabled) 99121158
+     checks in 97284796 clocks; IRQ, CRC and reset tests.
+PASS audio 416807 bit-exact emulator stereo samples.
+PASS two integrated audio/video/SD/input demo clock configurations with
+     expansion enabled: exact HDMI pixel data, CPU/IRQ/SD/input/warm reset,
+     concurrent APU 48314 + 48271 samples, max latency 135/562 clocks.
+PASS I2S 160 exact frames; APU->I2S 1600 frames, no underruns.
+PASS exact reciprocal correction 16711680 combinations.
+PASS isolated expansion register block and request decoder Yosys mapping:
+     40 LUTs (29 LUT4/6 LUT2/5 LUT3), 38 FF (18 DFFRE,20 DFF).
+     No RAM or DSP. Full-MMU generic mapping hit an internal Yosys
+     consteval assertion; retained diagnostic log; not a whole-chip
+     estimate or proof of Gowin resource usage. Actual Gowin P&R pending.
+PASS source comparison: only four production RTL files, physical pin
+     constraints changed; prior physical constraints retained, SDC/IP
+     byte-identical. No physical hardware test or Gowin build claimed.

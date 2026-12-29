@@ -1,0 +1,3 @@
+PASS 33 distinct active project files
+PASS 22 matching rPLL parameters, PHY 81.0 MHz, D3 27.0 MHz
+PASS nominal D3 rise/fall/next rise (ns) 6.173 24.691 43.21

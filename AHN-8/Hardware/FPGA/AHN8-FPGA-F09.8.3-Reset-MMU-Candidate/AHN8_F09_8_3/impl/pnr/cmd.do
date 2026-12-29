@@ -1,0 +1,18 @@
+-d C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN8-FPGA-F09.8.3-Reset-MMU-Candidate\AHN8_F09_8_3\impl\gwsynthesis\AHN8_F09_8_3.vg
+-p GW1NR-9C-QFN88P-6
+-pn GW1NR-LV9QN88PC6/I5
+-cst C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN8-FPGA-F09.8.3-Reset-MMU-Candidate\AHN8_F09_8_3\constraints\tang9k_f05.cst
+-cfg C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN8-FPGA-F09.8.3-Reset-MMU-Candidate\AHN8_F09_8_3\impl\pnr\device.cfg
+-sdc C:\Users\gabor\Documents\GitHub\AHN\AHN-8\Hardware\FPGA\AHN8-FPGA-F09.8.3-Reset-MMU-Candidate\AHN8_F09_8_3\constraints\tang9k_f0951a.sdc
+-bit
+-tr
+-ph
+-timing
+-cst_error
+-convert_sdp32_36_to_sdp16_18
+-place_option 0
+-route_option 0
+-clock_route_order 0
+-correct_hold 1
+-route_maxfan 23
+-global_freq 50.000

@@ -1,0 +1,1 @@
+PASS F06.1.6 MMU comparison: 373005 clocks, 40014 transactions, 16343 timer/PIC writes, 1234 during APU busy, 5429 unused reservations, 2753 IRQ-high clocks, max pending age 3, readiness loss and cold restart

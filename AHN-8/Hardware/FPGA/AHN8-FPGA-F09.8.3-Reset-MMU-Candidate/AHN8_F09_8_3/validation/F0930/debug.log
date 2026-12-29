@@ -1,0 +1,26 @@
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_3_0/build_debug'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_debug_uart.h>"   -std=c++20   -Os  -c -o debug_uart_check.o ../sim/debug_uart_check.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_debug_uart.h>"   -std=c++20   -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_debug_uart.h>"   -std=c++20   -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vahn8_debug_uart.cpp Vahn8_debug_uart___024root__0.cpp Vahn8_debug_uart___024root__Slow.cpp Vahn8_debug_uart___024root__0__Slow.cpp Vahn8_debug_uart__Syms__Slow.cpp > Vahn8_debug_uart__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_debug_uart.h>"   -std=c++20   -c -o Vahn8_debug_uart__ALL.o Vahn8_debug_uart__ALL.cpp
+c++    debug_uart_check.o verilated.o verilated_threads.o Vahn8_debug_uart__ALL.a       -o Vahn8_debug_uart
+rm Vahn8_debug_uart__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_3_0/build_debug'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.032 MB sources in 3 modules, into 0.119 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 6.548 s (elab=0.002, cvt=0.012, bld=6.525); cpu 0.025 s on 2 threads; allocated 15.316 MB
+PASS 12 INFO baud/sequence cases, 64 STATUS snapshots, 121 unsupported commands, 257 STEP tokens with wrap and duplicate rejection, HALT/RESUME/retry/invalid-control cases, READ_REGS byte order, held modes, reset invalidation and denial, CRC, direction, resync, timeout, break and reset; 96110107 clocks
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_3_0/build_debug_cpu'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_cpu.h>"   -std=c++20   -Os  -c -o debug_cpu_boundary.o ../sim/debug_cpu_boundary.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_cpu.h>"   -std=c++20   -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_cpu.h>"   -std=c++20   -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vahn8_cpu.cpp Vahn8_cpu___024root__0.cpp Vahn8_cpu__ConstPool__0__Slow.cpp Vahn8_cpu___024root__Slow.cpp Vahn8_cpu___024root__0__Slow.cpp Vahn8_cpu__Syms__Slow.cpp > Vahn8_cpu__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_cpu.h>"   -std=c++20   -c -o Vahn8_cpu__ALL.o Vahn8_cpu__ALL.cpp
+c++    debug_cpu_boundary.o verilated.o verilated_threads.o Vahn8_cpu__ALL.a       -o Vahn8_cpu
+rm Vahn8_cpu__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_3_0/build_debug_cpu'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.074 MB sources in 4 modules, into 0.666 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 7.399 s (elab=0.004, cvt=0.065, bld=7.311); cpu 0.096 s on 2 threads; allocated 18.340 MB
+PASS one-edge STEP for stalled two-byte store, NMI entry, RETI and IRQ entry; no extra fetch, resume and guest HALT preservation; 717 cycles

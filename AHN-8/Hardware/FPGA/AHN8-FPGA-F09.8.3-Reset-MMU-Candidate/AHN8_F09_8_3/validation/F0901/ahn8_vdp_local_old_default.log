@@ -1,0 +1,1896 @@
+
+-- Running command `read_verilog /workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v;  synth_gowin -top ahn8_vdp_local ; stat' --
+
+1. Executing Verilog-2005 frontend: /workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v
+Parsing Verilog input from `/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_vdp_local'.
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH_GOWIN pass.
+
+2.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_xtra_gw1n.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF_HS'.
+Generating RTLIL representation for module `\MIPI_IBUF_LP'.
+Generating RTLIL representation for module `\MIPI_OBUF'.
+Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\FLASH96K'.
+Generating RTLIL representation for module `\FLASH256K'.
+Generating RTLIL representation for module `\FLASH608K'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\DHCENC'.
+Generating RTLIL representation for module `\FLASH64K'.
+Generating RTLIL representation for module `\FLASH64KZ'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_local
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_local
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\ALU.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$354'.
+Cleaned up 1 empty switch.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414 in module RAM16S4.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378 in module RAM16S2.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359 in module RAM16S1.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350 in module DFFNCE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:515$348 in module DFFNC.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346 in module DFFNPE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:476$344 in module DFFNP.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:457$342 in module DFFNRE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:437$340 in module DFFNR.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:418$338 in module DFFNSE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:398$336 in module DFFNS.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330 in module DFFCE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:328$328 in module DFFC.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326 in module DFFPE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:289$324 in module DFFP.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:270$322 in module DFFRE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:250$320 in module DFFR.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:231$318 in module DFFSE.
+Marked 1 switch rules as full_case in process $proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:211$316 in module DFFS.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112 in module ahn8_vdp_local.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90 in module ahn8_vdp_local.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68 in module ahn8_vdp_local.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46 in module ahn8_vdp_local.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26 in module ahn8_vdp_local.
+Marked 1 switch rules as full_case in process $proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$6 in module ahn8_vdp_local.
+Removed a total of 0 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 8 redundant assignments.
+Promoted 74 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$459'.
+  Set init value: \mem0 = 16'0000000000000000
+  Set init value: \mem1 = 16'0000000000000000
+  Set init value: \mem2 = 16'0000000000000000
+  Set init value: \mem3 = 16'0000000000000000
+Found init rule in `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$401'.
+  Set init value: \mem0 = 16'0000000000000000
+  Set init value: \mem1 = 16'0000000000000000
+Found init rule in `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$371'.
+  Set init value: \mem = 16'0000000000000000
+Found init rule in `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$351'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$349'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$347'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$345'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$343'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$341'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$339'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$337'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$335'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$333'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$331'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$329'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$327'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$325'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$323'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$321'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$319'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$317'.
+  Set init value: \Q = 1'1
+Found init rule in `\DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$315'.
+  Set init value: \Q = 1'0
+Found init rule in `\DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$313'.
+  Set init value: \Q = 1'0
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \CLEAR in `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350'.
+Found async reset \CLEAR in `\DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:515$348'.
+Found async reset \PRESET in `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346'.
+Found async reset \PRESET in `\DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:476$344'.
+Found async reset \CLEAR in `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330'.
+Found async reset \CLEAR in `\DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:328$328'.
+Found async reset \PRESET in `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326'.
+Found async reset \PRESET in `\DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:289$324'.
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~38 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$459'.
+Creating decoders for process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+     1/8: $1$lookahead\mem3$413[15:0]$430
+     2/8: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1131$405[3:0]$426
+     3/8: $1$lookahead\mem2$412[15:0]$429
+     4/8: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1130$404[3:0]$425
+     5/8: $1$lookahead\mem1$411[15:0]$428
+     6/8: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1129$403[3:0]$424
+     7/8: $1$lookahead\mem0$410[15:0]$427
+     8/8: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1128$402[3:0]$423
+Creating decoders for process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$401'.
+Creating decoders for process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+     1/4: $1$lookahead\mem1$377[15:0]$386
+     2/4: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1084$373[3:0]$384
+     3/4: $1$lookahead\mem0$376[15:0]$385
+     4/4: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1083$372[3:0]$383
+Creating decoders for process `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$371'.
+Creating decoders for process `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+     1/2: $1$lookahead\mem$358[15:0]$363
+     2/2: $1$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1045$356[3:0]$362
+Creating decoders for process `\ALU.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$354'.
+Creating decoders for process `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$351'.
+Creating decoders for process `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$349'.
+Creating decoders for process `\DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:515$348'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$347'.
+Creating decoders for process `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$345'.
+Creating decoders for process `\DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:476$344'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$343'.
+Creating decoders for process `\DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:457$342'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$341'.
+Creating decoders for process `\DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:437$340'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$339'.
+Creating decoders for process `\DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:418$338'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$337'.
+Creating decoders for process `\DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:398$336'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$335'.
+Creating decoders for process `\DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:381$334'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$333'.
+Creating decoders for process `\DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:366$332'.
+Creating decoders for process `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$331'.
+Creating decoders for process `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$329'.
+Creating decoders for process `\DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:328$328'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$327'.
+Creating decoders for process `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$325'.
+Creating decoders for process `\DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:289$324'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$323'.
+Creating decoders for process `\DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:270$322'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$321'.
+Creating decoders for process `\DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:250$320'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$319'.
+Creating decoders for process `\DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:231$318'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$317'.
+Creating decoders for process `\DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:211$316'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$315'.
+Creating decoders for process `\DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:194$314'.
+     1/1: $0\Q[0:0]
+Creating decoders for process `\DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$313'.
+Creating decoders for process `\DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:179$312'.
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$123'.
+     1/1: $0\bank[3].fd[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+     1/4: $1$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$118
+     2/4: $1$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_DATA[7:0]$117
+     3/4: $1$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_ADDR[11:0]$116
+     4/4: $0\bank[3].q[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$101'.
+     1/1: $0\bank[2].fd[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+     1/4: $1$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$96
+     2/4: $1$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_DATA[7:0]$95
+     3/4: $1$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_ADDR[11:0]$94
+     4/4: $0\bank[2].q[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$79'.
+     1/1: $0\bank[1].fd[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+     1/4: $1$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$74
+     2/4: $1$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_DATA[7:0]$73
+     3/4: $1$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_ADDR[11:0]$72
+     4/4: $0\bank[1].q[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$57'.
+     1/1: $0\bank[0].fd[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+     1/4: $1$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$52
+     2/4: $1$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_DATA[7:0]$51
+     3/4: $1$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_ADDR[11:0]$50
+     4/4: $0\bank[0].q[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+     1/5: $1$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$32
+     2/5: $1$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_DATA[7:0]$31
+     3/5: $1$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_ADDR[8:0]$30
+     4/5: $0\oq[7:0]
+     5/5: $0\oq_data[7:0]
+Creating decoders for process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$6'.
+     1/1: $0\clear_count[12:0]
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\RAM16S4.\mem0' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `\RAM16S4.\mem1' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `\RAM16S4.\mem2' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `\RAM16S4.\mem3' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `\RAM16S4.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1128$402' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `\RAM16S4.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1129$403' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `\RAM16S4.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1130$404' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\RAM16S4.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1131$405' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `\RAM16S4.$lookahead\mem0$410' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `\RAM16S4.$lookahead\mem1$411' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\RAM16S4.$lookahead\mem2$412' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$633' with positive edge clock.
+Creating register for signal `\RAM16S4.$lookahead\mem3$413' using process `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+  created $dff cell `$procdff$634' with positive edge clock.
+Creating register for signal `\RAM16S2.\mem0' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$635' with positive edge clock.
+Creating register for signal `\RAM16S2.\mem1' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$636' with positive edge clock.
+Creating register for signal `\RAM16S2.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1083$372' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$637' with positive edge clock.
+Creating register for signal `\RAM16S2.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1084$373' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$638' with positive edge clock.
+Creating register for signal `\RAM16S2.$lookahead\mem0$376' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$639' with positive edge clock.
+Creating register for signal `\RAM16S2.$lookahead\mem1$377' using process `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+  created $dff cell `$procdff$640' with positive edge clock.
+Creating register for signal `\RAM16S1.\mem' using process `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+  created $dff cell `$procdff$641' with positive edge clock.
+Creating register for signal `\RAM16S1.$bitselwrite$pos$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1045$356' using process `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+  created $dff cell `$procdff$642' with positive edge clock.
+Creating register for signal `\RAM16S1.$lookahead\mem$358' using process `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+  created $dff cell `$procdff$643' with positive edge clock.
+Creating register for signal `\ALU.\C' using process `\ALU.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$354'.
+  created direct connection (no actual register cell created).
+Creating register for signal `\ALU.\S' using process `\ALU.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$354'.
+  created direct connection (no actual register cell created).
+Creating register for signal `\DFFNCE.\Q' using process `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350'.
+  created $adff cell `$procdff$646' with negative edge clock and positive level reset.
+Creating register for signal `\DFFNC.\Q' using process `\DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:515$348'.
+  created $adff cell `$procdff$649' with negative edge clock and positive level reset.
+Creating register for signal `\DFFNPE.\Q' using process `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346'.
+  created $adff cell `$procdff$652' with negative edge clock and positive level reset.
+Creating register for signal `\DFFNP.\Q' using process `\DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:476$344'.
+  created $adff cell `$procdff$655' with negative edge clock and positive level reset.
+Creating register for signal `\DFFNRE.\Q' using process `\DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:457$342'.
+  created $dff cell `$procdff$656' with negative edge clock.
+Creating register for signal `\DFFNR.\Q' using process `\DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:437$340'.
+  created $dff cell `$procdff$657' with negative edge clock.
+Creating register for signal `\DFFNSE.\Q' using process `\DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:418$338'.
+  created $dff cell `$procdff$658' with negative edge clock.
+Creating register for signal `\DFFNS.\Q' using process `\DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:398$336'.
+  created $dff cell `$procdff$659' with negative edge clock.
+Creating register for signal `\DFFNE.\Q' using process `\DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:381$334'.
+  created $dff cell `$procdff$660' with negative edge clock.
+Creating register for signal `\DFFN.\Q' using process `\DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:366$332'.
+  created $dff cell `$procdff$661' with negative edge clock.
+Creating register for signal `\DFFCE.\Q' using process `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330'.
+  created $adff cell `$procdff$664' with positive edge clock and positive level reset.
+Creating register for signal `\DFFC.\Q' using process `\DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:328$328'.
+  created $adff cell `$procdff$667' with positive edge clock and positive level reset.
+Creating register for signal `\DFFPE.\Q' using process `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326'.
+  created $adff cell `$procdff$670' with positive edge clock and positive level reset.
+Creating register for signal `\DFFP.\Q' using process `\DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:289$324'.
+  created $adff cell `$procdff$673' with positive edge clock and positive level reset.
+Creating register for signal `\DFFRE.\Q' using process `\DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:270$322'.
+  created $dff cell `$procdff$674' with positive edge clock.
+Creating register for signal `\DFFR.\Q' using process `\DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:250$320'.
+  created $dff cell `$procdff$675' with positive edge clock.
+Creating register for signal `\DFFSE.\Q' using process `\DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:231$318'.
+  created $dff cell `$procdff$676' with positive edge clock.
+Creating register for signal `\DFFS.\Q' using process `\DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:211$316'.
+  created $dff cell `$procdff$677' with positive edge clock.
+Creating register for signal `\DFFE.\Q' using process `\DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:194$314'.
+  created $dff cell `$procdff$678' with positive edge clock.
+Creating register for signal `\DFF.\Q' using process `\DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:179$312'.
+  created $dff cell `$procdff$679' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[3].f' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$123'.
+  created $dff cell `$procdff$680' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[3].fd' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$123'.
+  created $dff cell `$procdff$681' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[3].q' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+  created $dff cell `$procdff$682' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_ADDR' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+  created $dff cell `$procdff$683' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_DATA' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+  created $dff cell `$procdff$684' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+  created $dff cell `$procdff$685' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[2].f' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$101'.
+  created $dff cell `$procdff$686' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[2].fd' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$101'.
+  created $dff cell `$procdff$687' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[2].q' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+  created $dff cell `$procdff$688' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_ADDR' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+  created $dff cell `$procdff$689' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_DATA' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+  created $dff cell `$procdff$690' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+  created $dff cell `$procdff$691' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[1].f' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$79'.
+  created $dff cell `$procdff$692' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[1].fd' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$79'.
+  created $dff cell `$procdff$693' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[1].q' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+  created $dff cell `$procdff$694' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_ADDR' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+  created $dff cell `$procdff$695' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_DATA' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+  created $dff cell `$procdff$696' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+  created $dff cell `$procdff$697' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[0].f' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$57'.
+  created $dff cell `$procdff$698' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[0].fd' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$57'.
+  created $dff cell `$procdff$699' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\bank[0].q' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+  created $dff cell `$procdff$700' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_ADDR' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+  created $dff cell `$procdff$701' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_DATA' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+  created $dff cell `$procdff$702' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+  created $dff cell `$procdff$703' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\oq_forward' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$704' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\oq_data' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$705' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\oq' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$706' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_ADDR' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$707' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_DATA' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$708' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+  created $dff cell `$procdff$709' with positive edge clock.
+Creating register for signal `\ahn8_vdp_local.\clear_count' using process `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$6'.
+  created $dff cell `$procdff$710' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$459'.
+Found and cleaned up 1 empty switch in `\RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+Removing empty process `RAM16S4.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1126$414'.
+Removing empty process `RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$401'.
+Found and cleaned up 1 empty switch in `\RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+Removing empty process `RAM16S2.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1081$378'.
+Removing empty process `RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$371'.
+Found and cleaned up 1 empty switch in `\RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+Removing empty process `RAM16S1.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:1043$359'.
+Removing empty process `ALU.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$354'.
+Removing empty process `DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$351'.
+Found and cleaned up 1 empty switch in `\DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350'.
+Removing empty process `DFFNCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:535$350'.
+Removing empty process `DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$349'.
+Removing empty process `DFFNC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:515$348'.
+Removing empty process `DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$347'.
+Found and cleaned up 1 empty switch in `\DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346'.
+Removing empty process `DFFNPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:496$346'.
+Removing empty process `DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$345'.
+Removing empty process `DFFNP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:476$344'.
+Removing empty process `DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$343'.
+Found and cleaned up 2 empty switches in `\DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:457$342'.
+Removing empty process `DFFNRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:457$342'.
+Removing empty process `DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$341'.
+Found and cleaned up 1 empty switch in `\DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:437$340'.
+Removing empty process `DFFNR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:437$340'.
+Removing empty process `DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$339'.
+Found and cleaned up 2 empty switches in `\DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:418$338'.
+Removing empty process `DFFNSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:418$338'.
+Removing empty process `DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$337'.
+Found and cleaned up 1 empty switch in `\DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:398$336'.
+Removing empty process `DFFNS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:398$336'.
+Removing empty process `DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$335'.
+Found and cleaned up 1 empty switch in `\DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:381$334'.
+Removing empty process `DFFNE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:381$334'.
+Removing empty process `DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$333'.
+Removing empty process `DFFN.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:366$332'.
+Removing empty process `DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$331'.
+Found and cleaned up 1 empty switch in `\DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330'.
+Removing empty process `DFFCE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:348$330'.
+Removing empty process `DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$329'.
+Removing empty process `DFFC.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:328$328'.
+Removing empty process `DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$327'.
+Found and cleaned up 1 empty switch in `\DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326'.
+Removing empty process `DFFPE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:309$326'.
+Removing empty process `DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$325'.
+Removing empty process `DFFP.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:289$324'.
+Removing empty process `DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$323'.
+Found and cleaned up 2 empty switches in `\DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:270$322'.
+Removing empty process `DFFRE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:270$322'.
+Removing empty process `DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$321'.
+Found and cleaned up 1 empty switch in `\DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:250$320'.
+Removing empty process `DFFR.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:250$320'.
+Removing empty process `DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$319'.
+Found and cleaned up 2 empty switches in `\DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:231$318'.
+Removing empty process `DFFSE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:231$318'.
+Removing empty process `DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$317'.
+Found and cleaned up 1 empty switch in `\DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:211$316'.
+Removing empty process `DFFS.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:211$316'.
+Removing empty process `DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$315'.
+Found and cleaned up 1 empty switch in `\DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:194$314'.
+Removing empty process `DFFE.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:194$314'.
+Removing empty process `DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:0$313'.
+Removing empty process `DFF.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:179$312'.
+Found and cleaned up 1 empty switch in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$123'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$123'.
+Found and cleaned up 2 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$112'.
+Found and cleaned up 1 empty switch in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$101'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$101'.
+Found and cleaned up 2 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$90'.
+Found and cleaned up 1 empty switch in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$79'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$79'.
+Found and cleaned up 2 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$68'.
+Found and cleaned up 1 empty switch in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$57'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:28$57'.
+Found and cleaned up 2 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:22$46'.
+Found and cleaned up 3 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:37$26'.
+Found and cleaned up 2 empty switches in `\ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$6'.
+Removing empty process `ahn8_vdp_local.$proc$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$6'.
+Cleaned up 38 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+<suppressed ~7 debug messages>
+
+2.5. Executing FLATTEN pass (flatten design).
+
+2.6. Executing TRIBUF pass.
+
+2.7. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.8. Executing SYNTH pass.
+
+2.8.1. Executing PROC pass (convert processes to netlists).
+
+2.8.1.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.8.1.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.8.1.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.8.1.4. Executing PROC_INIT pass (extract init attributes).
+
+2.8.1.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.8.1.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.8.1.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.8.1.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.8.1.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.8.1.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.8.1.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.8.1.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 21 unused cells and 113 unused wires.
+<suppressed ~22 debug messages>
+
+2.8.4. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_vdp_local...
+Found and reported 0 problems.
+
+2.8.5. Executing OPT pass (performing simple optimizations).
+
+2.8.5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+<suppressed ~81 debug messages>
+Removed a total of 27 cells.
+
+2.8.5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$618: \clear_count -> { 1'1 \clear_count [11:0] }
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~38 debug messages>
+
+2.8.5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+    Consolidated identical input bits for $mux cell $procmux$556:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0]
+      New connections: $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [7:1] = { $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] $0$memwr$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$5_EN[7:0]$115 [0] }
+    Consolidated identical input bits for $mux cell $procmux$569:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0]
+      New connections: $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [7:1] = { $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] $0$memwr$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$4_EN[7:0]$93 [0] }
+    Consolidated identical input bits for $mux cell $procmux$582:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0]
+      New connections: $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [7:1] = { $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] $0$memwr$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$3_EN[7:0]$71 [0] }
+    Consolidated identical input bits for $mux cell $procmux$595:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0]
+      New connections: $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [7:1] = { $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] $0$memwr$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:23$2_EN[7:0]$49 [0] }
+    Consolidated identical input bits for $mux cell $procmux$606:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0]
+      New connections: $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [7:1] = { $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] $0$memwr$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:38$1_EN[7:0]$29 [0] }
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 5 changes.
+
+2.8.5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+2.8.5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 0 unused cells and 27 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+2.8.5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.8.5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.5.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8.6. Executing FSM pass (extract and optimize FSM).
+
+2.8.6.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.8.6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.8.6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.8.6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.8.6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.8.6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.8.7. Executing OPT pass (performing simple optimizations).
+
+2.8.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+2.8.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.8.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$710 ($dff) from module ahn8_vdp_local (D = $procmux$618_Y, Q = \clear_count, rval = 13'0000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$716 ($sdff) from module ahn8_vdp_local (D = $add$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$8_Y [11:0], Q = \clear_count [11:0]).
+Adding EN signal on $procdff$706 ($dff) from module ahn8_vdp_local (D = $memrd$\oam$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:39$36_DATA, Q = \oq).
+Adding EN signal on $procdff$705 ($dff) from module ahn8_vdp_local (D = \bank[0].wd, Q = \oq_data).
+Adding EN signal on $procdff$700 ($dff) from module ahn8_vdp_local (D = $memrd$\bank[0].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:25$56_DATA, Q = \bank[0].q).
+Adding EN signal on $procdff$699 ($dff) from module ahn8_vdp_local (D = \bank[0].wd, Q = \bank[0].fd).
+Adding EN signal on $procdff$694 ($dff) from module ahn8_vdp_local (D = $memrd$\bank[1].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:25$78_DATA, Q = \bank[1].q).
+Adding EN signal on $procdff$693 ($dff) from module ahn8_vdp_local (D = \bank[0].wd, Q = \bank[1].fd).
+Adding EN signal on $procdff$688 ($dff) from module ahn8_vdp_local (D = $memrd$\bank[2].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:25$100_DATA, Q = \bank[2].q).
+Adding EN signal on $procdff$687 ($dff) from module ahn8_vdp_local (D = \bank[0].wd, Q = \bank[2].fd).
+Adding EN signal on $procdff$682 ($dff) from module ahn8_vdp_local (D = $memrd$\bank[3].mem$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:25$122_DATA, Q = \bank[3].q).
+Adding EN signal on $procdff$681 ($dff) from module ahn8_vdp_local (D = \bank[0].wd, Q = \bank[3].fd).
+
+2.8.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+2.8.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+2.8.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.8.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.7.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 6 bits (of 23) from port B of cell ahn8_vdp_local.$ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$9 ($ge).
+Removed top 6 bits (of 23) from port B of cell ahn8_vdp_local.$lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$11 ($lt).
+Removed top 1 bits (of 14) from port B of cell ahn8_vdp_local.$sub$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:15$13 ($sub).
+Removed top 22 bits (of 32) from port B of cell ahn8_vdp_local.$lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$16 ($lt).
+Removed top 6 bits (of 23) from port B of cell ahn8_vdp_local.$ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$18 ($ge).
+Removed top 6 bits (of 23) from port B of cell ahn8_vdp_local.$lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$20 ($lt).
+Removed top 1 bits (of 2) from port B of cell ahn8_vdp_local.$eq$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:20$64 ($eq).
+
+2.8.9. Executing PEEPOPT pass (run peephole optimizers).
+
+2.8.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.11. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ahn8_vdp_local:
+  creating $macc model for $add$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$8 ($add).
+  creating $macc model for $sub$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:15$13 ($sub).
+  creating $alu model for $macc $sub$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:15$13.
+  creating $alu model for $macc $add$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$8.
+  creating $alu model for $ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$9 ($ge): new $alu
+  creating $alu model for $ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$18 ($ge): new $alu
+  creating $alu model for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$11 ($lt): new $alu
+  creating $alu model for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$16 ($lt): new $alu
+  creating $alu model for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$20 ($lt): new $alu
+  creating $alu cell for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$20: $auto$alumacc.cc:495:replace_alu$734
+  creating $alu cell for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$16: $auto$alumacc.cc:495:replace_alu$739
+  creating $alu cell for $lt$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$11: $auto$alumacc.cc:495:replace_alu$744
+  creating $alu cell for $ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:32$18: $auto$alumacc.cc:495:replace_alu$749
+  creating $alu cell for $ge$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:13$9: $auto$alumacc.cc:495:replace_alu$762
+  creating $alu cell for $add$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:11$8: $auto$alumacc.cc:495:replace_alu$775
+  creating $alu cell for $sub$/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_0_0/rtl/ahn8_vdp_local.v:15$13: $auto$alumacc.cc:495:replace_alu$778
+  created 7 $alu and 0 $macc cells.
+
+2.8.12. Executing SHARE pass (SAT-based resource sharing).
+
+2.8.13. Executing OPT pass (performing simple optimizations).
+
+2.8.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+2.8.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.8.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+2.8.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.13.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.8.13.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~24 debug messages>
+
+2.8.13.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.8.13.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.8.13.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.8.13.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.13.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.8.13.16. Finished OPT passes. (There is nothing left to do.)
+
+2.8.14. Executing MEMORY pass.
+
+2.8.14.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.8.14.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.8.14.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing ahn8_vdp_local.bank[0].mem write port 0.
+  Analyzing ahn8_vdp_local.bank[1].mem write port 0.
+  Analyzing ahn8_vdp_local.bank[2].mem write port 0.
+  Analyzing ahn8_vdp_local.bank[3].mem write port 0.
+  Analyzing ahn8_vdp_local.oam write port 0.
+
+2.8.14.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.8.14.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\bank[0].mem'[0] in module `\ahn8_vdp_local': merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\bank[1].mem'[0] in module `\ahn8_vdp_local': merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\bank[2].mem'[0] in module `\ahn8_vdp_local': merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\bank[3].mem'[0] in module `\ahn8_vdp_local': merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port `\oam'[0] in module `\ahn8_vdp_local': merging output FF to cell.
+    Write port 0: don't care on collision.
+
+2.8.14.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 5 unused cells and 45 unused wires.
+<suppressed ~6 debug messages>
+
+2.8.14.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.8.14.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.8.14.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.8.14.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.8.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.9. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+mapping memory ahn8_vdp_local.bank[0].mem via $__GOWIN_DP_
+mapping memory ahn8_vdp_local.bank[1].mem via $__GOWIN_DP_
+mapping memory ahn8_vdp_local.bank[2].mem via $__GOWIN_DP_
+mapping memory ahn8_vdp_local.bank[3].mem via $__GOWIN_DP_
+mapping memory ahn8_vdp_local.oam via $__GOWIN_DP_
+<suppressed ~2075 debug messages>
+
+2.10. Executing TECHMAP pass (map to technology primitives).
+
+2.10.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/lutrams_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+2.10.2. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `\$__GOWIN_SP_'.
+Generating RTLIL representation for module `\$__GOWIN_DP_'.
+Generating RTLIL representation for module `\$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+2.10.3. Continuing TECHMAP pass.
+Using template $paramod$c149d0605585b349fee570cb16df8f1f50f1e7c3\$__GOWIN_DP_ for cells of type $__GOWIN_DP_.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:209: Warning: Range [7:0] select out of bounds on signal `\PORT_A_WR_DATA': Setting 4 MSB bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:209: Warning: Range select [16:9] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:209: Warning: Range select [25:18] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:209: Warning: Range select [34:27] out of bounds on signal `\PORT_A_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:210: Warning: Range [7:0] select out of bounds on signal `\PORT_B_WR_DATA': Setting 4 MSB bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:210: Warning: Range select [16:9] out of bounds on signal `\PORT_B_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:210: Warning: Range select [25:18] out of bounds on signal `\PORT_B_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:210: Warning: Range select [34:27] out of bounds on signal `\PORT_B_WR_DATA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:214: Warning: Range select [23:16] out of bounds on signal `\genblk1.DOA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:214: Warning: Range select [31:24] out of bounds on signal `\genblk1.DOA': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:215: Warning: Range select [23:16] out of bounds on signal `\genblk1.DOB': Setting all 8 result bits to undef.
+/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/brams_map.v:215: Warning: Range select [31:24] out of bounds on signal `\genblk1.DOB': Setting all 8 result bits to undef.
+Using template $paramod$b6f6785a699f23f9afcf9a91367003435152353c\$__GOWIN_DP_ for cells of type $__GOWIN_DP_.
+No more expansions possible.
+<suppressed ~57 debug messages>
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+<suppressed ~21 debug messages>
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+2.11.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 11 unused cells and 277 unused wires.
+<suppressed ~12 debug messages>
+
+2.11.5. Finished fast OPT passes.
+
+2.12. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+2.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.13.9. Finished OPT passes. (There is nothing left to do.)
+
+2.14. Executing TECHMAP pass (map to technology primitives).
+
+2.14.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.14.2. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/arith_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+2.14.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$215440792383f7884e57d9c95f84e9552d0bf4ac\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_and.
+Using template $paramod$f7d3a3d37163da23f295517818c5c5703650b263\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$d1133de188e2f4fbd544b60b6d3c982871166b8e\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~355 debug messages>
+
+2.15. Executing OPT pass (performing simple optimizations).
+
+2.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+<suppressed ~262 debug messages>
+
+2.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+<suppressed ~162 debug messages>
+Removed a total of 54 cells.
+
+2.15.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 21 unused cells and 285 unused wires.
+<suppressed ~22 debug messages>
+
+2.15.5. Finished fast OPT passes.
+
+2.16. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port ahn8_vdp_local.addr using IBUF.
+Mapping port ahn8_vdp_local.clk using IBUF.
+Mapping port ahn8_vdp_local.data using IBUF.
+Mapping port ahn8_vdp_local.initialized using OBUF.
+Mapping port ahn8_vdp_local.oam_addr using IBUF.
+Mapping port ahn8_vdp_local.oam_data using OBUF.
+Mapping port ahn8_vdp_local.pattern_addr using IBUF.
+Mapping port ahn8_vdp_local.pattern_data using OBUF.
+Mapping port ahn8_vdp_local.rst using IBUF.
+Mapping port ahn8_vdp_local.wr using IBUF.
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.18. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+Using template \$_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template \$_DFF_P_ for cells of type $_DFF_P_.
+Using template \$_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template \$_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~81 debug messages>
+
+2.20. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.21. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+2.22. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.23. Executing ABC9 pass.
+
+2.23.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.3. Executing PROC pass (convert processes to netlists).
+
+2.23.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$2285'.
+Cleaned up 1 empty switch.
+
+2.23.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.23.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+2.23.3.4. Executing PROC_INIT pass (extract init attributes).
+
+2.23.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.23.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.23.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$2285'.
+
+2.23.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.23.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' using process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$2285'.
+  created direct connection (no actual register cell created).
+Creating register for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' using process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$2285'.
+  created direct connection (no actual register cell created).
+
+2.23.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.23.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$proc$/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_sim.v:969$2285'.
+Cleaned up 0 empty switches.
+
+2.23.3.12. Executing OPT_EXPR pass (perform const folding).
+
+2.23.4. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module ahn8_vdp_local.
+Found 0 SCCs.
+
+2.23.5. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.6. Executing PROC pass (convert processes to netlists).
+
+2.23.6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.23.6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.23.6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+2.23.6.4. Executing PROC_INIT pass (extract init attributes).
+
+2.23.6.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.23.6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.23.6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+2.23.6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.23.6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.23.6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.23.6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.23.6.12. Executing OPT_EXPR pass (perform const folding).
+
+2.23.7. Executing TECHMAP pass (map to technology primitives).
+
+2.23.7.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.23.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~216 debug messages>
+
+2.23.8. Executing OPT pass (performing simple optimizations).
+
+2.23.8.1. Executing OPT_EXPR pass (perform const folding).
+
+2.23.8.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.23.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+2.23.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+2.23.8.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.23.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+2.23.8.8. Executing OPT_EXPR pass (perform const folding).
+
+2.23.8.9. Finished OPT passes. (There is nothing left to do.)
+
+2.23.9. Executing TECHMAP pass (map to technology primitives).
+
+2.23.9.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_map.v' to AST representation.
+Successfully finished Verilog frontend.
+
+2.23.9.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~2 debug messages>
+
+2.23.10. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v' to AST representation.
+Replacing existing blackbox module `$__ABC9_DELAY' at /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v:2.1-7.10.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Replacing existing blackbox module `$__ABC9_SCC_BREAKER' at /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v:9.1-11.10.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Replacing existing module `$__DFF_N__$abc9_flop' at /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v:14.1-20.10.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Replacing existing module `$__DFF_P__$abc9_flop' at /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_model.v:23.1-29.10.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.23.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~125 debug messages>
+
+2.23.12. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.13. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.23.14. Executing TECHMAP pass (map to technology primitives).
+
+2.23.14.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+2.23.14.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+No more expansions possible.
+<suppressed ~225 debug messages>
+
+2.23.15. Executing OPT pass (performing simple optimizations).
+
+2.23.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.23.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.23.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.23.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.23.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.23.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+2.23.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.23.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.23.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_vdp_local..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.23.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_vdp_local.
+Performed a total of 0 changes.
+
+2.23.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_vdp_local'.
+Removed a total of 0 cells.
+
+2.23.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.23.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_vdp_local..
+
+2.23.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_vdp_local.
+
+2.23.15.16. Finished OPT passes. (There is nothing left to do.)
+
+2.23.16. Executing AIGMAP pass (map logic to AIG).
+Module ahn8_vdp_local: replaced 5 cells with 35 new cells, skipped 9 cells.
+  replaced 2 cell types:
+       3 $_XOR_
+       2 $_MUX_
+  not replaced 2 cell types:
+       8 $specify2
+       1 $_NOT_
+
+2.23.17. Executing AIGMAP pass (map logic to AIG).
+Module ahn8_vdp_local: replaced 123 cells with 765 new cells, skipped 465 cells.
+  replaced 3 cell types:
+      32 $_OR_
+      21 $_XOR_
+      70 $_MUX_
+  not replaced 13 cell types:
+      49 $_NOT_
+      54 $_AND_
+       5 DFF
+      40 DFFE
+       1 DFFR
+      12 DFFRE
+      55 IBUF
+      41 OBUF
+       8 DPB
+       1 DPX9B
+      58 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+      65 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
+      76 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
+
+2.23.17.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.17.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.23.17.3. Executing XAIGER backend.
+<suppressed ~69 debug messages>
+Extracted 359 AND gates and 1443 wires from module `ahn8_vdp_local' to a netlist network with 249 inputs and 266 outputs.
+
+2.23.17.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.23.17.5. Executing ABC9.
+Running ABC command: "<yosys-exe-dir>/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    249/    266  and =     325  lev =   12 (1.18)  mem = 0.02 MB  box = 199  bb = 123
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    249/    266  and =     500  lev =   15 (0.91)  mem = 0.03 MB  ch =   59  box = 199  bb = 123
+ABC: cst =       0  cls =     57  lit =      59  unused =     908  proof =     0
+ABC: + &if -W 500 -v 
+ABC: K = 8. Memory (bytes): Truth =    0. Cut =   68. Obj =  152. Set =  708. CutMin = no
+ABC: Node =     500.  Ch =    57.  Total mem =    0.28 MB. Peak cut mem =    0.03 MB.
+ABC: P:  Del = 7105.00.  Ar =     240.0.  Edge =      373.  Cut =     4806.  T =     0.00 sec
+ABC: P:  Del = 7105.00.  Ar =     236.0.  Edge =      366.  Cut =     4806.  T =     0.00 sec
+ABC: P:  Del = 7105.00.  Ar =     182.0.  Edge =      358.  Cut =     7007.  T =     0.00 sec
+ABC: F:  Del = 7105.00.  Ar =     176.0.  Edge =      359.  Cut =     5183.  T =     0.00 sec
+ABC: A:  Del = 7105.00.  Ar =     162.0.  Edge =      348.  Cut =     5013.  T =     0.00 sec
+ABC: A:  Del = 7105.00.  Ar =     162.0.  Edge =      348.  Cut =     4850.  T =     0.00 sec
+ABC: Total time =     0.01 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: The network is not changed by "&mfs".
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    249/    266  and =     365  lev =    9 (0.92)  mem = 0.02 MB  box = 199  bb = 123
+ABC: Mapping (K=8)  :  lut =    101  edge =     348  lev =    4 (0.46)  levB =   17  mem = 0.01 MB
+ABC: LUT = 101 : 2=10 9.9 %  3=62 61.4 %  4=16 15.8 %  5=7 6.9 %  6=1 1.0 %  7=3 3.0 %  8=2 2.0 %  Ave = 3.45
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.03 seconds, total: 0.03 seconds
+
+2.23.17.6. Executing AIGER frontend.
+<suppressed ~1042 debug messages>
+Removed 534 unused cells and 1835 unused wires.
+
+2.23.17.7. Executing ABC9_OPS pass (helper functions for ABC9).
+ABC RESULTS:              $lut cells:      103
+ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:       76
+ABC RESULTS:           input signals:       29
+ABC RESULTS:          output signals:      145
+Removing temp directory.
+
+2.23.18. Executing TECHMAP pass (map to technology primitives).
+
+2.23.18.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_unmap.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `\$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `\$__ABC9_SCC_BREAKER'.
+Successfully finished Verilog frontend.
+
+2.23.18.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+No more expansions possible.
+<suppressed ~82 debug messages>
+Removed 64 unused cells and 2195 unused wires.
+
+2.24. Executing TECHMAP pass (map to technology primitives).
+
+2.24.1. Executing Verilog-2005 frontend: /tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahnpico/tool/usr/bin/../share/yosys/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `\$_DFF_N_'.
+Generating RTLIL representation for module `\$_DFF_P_'.
+Generating RTLIL representation for module `\$_DFFE_PP_'.
+Generating RTLIL representation for module `\$_DFFE_NP_'.
+Generating RTLIL representation for module `\$_SDFF_PP0_'.
+Generating RTLIL representation for module `\$_SDFF_NP0_'.
+Generating RTLIL representation for module `\$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `\$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `\$_SDFF_PP1_'.
+Generating RTLIL representation for module `\$_SDFF_NP1_'.
+Generating RTLIL representation for module `\$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `\$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFF_PP1_'.
+Generating RTLIL representation for module `\$_DFF_NP1_'.
+Generating RTLIL representation for module `\$_DFF_PP0_'.
+Generating RTLIL representation for module `\$_DFF_NP0_'.
+Generating RTLIL representation for module `\$_DFFE_PP1P_'.
+Generating RTLIL representation for module `\$_DFFE_NP1P_'.
+Generating RTLIL representation for module `\$_DFFE_PP0P_'.
+Generating RTLIL representation for module `\$_DFFE_NP0P_'.
+Generating RTLIL representation for module `\$lut'.
+Successfully finished Verilog frontend.
+
+2.24.2. Continuing TECHMAP pass.
+Using template $paramod$4f4b8fc203f5e5f28456abb41eaf0848d148a9cd\$lut for cells of type $lut.
+Using template $paramod$43662acec0a39e64335aa56b540960ecf1d6f1e6\$lut for cells of type $lut.
+Using template $paramod$d6b38827f11bfdc60e850f055b9c185b751f18b8\$lut for cells of type $lut.
+Using template $paramod$56e8d5e0bc0b86d6b1191465b33ad922c9fa3a06\$lut for cells of type $lut.
+Using template $paramod$90b499009889daab8f9b82c9a03bab65326c30e0\$lut for cells of type $lut.
+Using template $paramod$b8f35e60ceb71e7551a5f8bdaa2ae211de66d831\$lut for cells of type $lut.
+Using template $paramod$48d59ff326c85a35f065643b57b04f68b89cb539\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$7d74fbd3956ced0873d6c14cd1c0591fd8056612\$lut for cells of type $lut.
+Using template $paramod$d76df6204e5e08a70e04785415e78377888545e3\$lut for cells of type $lut.
+Using template $paramod$3881642a72e5ab0c4cd6ff96b1a69c88bcbbee8f\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$ea01c267d60de3df2a073e256dd58614b0b52c59\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$8f0781a97a75c46efcb2fd27bc9c7ffe1eba3f6c\$lut for cells of type $lut.
+Using template $paramod$908a274b55b4a97121027dd10242798b841faf7a\$lut for cells of type $lut.
+Using template $paramod$e4af1c6961dd160f5c3707b1c7c81d3077713069\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10111000 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110100 for cells of type $lut.
+Using template $paramod$3dbe6f863b0c8e1068c1e94b6a76a3668914de34\$lut for cells of type $lut.
+Using template $paramod$52b969f858b3742d4a1c5e2e1f7de6301b827ff4\$lut for cells of type $lut.
+Using template $paramod$55be522c0752d4f7a7de8051cb5089df2bf00873\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$c6bcc46fa3ab3e93fb9e1dd465343adac18fec92\$lut for cells of type $lut.
+Using template $paramod$05ac1639ab7543654a2476d11c1711de01f760e6\$lut for cells of type $lut.
+Using template $paramod$3cc80e2a63856e1f46075e358d1c072c35cc4ca8\$lut for cells of type $lut.
+Using template $paramod$4045162732ff1ef3063f7c74bcf446c45645f6c6\$lut for cells of type $lut.
+Using template $paramod$c50bf79556f7c35c37bbd3d892f752a0609f21ca\$lut for cells of type $lut.
+Using template $paramod$109987d365962408493bd7b1942d41daf77ce03a\$lut for cells of type $lut.
+Using template $paramod$3eb8805ccd6f91bad96dcbf190c2fb4f72f4634f\$lut for cells of type $lut.
+Using template $paramod$29f1cd2a09b892eea21b26ecd16aa99574b3d6c4\$lut for cells of type $lut.
+Using template $paramod$6d7cc275871d0ceead401cadfae2ff1124665ec4\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$61c4cbf8581170b67138b98e32863cf2de767f72\$lut for cells of type $lut.
+Using template $paramod$ed81d56ff8b20c7bc463767da6fbf55cba3f17fc\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100010 for cells of type $lut.
+Using template $paramod$251994398653c4cf8de320f1e306e535d5d2d624\$lut for cells of type $lut.
+Using template $paramod\$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$9664483609d9e726df9697364de1aad825ad3979\$lut for cells of type $lut.
+Using template $paramod$61bc98ece8c76bffd4acdf40e5f231340cba90fc\$lut for cells of type $lut.
+Using template $paramod$bb792d4d6dc7d7f78458e0a50eb9890873680855\$lut for cells of type $lut.
+Using template $paramod$02f28906c94a4e8938050076e1459fd9dea6e9e8\$lut for cells of type $lut.
+Using template $paramod$a8cb9dc6eccb911035b7155b3fa8bdcdb987b386\$lut for cells of type $lut.
+Using template $paramod$f25f0cb0cefb5bcd61d8261c0136fabc4bf02e75\$lut for cells of type $lut.
+Using template $paramod$a2b4ddfa3906001b2ef9f2414d79c3048f2a3a6e\$lut for cells of type $lut.
+Using template $paramod$fef5a55a569e1b3b84e2cdc52d231b07f5622c09\$lut for cells of type $lut.
+Using template $paramod$4cdbffd5407f8953c88bf27617d051e480233335\$lut for cells of type $lut.
+Using template $paramod$bf0d0292861bdee659ef5cbc5e58b330ac5871f9\$lut for cells of type $lut.
+Using template $paramod$aee3d4ca280b312c95199a57aed27e2f4f8a3c6a\$lut for cells of type $lut.
+Using template $paramod$27d5d820c0b7c2dbc40f06f1163a3443bd49dfa0\$lut for cells of type $lut.
+Using template $paramod$65f32e4bd5b5564bc421fdf7982efd98fc5e2556\$lut for cells of type $lut.
+Using template $paramod$bd73a702473a03fd0d375b78ca3179d4ed891cf7\$lut for cells of type $lut.
+Using template $paramod$f1f7a45a5b4c8ceca8b2ea0843b0cfd779ee0ae9\$lut for cells of type $lut.
+Using template $paramod$152b483a96d40fefe6b1cee597eefef8364628d6\$lut for cells of type $lut.
+Using template $paramod$be583608452485ed401e42f8b928fa97707dbd85\$lut for cells of type $lut.
+Using template $paramod$86e4ac392b89fc0cba75f5d7a03d15d56a120fdd\$lut for cells of type $lut.
+Using template $paramod$158cea312d1de871ffbc1a703751bf541f19e288\$lut for cells of type $lut.
+Using template $paramod$e1942509a28da42e1230561e4b65d08b57bda9b0\$lut for cells of type $lut.
+Using template $paramod$692927e279b3d5c42ee4aacb287247c0b34943ed\$lut for cells of type $lut.
+Using template $paramod$0f61071a175379ba0946e1215f602ba9c768e6a9\$lut for cells of type $lut.
+Using template $paramod$1acaf4fc79f23df4f335aaf79c2745296e9d5673\$lut for cells of type $lut.
+Using template $paramod$161c07b5f3089a4e3e0cefdb574fe1e87e03d70a\$lut for cells of type $lut.
+Using template $paramod$b62795fd50ca20151f8c5e53eb607a841186f075\$lut for cells of type $lut.
+Using template $paramod$1e1a1f47234def015efd0c13d1045c1670efb251\$lut for cells of type $lut.
+Using template $paramod$388429129b205f6951b9dc84eb5165ace45afef4\$lut for cells of type $lut.
+Using template $paramod$f3ea1b5c68ba5aa0ac489decac4a6d32cd3738fa\$lut for cells of type $lut.
+Using template $paramod$5f79b4cf49bb135bc7a932ed9c39885fb4c529dd\$lut for cells of type $lut.
+Using template $paramod$5969b60efe05c5e7dbef365266970095ba3f76fe\$lut for cells of type $lut.
+Using template $paramod$4cbbe91ef2f5ceaf430ad83680266c60e91d9f41\$lut for cells of type $lut.
+Using template $paramod$22c28a24f1a781f865a6b37b52f2e88667569ea2\$lut for cells of type $lut.
+Using template $paramod$2299595f521e6d6da4b932efd96debd32b322937\$lut for cells of type $lut.
+Using template $paramod$f4e5973df8cb879c3e1de111deaf3d3913e7aeb8\$lut for cells of type $lut.
+Using template $paramod$38eb41627b73166bbe454e6a54f14d2c3bea9c81\$lut for cells of type $lut.
+Using template $paramod$4b6d71ecc8170bfacf38b3b71c1a9b261b163b05\$lut for cells of type $lut.
+Using template $paramod$cf7e3128208a857ccef0cb649ac4e06417842573\$lut for cells of type $lut.
+Using template $paramod$e7faa2d00d42c9907915c409d02b5a19854acb5f\$lut for cells of type $lut.
+Using template $paramod$4110df1358c69c71c1386b9e2dba3c5cfd0b69b4\$lut for cells of type $lut.
+Using template $paramod$69ca1cc738733c3cfb170d40c08d6166f4d521de\$lut for cells of type $lut.
+Using template $paramod$75ad7cf8e9195231228c8791ad741705a214332a\$lut for cells of type $lut.
+Using template $paramod$922c9d51250447408e4eb21c37593ddfd4cdfd12\$lut for cells of type $lut.
+Using template $paramod$3aac200b1ee408e2209f36da43590d012f3b4c43\$lut for cells of type $lut.
+Using template $paramod$3d02409c8c2845484ffdb29ca730dfee03984f4f\$lut for cells of type $lut.
+Using template $paramod$235ac5b240c334dc34a49d771618866987c926a2\$lut for cells of type $lut.
+Using template $paramod$f72ab1cd6d48c28fcd925c87c733e066426b1f78\$lut for cells of type $lut.
+Using template $paramod$669b0b701dd9d770a9b1d2ed821d282d85e0bfbd\$lut for cells of type $lut.
+Using template $paramod$d367e05a0861acf121235994a4fff23da56c8723\$lut for cells of type $lut.
+Using template $paramod$dba10cc450dd667cfa96dd45014d686c4103ba38\$lut for cells of type $lut.
+Using template $paramod$b129e7164432084594824233d6afd927a54a4be8\$lut for cells of type $lut.
+Using template $paramod$081a773fa50d51439b668516afcdda067aff851f\$lut for cells of type $lut.
+Using template $paramod$1ce38d378ba5fc5371d9259762f78849733e39e4\$lut for cells of type $lut.
+Using template $paramod$639d58c0f306ef7de1d2aec50d86d886bd42d1bd\$lut for cells of type $lut.
+Using template $paramod$c48405847afcf6ed6db8f50ee52429c3827b499d\$lut for cells of type $lut.
+Using template $paramod$806fc865525f57df8319da48b44ca33e002e0b6a\$lut for cells of type $lut.
+Using template $paramod$dcf4ac35e256b63d92795c77f281f4d75488dfcd\$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~1498 debug messages>
+
+2.25. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in ahn8_vdp_local.
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$696.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$663.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$663.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$663.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$663.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$729.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$671.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$729.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$729.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$696.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$696.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$671.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc9_ops.cc:1549:reintegrate$4345.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$729.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $auto$abc9_ops.cc:1549:reintegrate$4347.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$743.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc9_ops.cc:1549:reintegrate$4351.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$762.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$671.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$710.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$611.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $auto$abc9_ops.cc:1549:reintegrate$4363.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$607.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 3)
+  Optimizing lut $abc$4303$lut$aiger4302$739.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut1 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$755.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$696.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut1.genblk1.genblk1.genblk1.genblk1.genblk1.genblk1.lut0.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 2)
+  Optimizing lut $auto$abc9_ops.cc:1549:reintegrate$4349.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$769.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+  Optimizing lut $abc$4303$lut$aiger4302$556.genblk1.genblk1.genblk1.genblk1.genblk1.lut0 (4 -> 0)
+
+2.26. Executing SETUNDEF pass (replace undef values with defined constants).
+
+2.27. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 483 unused wires.
+
+2.28. Executing AUTONAME pass.
+Renamed 13604 objects in module ahn8_vdp_local (70 iterations).
+<suppressed ~828 debug messages>
+
+2.29. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `ahn8_vdp_local'. Setting top module to ahn8_vdp_local.
+
+2.29.1. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_local
+
+2.29.2. Analyzing design hierarchy..
+Top module:  \ahn8_vdp_local
+Removed 0 unused modules.
+
+2.30. Printing statistics.
+
+=== ahn8_vdp_local ===
+
+   Number of wires:                395
+   Number of wire bits:           1097
+   Number of public wires:         395
+   Number of public wire bits:    1097
+   Number of ports:                 10
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                481
+     ALU                            76
+     DFF                             5
+     DFFE                           40
+     DFFR                            1
+     DFFRE                          12
+     DPB                             8
+     DPX9B                           1
+     GND                             1
+     IBUF                           55
+     LUT1                           39
+     LUT2                           22
+     LUT3                           63
+     LUT4                           50
+     MUX2_LUT5                      42
+     MUX2_LUT6                      15
+     MUX2_LUT7                       7
+     MUX2_LUT8                       2
+     OBUF                           41
+     VCC                             1
+
+2.31. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_vdp_local...
+Found and reported 0 problems.
+
+3. Printing statistics.
+
+=== ahn8_vdp_local ===
+
+   Number of wires:                395
+   Number of wire bits:           1097
+   Number of public wires:         395
+   Number of public wire bits:    1097
+   Number of ports:                 10
+   Number of port bits:             96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                481
+     ALU                            76
+     DFF                             5
+     DFFE                           40
+     DFFR                            1
+     DFFRE                          12
+     DPB                             8
+     DPX9B                           1
+     GND                             1
+     IBUF                           55
+     LUT1                           39
+     LUT2                           22
+     LUT3                           63
+     LUT4                           50
+     MUX2_LUT5                      42
+     MUX2_LUT6                      15
+     MUX2_LUT7                       7
+     MUX2_LUT8                       2
+     OBUF                           41
+     VCC                             1
+
+Warnings: 12 unique messages, 12 total
+End of script. Logfile hash: 06b07994f8, CPU: user 0.91s system 0.02s, MEM: 38.02 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 30% 8x techmap (0 sec), 10% 20x read_verilog (0 sec), ...

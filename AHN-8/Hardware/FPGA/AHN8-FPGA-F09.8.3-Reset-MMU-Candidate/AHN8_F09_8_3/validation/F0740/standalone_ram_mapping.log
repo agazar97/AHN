@@ -1,0 +1,1578 @@
+
+-- Executing script file `tools/check_sd_ram.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/ahn8_sd_spi.v
+Parsing Verilog input from `rtl/ahn8_sd_spi.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_sd_spi'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/ahn8_sd.v
+Parsing Verilog input from `rtl/ahn8_sd.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_sd'.
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH_GOWIN pass.
+
+3.1. Executing Verilog-2005 frontend: /share/gowin/cells_sim.v
+Parsing Verilog input from `/share/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+3.2. Executing Verilog-2005 frontend: /share/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/share/gowin/cells_xtra_gw1n.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF_HS'.
+Generating RTLIL representation for module `\MIPI_IBUF_LP'.
+Generating RTLIL representation for module `\MIPI_OBUF'.
+Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Generating RTLIL representation for module `\DLL'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\FLASH96K'.
+Generating RTLIL representation for module `\FLASH256K'.
+Generating RTLIL representation for module `\FLASH608K'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\DHCENC'.
+Generating RTLIL representation for module `\FLASH64K'.
+Generating RTLIL representation for module `\FLASH64KZ'.
+Successfully finished Verilog frontend.
+
+3.3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.3.1. Analyzing design hierarchy..
+Top module:  \ahn8_sd
+Used module:     \ahn8_sd_spi
+
+3.3.2. Analyzing design hierarchy..
+Top module:  \ahn8_sd
+Used module:     \ahn8_sd_spi
+Removed 0 unused modules.
+
+3.4. Executing PROC pass (convert processes to netlists).
+
+3.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 23 switch rules as full_case in process $rtl/ahn8_sd.v:155$proc$113 in module ahn8_sd.
+Marked 1 switch rules as full_case in process $rtl/ahn8_sd.v:149$proc$104 in module ahn8_sd.
+Marked 5 switch rules as full_case in process $rtl/ahn8_sd.v:108$proc$90 in module ahn8_sd.
+Marked 1 switch rules as full_case in process $rtl/ahn8_sd.v:103$proc$83 in module ahn8_sd.
+Marked 4 switch rules as full_case in process $rtl/ahn8_sd.v:76$proc$78 in module ahn8_sd.
+Marked 2 switch rules as full_case in process $rtl/ahn8_sd.v:62$proc$58 in module ahn8_sd.
+Marked 4 switch rules as full_case in process $rtl/ahn8_sd_spi.v:17$proc$2 in module ahn8_sd_spi.
+Removed a total of 0 dead cases.
+
+3.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 18 assignments to connections.
+
+3.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:50$proc$243'.
+  Set init value: \visible = 1'0
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:50$proc$242'.
+  Set init value: \clearing = 1'1
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:49$proc$241'.
+  Set init value: \offset = 9'000000000
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:15$proc$240'.
+  Set init value: \state = 4'0000
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:7$proc$239'.
+  Set init value: \sd_ready = 1'0
+Found init rule in `\ahn8_sd.$rtl/ahn8_sd.v:6$proc$238'.
+  Set init value: \sd_cs_n = 1'1
+Found init rule in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:11$proc$14'.
+  Set init value: \miso_pipe = 2'11
+Found init rule in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:9$proc$13'.
+  Set init value: \sampled = 1'0
+Found init rule in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$12'.
+  Set init value: \done = 1'0
+Found init rule in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$11'.
+  Set init value: \active = 1'0
+Found init rule in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:7$proc$10'.
+  Set init value: \sclk = 1'0
+
+3.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~82 debug messages>
+
+3.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:50$proc$243'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:50$proc$242'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:49$proc$241'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:15$proc$240'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:7$proc$239'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:6$proc$238'.
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+     1/19: $0\units[16:0] [16:8]
+     2/19: $0\units[16:0] [7:0]
+     3/19: $0\lba[31:0] [23:16]
+     4/19: $0\lba[31:0] [15:8]
+     5/19: $0\lba[31:0] [7:0]
+     6/19: $0\pending_error[2:0]
+     7/19: $0\error[2:0]
+     8/19: $0\failed[0:0]
+     9/19: $0\control[1:0]
+    10/19: $0\index[3:0]
+    11/19: $0\lba[31:0] [31:24]
+    12/19: $0\wait_count[14:0]
+    13/19: $0\retry_pair[0:0]
+    14/19: $0\card_protected[0:0]
+    15/19: $0\phase[3:0]
+    16/19: $0\state[3:0]
+    17/19: $0\sd_ready[0:0]
+    18/19: $0\sd_cs_n[0:0]
+    19/19: $0\done[0:0]
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:149$proc$104'.
+     1/1: $0\crc[15:0]
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:108$proc$90'.
+     1/5: $4\tx[7:0]
+     2/5: $3\tx[7:0]
+     3/5: $2\tx[7:0]
+     4/5: $1\tx[7:0]
+     5/5: $1\opcode[7:0]
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:103$proc$83'.
+     1/1: $0\cmd_crc[6:0]
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:76$proc$78'.
+     1/4: $4\rdata[7:0]
+     2/4: $3\rdata[7:0]
+     3/4: $2\rdata[7:0]
+     4/4: $1\rdata[7:0]
+Creating decoders for process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+     1/7: $1$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$76
+     2/7: $1$memwr$\sector$rtl/ahn8_sd.v:72$15_DATA[7:0]$75
+     3/7: $1$memwr$\sector$rtl/ahn8_sd.v:72$15_ADDR[9:0]$74
+     4/7: $0\buf_q[7:0]
+     5/7: $0\visible[0:0]
+     6/7: $0\clearing[0:0]
+     7/7: $0\offset[8:0]
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:11$proc$14'.
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:9$proc$13'.
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$12'.
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$11'.
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:7$proc$10'.
+Creating decoders for process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+     1/8: $0\sampled[0:0]
+     2/8: $0\done[0:0]
+     3/8: $0\shift[7:0]
+     4/8: $0\bit_no[2:0]
+     5/8: $0\divider[5:0]
+     6/8: $0\sample_bit[0:0]
+     7/8: $0\active[0:0]
+     8/8: $0\sclk[0:0]
+
+3.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ahn8_sd.\tx' from process `\ahn8_sd.$rtl/ahn8_sd.v:108$proc$90'.
+No latch inferred for signal `\ahn8_sd.\opcode' from process `\ahn8_sd.$rtl/ahn8_sd.v:108$proc$90'.
+No latch inferred for signal `\ahn8_sd.\rdata' from process `\ahn8_sd.$rtl/ahn8_sd.v:76$proc$78'.
+
+3.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahn8_sd.\done' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1508' with positive edge clock.
+Creating register for signal `\ahn8_sd.\sd_cs_n' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1509' with positive edge clock.
+Creating register for signal `\ahn8_sd.\sd_ready' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1510' with positive edge clock.
+Creating register for signal `\ahn8_sd.\state' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1511' with positive edge clock.
+Creating register for signal `\ahn8_sd.\phase' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1512' with positive edge clock.
+Creating register for signal `\ahn8_sd.\card_protected' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1513' with positive edge clock.
+Creating register for signal `\ahn8_sd.\retry_pair' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1514' with positive edge clock.
+Creating register for signal `\ahn8_sd.\wait_count' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1515' with positive edge clock.
+Creating register for signal `\ahn8_sd.\units' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1516' with positive edge clock.
+Creating register for signal `\ahn8_sd.\index' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1517' with positive edge clock.
+Creating register for signal `\ahn8_sd.\control' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1518' with positive edge clock.
+Creating register for signal `\ahn8_sd.\lba' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1519' with positive edge clock.
+Creating register for signal `\ahn8_sd.\error' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1520' with positive edge clock.
+Creating register for signal `\ahn8_sd.\pending_error' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1521' with positive edge clock.
+Creating register for signal `\ahn8_sd.\failed' using process `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+  created $dff cell `$procdff$1522' with positive edge clock.
+Creating register for signal `\ahn8_sd.\crc' using process `\ahn8_sd.$rtl/ahn8_sd.v:149$proc$104'.
+  created $dff cell `$procdff$1523' with positive edge clock.
+Creating register for signal `\ahn8_sd.\cmd_crc' using process `\ahn8_sd.$rtl/ahn8_sd.v:103$proc$83'.
+  created $dff cell `$procdff$1524' with positive edge clock.
+Creating register for signal `\ahn8_sd.\offset' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1525' with positive edge clock.
+Creating register for signal `\ahn8_sd.\clearing' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1526' with positive edge clock.
+Creating register for signal `\ahn8_sd.\visible' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1527' with positive edge clock.
+Creating register for signal `\ahn8_sd.\buf_q' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1528' with positive edge clock.
+Creating register for signal `\ahn8_sd.$memwr$\sector$rtl/ahn8_sd.v:72$15_ADDR' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1529' with positive edge clock.
+Creating register for signal `\ahn8_sd.$memwr$\sector$rtl/ahn8_sd.v:72$15_DATA' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1530' with positive edge clock.
+Creating register for signal `\ahn8_sd.$memwr$\sector$rtl/ahn8_sd.v:72$15_EN' using process `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+  created $dff cell `$procdff$1531' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\sclk' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1532' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\active' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1533' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\done' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1534' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\sampled' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1535' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\sample_bit' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1536' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\miso_pipe' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1537' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\divider' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1538' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\bit_no' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1539' with positive edge clock.
+Creating register for signal `\ahn8_sd_spi.\shift' using process `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+  created $dff cell `$procdff$1540' with positive edge clock.
+
+3.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:50$proc$243'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:50$proc$242'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:49$proc$241'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:15$proc$240'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:7$proc$239'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:6$proc$238'.
+Found and cleaned up 59 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:155$proc$113'.
+Found and cleaned up 2 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:149$proc$104'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:149$proc$104'.
+Found and cleaned up 5 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:108$proc$90'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:108$proc$90'.
+Found and cleaned up 2 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:103$proc$83'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:103$proc$83'.
+Found and cleaned up 4 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:76$proc$78'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:76$proc$78'.
+Found and cleaned up 5 empty switches in `\ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+Removing empty process `ahn8_sd.$rtl/ahn8_sd.v:62$proc$58'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:11$proc$14'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:9$proc$13'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$12'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:8$proc$11'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:7$proc$10'.
+Found and cleaned up 6 empty switches in `\ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+Removing empty process `ahn8_sd_spi.$rtl/ahn8_sd_spi.v:17$proc$2'.
+Cleaned up 83 empty switches.
+
+3.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~43 debug messages>
+Optimizing module ahn8_sd_spi.
+<suppressed ~15 debug messages>
+
+3.5. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_sd...
+Checking module ahn8_sd_spi...
+Found and reported 0 problems.
+
+3.6. Executing FLATTEN pass (flatten design).
+Deleting now unused module ahn8_sd_spi.
+<suppressed ~1 debug messages>
+
+3.7. Executing TRIBUF pass.
+
+3.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+3.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.10. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_sd...
+Found and reported 0 problems.
+
+3.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 11 unused cells and 357 unused wires.
+<suppressed ~12 debug messages>
+
+3.12. Executing OPT pass (performing simple optimizations).
+
+3.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 634 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 527 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 523 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~333 debug messages>
+Removed a total of 111 cells.
+
+3.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $flatten\spi.$procmux$1489: \spi.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\spi.$procmux$1486: \spi.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\spi.$procmux$1483: \spi.active -> 1'1
+      Replacing known input bits on port A of cell $flatten\spi.$procmux$1492: \spi.active -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1312.
+    dead port 2/2 on $mux $procmux$1372.
+    dead port 1/2 on $mux $procmux$1366.
+    dead port 1/2 on $mux $procmux$1360.
+    dead port 2/2 on $mux $procmux$1357.
+    dead port 1/2 on $mux $procmux$1321.
+    dead port 2/2 on $mux $procmux$1332.
+    dead port 1/2 on $mux $procmux$1315.
+Removed 8 multiplexer ports.
+<suppressed ~932 debug messages>
+
+3.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+    Consolidated identical input bits for $mux cell $procmux$1378:
+      Old ports: A=8'00000000, B=8'11111111, Y=$0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0]
+      New connections: $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [7:1] = { $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] $0$memwr$\sector$rtl/ahn8_sd.v:72$15_EN[7:0]$61 [0] }
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 1 changes.
+
+3.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 515 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 507 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 505 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+3.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 129 unused wires.
+<suppressed ~1 debug messages>
+
+3.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~1010 debug messages>
+
+3.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+    New ctrl vector for $pmux cell $procmux$908: { $auto$opt_reduce.cc:137:opt_pmux$1544 $procmux$1092_CMP $procmux$1113_CMP $procmux$1147_CMP }
+    New ctrl vector for $pmux cell $procmux$680: { $procmux$1079_CMP $auto$opt_reduce.cc:137:opt_pmux$1546 $procmux$1092_CMP $procmux$1096_CMP $procmux$1097_CMP $procmux$1012_CMP $procmux$1113_CMP $procmux$1123_CMP $procmux$1147_CMP }
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 2 changes.
+
+3.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 507 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 506 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+3.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.12.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.12.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~952 debug messages>
+
+3.12.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.12.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 506 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.12.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.12.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.12.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.12.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.13. Executing FSM pass (extract and optimize FSM).
+
+3.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking ahn8_sd.pending_error as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Not marking ahn8_sd.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+    Register has an initialization value.
+
+3.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 506 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~952 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 506 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1508 ($dff) from module ahn8_sd (D = $procmux$1295_Y, Q = \done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1547 ($sdff) from module ahn8_sd (D = $procmux$1295_Y, Q = \done).
+Adding SRST signal on $procdff$1509 ($dff) from module ahn8_sd (D = $procmux$1276_Y, Q = \sd_cs_n, rval = 1'1).
+Adding SRST signal on $procdff$1510 ($dff) from module ahn8_sd (D = $procmux$1178_Y, Q = \sd_ready, rval = 1'0).
+Adding SRST signal on $procdff$1511 ($dff) from module ahn8_sd (D = $procmux$1154_Y, Q = \state, rval = 4'0000).
+Adding SRST signal on $procdff$1512 ($dff) from module ahn8_sd (D = $procmux$1046_Y, Q = \phase, rval = 4'0000).
+Adding SRST signal on $procdff$1513 ($dff) from module ahn8_sd (D = $procmux$1013_Y, Q = \card_protected, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1565 ($sdff) from module ahn8_sd (D = $rtl/ahn8_sd.v:269$reduce_or$195_Y, Q = \card_protected).
+Adding EN signal on $procdff$1514 ($dff) from module ahn8_sd (D = $procmux$990_Y, Q = \retry_pair).
+Adding SRST signal on $auto$ff.cc:337:slice$1569 ($dffe) from module ahn8_sd (D = $procmux$972_Y, Q = \retry_pair, rval = 1'0).
+Adding EN signal on $procdff$1515 ($dff) from module ahn8_sd (D = $procmux$955_Y, Q = \wait_count).
+Adding EN signal on $procdff$1516 ($dff) from module ahn8_sd (D = $procmux$593_Y, Q = \units [16:8]).
+Adding EN signal on $procdff$1516 ($dff) from module ahn8_sd (D = $procmux$610_Y, Q = \units [7:0]).
+Adding SRST signal on $procdff$1517 ($dff) from module ahn8_sd (D = $procmux$871_Y, Q = \index, rval = 4'0000).
+Adding EN signal on $auto$ff.cc:337:slice$1594 ($sdff) from module ahn8_sd (D = $procmux$871_Y, Q = \index).
+Adding SRST signal on $procdff$1518 ($dff) from module ahn8_sd (D = $procmux$829_Y, Q = \control, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1604 ($sdff) from module ahn8_sd (D = \wdata [1:0], Q = \control).
+Adding SRST signal on $procdff$1519 ($dff) from module ahn8_sd (D = { $procmux$880_Y $procmux$625_Y $procmux$636_Y $procmux$648_Y }, Q = \lba, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$1608 ($sdff) from module ahn8_sd (D = \wdata, Q = \lba [23:16]).
+Adding EN signal on $auto$ff.cc:337:slice$1608 ($sdff) from module ahn8_sd (D = \wdata, Q = \lba [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$1608 ($sdff) from module ahn8_sd (D = \wdata, Q = \lba [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$1608 ($sdff) from module ahn8_sd (D = \wdata, Q = \lba [31:24]).
+Adding SRST signal on $procdff$1520 ($dff) from module ahn8_sd (D = $procmux$799_Y, Q = \error, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1629 ($sdff) from module ahn8_sd (D = $procmux$799_Y, Q = \error).
+Adding SRST signal on $procdff$1521 ($dff) from module ahn8_sd (D = $procmux$782_Y, Q = \pending_error, rval = 3'000).
+Adding SRST signal on $procdff$1522 ($dff) from module ahn8_sd (D = $procmux$818_Y, Q = \failed, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1640 ($sdff) from module ahn8_sd (D = $procmux$818_Y, Q = \failed).
+Adding SRST signal on $procdff$1523 ($dff) from module ahn8_sd (D = $procmux$1300_Y, Q = \crc, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1652 ($sdff) from module ahn8_sd (D = $rtl/ahn8_sd.v:152$xor$112_Y, Q = \crc).
+Adding SRST signal on $procdff$1524 ($dff) from module ahn8_sd (D = $procmux$1338_Y, Q = \cmd_crc, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1654 ($sdff) from module ahn8_sd (D = $rtl/ahn8_sd.v:106$xor$89_Y, Q = \cmd_crc).
+Adding SRST signal on $procdff$1525 ($dff) from module ahn8_sd (D = $procmux$1401_Y, Q = \offset, rval = 9'000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1656 ($sdff) from module ahn8_sd (D = $rtl/ahn8_sd.v:66$add$66_Y, Q = \offset).
+Adding SRST signal on $procdff$1526 ($dff) from module ahn8_sd (D = $procmux$1396_Y, Q = \clearing, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$1658 ($sdff) from module ahn8_sd (D = 1'0, Q = \clearing).
+Adding SRST signal on $procdff$1527 ($dff) from module ahn8_sd (D = $procmux$1389_Y, Q = \visible, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1662 ($sdff) from module ahn8_sd (D = $rtl/ahn8_sd.v:70$not$73_Y, Q = \visible).
+Adding EN signal on $procdff$1528 ($dff) from module ahn8_sd (D = $rtl/ahn8_sd.v:73$memrd$77$\sector_DATA, Q = \buf_q).
+Adding SRST signal on $flatten\spi.$procdff$1540 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1441_Y, Q = \spi.shift, rval = 8'11111111).
+Adding EN signal on $auto$ff.cc:337:slice$1665 ($sdff) from module ahn8_sd (D = $flatten\spi.$procmux$1441_Y, Q = \spi.shift).
+Adding SRST signal on $flatten\spi.$procdff$1539 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1455_Y, Q = \spi.bit_no, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1675 ($sdff) from module ahn8_sd (D = $flatten\spi.$procmux$1455_Y, Q = \spi.bit_no).
+Adding SRST signal on $flatten\spi.$procdff$1538 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1466_Y, Q = \spi.divider, rval = 6'000000).
+Adding EN signal on $auto$ff.cc:337:slice$1685 ($sdff) from module ahn8_sd (D = $flatten\spi.$procmux$1466_Y, Q = \spi.divider).
+Adding SRST signal on $flatten\spi.$procdff$1536 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1478_Y, Q = \spi.sample_bit, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$1689 ($sdff) from module ahn8_sd (D = \spi.miso_pipe [1], Q = \spi.sample_bit).
+Adding SRST signal on $flatten\spi.$procdff$1535 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1407_Y, Q = \spi.sampled, rval = 1'0).
+Adding SRST signal on $flatten\spi.$procdff$1534 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1418_Y, Q = \spi.done, rval = 1'0).
+Adding SRST signal on $flatten\spi.$procdff$1533 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1494_Y, Q = \spi.active, rval = 1'0).
+Adding SRST signal on $flatten\spi.$procdff$1532 ($dff) from module ahn8_sd (D = $flatten\spi.$procmux$1503_Y, Q = \spi.sclk, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1710 ($sdff) from module ahn8_sd (D = $flatten\spi.$rtl/ahn8_sd_spi.v:28$not$6_Y, Q = \spi.sclk).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 80 unused cells and 76 unused wires.
+<suppressed ~81 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~15 debug messages>
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~858 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+    New input vector for $reduce_and cell $auto$simple.cc:231:make_patterns_logic$1661: { $procmux$1397_CMP \offset }
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 1 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 489 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 471 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 470 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~57 debug messages>
+Removed a total of 19 cells.
+
+3.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 19 unused wires.
+<suppressed ~1 debug messages>
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~860 debug messages>
+
+3.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 470 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 28 address bits (of 32) from memory init port ahn8_sd.$auto$mem.cc:349:emit$585 ($auto$proc_rom.cc:155:do_switch$583).
+Removed top 5 bits (of 32) from mux cell ahn8_sd.$rtl/ahn8_sd.v:22$ternary$16 ($mux).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:29$eq$21 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:32$eq$24 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:40$ne$32 ($ne).
+Removed top 1 bits (of 3) from port B of cell ahn8_sd.$auto$simple.cc:214:make_patterns_logic$1647 ($ne).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:104$ne$84 ($ne).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:105$ne$85 ($ne).
+Removed top 3 bits (of 7) from mux cell ahn8_sd.$rtl/ahn8_sd.v:106$ternary$88 ($mux).
+Removed top 3 bits (of 7) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:106$xor$89 ($xor).
+Removed top 1 bits (of 8) from mux cell ahn8_sd.$rtl/ahn8_sd.v:125$ternary$93 ($mux).
+Removed top 7 bits (of 8) from mux cell ahn8_sd.$rtl/ahn8_sd.v:127$ternary$97 ($mux).
+Removed top 1 bits (of 2) from port B of cell ahn8_sd.$auto$simple.cc:214:make_patterns_logic$1672 ($ne).
+Removed top 3 bits (of 16) from mux cell ahn8_sd.$rtl/ahn8_sd.v:152$ternary$111 ($mux).
+Removed top 3 bits (of 16) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:152$xor$112 ($xor).
+Removed top 7 bits (of 8) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:164$eq$117 ($eq).
+Removed top 3 bits (of 4) from mux cell ahn8_sd.$rtl/ahn8_sd.v:174$ternary$127 ($mux).
+Removed top 6 bits (of 8) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:179$eq$129 ($eq).
+Removed top 6 bits (of 8) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:179$eq$130 ($eq).
+Removed top 2 bits (of 3) from mux cell ahn8_sd.$rtl/ahn8_sd.v:179$ternary$133 ($mux).
+Removed top 7 bits (of 8) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:208$ne$147 ($ne).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:209$eq$148 ($eq).
+Removed top 31 bits (of 32) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:209$gt$151 ($gt).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:212$eq$159 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:215$eq$161 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:221$eq$162 ($eq).
+Removed top 3 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:235$eq$167 ($eq).
+Removed top 3 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:236$ne$169 ($ne).
+Removed top 2 bits (of 4) from mux cell ahn8_sd.$rtl/ahn8_sd.v:255$ternary$185 ($mux).
+Removed top 2 bits (of 3) from mux cell ahn8_sd.$rtl/ahn8_sd.v:257$ternary$190 ($mux).
+Removed top 1 bits (of 2) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:264$ne$192 ($ne).
+Removed top 4 bits (of 17) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:272$lt$197 ($lt).
+Removed top 2 bits (of 5) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:294$ne$207 ($ne).
+Removed top 1 bits (of 3) from mux cell ahn8_sd.$rtl/ahn8_sd.v:310$ternary$218 ($mux).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:321$eq$224 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$rtl/ahn8_sd.v:325$le$233 ($le).
+Removed top 5 bits (of 8) from port B of cell ahn8_sd.$procmux$624_CMP0 ($eq).
+Removed top 5 bits (of 8) from port B of cell ahn8_sd.$procmux$635_CMP0 ($eq).
+Removed top 5 bits (of 8) from port B of cell ahn8_sd.$procmux$647_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$715_CMP0 ($eq).
+Removed top 6 bits (of 8) from port B of cell ahn8_sd.$procmux$828_CMP0 ($eq).
+Removed top 5 bits (of 8) from port B of cell ahn8_sd.$procmux$879_CMP0 ($eq).
+Removed top 1 bits (of 4) from mux cell ahn8_sd.$procmux$1059 ($mux).
+Removed top 1 bits (of 4) from mux cell ahn8_sd.$procmux$1062 ($mux).
+Removed top 1 bits (of 4) from mux cell ahn8_sd.$procmux$1064 ($mux).
+Removed top 1 bits (of 4) from mux cell ahn8_sd.$procmux$1067 ($mux).
+Removed top 2 bits (of 4) from mux cell ahn8_sd.$procmux$1128 ($mux).
+Removed top 2 bits (of 4) from mux cell ahn8_sd.$procmux$1131 ($mux).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1150_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1210_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1248_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1272_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell ahn8_sd.$procmux$1275_CMP0 ($eq).
+Removed top 7 bits (of 8) from port B of cell ahn8_sd.$procmux$1289_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1311_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1326_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1327_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1328_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1329_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell ahn8_sd.$procmux$1330_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1350_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1351_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1352_CMP0 ($eq).
+Removed top 1 bits (of 4) from port B of cell ahn8_sd.$procmux$1353_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1354_CMP0 ($eq).
+Removed top 2 bits (of 4) from port B of cell ahn8_sd.$procmux$1355_CMP0 ($eq).
+Removed top 3 bits (of 4) from port B of cell ahn8_sd.$procmux$1356_CMP0 ($eq).
+Removed top 2 bits (of 4) from wire ahn8_sd.$procmux$1131_Y.
+Removed top 2 bits (of 4) from wire ahn8_sd.$procmux$1128_Y.
+Removed top 1 bits (of 3) from wire ahn8_sd.$rtl/ahn8_sd.v:310$ternary$218_Y.
+Removed top 2 bits (of 3) from wire ahn8_sd.$rtl/ahn8_sd.v:257$ternary$190_Y.
+Removed top 2 bits (of 4) from wire ahn8_sd.$rtl/ahn8_sd.v:255$ternary$185_Y.
+Removed top 2 bits (of 3) from wire ahn8_sd.$rtl/ahn8_sd.v:179$ternary$133_Y.
+Removed top 3 bits (of 4) from wire ahn8_sd.$rtl/ahn8_sd.v:174$ternary$127_Y.
+Removed top 3 bits (of 16) from wire ahn8_sd.$rtl/ahn8_sd.v:152$ternary$111_Y.
+Removed top 7 bits (of 8) from wire ahn8_sd.$rtl/ahn8_sd.v:127$ternary$97_Y.
+Removed top 1 bits (of 8) from wire ahn8_sd.$rtl/ahn8_sd.v:125$ternary$93_Y.
+Removed top 3 bits (of 7) from wire ahn8_sd.$rtl/ahn8_sd.v:106$ternary$88_Y.
+Removed top 1 bits (of 4) from wire ahn8_sd.$procmux$1059_Y.
+Removed top 1 bits (of 4) from wire ahn8_sd.$procmux$1062_Y.
+Removed top 1 bits (of 4) from wire ahn8_sd.$procmux$1064_Y.
+Removed top 1 bits (of 4) from wire ahn8_sd.$procmux$1067_Y.
+Removed top 5 bits (of 32) from wire ahn8_sd.capacity.
+
+3.16. Executing PEEPOPT pass (run peephole optimizers).
+
+3.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+3.18. Executing SHARE pass (SAT-based resource sharing).
+
+3.19. Executing TECHMAP pass (map to technology primitives).
+
+3.19.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.20. Executing TECHMAP pass (map to technology primitives).
+
+3.20.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.21. Executing TECHMAP pass (map to technology primitives).
+
+3.21.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.22. Executing TECHMAP pass (map to technology primitives).
+
+3.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+3.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+3.23. Executing TECHMAP pass (map to technology primitives).
+
+3.23.1. Executing Verilog-2005 frontend: /share/gowin/dsp_map.v
+Parsing Verilog input from `/share/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+3.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+3.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ahn8_sd:
+  creating $macc model for $flatten\spi.$rtl/ahn8_sd_spi.v:32$add$8 ($add).
+  creating $macc model for $rtl/ahn8_sd.v:314$add$222 ($add).
+  creating $macc model for $rtl/ahn8_sd.v:305$sub$211 ($sub).
+  creating $macc model for $rtl/ahn8_sd.v:273$add$198 ($add).
+  creating $macc model for $rtl/ahn8_sd.v:198$add$138 ($add).
+  creating $macc model for $flatten\spi.$rtl/ahn8_sd_spi.v:26$sub$5 ($sub).
+  creating $macc model for $rtl/ahn8_sd.v:66$add$66 ($add).
+  creating $alu model for $macc $rtl/ahn8_sd.v:66$add$66.
+  creating $alu model for $macc $flatten\spi.$rtl/ahn8_sd_spi.v:26$sub$5.
+  creating $alu model for $macc $rtl/ahn8_sd.v:198$add$138.
+  creating $alu model for $macc $rtl/ahn8_sd.v:273$add$198.
+  creating $alu model for $macc $rtl/ahn8_sd.v:305$sub$211.
+  creating $alu model for $macc $rtl/ahn8_sd.v:314$add$222.
+  creating $alu model for $macc $flatten\spi.$rtl/ahn8_sd_spi.v:32$add$8.
+  creating $alu model for $rtl/ahn8_sd.v:325$le$233 ($le): new $alu
+  creating $alu model for $rtl/ahn8_sd.v:272$lt$197 ($lt): new $alu
+  creating $alu model for $rtl/ahn8_sd.v:209$gt$151 ($gt): new $alu
+  creating $alu model for $rtl/ahn8_sd.v:28$ge$19 ($ge): new $alu
+  creating $alu model for $rtl/ahn8_sd.v:208$ne$147 ($ne): merged with $rtl/ahn8_sd.v:209$gt$151.
+  creating $alu model for $rtl/ahn8_sd.v:32$eq$24 ($eq): merged with $rtl/ahn8_sd.v:325$le$233.
+  creating $alu cell for $rtl/ahn8_sd.v:28$ge$19: $auto$alumacc.cc:578:replace_alu$1736
+  creating $alu cell for $rtl/ahn8_sd.v:209$gt$151, $rtl/ahn8_sd.v:208$ne$147: $auto$alumacc.cc:578:replace_alu$1749
+  creating $alu cell for $rtl/ahn8_sd.v:272$lt$197: $auto$alumacc.cc:578:replace_alu$1762
+  creating $alu cell for $rtl/ahn8_sd.v:325$le$233, $rtl/ahn8_sd.v:32$eq$24: $auto$alumacc.cc:578:replace_alu$1767
+  creating $alu cell for $flatten\spi.$rtl/ahn8_sd_spi.v:32$add$8: $auto$alumacc.cc:578:replace_alu$1776
+  creating $alu cell for $rtl/ahn8_sd.v:314$add$222: $auto$alumacc.cc:578:replace_alu$1779
+  creating $alu cell for $rtl/ahn8_sd.v:305$sub$211: $auto$alumacc.cc:578:replace_alu$1782
+  creating $alu cell for $rtl/ahn8_sd.v:273$add$198: $auto$alumacc.cc:578:replace_alu$1785
+  creating $alu cell for $rtl/ahn8_sd.v:198$add$138: $auto$alumacc.cc:578:replace_alu$1788
+  creating $alu cell for $flatten\spi.$rtl/ahn8_sd_spi.v:26$sub$5: $auto$alumacc.cc:578:replace_alu$1791
+  creating $alu cell for $rtl/ahn8_sd.v:66$add$66: $auto$alumacc.cc:578:replace_alu$1794
+  created 11 $alu and 0 $macc cells.
+
+3.25. Executing OPT pass (performing simple optimizations).
+
+3.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~1 debug messages>
+
+3.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 482 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~860 debug messages>
+
+3.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 482 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 1 unused cells and 7 unused wires.
+<suppressed ~2 debug messages>
+
+3.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~860 debug messages>
+
+3.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 481 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+3.26. Executing MEMORY pass.
+
+3.26.1. Executing OPT_MEM pass (optimize memories).
+ahn8_sd.$auto$proc_rom.cc:155:do_switch$583: removing const-1 lane 6
+ahn8_sd.$auto$proc_rom.cc:155:do_switch$583: removing const-0 lane 7
+Performed a total of 1 transformations.
+
+3.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing ahn8_sd.sector write port 0.
+
+3.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$auto$proc_rom.cc:155:do_switch$583'[0] in module `\ahn8_sd':
+    no output FF found.
+Checking read port `\sector'[0] in module `\ahn8_sd':
+    merging output FF to cell.
+    Write port 0: don't care on collision.
+Checking read port address `$auto$proc_rom.cc:155:do_switch$583'[0] in module `\ahn8_sd':
+    merged address FF to cell.
+
+3.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 1 unused cells and 9 unused wires.
+<suppressed ~2 debug messages>
+
+3.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+using FF mapping for memory ahn8_sd.$auto$proc_rom.cc:155:do_switch$583
+found attribute 'ram_style = block' on memory ahn8_sd.sector, forced mapping to block RAM
+mapping memory ahn8_sd.sector via $__GOWIN_SP_
+<suppressed ~604 debug messages>
+
+3.29. Executing TECHMAP pass (map to technology primitives).
+
+3.29.1. Executing Verilog-2005 frontend: /share/gowin/lutrams_map.v
+Parsing Verilog input from `/share/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+3.29.2. Executing Verilog-2005 frontend: /share/gowin/brams_map.v
+Parsing Verilog input from `/share/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+3.29.3. Continuing TECHMAP pass.
+Using template $paramod$9c121bad20fe91dbf02a88b92ed5e0f9aa5d96c4$__GOWIN_SP_ for cells of type $__GOWIN_SP_.
+No more expansions possible.
+<suppressed ~24 debug messages>
+
+3.30. Executing OPT pass (performing simple optimizations).
+
+3.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~42 debug messages>
+
+3.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 464 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1580 ($dffe) from module ahn8_sd (D = $rtl/ahn8_sd.v:273$add$198_Y [16], Q = \units [16], rval = 1'0).
+
+3.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 13 unused cells and 58 unused wires.
+<suppressed ~14 debug messages>
+
+3.30.5. Rerunning OPT passes. (Removed registers in this run.)
+
+3.30.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~1 debug messages>
+
+3.30.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 451 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.30.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+3.30.10. Finished fast OPT passes.
+
+3.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $auto$proc_rom.cc:155:do_switch$583 in module \ahn8_sd:
+  created 16 $dff cells and 0 static cells of width 6.
+Extracted data FF from read port 0 of ahn8_sd.$auto$proc_rom.cc:155:do_switch$583: $$auto$proc_rom.cc:155:do_switch$583$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+
+3.32. Executing OPT pass (performing simple optimizations).
+
+3.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~4 debug messages>
+
+3.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 462 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~834 debug messages>
+
+3.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][3][2]$1942:
+      Old ports: A=6'111010, B=6'001001, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928
+      New ports: A=2'10, B=2'01, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [1:0]
+      New connections: $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [5:2] = { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [1] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [1] 2'10 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][3][1]$1939:
+      Old ports: A=6'110111, B=6'101001, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926
+      New ports: A=2'01, B=2'10, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [3] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [1] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [5:4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [2] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [0] } = { 1'1 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [1] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [1] 1'1 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][3][0]$1936:
+      Old ports: A=6'000000, B=6'001000, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925 [3]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925 [5:4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925 [2:0] } = 5'00000
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][3][3]$1945:
+      Old ports: A=6'010001, B=6'111011, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929
+      New ports: A=1'0, B=1'1, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [1]
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [5:2] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [0] } = { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [1] 1'1 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [1] 2'01 }
+    Consolidated identical input bits for $mux cell $procmux$1134:
+      Old ports: A={ 2'01 $auto$wreduce.cc:514:run$1716 [1:0] }, B=4'1100, Y=$procmux$1134_Y
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1716 [1:0] }, B=3'100, Y={ $procmux$1134_Y [3] $procmux$1134_Y [1:0] }
+      New connections: $procmux$1134_Y [2] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$1128:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:514:run$1717 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1717 [0]
+      New connections: $auto$wreduce.cc:514:run$1717 [1] = $auto$wreduce.cc:514:run$1717 [0]
+    Consolidated identical input bits for $mux cell $procmux$1094:
+      Old ports: A=4'0100, B=4'1101, Y=$procmux$1094_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1094_Y [0]
+      New connections: $procmux$1094_Y [3:1] = { $procmux$1094_Y [0] 2'10 }
+    Consolidated identical input bits for $mux cell $procmux$1059:
+      Old ports: A=3'010, B=3'101, Y=$auto$wreduce.cc:514:run$1727 [2:0]
+      New ports: A=2'10, B=2'01, Y=$auto$wreduce.cc:514:run$1727 [1:0]
+      New connections: $auto$wreduce.cc:514:run$1727 [2] = $auto$wreduce.cc:514:run$1727 [0]
+    Consolidated identical input bits for $mux cell $procmux$661:
+      Old ports: A=3'000, B=3'101, Y=$procmux$661_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$661_Y [0]
+      New connections: $procmux$661_Y [2:1] = { $procmux$661_Y [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][3][4]$1948:
+      Old ports: A=6'011000, B=6'001101, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931
+      New ports: A=2'10, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [5] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [3:1] } = { 2'01 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:310$ternary$218:
+      Old ports: A=2'11, B=2'01, Y=$auto$wreduce.cc:514:run$1718 [1:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$1718 [1]
+      New connections: $auto$wreduce.cc:514:run$1718 [0] = 1'1
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:255$ternary$185:
+      Old ports: A=2'00, B=2'11, Y=$auto$wreduce.cc:514:run$1720 [1:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1720 [0]
+      New connections: $auto$wreduce.cc:514:run$1720 [1] = $auto$wreduce.cc:514:run$1720 [0]
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:210$ternary$157:
+      Old ports: A=3'111, B=3'011, Y=$rtl/ahn8_sd.v:210$ternary$157_Y
+      New ports: A=1'1, B=1'0, Y=$rtl/ahn8_sd.v:210$ternary$157_Y [2]
+      New connections: $rtl/ahn8_sd.v:210$ternary$157_Y [1:0] = 2'11
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:152$ternary$111:
+      Old ports: A=13'0000000000000, B=13'1000000100001, Y={ $auto$wreduce.cc:514:run$1723 [12:1] $auto$opt_expr.cc:232:group_cell_inputs$1888 [0] }
+      New ports: A=1'0, B=1'1, Y=$auto$opt_expr.cc:232:group_cell_inputs$1888 [0]
+      New connections: $auto$wreduce.cc:514:run$1723 [12:1] = { $auto$opt_expr.cc:232:group_cell_inputs$1888 [0] 6'000000 $auto$opt_expr.cc:232:group_cell_inputs$1888 [0] 4'0000 }
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:128$ternary$101:
+      Old ports: A={ 7'0000000 $procmux$1132_CMP }, B=8'10101010, Y=$rtl/ahn8_sd.v:128$ternary$101_Y
+      New ports: A={ 1'0 $procmux$1132_CMP }, B=2'10, Y=$rtl/ahn8_sd.v:128$ternary$101_Y [1:0]
+      New connections: $rtl/ahn8_sd.v:128$ternary$101_Y [7:2] = { $rtl/ahn8_sd.v:128$ternary$101_Y [1] 1'0 $rtl/ahn8_sd.v:128$ternary$101_Y [1] 1'0 $rtl/ahn8_sd.v:128$ternary$101_Y [1] 1'0 }
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:125$ternary$93:
+      Old ports: A=7'0000000, B=7'1000000, Y=$auto$wreduce.cc:514:run$1725 [6:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1725 [6]
+      New connections: $auto$wreduce.cc:514:run$1725 [5:0] = 6'000000
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:106$ternary$88:
+      Old ports: A=4'0000, B=4'1001, Y={ $auto$wreduce.cc:514:run$1726 [3:1] $auto$opt_expr.cc:232:group_cell_inputs$1885 [3] }
+      New ports: A=1'0, B=1'1, Y=$auto$opt_expr.cc:232:group_cell_inputs$1885 [3]
+      New connections: $auto$wreduce.cc:514:run$1726 [3:1] = { $auto$opt_expr.cc:232:group_cell_inputs$1885 [3] 2'00 }
+    Consolidated identical input bits for $mux cell $rtl/ahn8_sd.v:22$ternary$16:
+      Old ports: A=27'000000000000000000000000000, B={ \units 10'0000000000 }, Y=\capacity
+      New ports: A=17'00000000000000000, B=\units, Y=\capacity [26:10]
+      New connections: \capacity [9:0] = 10'0000000000
+  Optimizing cells in module \ahn8_sd.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$1930:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931, B=6'001101, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][2]$a$1931 [0] }, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [5] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [3:1] } = { 2'01 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$1927:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928, B=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [1] 1'1 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$a$1928 [1:0] }, B={ 1'1 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [1] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][1]$b$1929 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920 [4:3] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920 [5] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$b$1920 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$1924:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925, B=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$a$1925 [3] 2'00 }, B={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [3] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][2][0]$b$1926 [1] 1'1 }, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [3] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [1:0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [5:4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [2] } = { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [0] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [1] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][0]$a$1919 [1] }
+    Consolidated identical input bits for $mux cell $procmux$1137:
+      Old ports: A=$procmux$1134_Y, B=4'0110, Y=$procmux$1137_Y
+      New ports: A={ $procmux$1134_Y [3] $procmux$1134_Y [1:0] }, B=3'010, Y={ $procmux$1137_Y [3] $procmux$1137_Y [1:0] }
+      New connections: $procmux$1137_Y [2] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$1131:
+      Old ports: A=$auto$wreduce.cc:514:run$1717 [1:0], B=2'00, Y=$auto$wreduce.cc:514:run$1716 [1:0]
+      New ports: A=$auto$wreduce.cc:514:run$1717 [0], B=1'0, Y=$auto$wreduce.cc:514:run$1716 [0]
+      New connections: $auto$wreduce.cc:514:run$1716 [1] = $auto$wreduce.cc:514:run$1716 [0]
+    Consolidated identical input bits for $mux cell $procmux$1062:
+      Old ports: A=$auto$wreduce.cc:514:run$1727 [2:0], B=3'101, Y=$auto$wreduce.cc:514:run$1728 [2:0]
+      New ports: A=$auto$wreduce.cc:514:run$1727 [1:0], B=2'01, Y=$auto$wreduce.cc:514:run$1728 [1:0]
+      New connections: $auto$wreduce.cc:514:run$1728 [2] = $auto$wreduce.cc:514:run$1728 [0]
+    Consolidated identical input bits for $mux cell $procmux$664:
+      Old ports: A=$procmux$661_Y, B=3'100, Y=$procmux$664_Y
+      New ports: A={ $procmux$661_Y [0] $procmux$661_Y [0] }, B=2'10, Y={ $procmux$664_Y [2] $procmux$664_Y [0] }
+      New connections: $procmux$664_Y [1] = 1'0
+  Optimizing cells in module \ahn8_sd.
+    Consolidated identical input bits for $mux cell $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$1921:
+      Old ports: A=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922, B=6'001101, Y=$memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917
+      New ports: A={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][1][1]$a$1922 [0] }, B=2'01, Y={ $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917 [4] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917 [0] }
+      New connections: { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917 [5] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917 [3:1] } = { 2'01 $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$b$1917 [0] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$1140:
+      Old ports: A=$procmux$1137_Y, B=4'0100, Y=$procmux$1140_Y
+      New ports: A={ $procmux$1137_Y [3] $procmux$1137_Y [1:0] }, B=3'000, Y={ $procmux$1140_Y [3] $procmux$1140_Y [1:0] }
+      New connections: $procmux$1140_Y [2] = 1'1
+    Consolidated identical input bits for $mux cell $procmux$1134:
+      Old ports: A={ 1'0 $auto$wreduce.cc:514:run$1716 [1:0] }, B=3'100, Y={ $procmux$1134_Y [3] $procmux$1134_Y [1:0] }
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1716 [0] }, B=2'10, Y={ $procmux$1134_Y [3] $procmux$1134_Y [0] }
+      New connections: $procmux$1134_Y [1] = $procmux$1134_Y [0]
+    Consolidated identical input bits for $mux cell $procmux$1064:
+      Old ports: A=3'101, B=$auto$wreduce.cc:514:run$1728 [2:0], Y=$auto$wreduce.cc:514:run$1729 [2:0]
+      New ports: A=2'01, B=$auto$wreduce.cc:514:run$1728 [1:0], Y=$auto$wreduce.cc:514:run$1729 [1:0]
+      New connections: $auto$wreduce.cc:514:run$1729 [2] = $auto$wreduce.cc:514:run$1729 [0]
+  Optimizing cells in module \ahn8_sd.
+    Consolidated identical input bits for $mux cell $procmux$1143:
+      Old ports: A=$procmux$1140_Y, B=4'1111, Y=$procmux$1143_Y
+      New ports: A={ $procmux$1140_Y [3] $procmux$1140_Y [1:0] }, B=3'111, Y={ $procmux$1143_Y [3] $procmux$1143_Y [1:0] }
+      New connections: $procmux$1143_Y [2] = 1'1
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 30 changes.
+
+3.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 462 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 460 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+3.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 24 unused wires.
+<suppressed ~1 debug messages>
+
+3.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~6 debug messages>
+
+3.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~837 debug messages>
+
+3.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 460 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $$auto$proc_rom.cc:155:do_switch$583$rdreg[0] ($dff) from module ahn8_sd (D = { $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$a$1916 [5] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$a$1916 [3] $memory$auto$proc_rom.cc:155:do_switch$583$rdmux[0][0][0]$a$1916 [1] }, Q = { \opcode [5] \opcode [3] \opcode [1] }, rval = 3'010).
+
+3.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+3.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_sd..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~838 debug messages>
+
+3.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_sd.
+Performed a total of 0 changes.
+
+3.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 461 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Removed a total of 0 cells.
+
+3.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.32.23. Finished fast OPT passes. (There is nothing left to do.)
+
+3.33. Executing TECHMAP pass (map to technology primitives).
+
+3.33.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+3.33.2. Executing Verilog-2005 frontend: /share/gowin/arith_map.v
+Parsing Verilog input from `/share/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+3.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $sdffce.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$f956edc9fe4df758d9fdb10bfc518a364c99e75e\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$675ee3ed071b156aa661bdfa838b7e469d095ac0\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$18205a5da979f93ffab44671dcc4a48cf14e25e2\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$a04dd9d4d8b430140c4ff94b50470fb380fda2a0\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$53700bbee849b2010ad0b60a61ccd204a10e24ca\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+No more expansions possible.
+<suppressed ~842 debug messages>
+
+3.34. Executing OPT pass (performing simple optimizations).
+
+3.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+<suppressed ~1008 debug messages>
+
+3.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_sd'.
+Computing hashes of 2569 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 2352 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 2266 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 2253 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+Computing hashes of 2252 cells of `\ahn8_sd'.
+Finding duplicate cells in `\ahn8_sd'.
+<suppressed ~951 debug messages>
+Removed a total of 317 cells.
+
+3.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+3.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+Removed 37 unused cells and 804 unused wires.
+<suppressed ~38 debug messages>
+
+3.34.5. Finished fast OPT passes.
+
+3.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_sd..
+
+3.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+3.37. Executing TECHMAP pass (map to technology primitives).
+
+3.37.1. Executing Verilog-2005 frontend: /share/gowin/cells_map.v
+Parsing Verilog input from `/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+3.37.2. Continuing TECHMAP pass.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_SDFF_PP1_ for cells of type $_SDFF_PP1_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+No more expansions possible.
+<suppressed ~177 debug messages>
+
+3.38. Executing TECHMAP pass (map to technology primitives).
+
+3.38.1. Executing Verilog-2005 frontend: /share/gowin/cells_latch.v
+Parsing Verilog input from `/share/gowin/cells_latch.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Successfully finished Verilog frontend.
+
+3.38.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~8 debug messages>
+
+3.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_sd.
+
+3.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+4. Printing statistics.
+
+=== ahn8_sd ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1984 wires
+     3575 wire bits
+       73 public wires
+      299 public wire bits
+       14 ports
+       37 port bits
+     1987 cells
+      410   $_AND_
+      838   $_MUX_
+      146   $_NOT_
+        1   $_ORNOT_
+      551   $_OR_
+       39   $_XOR_
+        1   $scopeinfo
+        1   SPX9
+      246 submodules
+       92   ALU
+        3   DFF
+       31   DFFE
+       17   DFFR
+       89   DFFRE
+        4   DFFS
+       10   DFFSE
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     1987 ahn8_sd
+
+        +----------Count including submodules.
+        | 
+     1984 wires
+     3575 wire bits
+       73 public wires
+      299 public wire bits
+       14 ports
+       37 port bits
+        - memories
+        - memory bits
+        - processes
+     1987 cells
+      410   $_AND_
+      838   $_MUX_
+      146   $_NOT_
+        1   $_ORNOT_
+      551   $_OR_
+       39   $_XOR_
+        1   $scopeinfo
+        1   SPX9
+      246 submodules
+       92   ALU
+        3   DFF
+       31   DFFE
+       17   DFFR
+       89   DFFRE
+        4   DFFS
+       10   DFFSE
+
+End of script. Logfile hash: d7a615a906, time: 0.57s, user: 0.58s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 24% 18x read_verilog (0 sec), 18% 21x opt_expr (0 sec), ...

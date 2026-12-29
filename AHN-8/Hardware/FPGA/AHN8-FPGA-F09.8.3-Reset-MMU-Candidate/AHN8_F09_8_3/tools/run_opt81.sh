@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build_opt81
+# Only shorten the BIST in this differential bench. The engine regression
+# in run_tests.sh still clears and verifies the entire 8 MiB.
+sed -e 's/\[1:0\] ip_calib,ip_rd_valid/[1:0] ip_calib,ip_rd_valid,ip_ready/' \
+    -e "s/\.ip_ready(2'b11)/.ip_ready(ip_ready)/" \
+    -e "s/ahn8_psram_engine #(/ahn8_psram_engine #(.LAST_LINE(19'd31),/" \
+    sim/map_memory.v >build_opt81/pair.v
+sed -e 's/map_memory/old_map_memory/g;s/ahn8_/old_ahn8_/g' \
+    -e 's/#(.RAW_LINE(1))//;s/,.RAW_LINE(1)//' build_opt81/pair.v >build_opt81/old.v
+for unit in psram_engine mem_cdc tmds_encoder apu_f050;do
+ sed "s/module ahn8_$unit/module old_ahn8_$unit/" "sim/f0800/ahn8_$unit.v" >>build_opt81/old.v
+done
+"${VERILATOR:-verilator}" --cc --exe --build -j 3 -CFLAGS -std=c++20 -Wno-fatal --top-module opt81_compare --Mdir build_opt81 \
+ rtl/ahn8_{psram_engine,mem_cdc,tmds_encoder,apu_f050,sine_rom}.v build_opt81/{pair,old}.v sim/{opt81_compare.sv,opt81_compare.cpp}
+build_opt81/Vopt81_compare

@@ -1,0 +1,46 @@
+AHN-8 F05.0 verification — 19 December 2026
+==================================================
+F04.3 user Gowin build succeeded; actual report review F04_3_Gowin_review.txt.
+F05.0 is a development candidate. Gowin synthesis/P&R and electrical
+hardware are not verified locally.
+
+Reference: frozen Studio v2.3.1 released Ahn8.Core.dll
+SHA256 e64fb54aaca0d48598c82be562ad9ee4cfc068187cc63897bdda9af59d309baf
+Golden generator included, exact input sine table from frozen AudioDevice.cs.
+Zero-duration A/D/R only. Nonzero ramps and exact same-system-tick ordering
+are not claimed; see README.
+
+Standalone APU exact signed stereo comparison:
+  2413 samples, 592 writes, 2054 register reads, zero mismatches.
+  8 simultaneous FM/additive voices, varied 24-bit pitch/pitch commit,
+  algorithm, ratios, depths, gains, sustain, stereo panning, noise, master
+  mute/volume, clipping, note-on/off/kill priority, reset/readback.
+  Max render 233 of minimum 562 27 MHz clocks (41.5%).
+Standalone I2S link:
+  160 decoded identical stereo frames, 10239 BCLK half-period checks.
+  Exact nominal 2625 serial clocks/frame; 41/42 serial clocks/half BCLK;
+  LRCK one-bit lead, deliberate dropout -> silence and recovery.
+  126:27 MHz clock domains simulated. Physical clock jitter/DAC untested.
+Integrated guest plus APU + renderer + PSRAM model:
+  Nominal: three complete 307200-pixel frame comparisons; TMDS/control exact;
+  max scanline 1343/1600 clocks, 32804 audio samples (5501 nonzero),
+  maximum audio response 71/562 clocks with two audible voices.
+  +10 memory user clock read delay: three exact full frame comparisons;
+  max scanline 1366/1600, 32761 audio samples (5501 nonzero), max 71/562.
+  Nominal and delayed: no unforced line misses; forced underrun black/recovery,
+  IRQ event and overflow checks, CPU/debug progress, warm reboot passed.
+  Includes guest MMIO write, selected pitch, APU pan readback and active-mask poll.
+  Combined test samples the APU at 562/563-system-clock intervals; serial-link
+  test separately verifies CDC and I2S serialization.
+Verilog-2001 full-board top lint (vendor port/parameter stubs): PASS.
+No new PLL, generated clock or global clock routing required.
+
+Independent Yosys experimental synth_gowin -family gw1n, APU-only:
+  751 LUT1..4 cells, 357 ALU cells, 437 mapped FF, three SPX9 BSRAM,
+  one MULT18X18 and one MULT9X9. (Not Gowin device packing.)
+  SP data stores use WRITE_MODE=0, read-only sine ROM mapped SP mode 2
+  (no writes). No DPB write-mode-2 in the APU.
+  Three BSRAM added to F04.3's actual 23 -> estimated 26/26. 
+  Very little logic headroom remains; I2S, MMU integration and tool-specific
+  logic packing not included in the independent APU count.
+  Gowin fitting is a mandatory check before further features or programming.

@@ -1,0 +1,57 @@
+AHN-8 F05.1 verification — 19 December 2026
+=========================================
+Actual user F05.0 synthesis/P&R/bitstream succeeded, but setup failed.
+See F05_0_Gowin_review.txt. This new F05.1 candidate is RTL-simulated,
+not yet Gowin-fitted or electrically tested.
+
+Reference: frozen Studio v2.3.1 released Ahn8.Core.dll
+SHA256 e64fb54aaca0d48598c82be562ad9ee4cfc068187cc63897bdda9af59d309baf
+Golden generator included with reference sine samples and exact reciprocal
+constants; no change to frozen software.
+
+Standalone APU exact signed stereo comparison:
+  416807 samples, 2566 writes, 6899 reads, zero mismatches.
+  8 simultaneous FM/additive voices with per-operator ADSR, plus noise ADSR;
+  max-length attack/decay/release, zero times, retriggers, live sustain,
+  simultaneous 17-envelope transitions, ordered pitch/gate commands,
+  writes at the sample tick, random live configuration changes, reset,
+  note-on/off/kill priority and active mask.
+  Worst observed render latency 528/562 system clocks.
+  Reference comparison uses accepted-write/sample-boundary semantics, not
+  whole-computer emulator cycle-for-cycle execution timing.
+Independent exhaustive arithmetic check:
+  16711680 numerator/time combinations (all 16-bit deltas, all nonzero
+  8-bit times); exact quotient and remainder for each. Formula test,
+  not an exhaustive HDL verification across all possible audio states.
+Standalone I2S:
+  160 exact frames, 10239 checked half periods, 2625 serial clocks/frame,
+  41/42 serial clocks per BCLK half period, LRCK one-bit lead, 530-cycle
+  delayed sample producer, deliberate dropout silence/recovery.
+End-to-end actual APU -> I2S:
+  1600 exact decoded stereo frames; 1385 nonzero; 1600 generated samples.
+  All 17 envelopes active with nonzero ramps, then release.
+  Max measured request-to-result latency 503/562; no underruns.
+  Clocks modeled at nominal 27/126 MHz; real DAC quality untested.
+Integrated guest plus APU + video + PSRAM:
+  Nominal: three complete 307200-pixel frame comparisons; TMDS/control exact;
+  max scanline 1343/1600 clocks, 32806 audio samples (5491 nonzero),
+  maximum audio response 135/562 clocks with two audible voices.
+  +10 memory user clock read delay: three exact full frame comparisons;
+  max scanline 1366/1600, 32763 audio samples (5491 nonzero), max 135/562.
+  No unforced line misses; forced underrun black/recovery; IRQ overflow,
+  CPU/debug progress, warm reboot passed. Guest nonzero ADSR demo.
+Verilog-2001 whole-board top lint (vendor port/parameter stubs): PASS.
+No new PLL. No pin changes.
+
+Independent APU-only experimental Yosys synth_gowin mapping:
+  1491 LUT1..4, 403 ALU, 632 FF, three SPX9 BSRAM,
+  two MULT18X18 and one MULT9X9. Not actual Gowin full-board packing.
+  Data memories SP WRITE_MODE=0, read-only ROM SP mode 2 (no writes).
+  F05.0 had 751 LUTs + 357 ALU in the same independent mapping.
+  F05.0 real utilization is 94% CLS and 25/26 BRAM.
+  Anticipate up to 26/26 BSRAM. Logic slice fit is uncertain.
+  If not fitted, compact implementation without dropping guest features.
+
+Remaining gates: F05.1 Gowin fit, full clock setup/hold/recovery review
+including new targeted CDC constraints, real hardware PCM5102A tests,
+and system integration with remaining I/O.

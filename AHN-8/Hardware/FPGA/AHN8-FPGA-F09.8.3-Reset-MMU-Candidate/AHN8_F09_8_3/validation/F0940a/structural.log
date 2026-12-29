@@ -1,0 +1,1 @@
+PASS: only active RTL difference is UART CRC bit feed / shifter rotation; all other RTL, project file contents, constraints, IP, generated source and Pico firmware are byte-identical to F09.4.0.

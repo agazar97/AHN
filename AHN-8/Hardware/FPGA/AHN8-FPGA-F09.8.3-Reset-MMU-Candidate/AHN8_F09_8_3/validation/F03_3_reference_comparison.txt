@@ -1,0 +1,26 @@
+REFERENCE EVIDENCE (user-supplied zip)
+Gowin_PSRAM_Memory_Interface_HS_RefDesign.zip
+Path: GW1NR_LV9LQ144/Gowin_PSRAM_Memory_Interface_HS_2CH_RefDesign/
+project/src/psram.sdc, project/src/psram_memory_interface_hs/*.ipc,
+*_tmp.v and *.vo, project/src/psram_syn_top.v,
+project/impl/pnr/psram_board_test_tr_content.html and .log.
+Reference uses separate base clock constraints on external reference and
+internal memory nets. Only the memory user and PHY clocks are declared
+asynchronous. Reference: 50/166/83 MHz constrained (PLL approx 165.625 MHz),
+128-byte burst, 2 channels, 8-bit channel, same W955D8MBYA memory family.
+Report: setup 0 and hold 0; worst ordinary setup +0.019 ns, hold +0.479 ns;
+TA1117 reference-to-memory clock relationship warnings and PR1014.
+Reference IP template header 2.1; IPC metadata version 1.0, type psram_hs.
+Current source: V1.9.11.03, target gw1nr9c-004; type psram_hs, 2 channels,
+16-byte bursts, 81 MHz PHY, no cmd_rdy interface.
+Do not transplant reference generated IP or declare timing closure based
+only on the reference's constraints.
+
+LAST STRICT BUILD (res_f03_3.zip)
+27/81/40.5 MHz clocks appear in final timing report.
+System Fmax 35.554 MHz; memory-user Fmax 47.004 MHz.
+39 recovery/setup and 13 hold violated endpoints, all reported in vendor
+PHY. Worst ordinary setup +0.096 ns, recovery -0.379 ns, hold -1.412 ns.
+Mailbox max delays all active, worst slacks +10.440, +12.736, +9.441 ns.
+TA1132 during placement. Prior source RTL regression passed.
+F.0.3.3 has not run through proprietary Gowin P&R locally.

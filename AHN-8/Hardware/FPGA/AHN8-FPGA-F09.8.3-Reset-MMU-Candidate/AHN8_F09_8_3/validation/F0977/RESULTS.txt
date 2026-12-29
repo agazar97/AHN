@@ -1,0 +1,14 @@
+F09.7.7 local verification
+Baseline F09.7.6: user Gowin reports pass; 4261/4320 CLS, 25/26 BSRAM, 5.5/10 DSP.
+Candidate production changes limited to ahn8_timer_pic.v.
+PASS source-derived timer packed arithmetic:
+2,589,824 countdown vectors; 2,491,520 timebase vectors;
+5,081,344 total vectors; 22,718,592 model result comparisons.
+All phase values, count/visible values and decrement flags,
+divider/phase domains, 32-bit millis carry/overflow, randomized inputs.
+PASS exact original timer state/control logic after reverting arithmetic.
+PASS static clock, pin, project and MMU declaration checks.
+PASS unchanged APU and CPU source-derived arithmetic regressions.
+NOT RUN: full timer RTL regression (Verilator unavailable); vendor ALU54D
+simulation (vendor model and Icarus unavailable); Gowin synthesis/P&R.
+Behavioral arithmetic tests are not full RTL or vendor simulation.

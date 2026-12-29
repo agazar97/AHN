@@ -1,0 +1,23 @@
+Report pnr/AHN8_F06_2_0a_tr_content.html
+Violated endpoints {'Setup': 44, 'Hold': 0}
+Clock psram_phy Base 12.346 80.998 0.000 6.173 memory_clk
+Clock psram_user Base 24.691 40.501 0.000 12.345 mem_clk
+Setup 25 listed, worst 1.504 ns video_div_pipe_7_s0/Q -> audio_link/data_s0/RESET
+Hold 25 listed, worst 0.490 ns scanout/write_addr_5_s0/Q -> scanout/line_ram_line_ram_0_0_s/ADA[9]
+Recovery 25 listed, worst -1.870 ns psram_instance/u_psram_sync/cs_memsync_3_s0/Q -> psram_instance/u_psram_top1/u_psram_wd/data_lane_gen[0].u_psram_lane/iserdes_gen[7].u_ides4/RESET
+  PHY RESET destinations listed 25 paths by source {'psram_instance/u_psram_sync/cs_memsync_3_s0/Q': 25}
+  Worst PHY RESET (ns) slack -1.870 clk_27m:[R] psram_phy:[F] relationship 6.173 table skew 1.957 data 6.012
+Removal 25 listed, worst 1.792 ns lost_s0/Q -> psram_instance/u_psram_sync/lock_cnt_0_s3/CLEAR
+  PHY RESET destinations listed 0 paths by source {}
+Setup category, distinct negative destination pins listed 25 of 44 reported endpoints
+Hold category, distinct negative destination pins listed 0 of 0 reported endpoints
+cs_memsync_3_s0 R26C7[1][A]
+dll_rst_s0 location absent from listed paths
+ddr_rsti_s0 R18C3[3][A]
+REVIEW Check generated clock definition for psram_phy
+REVIEW Check generated clock definition for psram_user
+REVIEW Negative Recovery slack
+REVIEW Setup category violations
+REVIEW Incomplete Setup failure list. Export more paths.
+REVIEW cs_memsync_3_s0 outside target tile (expected for unconstrained comparison)
+Check path coverage, both reset sources, all DDR and HDMI resets and constraint warnings in Gowin.

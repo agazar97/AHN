@@ -1,0 +1,1 @@
+PASS SD/MMU 236094 checks in 138844 clocks, all 512 bytes, committed/stalled I/O, busy masking, bounded CMD0, errors, 4 reset phases and retry

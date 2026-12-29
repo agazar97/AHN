@@ -1,0 +1,10 @@
+Standalone independent Yosys Gowin-family synthesis, mapped Verilog counts.
+                             LUT1-4  ALU  FF   BSRAM
+F04.2.1 renderer              675    184  448  1 DPX9B
+F04.3 renderer                749    239  542  2 DPX9B
+F04.3 local patterns/OAM      193     76   58  8 DPB + 1 DPX9B
+Both new mapped netlists show only supported write modes 0/1
+(all reported write mode values 1); no mode 2. Standalone mapping only.
+The net +10 BSRAM for mirrors and overlay less four for resident RAM
+reduction estimates 23/26 total BSRAM; not an actual Gowin full-board
+utilization report. Additional logic is expected. Fit/timing gate remains.

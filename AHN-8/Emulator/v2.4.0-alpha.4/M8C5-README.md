@@ -1,3 +1,0 @@
-# M8C.5 / AHN-8 Studio 2.1.0
-Final emulated system-software release. Open System - Native shell, make a writable copy with Storage > Mount writable > Copy shell disk, reset/run, focus Video, then EDIT NOTE.TXT. Type text, F2 saves, Escape returns to shell (twice to discard unsaved changes). COPY, history and paged DIR added. Existing A8X programs and BIOS/ISA are unchanged.
-The native filesystem writer handles root files through 4096 bytes, copy-on-write replacement and up to eight root directory clusters on the generated layout. Not journaled; use working copies and check after faults. See M8C5-SYSTEM-SPEC.md or the matching reference PDF; M8C5-USER-GUIDE.md or the 2.1.0 user guide PDF.

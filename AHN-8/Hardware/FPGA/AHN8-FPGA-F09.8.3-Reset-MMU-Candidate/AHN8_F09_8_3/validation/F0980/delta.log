@@ -1,0 +1,1 @@
+PASS only four hierarchy integration files, one new UART leaf, and appended pin constraints differ; existing clocks, CPU/APU/timer/SD/SPI/IP/demos unchanged

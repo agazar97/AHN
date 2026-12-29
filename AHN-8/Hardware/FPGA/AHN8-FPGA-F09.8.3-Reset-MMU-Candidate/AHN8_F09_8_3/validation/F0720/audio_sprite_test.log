@@ -1,0 +1,10 @@
+Clock half-periods 42:28:45; extra read delay 0 user cycles
+PASS guest sprite data and overflow pending/enable/W1C diagnostic; cycles 8158464
+PASS sim/sprite_golden.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1313/1600, CPU retired 8877, debug 9398; 16 overflow events, IRQ asserted
+PASS forced sprite line miss, 1280 black pixels, next line recovery
+PASS sim/sprite_golden_aligned.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1314/1600, CPU retired 8899, debug 9639; 16 overflow events, IRQ asserted
+PASS sim/sprite_golden_bitmap.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1343/1600, CPU retired 8832, debug 9138; 16 overflow events, IRQ asserted
+PASS real CPU demo probe, absent card cold boot and 3 ACMD41 attempts then one sector-zero read on warm boot, result 3B
+PASS real guest rejected corrupt sector CRC, result 1A
+PASS warm reset, guest reinitialization
+PASS concurrent APU samples: 47732, nonzero 6534, max latency 135/562 clocks

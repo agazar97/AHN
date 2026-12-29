@@ -1,0 +1,22 @@
+F09.8.1 local validation
+PASS F09.8.0 baseline report: 52 free CLS, setup +0.142 ns,
+hold +0.479 ns, no setup/hold/recovery/removal violations, all 40 SDC active.
+PASS assembler reproduces three existing ROM images byte-for-byte.
+PASS 3365-byte diagnostic image, 731 bytes spare in the same 4096-byte ROM.
+PASS exact generated ROM bytes; only existing ROM contents changed.
+PASS identical project files (project filename changed), pin/timing constraints,
+IP, PLL and all other synthesis RTL relative to F09.8.0.
+PASS instruction-level binary execution: no fixture, all fixtures, corrupt
+resident program RAM, timer IRQ timeout, SD read failure; status RAM,
+LED summary, screen text/palette codes, stack balance, I2C addresses,
+read-only SD commands and post-test safe GPIO/I2C/mute states.
+PASS CPU 104236160 vectors; timer 5081344 vectors; APU 4366796 vectors;
+UART 1293 valid test frames and 19664599 model cycles.
+PASS static clock, pin, UART decode/commit/CDC checks.
+
+The CPU/fixture test is an instruction-level software model and is not
+an actual FPGA or RTL cycle-accurate simulation of the SoC. The reused
+leaf regressions are restricted RTL-derived arithmetic/two-state tests.
+No Verilator/Icarus/Yosys/Gowin available in this environment.
+New candidate PnR, conventional HDL simulation and hardware testing
+have not been performed. All reported resource use/timing is F09.8.0.

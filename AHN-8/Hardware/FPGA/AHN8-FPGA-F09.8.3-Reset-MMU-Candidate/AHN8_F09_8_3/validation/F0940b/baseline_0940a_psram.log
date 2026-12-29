@@ -1,0 +1,28 @@
+Report pnr/AHN8_F09_4_0a_tr_content.html
+Violated endpoints {'Setup': 752, 'Hold': 0}
+Clock psram_phy Generated 12.346 81.000 0.000 6.173 clk_27m clk_27m pll/rpll_inst/CLKOUT
+Clock psram_init Generated 37.037 27.000 6.173 24.691 pll/rpll_inst/CLKOUT psram_phy pll/rpll_inst/CLKOUTD3
+Clock video_serial Generated 7.937 126.000 0.000 3.968 clk_27m clk_27m video_pll/rpll_inst/CLKOUT
+Clock video_pixel Generated 39.683 25.200 0.000 19.841 video_pll/rpll_inst/CLKOUT video_serial video_div/CLKOUT
+Clock psram_user Generated 24.691 40.500 0.000 12.346 pll/rpll_inst/CLKOUT psram_phy psram_instance/clkdiv/CLKOUT
+TMDS reset tile not shown, verify R2C40 in FloorPlanner
+Setup 25 listed, worst 0.389 ns audio_link/at_right_last_s0/Q -> audio_link/lrclk_s0/D
+Hold 25 listed, worst 0.479 ns psram_instance/u_psram_top1/rd_data_d_31_s0/Q -> psram_instance/u_psram_top1/matched_rvld[0].u_matched_rvld_fifo/data_mem_data_mem_0_0_s/DI[31]
+Recovery 25 listed, worst -0.467 ns psram_instance/u_psram_sync/dll_rst_s0/Q -> psram_instance/u_psram_top1/matched_rvld[0].u_matched_rvld_fifo/data_mem_data_mem_0_0_s/RESETB
+  HDMI serializer RESET pins listed 0 of 4
+  Not listed in this table vb/ser/RESET vc/ser/RESET vg/ser/RESET vr/ser/RESET
+  PHY RESET destinations listed 0 paths by source {}
+Removal 25 listed, worst 1.556 ns init_release_2_s0/Q -> psram_instance/u_psram_sync/lock_cnt_6_s1/CLEAR
+  HDMI serializer RESET pins listed 0 of 4
+  Not listed in this table vb/ser/RESET vc/ser/RESET vg/ser/RESET vr/ser/RESET
+  PHY RESET destinations listed 0 paths by source {}
+  HDMI preset worst (ns) 1.690 video_reset_pipe_2_s0/Q tmds_release_stage_s0/PRESET video_pixel:[R] video_serial:[R]
+Setup category, distinct negative destination pins listed 25 of 752 reported endpoints
+Hold category, distinct negative destination pins listed 0 of 0 reported endpoints
+cs_memsync_3_s0 location absent from listed paths
+dll_rst_s0 R18C3[0][B]
+ddr_rsti_s0 R18C3[0][A]
+REVIEW Negative Recovery slack
+REVIEW Setup category violations
+REVIEW Incomplete Setup failure list. Export more paths.
+Check path coverage, both reset sources, all DDR and HDMI resets and constraint warnings in Gowin.

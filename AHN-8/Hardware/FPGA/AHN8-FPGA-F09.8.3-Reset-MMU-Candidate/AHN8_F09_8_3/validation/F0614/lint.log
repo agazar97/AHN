@@ -1,0 +1,14 @@
+%Warning-WIDTHTRUNC: rtl/ahn8_mmu.v:43:31: Operator VAR 'CLEAR_LAST' expects 12 bits on the Initial value, but Initial value's SUB generates 32 or 13 bits.
+                                         : ... note: In instance 'ahn8_tang9k_f04_top.core.system_core.mmu'
+   43 |  localparam [CLEAR_WIDTH-1:0] CLEAR_LAST=(PROGRAM_PAGES*4096)-1;
+      |                               ^~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: rtl/ahn8_timer_pic.v:104:4: Case values incompletely covered (example pattern 0x0)
+  104 |    case(addr)
+      |    ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.054
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 12.450 MB sources in 42 modules, into 2.314 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 1.157 s (elab=0.350, cvt=0.552, bld=0.000); cpu 1.157 s on 1 threads; allocated 74.461 MB

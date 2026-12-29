@@ -1,0 +1,422 @@
+[
+ {
+  "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+  "InstLine" : 3,
+  "InstName" : "ahn8_alu",
+  "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+  "ModuleLine" : 3,
+  "ModuleName" : "ahn8_alu"
+ },
+ {
+  "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+  "InstLine" : 5,
+  "InstName" : "ahn8_tang9k_f04_top",
+  "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+  "ModuleLine" : 5,
+  "ModuleName" : "ahn8_tang9k_f04_top",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 66,
+    "InstName" : "psram_instance",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/src/psram_memory_interface_hs/psram_memory_interface_hs.v",
+    "ModuleLine" : 9,
+    "ModuleName" : "AHN8_PSRAM_IP"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 23,
+    "InstName" : "pll",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_psram_pll.v",
+    "ModuleLine" : 4,
+    "ModuleName" : "ahn8_psram_pll"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 103,
+    "InstName" : "debugger",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_debug_uart.v",
+    "ModuleLine" : 4,
+    "ModuleName" : "ahn8_debug_uart"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 122,
+    "InstName" : "core",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_f03_core",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 91,
+      "InstName" : "reset_control",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_warm_reset.v",
+      "ModuleLine" : 3,
+      "ModuleName" : "ahn8_warm_reset"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 94,
+      "InstName" : "system_core",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_memory_system.v",
+      "ModuleLine" : 3,
+      "ModuleName" : "ahn8_memory_system",
+      "SubInsts" : [
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_memory_system.v",
+        "InstLine" : 55,
+        "InstName" : "scheduler",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_slot.v",
+        "ModuleLine" : 3,
+        "ModuleName" : "ahn8_slot"
+       },
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_memory_system.v",
+        "InstLine" : 56,
+        "InstName" : "cpu",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_cpu.v",
+        "ModuleLine" : 4,
+        "ModuleName" : "ahn8_cpu",
+        "SubInsts" : [
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_cpu.v",
+          "InstLine" : 308,
+          "InstName" : "alu",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+          "ModuleLine" : 59,
+          "ModuleName" : "ahn8_alu_packed",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+            "InstLine" : 90,
+            "InstName" : "datapath_dsp",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+            "ModuleLine" : 147,
+            "ModuleName" : "ahn8_cpu_dsp_add54"
+           }
+          ]
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_cpu.v",
+          "InstLine" : 313,
+          "InstName" : "addr_math",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+          "ModuleLine" : 132,
+          "ModuleName" : "ahn8_cpu_address_dsp",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+            "InstLine" : 140,
+            "InstName" : "address_dsp",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_alu.v",
+            "ModuleLine" : 147,
+            "ModuleName" : "ahn8_cpu_dsp_add54"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_memory_system.v",
+        "InstLine" : 63,
+        "InstName" : "mmu",
+        "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+        "ModuleLine" : 6,
+        "ModuleName" : "ahn8_mmu",
+        "SubInsts" : [
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 68,
+          "InstName" : "audio_sprite_demo.rom",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_audio_sprite_demo_rom.v",
+          "ModuleLine" : 2,
+          "ModuleName" : "ahn8_audio_sprite_demo_rom"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 86,
+          "InstName" : "program_ram",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "ModuleLine" : 284,
+          "ModuleName" : "ahn8_program_ram"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 135,
+          "InstName" : "exp_spi.master",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_spi.v",
+          "ModuleLine" : 3,
+          "ModuleName" : "ahn8_spi"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 145,
+          "InstName" : "exp_uart.serial",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_uart.v",
+          "ModuleLine" : 4,
+          "ModuleName" : "ahn8_uart",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_uart.v",
+            "InstLine" : 43,
+            "InstName" : "baud_math",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+            "ModuleLine" : 260,
+            "ModuleName" : "ahn8_timer_dsp_add54"
+           }
+          ]
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 155,
+          "InstName" : "vdp",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_vdp_mmio.v",
+          "ModuleLine" : 5,
+          "ModuleName" : "ahn8_vdp_mmio"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 161,
+          "InstName" : "audio.apu",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+          "ModuleLine" : 4,
+          "ModuleName" : "ahn8_apu_f050",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+            "InstLine" : 132,
+            "InstName" : "rom",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_sine_rom.v",
+            "ModuleLine" : 2,
+            "ModuleName" : "ahn8_audio_rom"
+           },
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+            "InstLine" : 167,
+            "InstName" : "gain_dsp",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+            "ModuleLine" : 464,
+            "ModuleName" : "ahn8_apu_dsp_add54"
+           },
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+            "InstLine" : 187,
+            "InstName" : "phase_dsp",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_apu_f050.v",
+            "ModuleLine" : 464,
+            "ModuleName" : "ahn8_apu_dsp_add54"
+           }
+          ]
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 172,
+          "InstName" : "bridge",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_input.v",
+          "ModuleLine" : 3,
+          "ModuleName" : "ahn8_input"
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 178,
+          "InstName" : "storage",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_sd.v",
+          "ModuleLine" : 2,
+          "ModuleName" : "ahn8_sd",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_sd.v",
+            "InstLine" : 142,
+            "InstName" : "spi",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_sd_spi.v",
+            "ModuleLine" : 3,
+            "ModuleName" : "ahn8_sd_spi"
+           }
+          ]
+         },
+         {
+          "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mmu.v",
+          "InstLine" : 189,
+          "InstName" : "timer_pic",
+          "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+          "ModuleLine" : 5,
+          "ModuleName" : "ahn8_timer_pic",
+          "SubInsts" : [
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+            "InstLine" : 26,
+            "InstName" : "timebase_math",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+            "ModuleLine" : 242,
+            "ModuleName" : "ahn8_timer_timebase_dsp",
+            "SubInsts" : [
+             {
+              "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+              "InstLine" : 253,
+              "InstName" : "timebase_dsp",
+              "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+              "ModuleLine" : 260,
+              "ModuleName" : "ahn8_timer_dsp_add54"
+             }
+            ]
+           },
+           {
+            "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+            "InstLine" : 78,
+            "InstName" : "countdown_math",
+            "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+            "ModuleLine" : 213,
+            "ModuleName" : "ahn8_timer_countdown_dsp",
+            "SubInsts" : [
+             {
+              "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+              "InstLine" : 232,
+              "InstName" : "countdown_dsp",
+              "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_timer_pic.v",
+              "ModuleLine" : 260,
+              "ModuleName" : "ahn8_timer_dsp_add54"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 115,
+      "InstName" : "local_vram",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_vdp_local.v",
+      "ModuleLine" : 4,
+      "ModuleName" : "ahn8_vdp_local"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 126,
+      "InstName" : "arbiter",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mem_arbiter.v",
+      "ModuleLine" : 4,
+      "ModuleName" : "ahn8_mem_arbiter"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 136,
+      "InstName" : "mailbox",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_mem_cdc.v",
+      "ModuleLine" : 5,
+      "ModuleName" : "ahn8_mem_cdc"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f03_core.v",
+      "InstLine" : 143,
+      "InstName" : "engine",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_psram_engine.v",
+      "ModuleLine" : 5,
+      "ModuleName" : "ahn8_psram_engine"
+     }
+    ]
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 146,
+    "InstName" : "video_pll",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_video_pll.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_video_pll"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 178,
+    "InstName" : "audio_link",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_i2s_link.v",
+    "ModuleLine" : 6,
+    "ModuleName" : "ahn8_i2s_link"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 183,
+    "InstName" : "video",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f04_video_core.v",
+    "ModuleLine" : 4,
+    "ModuleName" : "ahn8_f04_video_core",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 52,
+      "InstName" : "b",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 53,
+      "InstName" : "g",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     },
+     {
+      "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_f04_video_core.v",
+      "InstLine" : 54,
+      "InstName" : "r",
+      "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_encoder.v",
+      "ModuleLine" : 2,
+      "ModuleName" : "ahn8_tmds_encoder"
+     }
+    ]
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 185,
+    "InstName" : "raster_bridge",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_video_line_cdc.v",
+    "ModuleLine" : 5,
+    "ModuleName" : "ahn8_video_line_cdc"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 187,
+    "InstName" : "scanout",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_vdp_bitmap_scanout.v",
+    "ModuleLine" : 2,
+    "ModuleName" : "ahn8_vdp_bitmap_scanout"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 204,
+    "InstName" : "vb",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 206,
+    "InstName" : "vg",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 208,
+    "InstName" : "vr",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   },
+   {
+    "InstFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tang9k_f04_top.v",
+    "InstLine" : 210,
+    "InstName" : "vc",
+    "ModuleFile" : "C:/Users/gabor/Documents/GitHub/AHN/AHN-8/Hardware/FPGA/AHN8-FPGA-F09.8.3-Reset-MMU-Candidate/AHN8_F09_8_3/rtl/ahn8_tmds_lane.v",
+    "ModuleLine" : 3,
+    "ModuleName" : "ahn8_tmds_lane"
+   }
+  ]
+ }
+]

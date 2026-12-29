@@ -1,0 +1,8 @@
+Reviewed user-uploaded res_f02.zip (2026-12-18).
+Gowin EDA V1.9.11.03 Education; GW1NR-LV9QN88PC6/I5.
+Post-route maximum frequency: 32.309 MHz.
+27 MHz reference constraint: setup WNS +6.086 ns.
+No setup or hold violations; no build warnings reported.
+Logic: 2243 / 8640 (26%); registers: 375.
+BRAM: 16 / 26 (14 SP, 1 SDPB, 1 pROM).
+F02 accepted as synthesis/timing evidence, not physical board test.

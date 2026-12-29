@@ -1,0 +1,27 @@
+F09.6.2a local regression, 2026-12-28
+------------------------------------
+PASS declaration order guard, one explicit continuous driver per net.
+PASS strict Yosys -noautowire production-config memory system elaboration,
+     flattened check -assert: 0 problems.
+PASS MMU/commit/bridge comparison to F09.6.1:
+     620072 clocks, 40496 transactions, 16 simultaneous CRC + CPU pop;
+     readiness loss, cold restart, IRQ and APU busy cases.
+PASS core regression: full 8 MiB PSRAM, 2097152 bursts; four CPU/PSRAM
+     configurations, VDP MMIO, warm reset, debug halt/resume and stepping.
+PASS I2S comparison: 28 offsets, 16797024 event checks.
+PASS I2S: 160 exact frames, dropout recovery and timing.
+PASS APU-to-I2S: 1600 frames, 1385 nonzero; no underruns.
+PASS commit/FIFO SAT proof.
+PASS clock/constraint project bindings.
+PASS baseline compare: only rtl/ahn8_mmu.v differs; constraints, src and ip
+     are byte-identical to F09.6.2.
+Gowin P&R: pending. No silicon testing.
+See logs in this directory; earlier validation directories are historical.
+PASS textual equivalence: reversing the declaration-order move and
+     separate assign spelling restores the original MMU source exactly.
+PASS full audio suite: 416807 bit-exact emulator stereo samples.
+PASS two integrated audio/video/SD/input demo clock configurations,
+     exact TMDS golden pixel data; 48314 + 48271 concurrent APU samples,
+     maximum 135/562 clocks; warm reboot and interrupt checks.
+PASS envelope reciprocal correction, 16711680 combinations.
+PASS full APU-to-I2S test rerun, 1600 frames and no underruns.

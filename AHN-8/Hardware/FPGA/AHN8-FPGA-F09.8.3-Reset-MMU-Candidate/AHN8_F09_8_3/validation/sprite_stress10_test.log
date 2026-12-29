@@ -1,0 +1,7 @@
+Clock half-periods 42:28:45; extra read delay 10 user cycles
+PASS guest sprite data and overflow pending/enable/W1C diagnostic; cycles 8155200
+PASS sim/sprite_golden.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1324/1600, CPU retired 8855, debug 9230; 16 overflow events, IRQ asserted
+PASS forced sprite line miss, 1280 black pixels, next line recovery
+PASS sim/sprite_golden_aligned.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1324/1600, CPU retired 8895, debug 9501; 16 overflow events, IRQ asserted
+PASS sim/sprite_golden_bitmap.rgb: 307200 active pixels, 112799 controls, exact TMDS; max render 1366/1600, CPU retired 7843, debug 9196; 16 overflow events, IRQ asserted
+PASS warm reset, guest reinitialization

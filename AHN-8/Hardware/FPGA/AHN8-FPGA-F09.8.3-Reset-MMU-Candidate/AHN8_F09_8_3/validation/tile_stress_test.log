@@ -1,0 +1,8 @@
+Clock half-periods 42:28:45; extra read delay 3 user cycles
+PASS guest ROM diagnostic and tile VRAM generation; sys cycles 3624280, retired 94393
+PASS 16384 pattern bytes and 8192 tile map bytes via guest MMIO
+PASS one full tile frame, 307200 active physical pixels, 112799 control periods, exact TMDS decode; CPU retired 7312, debug completions 9257
+PASS no dropped lines, max render 599 sys cycles / 1600; max accepted burst response 27 sys cycles, 2886 VDP bursts
+PASS forced deadline miss, 1280 black physical pixels and recovery on next row
+PASS guest scroll change latched next frame; full aligned frame matches frozen Studio; CPU retired 7632, debug completions 9389; max render 599 sys cycles
+PASS warm reset drains tile reservation; guest diagnostic and tile reinitialization pass

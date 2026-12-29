@@ -1,0 +1,16 @@
+F04.3 user-supplied res_f04_3.zip (Gowin Education 1.9.11.03)
+Synthesis, placement/routing and bitstream generation completed.
+Logic 6071/8640, CLS 3716/4320, registers 2962/6771, BSRAM 23/26.
+2/2 rPLL; LW clock resources 8/8.
+Fmax (MHz): system 32.641; memory user 45.129; video serial 525.802; pixel 43.768.
+Worst ordinary setup +2.292 ns.
+Worst ordinary hold -0.156 ns, core/engine/initialized_s2/Q to
+core/mailbox/init_sync_0_s0/D, first stage of a 2-flop async synchronizer.
+Next ordinary hold +0.570 ns. The synchronous second stage remains timed.
+Vendor PSRAM recovery -2.759 ns across 43 endpoints; removal +0.868 ns.
+Eight existing explicit CDC max delay paths positive: +10.110, +13.276,
++9.771, +13.768, +10.395, +6.347, +10.423, +5.589 ns.
+F04.3 is accepted as a development baseline, not a fully closed timing design.
+F05.0 adds a narrow max-delay/hold-only exception for the identified
+first-stage synchronizer and retains previous targeted CDC constraints.
+Verify the actual new netlist names and matched paths; no blanket exception.

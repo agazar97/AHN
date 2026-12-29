@@ -1,0 +1,2 @@
+PASS 32768 core/UART boundary, health, mode, PC-match, step and quiesce combinations
+PASS source wiring: comparator -> existing hold -> CPU BOUND before IRQ/NMI/fetch

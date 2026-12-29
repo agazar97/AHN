@@ -1,0 +1,998 @@
+; AHN-8 C relocatable module
+.extern c_61686E385F62616E6B5F636F756E74
+.extern c_61686E385F746578745F7772697465
+.extern c_63616368655F72656164
+.extern c_646973706C61795F6E616D65
+.extern c_646563696D616C
+.extern c_6B65795F77616974
+.extern c_7365745F737461747573
+.extern c_73637265656E5F636C656172
+.global c_746F6F6C735F6D656E75
+.extern c_667265655F6279746573
+.extern c_7175657279
+.extern c_6F70656E5F746F6F6C
+.extern c_736176655F73657474696E6773
+.extern c_77726974655F6C6F636B6564
+.extern c_6C6173745F636C7573746572
+.extern c_636F756E7473
+.extern c_637572736F72
+.extern c_616374697665
+.extern c_656E747279
+.section .bss
+.section .text
+__module_init:
+    LDI16 RP1,6
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDI16 RP1,6
+    ADD16 RP3,RP1
+    RET
+
+c_746F6F6C735F6D656E75:
+; C commander.h:80  void tools_menu(uint16_t k);
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+0],RP0
+L_2:
+; C ovl6_menu.c:40  if(k==555){find_file();return;}
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x022B
+    CMP16 RP0,RP1
+    BNE L_4
+; relaxed conditional jump
+    CALL fn_find_file_106
+    LDI16 RP0,0
+    JMP L_1
+L_6:
+L_4:
+; C ovl6_menu.c:41  if(k==5){help();return;}
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0005
+    CMP16 RP0,RP1
+    BNE L_7
+; relaxed conditional jump
+    CALL fn_help_107
+    LDI16 RP0,0
+    JMP L_1
+L_9:
+L_7:
+; C ovl6_menu.c:42  screen_clear();ahn8_text_write(0,0,1," AHN COMMANDER MENU");
+    CALL c_73637265656E5F636C656172
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_23
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:43  ahn8_text_write(2,3,0,"1  FIND FILE (CURRENT PANEL)");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_24
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:44  ahn8_text_write(2,5,0,"2  NEW TEXT FILE");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_25
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:45  ahn8_text_write(2,7,0,"3  DISK INFORMATION");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0007
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_26
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:46  ahn8_text_write(2,9,0,"4  SAVE SETTINGS");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x0009
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_27
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:47  ahn8_text_write(2,11,0,"5  USER APPLICATION MENU");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_28
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:48  ahn8_text_write(2,13,0,"6  SELECTED ENTRY INFORMATION");
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,0x000D
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_29
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:49  ahn8_text_write(0,29,1," ESC CLOSE");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x001D
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_30
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:50  k=key_wait();
+    CALL c_6B65795F77616974
+    STXI16 [RP3+0],RP0
+; C ovl6_menu.c:51  if(k==22)find_file();else if(k==30)open_tool(3);else if(k==38)info();else if(k==37)save_settings();else if(k==46)open_to
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0016
+    CMP16 RP0,RP1
+    BNE L_10
+; relaxed conditional jump
+    CALL fn_find_file_106
+    JMP L_11
+L_10:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x001E
+    CMP16 RP0,RP1
+    BNE L_12
+; relaxed conditional jump
+    LDI16 RP0,0x0003
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6F70656E5F746F6F6C
+    ADJSP +2
+    JR L_13
+L_12:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0026
+    CMP16 RP0,RP1
+    BNE L_14
+; relaxed conditional jump
+    CALL fn_info_108
+    JR L_15
+L_14:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0025
+    CMP16 RP0,RP1
+    BNE L_16
+; relaxed conditional jump
+    CALL c_736176655F73657474696E6773
+    JR L_17
+L_16:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x002E
+    CMP16 RP0,RP1
+    BNE L_18
+; relaxed conditional jump
+    LDI16 RP0,0x0005
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6F70656E5F746F6F6C
+    ADJSP +2
+    JR L_19
+L_18:
+    LDXI16 RP0,[RP3+0]
+    LDI16 RP1,0x0036
+    CMP16 RP0,RP1
+    BNE L_20
+; relaxed conditional jump
+    LDI16 RP0,0x0004
+    LDI R1,0
+    PUSH16 RP0
+    CALL c_6F70656E5F746F6F6C
+    ADJSP +2
+L_20:
+L_19:
+L_17:
+L_15:
+L_13:
+L_11:
+L_3:
+    LDI16 RP0,0
+L_1:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+
+fn_contains_105:
+; C ovl6_menu.c:3  static uint8_t contains(char *s,char *q){
+    LDI16 RP1,8
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+    LDS16 RP0,[SP+4]
+    STXI16 [RP3+0],RP0
+    LDS16 RP0,[SP+2]
+    STXI16 [RP3+2],RP0
+L_23:
+L_25:
+L_26:
+L_27:
+; C ovl6_menu.c:5  for(i=0;s[i];++i){for(j=0;q[j]&&s[i+j];++j){c=q[j];if(c>=97&&c<=122)c-=32;if(s[i+j]!=c)break;}if(!q[j])return 1;}return 
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+4],R0
+L_29:
+    LDXI16 RP0,[RP3+0]
+    LDXI R2,[RP3+4]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    OR R0,R1
+    BNE +3
+    JMP L_31
+    LDI16 RP0,0x0000
+    LDI R1,0
+    STXI [RP3+5],R0
+L_34:
+    LDXI16 RP0,[RP3+2]
+    LDXI R2,[RP3+5]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_37
+; relaxed conditional jump
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDXI R0,[RP3+4]
+    LDI R1,0
+    LDXI R2,[RP3+5]
+    LDI R3,0
+    ADD16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_38
+L_37:
+    LDI16 RP0,0
+L_38:
+    OR R0,R1
+    BNE +3
+    JMP L_36
+    LDXI16 RP0,[RP3+2]
+    LDXI R2,[RP3+5]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDI R1,0
+    STXI [RP3+6],R0
+    LDXI R0,[RP3+6]
+    LDI R1,0
+    LDI16 RP1,0x0061
+    CMP16 RP0,RP1
+    BLT L_42
+; relaxed conditional jump
+    LDXI R0,[RP3+6]
+    LDI R1,0
+    LDI16 RP1,0x007A
+    CMP16 RP0,RP1
+    LDI16 RP0,1
+    BLE +4
+    LDI16 RP0,0
+    OR R0,R1
+    LDI16 RP0,0
+    BEQ +2
+    INC16 RP0
+    JR L_43
+L_42:
+    LDI16 RP0,0
+L_43:
+    OR R0,R1
+    BEQ L_40
+; relaxed conditional jump
+    LDXI R0,[RP3+6]
+    LDI R1,0
+    LDI16 RP1,0x0020
+    SUB16 RP0,RP1
+    LDI R1,0
+    STXI [RP3+6],R0
+L_40:
+    LDXI16 RP0,[RP3+0]
+    PUSH16 RP0
+    LDXI R0,[RP3+4]
+    LDI R1,0
+    LDXI R2,[RP3+5]
+    LDI R3,0
+    ADD16 RP0,RP1
+    MOV16 RP1,RP0
+    POP16 RP0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    LDXI R2,[RP3+6]
+    LDI R3,0
+    CMP16 RP0,RP1
+    BEQ L_44
+; relaxed conditional jump
+    JR L_36
+L_44:
+L_39:
+L_35:
+    LDXI R0,[RP3+5]
+    LDI R1,0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+5],R0
+    JMP L_34
+L_36:
+L_33:
+    LDXI16 RP0,[RP3+2]
+    LDXI R2,[RP3+5]
+    LDI R3,0
+    ADD16 RP0,RP1
+    LDX R0,[RP0]
+    LDI R1,0
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_46
+; relaxed conditional jump
+    LDI16 RP0,0x0001
+    LDI R1,0
+    JR L_22
+L_46:
+L_32:
+L_30:
+    LDXI R0,[RP3+4]
+    LDI R1,0
+    INC16 RP0
+    LDI R1,0
+    STXI [RP3+4],R0
+    JMP L_29
+L_31:
+L_28:
+    LDI16 RP0,0x0000
+    LDI R1,0
+    JR L_22
+L_24:
+    LDI16 RP0,0
+L_22:
+    LDI16 RP1,8
+    ADD16 RP3,RP1
+    RET
+
+fn_find_file_106:
+; C ovl6_menu.c:7  static void find_file(void){
+    LDI16 RP1,28
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_49:
+L_51:
+L_52:
+L_53:
+; C ovl6_menu.c:9  if(!query(q,12,"FIND SHORT NAME IN ACTIVE PANEL"))return;
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    LDI16 RP0,0x000C
+    LDI R1,0
+    PUSH16 RP0
+    LDI16 RP0,str_0
+    PUSH16 RP0
+    CALL c_7175657279
+    ADJSP +6
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_54
+; relaxed conditional jump
+    LDI16 RP0,0
+    JMP L_48
+L_54:
+; C ovl6_menu.c:10  for(i=0;i<counts[active];++i){if(cache_read(active,i,entry))break;display_name(entry,s);if(contains(s,q)){cursor[active]
+    LDI16 RP0,0x0000
+    STXI16 [RP3+26],RP0
+L_57:
+    LDXI16 RP0,[RP3+26]
+    PUSH16 RP0
+    LDI16 RP0,c_636F756E7473
+    LD R2,[c_616374697665]
+    LDI R3,0
+    ADD16 RP1,RP1
+    ADD16 RP0,RP1
+    LDX16 RP0,[RP0]
+    MOV16 RP1,RP0
+    POP16 RP0
+    CMP16 RP0,RP1
+    BLO +3
+    JMP L_59
+    LD R0,[c_616374697665]
+    LDI R1,0
+    LDI R1,0
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+26]
+    PUSH16 RP0
+    LDI16 RP0,c_656E747279
+    PUSH16 RP0
+    CALL c_63616368655F72656164
+    ADJSP +6
+    OR R0,R1
+    BEQ L_61
+; relaxed conditional jump
+    JR L_59
+L_61:
+    LDI16 RP0,c_656E747279
+    PUSH16 RP0
+    LDI16 RP0,13
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_646973706C61795F6E616D65
+    ADJSP +4
+    LDI16 RP0,13
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL fn_contains_105
+    ADJSP +4
+    OR R0,R1
+    BEQ L_63
+; relaxed conditional jump
+    LDI16 RP0,c_637572736F72
+    LD R2,[c_616374697665]
+    LDI R3,0
+    ADD16 RP1,RP1
+    ADD16 RP0,RP1
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+26]
+    POP16 RP1
+    STX16 [RP1],RP0
+    LDI16 RP0,str_1
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+    LDI16 RP0,0
+    JR L_48
+L_65:
+L_63:
+L_60:
+L_58:
+    LDXI16 RP0,[RP3+26]
+    INC16 RP0
+    STXI16 [RP3+26],RP0
+    JMP L_57
+L_59:
+L_56:
+; C ovl6_menu.c:11  set_status("NO MATCH IN PANEL",0);
+    LDI16 RP0,str_2
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+L_50:
+    LDI16 RP0,0
+L_48:
+    LDI16 RP1,28
+    ADD16 RP3,RP1
+    RET
+
+fn_help_107:
+; C ovl6_menu.c:13  static void help(void){
+    LDI16 RP1,14
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_67:
+; C ovl6_menu.c:14  screen_clear();
+    CALL c_73637265656E5F636C656172
+; C ovl6_menu.c:15  ahn8_text_write(0,0,1," AHN COMMANDER HELP");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_3
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:16  ahn8_text_write(0,3,0,"F2 SORT     F3 VIEW     F4 EDIT");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_4
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:17  ahn8_text_write(0,5,0,"F5 COPY     F6 RENAME   F7 MKDIR");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_5
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:18  ahn8_text_write(0,7,0,"F8 DELETE   F9 MENU     F10 EXIT");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0007
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_6
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:19  ahn8_text_write(0,9,0,"TAB PANEL   INS TAG     CTRL+A ALL");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0009
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_7
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:20  ahn8_text_write(0,11,0,"CTRL+R REFRESH    CTRL+F FIND");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x000B
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_8
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:21  ahn8_text_write(0,13,0,"CTRL+N NEW FILE   ENTER OPEN / RUN");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x000D
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_9
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:22  ahn8_text_write(0,16,2,"VIEW: F2 HEX / F7 FIND / F3 NEXT");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0010
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,str_10
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:23  ahn8_text_write(0,18,2,"EDIT: F2 SAVE / ESC EXIT");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0012
+    PUSH16 RP0
+    LDI16 RP0,0x0002
+    PUSH16 RP0
+    LDI16 RP0,str_11
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:24  ahn8_text_write(0,29,1," PRESS ANY KEY");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x001D
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_12
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:25  key_wait();
+    CALL c_6B65795F77616974
+L_68:
+    LDI16 RP0,0
+L_66:
+    LDI16 RP1,14
+    ADD16 RP3,RP1
+    RET
+
+fn_info_108:
+; C ovl6_menu.c:27  static void info(void){
+    LDI16 RP1,23
+    SUB16 RP3,RP1
+    LDI16 RP1,0xA000
+    CMP16 RP3,RP1
+    BHS +3
+    JMP __frame_fault
+L_70:
+L_72:
+L_73:
+L_74:
+; C ovl6_menu.c:29  screen_clear();ahn8_text_write(0,0,1," DISK INFORMATION");
+    CALL c_73637265656E5F636C656172
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_13
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:30  ahn8_text_write(0,3,0,"FAT32 CAPACITY BYTES");decimal((last_cluster-1)<<9,n);ahn8_text_write(24,3,0,n);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_14
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+    LDI16 RP0,c_6C6173745F636C7573746572
+    LDI16 RP1,19
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDI16 RP2,1
+    LDXI16 RP1,[RP0+0]
+    SUB16 RP1,RP2
+    STXI16 [RP0+0],RP1
+    LDI16 RP2,0
+    LDXI16 RP1,[RP0+2]
+    SBC16 RP1,RP2
+    STXI16 [RP0+2],RP1
+    LDI R5,0
+    LDXI R4,[RP0+2]
+    STXI [RP0+3],R4
+    LDXI R4,[RP0+1]
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+0]
+    STXI [RP0+1],R4
+    STXI [RP0+0],R5
+    LDXI R4,[RP0+0]
+    SHL R4
+    STXI [RP0+0],R4
+    LDXI R4,[RP0+1]
+    RCL R4
+    STXI [RP0+1],R4
+    LDXI R4,[RP0+2]
+    RCL R4
+    STXI [RP0+2],R4
+    LDXI R4,[RP0+3]
+    RCL R4
+    STXI [RP0+3],R4
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_646563696D616C
+    ADJSP +6
+    LDI16 RP0,0x0018
+    PUSH16 RP0
+    LDI16 RP0,0x0003
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:31  ahn8_text_write(0,5,0,"SCANNING FREE SPACE - ESC CANCEL");r=free_bytes(&free);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_15
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+    LDI16 RP0,13
+    ADD16 RP0,RP3
+    PUSH16 RP0
+    CALL c_667265655F6279746573
+    ADJSP +2
+    STXI16 [RP3+17],RP0
+; C ovl6_menu.c:32  ahn8_text_write(0,5,0,"                                        ");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_16
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:33  if(!r){ahn8_text_write(0,5,0,"FREE BYTES");decimal(free,n);ahn8_text_write(24,5,0,n);}
+    LDXI16 RP0,[RP3+17]
+    OR R0,R1
+    LDI16 RP0,0
+    BNE +2
+    INC16 RP0
+    OR R0,R1
+    BEQ L_75
+; relaxed conditional jump
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_17
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+    LDI16 RP0,13
+    ADD16 RP0,RP3
+    LDI16 RP1,19
+    ADD16 RP1,RP3
+    CALL __os_copy4
+    MOV16 RP0,RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_646563696D616C
+    ADJSP +6
+    LDI16 RP0,0x0018
+    PUSH16 RP0
+    LDI16 RP0,0x0005
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+L_77:
+    JR L_76
+L_75:
+; C ovl6_menu.c:34  else set_status("SCAN CANCELLED / ERROR",r);
+    LDI16 RP0,str_18
+    PUSH16 RP0
+    LDXI16 RP0,[RP3+17]
+    PUSH16 RP0
+    CALL c_7365745F737461747573
+    ADJSP +4
+L_76:
+; C ovl6_menu.c:35  ahn8_text_write(0,8,0,"BANKS");decimal(ahn8_bank_count(),n);ahn8_text_write(24,8,0,n);
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,str_19
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+    CALL c_61686E385F62616E6B5F636F756E74
+    MOV16 RP2,RP0
+    LDI16 RP0,19
+    ADD16 RP0,RP3
+    STX16 [RP0],RP2
+    LDI16 RP1,0
+    STXI16 [RP0+2],RP1
+    LDXI16 RP1,[RP0+0]
+    PUSH16 RP1
+    LDXI16 RP1,[RP0+2]
+    PUSH16 RP1
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_646563696D616C
+    ADJSP +6
+    LDI16 RP0,0x0018
+    PUSH16 RP0
+    LDI16 RP0,0x0008
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    MOV16 RP0,RP3
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:36  ahn8_text_write(0,10,0,write_locked?"MUTATION LOCKED":"MUTATION AVAILABLE IF MEDIA WRITABLE");
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x000A
+    PUSH16 RP0
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LD R0,[c_77726974655F6C6F636B6564]
+    LDI R1,0
+    OR R0,R1
+    BEQ L_78
+; relaxed conditional jump
+    LDI16 RP0,str_20
+    JR L_79
+L_78:
+    LDI16 RP0,str_21
+L_79:
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+; C ovl6_menu.c:37  ahn8_text_write(0,29,1," PRESS ANY KEY");key_wait();
+    LDI16 RP0,0x0000
+    PUSH16 RP0
+    LDI16 RP0,0x001D
+    PUSH16 RP0
+    LDI16 RP0,0x0001
+    PUSH16 RP0
+    LDI16 RP0,str_22
+    PUSH16 RP0
+    CALL c_61686E385F746578745F7772697465
+    ADJSP +8
+    CALL c_6B65795F77616974
+L_71:
+    LDI16 RP0,0
+L_69:
+    LDI16 RP1,23
+    ADD16 RP3,RP1
+    RET
+__frame_fault:
+    HALT
+    JR __frame_fault
+__os_copy4:
+    LDXI16 RP2,[RP0+0]
+    STXI16 [RP1+0],RP2
+    LDXI16 RP2,[RP0+2]
+    STXI16 [RP1+2],RP2
+    RET
+str_0:
+    .byte 70,73,78,68,32,83,72,79,82,84,32,78,65,77,69,32
+    .byte 73,78,32,65,67,84,73,86,69,32,80,65,78,69,76,0
+str_1:
+    .byte 77,65,84,67,72,32,70,79,85,78,68,0
+str_2:
+    .byte 78,79,32,77,65,84,67,72,32,73,78,32,80,65,78,69
+    .byte 76,0
+str_3:
+    .byte 32,65,72,78,32,67,79,77,77,65,78,68,69,82,32,72
+    .byte 69,76,80,0
+str_4:
+    .byte 70,50,32,83,79,82,84,32,32,32,32,32,70,51,32,86
+    .byte 73,69,87,32,32,32,32,32,70,52,32,69,68,73,84,0
+str_5:
+    .byte 70,53,32,67,79,80,89,32,32,32,32,32,70,54,32,82
+    .byte 69,78,65,77,69,32,32,32,70,55,32,77,75,68,73,82
+    .byte 0
+str_6:
+    .byte 70,56,32,68,69,76,69,84,69,32,32,32,70,57,32,77
+    .byte 69,78,85,32,32,32,32,32,70,49,48,32,69,88,73,84
+    .byte 0
+str_7:
+    .byte 84,65,66,32,80,65,78,69,76,32,32,32,73,78,83,32
+    .byte 84,65,71,32,32,32,32,32,67,84,82,76,43,65,32,65
+    .byte 76,76,0
+str_8:
+    .byte 67,84,82,76,43,82,32,82,69,70,82,69,83,72,32,32
+    .byte 32,32,67,84,82,76,43,70,32,70,73,78,68,0
+str_9:
+    .byte 67,84,82,76,43,78,32,78,69,87,32,70,73,76,69,32
+    .byte 32,32,69,78,84,69,82,32,79,80,69,78,32,47,32,82
+    .byte 85,78,0
+str_10:
+    .byte 86,73,69,87,58,32,70,50,32,72,69,88,32,47,32,70
+    .byte 55,32,70,73,78,68,32,47,32,70,51,32,78,69,88,84
+    .byte 0
+str_11:
+    .byte 69,68,73,84,58,32,70,50,32,83,65,86,69,32,47,32
+    .byte 69,83,67,32,69,88,73,84,0
+str_12:
+    .byte 32,80,82,69,83,83,32,65,78,89,32,75,69,89,0
+str_13:
+    .byte 32,68,73,83,75,32,73,78,70,79,82,77,65,84,73,79
+    .byte 78,0
+str_14:
+    .byte 70,65,84,51,50,32,67,65,80,65,67,73,84,89,32,66
+    .byte 89,84,69,83,0
+str_15:
+    .byte 83,67,65,78,78,73,78,71,32,70,82,69,69,32,83,80
+    .byte 65,67,69,32,45,32,69,83,67,32,67,65,78,67,69,76
+    .byte 0
+str_16:
+    .byte 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+    .byte 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+    .byte 32,32,32,32,32,32,32,32,0
+str_17:
+    .byte 70,82,69,69,32,66,89,84,69,83,0
+str_18:
+    .byte 83,67,65,78,32,67,65,78,67,69,76,76,69,68,32,47
+    .byte 32,69,82,82,79,82,0
+str_19:
+    .byte 66,65,78,75,83,0
+str_20:
+    .byte 77,85,84,65,84,73,79,78,32,76,79,67,75,69,68,0
+str_21:
+    .byte 77,85,84,65,84,73,79,78,32,65,86,65,73,76,65,66
+    .byte 76,69,32,73,70,32,77,69,68,73,65,32,87,82,73,84
+    .byte 65,66,76,69,0
+str_22:
+    .byte 32,80,82,69,83,83,32,65,78,89,32,75,69,89,0
+str_23:
+    .byte 32,65,72,78,32,67,79,77,77,65,78,68,69,82,32,77
+    .byte 69,78,85,0
+str_24:
+    .byte 49,32,32,70,73,78,68,32,70,73,76,69,32,40,67,85
+    .byte 82,82,69,78,84,32,80,65,78,69,76,41,0
+str_25:
+    .byte 50,32,32,78,69,87,32,84,69,88,84,32,70,73,76,69
+    .byte 0
+str_26:
+    .byte 51,32,32,68,73,83,75,32,73,78,70,79,82,77,65,84
+    .byte 73,79,78,0
+str_27:
+    .byte 52,32,32,83,65,86,69,32,83,69,84,84,73,78,71,83
+    .byte 0
+str_28:
+    .byte 53,32,32,85,83,69,82,32,65,80,80,76,73,67,65,84
+    .byte 73,79,78,32,77,69,78,85,0
+str_29:
+    .byte 54,32,32,83,69,76,69,67,84,69,68,32,69,78,84,82
+    .byte 89,32,73,78,70,79,82,77,65,84,73,79,78,0
+str_30:
+    .byte 32,69,83,67,32,67,76,79,83,69,0

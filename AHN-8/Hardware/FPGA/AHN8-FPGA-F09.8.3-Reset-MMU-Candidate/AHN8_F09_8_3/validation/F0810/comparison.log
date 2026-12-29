@@ -1,0 +1,5 @@
+PASS TMDS 9 reachable disparities, 189 transitions including control and reset
+PASS audio 1397800 clocks, 55296 reads, 10240 samples, all selectors and all byte values on noise registers
+PASS paired PSRAM 3:2 half periods, 1401 transactions, writes, reads, cache hits, malformed commands, partial timeout
+PASS paired PSRAM 5:7 half periods, 1401 transactions, writes, reads, cache hits, malformed commands, partial timeout
+PASS paired PSRAM 7:3 half periods, 1401 transactions, writes, reads, cache hits, malformed commands, partial timeout

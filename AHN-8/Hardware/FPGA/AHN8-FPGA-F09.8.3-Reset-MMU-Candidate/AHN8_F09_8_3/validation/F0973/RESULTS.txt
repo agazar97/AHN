@@ -1,0 +1,14 @@
+F09.7.3 local validation — 2026-12-28
+PASS 6,291,456 exhaustive 17-bit error domain / corner remainder / duration checks
+PASS 67,108,864 exhaustive amplitude/quotient/carry/direction cases
+PASS 2,000,000 seeded randomized envelope update/bypass cases
+TOTAL 75,400,320 DDA update comparisons; no mismatch to old and independent oracle
+PASS 499,712 unchanged shared-adder state comparisons
+PASS static project/PLL/pin/clock binding and MMU declaration checks
+PASS production sources unchanged except APU; all state assignment sequences
+unchanged, DSP/parameter/voice RAM comb schedule intact, new arithmetic in
+existing states. No new cycles intended.
+LIMIT: source-derived two-state subset test. It does not simulate full APU,
+terminal-stage transitions, sample stream or reset/bus integration. New
+Verilator baseline/golden comparison bench supplied but not compiled or run
+here. Gowin synthesis/P&R and hardware pending. Older logs historical.

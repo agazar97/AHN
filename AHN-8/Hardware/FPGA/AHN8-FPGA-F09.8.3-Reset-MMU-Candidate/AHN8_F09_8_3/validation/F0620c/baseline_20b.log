@@ -1,0 +1,24 @@
+Report pnr/AHN8_F06_2_0b_tr_content.html
+Violated endpoints {'Setup': 44, 'Hold': 0}
+Clock psram_phy Generated 12.346 81.000 0.000 6.173 clk_27m clk_27m pll/rpll_inst/CLKOUT
+Clock psram_user Generated 24.691 40.500 0.000 12.346 pll/rpll_inst/CLKOUT psram_phy psram_instance/clkdiv/CLKOUT
+Setup 25 listed, worst 0.215 ns video_div_pipe_7_s0/Q -> audio_link/data_s0/RESET
+Hold 25 listed, worst 0.523 ns scanout/write_addr_7_s0/Q -> scanout/line_ram_line_ram_0_0_s/ADA[11]
+Recovery 25 listed, worst -3.347 ns video_div_pipe_7_s0/Q -> tmds_reset_s0/PRESET
+  PHY RESET destinations listed 24 paths by source {'psram_instance/u_psram_sync/dll_rst_s0/Q': 24}
+  HDMI preset worst (ns) -3.347 video_div_pipe_7_s0/Q tmds_reset_s0/PRESET video_serial:[R] video_pixel:[F]
+  Worst PHY RESET (ns) slack -1.346 clk_27m:[R] psram_phy:[F] relationship 6.173 table skew 1.957 data 5.487
+Removal 25 listed, worst 2.244 ns lost_s0/Q -> psram_instance/u_psram_sync/lock_cnt_0_s3/CLEAR
+  PHY RESET destinations listed 0 paths by source {}
+Setup category, distinct negative destination pins listed 25 of 44 reported endpoints
+Hold category, distinct negative destination pins listed 0 of 0 reported endpoints
+cs_memsync_3_s0 location absent from listed paths
+dll_rst_s0 R18C3[0][B]
+ddr_rsti_s0 R18C3[0][A]
+REVIEW Check generated clock definition for psram_init
+REVIEW Negative Recovery slack
+REVIEW Unexpected PHY reset launch clock for Recovery
+REVIEW Unexpected TMDS preset clock relationship for Recovery
+REVIEW Setup category violations
+REVIEW Incomplete Setup failure list. Export more paths.
+Check path coverage, both reset sources, all DDR and HDMI resets and constraint warnings in Gowin.

@@ -1,0 +1,8 @@
+make: Entering directory '/workspace/scratch/dfbed4d5befe/work/AHN8_F09_7_0/build_spi0970'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_mmu.h>"   -std=c++20   -Os  -c -o spi_mmu_check.o ../sim/spi_mmu_check.cpp
+c++    spi_mmu_check.o verilated.o verilated_threads.o Vahn8_mmu__ALL.a       -o Vahn8_mmu
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/work/AHN8_F09_7_0/build_spi0970'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 7.190 s (elab=0.000, cvt=0.000, bld=7.189); cpu 0.001 s on 4 threads; allocated 5.238 MB
+PASS SPI/MMU: 2081 completed bytes, 33302 checked SCK edges (including reset-aborted bytes), 4875723 clocks; four modes, both bit orders, divisor 0/1 clamp through 65535, data, exact half-periods, stall/commit, busy/W1C/error, RX hold, staged divisor, reserved offsets, SD/GPIO/I2C independence and reset abort/recovery

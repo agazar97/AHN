@@ -1,0 +1,5 @@
+PASS 888,880 exhaustive abstract prescale transition cases
+PASS 65,536 16-bit snapshot/byte decomposition cases
+PASS Gowin project references
+PASS shell syntax check (new differential script)
+NOT RUN HDL simulation, Gowin compile/P&R, timing or physical board tests.

@@ -1,0 +1,8 @@
+Source: AHN-8_RevA_A25_KiCad.zip, AHN-8_RevA.kicad_pcb and Expansion_pinout.csv.
+J3.19 /EXP_UART_TX; J3.20 /EXP_UART_RX
+J13.21 /Expansion header/PORT_UART_TX; J13.22 /Expansion header/PORT_UART_RX
+U19.6 /EXP_UART_TX; U19.7 /EXP_UART_RX
+U19.13 /Expansion header/SW_UART_RX; U19.14 /Expansion header/SW_UART_TX
+Architecture v1.0: EXP_UART TX/RX P54/P55, bank 1 3.3 V.
+F09.7.7a PnR report: 54/1 and 55/1 unused, 3.3 V.
+New pin constraints do not collide with existing assignments.

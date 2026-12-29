@@ -1,0 +1,29 @@
+Report pnr/AHN8_F09_0_0_tr_content.html
+Violated endpoints {'Setup': 4, 'Hold': 0}
+Clock psram_phy Generated 12.346 81.000 0.000 6.173 clk_27m clk_27m pll/rpll_inst/CLKOUT
+Clock psram_init Generated 37.037 27.000 6.173 24.691 pll/rpll_inst/CLKOUT psram_phy pll/rpll_inst/CLKOUTD3
+Clock video_serial Generated 7.937 126.000 0.000 3.968 clk_27m clk_27m video_pll/rpll_inst/CLKOUT
+Clock video_pixel Generated 39.683 25.200 0.000 19.841 video_pll/rpll_inst/CLKOUT video_serial video_div/CLKOUT
+Clock psram_user Generated 24.691 40.500 0.000 12.346 pll/rpll_inst/CLKOUT psram_phy psram_instance/clkdiv/CLKOUT
+TMDS reset tile R2C40
+Setup 25 listed, worst 0.741 ns audio_link/bclk_s1/Q -> audio_link/lrclk_s0/CE
+Hold 25 listed, worst 0.558 ns audio_link/prepare_shift_s0/Q -> audio_link/shift_10_s0/CE
+Recovery 25 listed, worst -0.174 ns tmds_reset_s0/Q -> vc/ser/RESET
+  HDMI serializer RESET pins listed 4 of 4
+  vb/ser/RESET slack (ns) -0.174 video_pixel:[F] -> video_serial:[R] data (ns) 3.926
+  vc/ser/RESET slack (ns) -0.174 video_pixel:[F] -> video_serial:[R] data (ns) 3.926
+  vg/ser/RESET slack (ns) -0.174 video_pixel:[F] -> video_serial:[R] data (ns) 3.926
+  vr/ser/RESET slack (ns) -0.174 video_pixel:[F] -> video_serial:[R] data (ns) 3.926
+  PHY RESET destinations listed 0 paths by source {}
+Removal 25 listed, worst 1.303 ns init_release_2_s0/Q -> psram_instance/u_psram_sync/lock_cnt_0_s3/CLEAR
+  HDMI serializer RESET pins listed 0 of 4
+  Not listed in this table vb/ser/RESET vc/ser/RESET vg/ser/RESET vr/ser/RESET
+  PHY RESET destinations listed 0 paths by source {}
+Setup category, distinct negative destination pins listed 4 of 4 reported endpoints
+Hold category, distinct negative destination pins listed 0 of 0 reported endpoints
+cs_memsync_3_s0 location absent from listed paths
+dll_rst_s0 R18C3[0][B]
+ddr_rsti_s0 R18C3[0][A]
+REVIEW Negative Recovery slack
+REVIEW Setup category violations
+Check path coverage, both reset sources, all DDR and HDMI resets and constraint warnings in Gowin.

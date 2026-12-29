@@ -1,0 +1,5 @@
+PASS exhaustive mix rounding / inter-lane carry: 2097152 vectors
+PASS exhaustive gain correction: 262144 vectors
+PASS crossed edge/carry vectors: 7500 vectors
+PASS randomized all lanes: 2000000 vectors
+PASS total 4366796 packed arithmetic vectors; 21833980 individual result comparisons

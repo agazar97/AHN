@@ -1,0 +1,15 @@
+AHN-8 F.0.2 FINAL REGRESSION — Verilator 5.054
+CPU ready: PASS 2981 cases, 24084 events, 82409 byte transfers, 0 stalled CPU slots, 17895 debug-held cycles. Always-ready bus
+CPU stalls: PASS 2981 cases, 24084 events, 82409 byte transfers, 52223 stalled CPU slots, 17895 debug-held cycles. Variable wait states
+ALU: PASS 29442048 exhaustive 8-bit and 4325664 16-bit cases vs frozen CPU.Step oracle. Zero mismatches.
+F01 diagnostic: PASS diagnostic ROM with real slot scheduler and demo RAM. Result 0x2a, SP=0x8100, PC=0x57, retired=48, fabric clocks=1229
+CPU slot clock: PASS 270000 fabric clocks, 40000 CPU slots, 10000 six-clock gaps and 29999 seven-clock gaps. Average 4 MHz at 27 MHz.
+MMU 128, 28 KiB internal: PASS 223491 transactions, 97536 physical commands, 335235 held-response cycles, 58115 external backpressure cycles, 11815 same-edge responses; 2 cold and 1 warm resets. Injected command fault and backing readiness loss trapped without replay.
+MMU 256, 28 KiB internal: PASS 223491 transactions, 99420 physical commands, 335235 held-response cycles, 59222 external backpressure cycles, 11988 same-edge responses; 2 cold and 1 warm resets. Injected command fault and backing readiness loss trapped without replay.
+MMU 128, 16 KiB internal: PASS 223491 transactions, 125812 physical commands, 335235 held-response cycles, 75691 external backpressure cycles, 15299 same-edge responses; 2 cold and 1 warm resets. Injected command fault and backing readiness loss trapped without replay.
+F02 memory diagnostic first cold start: PASS diagnostic run, cold init 28671 clocks, execution 6838 clocks, PC=33f SP=e000 result=2a retired=236
+F02 memory diagnostic second cold start: PASS diagnostic run, cold init 28671 clocks, execution 6838 clocks, PC=33f SP=e000 result=2a retired=236
+Real BIOS prefix: PASS exact frozen boot ROM prefix: 512 events, 1433 byte transfers, 18 physical memory commands, 1954 CPU slots, 9 stalled request slots. No peripherals attached.
+Actual board top first reset: PASS active-low board LED pattern after reset, 35848 clocks (including 100 stable cycles).
+Actual board top second reset: PASS active-low board LED pattern after reset, 35848 clocks (including 100 stable cycles).
+All mapped-netlist structural checks: 0 problems (CPU, board diagnostic, split MMU).

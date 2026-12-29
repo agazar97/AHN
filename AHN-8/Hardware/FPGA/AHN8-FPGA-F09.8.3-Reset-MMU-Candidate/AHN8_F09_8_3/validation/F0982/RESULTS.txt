@@ -1,0 +1,30 @@
+F09.8.2 local validation (not a Gowin result)
+
+PASS last routed F09.8.0 baseline report: 52 free CLS, setup +0.142 ns,
+hold +0.479 ns, zero violated endpoints, 40 active SDC commands.
+F09.8.1 diagnostic ROM source is the immediate baseline, unrouted.
+
+PASS production UART source-derived two-state serial test: 187000152
+system-clock iterations. New breakpoint config/read, 65535 nonmatching
+logical PCs at one selected target, pre-edge hold, endpoints, CRC/length,
+range, halted/running/step qualification, rearm/clear/warm/cold reset,
+and no register or memory write side effects.
+Existing INFO, STATUS, 116 unsupported commands, 257 STEP tokens/wrap,
+HALT/RESUME, READ_REGS, WRITE_REG (all 11 selectors), READ_MEM and
+WRITE_MEM (all 256 data bytes), and CRC/timeout/resynchronization pass.
+PASS 32768 combinations of exact extracted core/UART boundary equations
+against independent oracle. Source wiring checked through CPU BOUND.
+PASS 12 Python CLI unit tests (existing + new breakpoint and immediate hit).
+PASS F09.8.1 binary model: all five test scenarios unchanged.
+PASS CPU 104236160 vectors; timer 5081344; APU 4366796;
+expansion UART 1293 frames / 19664599 model cycles.
+PASS project/static and pin/clock checks.
+PASS source delta limited to debugger UART, core and top wiring; CPU,
+ROM, peripherals, IP and pin/timing constraints unchanged.
+
+Local serial test uses a restricted RTL-to-C++ two-state translation,
+not a standard HDL simulator or full SoC simulation. Core equations
+are extracted combinational logic only, not CPU microcycle execution.
+New full Verilator SoC integration scenario included but not run.
+No Verilator/Icarus/Yosys/Gowin available here; F09.8.2 fit, STA and
+physical board verification not performed.

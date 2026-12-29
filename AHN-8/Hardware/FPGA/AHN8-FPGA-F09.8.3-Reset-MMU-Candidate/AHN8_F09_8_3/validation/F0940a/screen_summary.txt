@@ -1,0 +1,8 @@
+Source selection: standalone GW1N Yosys 0.72 mapping, two configurations.
+Baseline LUT1-4 470 (LUT4-only), 786 (wide), wide mux 412.
+Retained CRC rotate only: 460, 723, wide mux 329.
+Combined flat serializer/no address reset/rotate: 446, 795, wide mux 414; rejected because mixed area results.
+Address register sharing: 10 fewer FF but higher LUT cost; rejected.
+One-hot arbiter: board-tied LUT4-only estimates 108 vs baseline 80; rejected.
+Explicit binary arbiter data mux: board-tied 80 vs baseline 80; no saving, retained original source.
+All area measures are standalone proxies, not actual Gowin device utilization.

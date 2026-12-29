@@ -1,0 +1,15 @@
+arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119
+ninja: no work to do.
+   text	   data	    bss	    dec	    hex	filename
+  35980	      0	   5400	  41380	   a1a4	ahn8_input.elf
+10001070 T bridge_byte
+10006374 T hub_open
+10000b84 T keyboard_report
+10000518 T main
+10001698 T pad_report
+10000384 W tuh_hid_mount_cb
+10000480 T tuh_hid_report_received_cb
+10000404 W tuh_hid_umount_cb
+PASS RP2040 vectors, UF2 headers, addresses, payload round trip
+31884 flash bytes, 125 blocks, 64000 UF2 bytes
+3d13f49b073efac725910e57dff3990144f001965db7d4410da1745e01f11508 AHN8-Input-F08.0.0.uf2

@@ -1,0 +1,29 @@
+User reports reviewed: res_f03.zip and res_f03_1.zip, 2026-12-18
+Gowin V1.9.11.03 Education, GW1NR-LV9QN88PC6/I5
+
+                                   Initial F03    Explicit clocks
+Logic                              4555/8640      4555/8640
+Register                           2134/6771      2134/6771
+BSRAM                              13/26          13/26
+27 MHz Fmax                        34.471 MHz     34.471 MHz
+40.5 MHz Fmax                      40.622 MHz     41.148 MHz
+Ordinary setup worst slack         +0.075 ns      +0.389 ns
+Recovery worst slack               +0.927 ns      -1.693 ns
+Hold worst slack                   -1.413 ns      -0.485 ns
+Global setup violated endpoints    0              39
+Global hold violated endpoints     31             79
+TA1132 clock warning               present        absent
+EX3791 arbiter width warning       present        present
+
+The overall timing summary contradicts the per-clock TNS table (which lists
+zero violations). We do not accept the second build as signed off. Recovery
+violations are in vendor reset paths. Ordinary negative hold paths include
+mailbox payload paths. The original build shows vendor CALIB hold violations.
+The explicit PLL declaration appears to change the reported clock skew;
+this is not evidence that the PHY is electrically correct or incorrect.
+No bitstream from either build is claimed to pass timing.
+
+F03.1 changes: input read pipeline, no BIST comparator dependency on guest
+read buffer enables, extra settling cycles in mailbox, width-warning fix,
+explicit user clock only with inferred PLL clock, bounded mailbox payload
+path exceptions. Vendor IP untouched. Local rerun and physical test pending.

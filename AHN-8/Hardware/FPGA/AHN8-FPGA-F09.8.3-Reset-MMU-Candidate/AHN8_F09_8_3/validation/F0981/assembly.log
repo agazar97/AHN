@@ -1,0 +1,4 @@
+PASS byte-exact existing image boot-rom 4096
+PASS byte-exact existing image mmu-diagnostic 1957
+PASS byte-exact existing image audio-sprite-demo 3545
+PASS diagnostics assembled 3365 bytes; 731 free; sha256 539d015492a02783e45d5296d2ff8ef32007fd2254496d10770718e74d3ddcdb

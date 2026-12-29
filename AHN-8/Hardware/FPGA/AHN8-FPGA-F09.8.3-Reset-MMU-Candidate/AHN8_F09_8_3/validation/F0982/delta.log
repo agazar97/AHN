@@ -1,0 +1,2 @@
+PASS exact synthesizable delta: rtl/ahn8_debug_uart.v, rtl/ahn8_f03_core.v, rtl/ahn8_tang9k_f04_top.v
+PASS same project contents, diagnostic ROM, CPU, all peripherals, pins, SDC and vendor IP

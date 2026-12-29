@@ -1,0 +1,5 @@
+PASS timer/PIC register, countdown, periodic, W1C, mask and VDP source
+- sim/timer_pic_tb.v:44: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 6us; walltime 0.001 s; speed 8.893 ms/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 2 MB

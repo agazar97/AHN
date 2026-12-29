@@ -1,0 +1,27 @@
+F09.5.1a — local final-source validation
+PASS: isolated PSRAM engine/mailbox Yosys -nowidelut LUT 495 -> 369,
+      ALU 154 -> 154, FF 637 -> 510.
+PASS: default mapping LUT 671 -> 538, ALU 154 -> 154,
+      FF 637 -> 510, wide MUX 207 -> 206.
+PASS: cycle-by-cycle paired memory regression against F09.5.0a:
+      4203 transactions, three asynchronous clock ratios, cache hits,
+      masked writes, malformed requests, partial-refill timeout,
+      compares all response data (even when not valid), handshakes and PHY commands.
+PASS: 300 contended reads per buffered/direct bench; lock loss at delivery
+      and SEND, timeout, sticky engine fault.
+PASS: whole 8 MiB PSRAM engine BIST and masked writes, faults, read cache.
+PASS: four integrated core clock configurations with CPU, video, debug,
+      PSRAM, VRAM and warm reset.
+PASS: serial debugger all eleven register selectors and full physical
+      memory access both channels, CRC, bounds and isolation.
+PASS: HDMI/PSRAM reset sequencing and stopped clocks.
+PASS: normal and stressed guest audio/sprite/bitmap video, exact TMDS,
+      line miss/recovery, SD init/read/error/IRQ, input UART, warm reset.
+PASS: 416807 exact APU samples, 16,711,680 envelope division cases,
+      160 I2S frames and 1600 end-to-end APU/I2S frames.
+PASS: static project selection and direct CDC constraint syntax/selection.
+PASS: old report validates as F09.5.0a baseline but is rejected by new
+      direct-CDC path checker. This is a checker test, not a PnR result.
+MMU and APU trials rejected; no changes to either block retained.
+No Gowin synthesis, PnR, actual mapped constraint binding, or physical
+board validation of F09.5.1a yet. Verify the added CDC paths in Gowin.

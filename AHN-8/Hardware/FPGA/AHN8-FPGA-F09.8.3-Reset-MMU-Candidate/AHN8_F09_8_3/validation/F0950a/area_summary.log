@@ -1,0 +1,6 @@
+Standalone synth_gowin -nowidelut; not device PnR
+Version, module, LUT, ALU, DFF
+F09.5.0, cpu, 1354, 263, 358
+F09.5.0, uart, 501, 62, 124
+F09.5.0a, cpu, 1315, 256, 358
+F09.5.0a, uart, 500, 53, 124

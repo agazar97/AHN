@@ -1,0 +1,51 @@
+F09.7.0 local validation — 2026-12-28
+------------------------------------
+PASS SPI/MMU 2,081 completed bytes; 33,302 checked SCK edges including
+     two reset-aborted transfers; 4,875,723 sys clocks.
+     Exhaustively tested 256 TX values and permuted RX values per each
+     of eight (mode, bit-order) combinations; exact half periods,
+     divisors 0,1 clamped to 2 through 65535; manual CS, DONE/W1C,
+     disabled/busy-write error, old RX held until completion, staged low
+     register, reserved-address write/read, stalled commit, SD concurrent
+     initialization, GPIO/I2C preservation, warm/cold abort/recovery.
+     Initial test harness encoded CPOL/CPHA mode number in reverse bit
+     order; corrected harness to match architecture bit layout, then
+     all tests passed. No RTL change required for that harness correction.
+PASS strict production SoC elaboration, all modules and driver check.
+PASS 4 A25 SPI pin mappings from netlist/CSV and previous physical
+     report. All four available 3.3V bank 2 pins. No existing pin changed.
+PASS clock constraints and placement static checks.
+PASS previous GPIO/I2C test with SPI disabled: all reserved F9 offsets
+     remain unchanged in a legacy configuration.
+PASS HDMI/audio reset and PSRAM reset probes with actual production top.
+Isolated SPI estimates (peripheral only):
+  narrow LUT 130, ALU 19, FF 71
+  wide LUT 134, ALU 19, FF 71, MUX 11
+  Full initial implementation narrow 128 LUT +34 ALU, wide 169 LUT
+  +34 ALU +53 MUX; selected bidirectional shifter/no reset on private
+  overwritten state, explicit clamp test. Mapping estimates do not
+  guarantee fit. New peripheral MMU decode is additional.
+PASS full 8 MiB PSRAM and four core configurations with SPI enabled:
+     VDP, debugger step/halt, PSRAM masked writes, mirror, warm resets,
+     clock loss, lock behavior.
+PASS SD/MMU regression with SPI enabled: 99,121,158 checks in
+     97,284,796 clocks; 72 INIT starts; stalls, IRQ, CRC and reset.
+PASS serial debugger WRITE_REG/READ_REGS (11 selectors), exact state
+     restoration and CRC/range/halt rejection; serial WRITE_MEM/READ_MEM
+     through monitor, arbiter, CDC and PSRAM on both channels,
+     6,472,835 clocks (legacy SPI-off debug harness).
+PASS 416,807 bit-exact emulator stereo samples and 160 I2S frames.
+PASS two integrated audio/video/SD/input CPU demo clock configurations
+     with SPI disabled in the initial compiled video harness:
+     exact TMDS streams, IRQ6/RETI, keyboard/pad, SD CRC rejection,
+     warm reset, 48,314 + 48,271 concurrent APU samples.
+PASS reciprocal correction across 16,711,680 numerator/duration pairs.
+PASS end-to-end APU to I2S 1,600 stereo frames with no underruns.
+PASS supplemental SPI-enabled integrated audio/video/SD/input demo:
+     exact TMDS pixel streams, SD CRC rejection, CPU IRQ6/RETI,
+     keyboard/pad, warm reset and 48,314 concurrent APU samples.
+     Revised video test top enables SPI by default.
+PASS source comparison: four prior production RTL files extended and
+     new SPI module, 4 constraints appended; original pins, SDC,
+     CPU, vendor IP and other RTL byte-identical.
+Gowin resource/timing closure and electrical hardware validation pending.

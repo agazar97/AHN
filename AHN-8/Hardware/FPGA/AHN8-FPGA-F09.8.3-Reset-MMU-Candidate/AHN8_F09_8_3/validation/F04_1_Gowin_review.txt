@@ -1,0 +1,11 @@
+F04.1 user-provided successful Gowin build baseline.
+Logic 4,995/8,640 (58%); CLS 3,210/4,320 (75%); BSRAM 14/26 (54%).
+Reported maximum frequencies: system 32.162 MHz, PSRAM user 45.771 MHz,
+video pixel 31.399 MHz, serializer 525.802 MHz.
+Ordinary setup worst +2.281 ns; hold +0.499 ns; removal +0.868 ns.
+The 43 setup-class recovery path failures in vendor PSRAM IP remain open
+(worst -3.852 ns). This is not a complete timing sign-off.
+All six bounded mailbox/raster CDC path groups had positive margin:
++9.940 / +13.716 / +9.771 / +12.935 / +9.284 / +5.745 ns.
+The actually validated F04.1 SDC uses video/y_* as the raster payload source.
+F04.2.0 retains these and adds two bounded publication CDC groups.

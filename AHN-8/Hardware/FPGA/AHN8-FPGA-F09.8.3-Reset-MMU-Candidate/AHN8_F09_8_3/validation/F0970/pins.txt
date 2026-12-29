@@ -1,0 +1,10 @@
+A25 motherboard XML and CSV vs F09.6.5 physical pin report
+/EXP_SPI_SCK J3 14 package 35 J13 14 unassigned 3.3V bank 2
+35/2     | -                   | in    | IOB29[A] | GCLKT_4         | LVCMOS33 | NA    | UP        | ON        | NONE       | NA         | NA         | NA              | NA            | 3.3
+/EXP_SPI_MOSI J3 13 package 40 J13 15 unassigned 3.3V bank 2
+40/2     | -                   | in    | IOB33[B] | -               | LVCMOS33 | NA    | UP        | ON        | NONE       | NA         | NA         | NA              | NA            | 3.3
+/EXP_SPI_MISO J3 15 package 41 J13 16 unassigned 3.3V bank 2
+41/2     | -                   | in    | IOB41[A] | -               | LVCMOS33 | NA    | UP        | ON        | NONE       | NA         | NA         | NA              | NA            | 3.3
+/EXP_SPI_CSn J3 16 package 42 J13 17 unassigned 3.3V bank 2
+42/2     | -                   | in    | IOB41[B] | -               | LVCMOS33 | NA    | UP        | ON        | NONE       | NA         | NA         | NA              | NA            | 3.3
+PASS four independent SPI pin paths verified against A25 and routed baseline.

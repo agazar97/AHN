@@ -1,0 +1,7 @@
+PASS exhaustive opcode/byte pairs with C and I, max outer lane carry: 67108864 vectors
+PASS full 16-bit X domain with ten corner Y patterns: 18350080 vectors
+PASS exhaustive signed 8-bit displacement at every address and both stack directions: 16777216 vectors
+PASS randomized all ALU/relative/stack lanes: 2000000 vectors
+PASS full PC, word address increment and interrupt-vector domains: 262400 vectors
+PASS randomized address lanes: 2000000 vectors
+TOTAL 104236160 ALU/relative/stack vectors; 2262400 address vectors; 632204160 individual result comparisons

@@ -1,0 +1,32 @@
+AHN-8 F09.6.0 — FRESH LOCAL VALIDATION (2026-12-28)
+Baseline: supplied F09.5.1c Gowin reports (routed, zero violations).
+Candidate: APU lifetime/register/RAM scheduling optimization.
+Tools: Verilator 5.054; pyosys synth_gowin; C++20 and Python.
+All commands listed below exited zero. Board and vendor implementation
+have not been run for this candidate.
+
+PASS run_direct0960.sh: cycle-exact APU vs F09.5.1c, 1,397,800 clocks,
+ 55,296 MMIO reads, 10,240 samples; TMDS 189 transitions and PSRAM
+ 1,401 paired transactions at each of three clock ratios.
+PASS run_snapshot0960.sh: same test plus comparison of ALL 256 voice RAM
+ words and 256 parameter RAM bytes at every ready/idle boundary.
+PASS run_audio_tests.sh: 416,807 bit-exact emulator stereo samples,
+  maximum render 528/562 clocks; 160 I2S frames; integrated sprite/SD/
+ input/IRQ/audio tests at 0 and 10 user-cycle read delay; 48,314 and
+ 48,271 concurrent samples respectively; 16,711,680 envelope division
+ cases; 1,600 APU->I2S stereo frames, no underruns, max 503/562 clocks.
+PASS run_gain.sh: 18,874,624 byte gain and 761,861 word/threshold cases.
+PASS prove_gain0960.py: exhaustive SAT proof for all 2^33 product values.
+PASS run_tests.sh: full 8 MiB PSRAM BIST, 2,097,152 bursts, fault handling;
+ asynchronous CPU/MMU/VDP and debugger integration on four clock setups.
+PASS run_debug_memory_integration.sh: serial WRITE_REG/READ_REGS (11
+ selectors), WRITE_MEM/READ_MEM on both channels, validation/rejection,
+ neighbor protection, no unwanted retirement; 6,472,835 clocks.
+PASS run_hdmi_reset.sh: 27,844 HDMI/audio reset checks, PSRAM 162 scenarios.
+PASS run_i2s0951c.sh: 16,797,024 event checks, 28 clock offsets.
+PASS run_i2s_reset_stress_0951c.sh: 2,999,880 ticks, 378 serial reset pulses.
+PASS test_debug_cli.py; check_clock_binding.py (37 active project files).
+PASS compare_area0960.py: 2 mappings, same RAM/multipliers; 80 fewer FF,
+ 19 fewer ALU, 21/19 fewer LUT, 0/+23 wide MUX in no-wide/default.
+PASS check_route.py and check_reset_routing.py on BASELINE reports only.
+See corresponding logs here. Older validation folders are historical.

@@ -1,0 +1,80 @@
+module alu_packed_reference_f0977(
+ input wire [7:0] op,
+ input wire [15:0] x,y,
+ input wire [4:0] flags_in,
+ input wire [15:0] relative_base,delta,sp,stack_delta,
+ output wire [15:0] relative_address,stack_step,
+ output reg [15:0] result,
+ output reg [4:0] flags_out,
+ output wire word_op,
+ output wire write_result
+);
+ wire word_ar=(op>=8'h40 && op<=8'h46);
+ wire arithmetic=(op>=8'h30 && op<=8'h38)||word_ar;
+ wire unary=(op==8'h34||op==8'h35||op==8'h44||op==8'h45);
+ wire sub=(op==8'h32||op==8'h33||op==8'h35||op==8'h36||op==8'h38||
+           op==8'h42||op==8'h43||op==8'h45||op==8'h46);
+ wire carry_in=flags_in[1]&&(op==8'h31||op==8'h33||op==8'h41||op==8'h43);
+ wire [15:0] ax=word_ar?x:{8'b0,x[7:0]};
+ wire [15:0] ay=unary?16'd1:word_ar?y:{8'b0,y[7:0]};
+ // One addition cone: x+Y+k or x+~Y+(1-k). 17th bit is no-borrow for either width.
+ // Low lane: (2*ax+1)+(2*(ay^submask)+cin); 18 bits,
+ // sum[16:0] = bits [17:1]. No carry can escape bit 17.
+ // Relative address lane [33:18], bit 34 absorbs carry.
+ // Stack step lane [50:35], bit 51 absorbs carry.
+ wire [15:0] ay_adjusted=ay^{16{sub}};
+ wire cin_adjusted=carry_in^sub;
+ wire [53:0] dsp_a={3'b0,sp,1'b0,relative_base,1'b0,ax,1'b1};
+ wire [53:0] dsp_b={3'b0,stack_delta,1'b0,delta,1'b0,ay_adjusted,cin_adjusted};
+ wire [53:0] dsp_y;
+ ahn8_cpu_dsp_add54 datapath_dsp(.a(dsp_a),.b(dsp_b),.y(dsp_y));
+ wire [16:0] sum=dsp_y[17:1];
+ assign relative_address=dsp_y[33:18];
+ assign stack_step=dsp_y[50:35];
+ wire [15:0] ar_result=word_ar?sum[15:0]:{8'b0,sum[7:0]};
+ wire carry_ar=unary?flags_in[1]:sub?~sum[16]:word_ar?sum[16]:sum[8];
+ wire sx=word_ar?ax[15]:ax[7], sy=word_ar?ay[15]:ay[7], sr=word_ar?ar_result[15]:ar_result[7];
+ wire overflow_ar=(sub?(sx^sy):!(sx^sy))&&(sx^sr);
+ reg [7:0] lr;
+ reg lc;
+ assign word_op=word_ar;
+ assign write_result=(op!=8'h36 && op!=8'h46 && op!=8'h57);
+ always @* begin
+  lr=0;lc=0;
+  case(op)
+   8'h50,8'h54,8'h57:lr=x[7:0]&y[7:0];
+   8'h51,8'h55:lr=x[7:0]|y[7:0];
+   8'h52,8'h56:lr=x[7:0]^y[7:0];
+   8'h53:lr=~x[7:0];
+   8'h60:begin lr={x[6:0],1'b0};lc=x[7];end
+   8'h61:begin lr={1'b0,x[7:1]};lc=x[0];end
+   8'h62:begin lr={x[7],x[7:1]};lc=x[0];end
+   8'h63:begin lr={x[6:0],x[7]};lc=x[7];end
+   8'h64:begin lr={x[0],x[7:1]};lc=x[0];end
+   8'h65:begin lr={x[6:0],flags_in[1]};lc=x[7];end
+   8'h66:begin lr={flags_in[1],x[7:1]};lc=x[0];end
+   default:begin end
+  endcase
+  if(arithmetic)begin
+   result=ar_result;
+   flags_out={flags_in[4],overflow_ar,sr,carry_ar,(ar_result==0)};
+  end else begin
+   result={8'b0,lr};
+   flags_out={flags_in[4],1'b0,lr[7],lc,(lr==0)};
+  end
+ end
+endmodule
+module cpu_address_dsp_reference_f0977(
+ input wire [15:0] pc,address,
+ input wire mem_hi,
+ input wire [7:0] lo,
+ output wire [15:0] next_pc,bus_address,int_vector
+);
+ wire [53:0] dsp_a={4'b0,7'b0,lo,1'b0,1'b0,address,1'b0,pc};
+ wire [53:0] dsp_b={4'b0,16'd6,16'b0,mem_hi,16'b0,1'b1};
+ wire [53:0] dsp_y;
+ ahn8_cpu_dsp_add54 address_dsp(.a(dsp_a),.b(dsp_b),.y(dsp_y));
+ assign next_pc=dsp_y[15:0];
+ assign bus_address=dsp_y[32:17];
+ assign int_vector=dsp_y[49:34];
+endmodule

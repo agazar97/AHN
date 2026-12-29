@@ -1,0 +1,27 @@
+Exploratory standalone mapping: LUT ALU FF wide-MUX. Final packaged results are in mapping.log.
+base-n               63 0 103 0
+base-w               77 0 103 18
+fall-n               63 0 105 0
+fall-w               90 0 105 30
+fallpipe-n           63 0 105 0
+fallpipe-w           75 0 105 15
+fallpipe_direct-n    62 0 105 0
+fallpipe_direct-w    74 0 105 15
+fallpipe_pos-n       62 0 105 0
+fallpipe_pos-w       74 0 105 15
+gated-n              63 0 104 0
+gated-w              80 0 104 18
+masked-n             67 0 104 0
+masked-w             89 0 104 24
+onehot-n             65 0 104 0
+onehot-w             88 0 104 24
+parallel-n           64 0 104 0
+parallel-w           78 0 104 17
+position-n           63 0 104 0
+position-w           77 0 104 17
+predecode-n          63 0 104 0
+predecode-w          77 0 104 17
+preparepipe-n        63 0 106 0
+preparepipe-w        71 0 106 11
+twoflag-n            64 0 105 0
+twoflag-w            78 0 105 17

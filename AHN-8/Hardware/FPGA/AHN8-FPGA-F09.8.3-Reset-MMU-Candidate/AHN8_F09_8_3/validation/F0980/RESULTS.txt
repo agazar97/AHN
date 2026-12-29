@@ -1,0 +1,18 @@
+F09.8.0 (candidate, based on Gowin-routed F09.7.7a)
+PASS baseline report check: setup +0.207 ns, 94 free CLS, all 40 SDC active.
+PASS project/static and exact UART decode/hierarchy/commit checks.
+PASS source-derived UART two-state execution: 1293 valid test frames,
+19,664,599 system cycles, all 256 TX/RX data values at three divisors,
+zero divisor clamp, maximum divisor, +/- approx 2% remote baud period,
+overrun, framing, false start, break, W1C/event race, stalled empty read,
+simultaneous pop/new receive, configuration rejection, reset/re-enable.
+PASS all 1,048,576 individual countdown lane values and guard isolation.
+PASS CPU: 104,236,160 arithmetic vectors, 938,125,440 old/new comparisons.
+PASS APU: 4,366,796 packed vectors, 21,833,980 individual comparisons.
+PASS timer: 5,081,344 vectors, 22,718,592 model comparisons.
+
+No Verilator/Icarus/Yosys or Gowin available in this environment.
+Leaf tests execute restricted RTL-derived C++ with documented DSP add
+behavior: not a standard HDL simulator, vendor primitive or full SoC
+simulation. Conventional leaf and MMU integration test scripts included,
+not run. No measured F09.8.0 resource/timing or board result.

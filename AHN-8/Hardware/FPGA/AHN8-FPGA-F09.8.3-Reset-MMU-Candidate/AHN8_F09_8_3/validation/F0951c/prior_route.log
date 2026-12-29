@@ -1,0 +1,13 @@
+Build AHN8_F09_5_1b
+Logic      8234/8640    406 free    +71 saved vs F09.0.0    +74 saved vs F09.4.1   +169 saved vs F09.5.0a
+CLS        4271/4320     49 free    +10 saved vs F09.0.0    +17 saved vs F09.4.1    +32 saved vs F09.5.0a
+Register   3478/6771   3293 free   +113 saved vs F09.0.0   +125 saved vs F09.4.1   +126 saved vs F09.5.0a
+BSRAM        25/  26      1 free     +0 saved vs F09.0.0     +0 saved vs F09.4.1     +0 saved vs F09.5.0a
+Setup      0 violated endpoints (including recovery)
+Hold       0 violated endpoints (including removal)
+Setup      worst reported slack +0.150 ns
+Hold       worst reported slack +0.479 ns
+Recovery   worst reported slack +0.524 ns
+Removal    worst reported slack +1.536 ns
+PASS DDR reset and five existing clock nets on PRIMARY
+PASS selected report checks. Inspect clock coverage and exceptions in Gowin.

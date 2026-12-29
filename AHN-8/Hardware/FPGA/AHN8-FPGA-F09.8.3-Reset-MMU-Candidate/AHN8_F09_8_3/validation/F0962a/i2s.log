@@ -1,0 +1,39 @@
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_i2s_compare'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vi2s_compare.h>"   -std=c++20   -Os  -c -o i2s_compare.o ../sim/i2s_compare.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vi2s_compare.h>"   -std=c++20   -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vi2s_compare.h>"   -std=c++20   -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vi2s_compare.cpp Vi2s_compare___024root__0.cpp Vi2s_compare___024root__Slow.cpp Vi2s_compare___024root__0__Slow.cpp Vi2s_compare__Syms__Slow.cpp > Vi2s_compare__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vi2s_compare.h>"   -std=c++20   -c -o Vi2s_compare__ALL.o Vi2s_compare__ALL.cpp
+c++    i2s_compare.o verilated.o verilated_threads.o Vi2s_compare__ALL.a       -o Vi2s_compare
+rm Vi2s_compare__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_i2s_compare'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.064 MB sources in 5 modules, into 0.085 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 8.801 s (elab=0.002, cvt=0.013, bld=8.770); cpu 0.034 s on 3 threads; allocated 14.930 MB
+PASS F06.1.4 comparison over 28 clock offsets, 16797024 event checks, 2800 requests, 56 underrun assertions and 21105 data rises
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_ahn8_i2s_link'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_i2s_link.h>"   -std=c++20   -Os  -c -o i2s_check.o ../sim/i2s_check.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_i2s_link.h>"   -std=c++20   -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_i2s_link.h>"   -std=c++20   -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vahn8_i2s_link.cpp Vahn8_i2s_link___024root__0.cpp Vahn8_i2s_link___024root__Slow.cpp Vahn8_i2s_link___024root__0__Slow.cpp Vahn8_i2s_link__Syms__Slow.cpp > Vahn8_i2s_link__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_i2s_link.h>"   -std=c++20   -c -o Vahn8_i2s_link__ALL.o Vahn8_i2s_link__ALL.cpp
+c++    i2s_check.o verilated.o verilated_threads.o Vahn8_i2s_link__ALL.a       -o Vahn8_i2s_link
+rm Vahn8_i2s_link__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_ahn8_i2s_link'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.029 MB sources in 3 modules, into 0.060 MB in 5 C++ files needing 0.000 MB
+- Verilator: Walltime 7.130 s (elab=0.001, cvt=0.006, bld=7.117); cpu 0.018 s on 3 threads; allocated 14.711 MB
+I2S: 160 exact stereo frames, 10239 checked BCLK half periods; 2625 serial clocks/frame; LRCK one-bit lead; injected dropout silence and recovery
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_ahn8_audio_link_test_top'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_audio_link_test_top.h>"   -std=c++20   -Os  -c -o audio_link_check.o ../sim/audio_link_check.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_audio_link_test_top.h>"   -std=c++20   -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_audio_link_test_top.h>"   -std=c++20   -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vahn8_audio_link_test_top.cpp Vahn8_audio_link_test_top___024root__0.cpp Vahn8_audio_link_test_top__ConstPool__0__Slow.cpp Vahn8_audio_link_test_top___024root__Slow.cpp Vahn8_audio_link_test_top___024root__0__Slow.cpp Vahn8_audio_link_test_top__Syms__Slow.cpp > Vahn8_audio_link_test_top__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_audio_link_test_top.h>"   -std=c++20   -c -o Vahn8_audio_link_test_top__ALL.o Vahn8_audio_link_test_top__ALL.cpp
+c++    audio_link_check.o verilated.o verilated_threads.o Vahn8_audio_link_test_top__ALL.a       -o Vahn8_audio_link_test_top
+rm Vahn8_audio_link_test_top__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_6_2a/build_ahn8_audio_link_test_top'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.181 MB sources in 6 modules, into 0.392 MB in 6 C++ files needing 0.000 MB
+- Verilator: Walltime 8.732 s (elab=0.015, cvt=0.161, bld=8.523); cpu 0.225 s on 3 threads; allocated 20.219 MB
+End-to-end APU -> I2S: 1600 stereo frames, 1385 nonzero; 1600 generated samples; max 503/562 system clocks from request; no underruns

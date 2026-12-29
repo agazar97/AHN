@@ -1,0 +1,1018 @@
+Line  Addr  Bytes        Source
+   3  0000  10 00        .word 0x0010
+   5  0010  A0 00 E0         SETSP 0xE000
+   6  0013  20 20 00 F0      LD R1,[0xF000]
+   7  0017  11 40 00         LDI R2,0
+   8  001A  36 28            CMP R1,R2
+   9  001C  72 03            BEQ reset_bank_ok
+  10  001E  70 54 0A         JMP fail
+  12  0021  20 20 01 F0      LD R1,[0xF001]
+  13  0025  36 28            CMP R1,R2
+  14  0027  72 03            BEQ reset_overlay_ok
+  15  0029  70 54 0A         JMP fail
+  17  002C  20 20 07 80      LD R1,[0x8007]
+  18  0030  36 28            CMP R1,R2
+  19  0032  73 03            BNE reset_not_cold
+  20  0034  70 75 01         JMP cold_boot
+  22  0037  11 40 C3         LDI R2,0xC3
+  23  003A  36 28            CMP R1,R2
+  24  003C  72 03            BEQ warm_boot
+  25  003E  70 54 0A         JMP fail
+  28  0041  20 20 04 F1      LD R1,[0xF104]
+  29  0045  11 40 00         LDI R2,0x00
+  30  0048  36 28            CMP R1,R2
+  31  004A  72 03            BEQ vdp_ok_1
+  32  004C  70 54 0A         JMP fail
+  34  004F  20 20 05 F1      LD R1,[0xF105]
+  35  0053  11 40 00         LDI R2,0x00
+  36  0056  36 28            CMP R1,R2
+  37  0058  72 03            BEQ vdp_ok_2
+  38  005A  70 54 0A         JMP fail
+  40  005D  20 20 07 F1      LD R1,[0xF107]
+  41  0061  11 40 01         LDI R2,0x01
+  42  0064  36 28            CMP R1,R2
+  43  0066  72 03            BEQ vdp_ok_3
+  44  0068  70 54 0A         JMP fail
+  46  006B  20 20 10 F1      LD R1,[0xF110]
+  47  006F  11 40 00         LDI R2,0x00
+  48  0072  36 28            CMP R1,R2
+  49  0074  72 03            BEQ vdp_ok_4
+  50  0076  70 54 0A         JMP fail
+  52  0079  20 20 11 F1      LD R1,[0xF111]
+  53  007D  11 40 00         LDI R2,0x00
+  54  0080  36 28            CMP R1,R2
+  55  0082  72 03            BEQ vdp_ok_5
+  56  0084  70 54 0A         JMP fail
+  58  0087  20 20 00 F1      LD R1,[0xF100]
+  59  008B  11 40 00         LDI R2,0x00
+  60  008E  36 28            CMP R1,R2
+  61  0090  72 03            BEQ vdp_ok_6
+  62  0092  70 54 0A         JMP fail
+  64  0095  20 20 03 F1      LD R1,[0xF103]
+  65  0099  11 40 00         LDI R2,0x00
+  66  009C  36 28            CMP R1,R2
+  67  009E  72 03            BEQ vdp_ok_7
+  68  00A0  70 54 0A         JMP fail
+  70  00A3  20 20 0E F1      LD R1,[0xF10E]
+  71  00A7  11 40 FF         LDI R2,0xFF
+  72  00AA  36 28            CMP R1,R2
+  73  00AC  72 03            BEQ vdp_ok_8
+  74  00AE  70 54 0A         JMP fail
+  76  00B1  11 00 FF         LDI R0,0xFF
+  77  00B4  21 00 04 F1      ST [0xF104],R0
+  78  00B8  11 00 FF         LDI R0,0xFF
+  79  00BB  21 00 05 F1      ST [0xF105],R0
+  80  00BF  20 20 06 F1      LD R1,[0xF106]
+  81  00C3  11 40 A6         LDI R2,0xA6
+  82  00C6  36 28            CMP R1,R2
+  83  00C8  72 03            BEQ vdp_ok_9
+  84  00CA  70 54 0A         JMP fail
+  86  00CD  20 20 06 F1      LD R1,[0xF106]
+  87  00D1  11 40 3D         LDI R2,0x3D
+  88  00D4  36 28            CMP R1,R2
+  89  00D6  72 03            BEQ vdp_ok_10
+  90  00D8  70 54 0A         JMP fail
+  92  00DB  20 20 04 F1      LD R1,[0xF104]
+  93  00DF  11 40 01         LDI R2,0x01
+  94  00E2  36 28            CMP R1,R2
+  95  00E4  72 03            BEQ vdp_ok_11
+  96  00E6  70 54 0A         JMP fail
+  98  00E9  20 20 05 F1      LD R1,[0xF105]
+  99  00ED  11 40 00         LDI R2,0x00
+ 100  00F0  36 28            CMP R1,R2
+ 101  00F2  72 03            BEQ vdp_ok_12
+ 102  00F4  70 54 0A         JMP fail
+ 104  00F7  11 00 FF         LDI R0,0xFF
+ 105  00FA  21 00 10 F1      ST [0xF110],R0
+ 106  00FE  11 00 01         LDI R0,0x01
+ 107  0101  21 00 11 F1      ST [0xF111],R0
+ 108  0105  20 20 12 F1      LD R1,[0xF112]
+ 109  0109  11 40 0B         LDI R2,0x0B
+ 110  010C  36 28            CMP R1,R2
+ 111  010E  72 03            BEQ vdp_ok_13
+ 112  0110  70 54 0A         JMP fail
+ 114  0113  20 20 12 F1      LD R1,[0xF112]
+ 115  0117  11 40 C7         LDI R2,0xC7
+ 116  011A  36 28            CMP R1,R2
+ 117  011C  72 03            BEQ vdp_ok_14
+ 118  011E  70 54 0A         JMP fail
+ 120  0121  20 20 00 80      LD R1,[0x8000]
+ 121  0125  11 40 12         LDI R2,0x12
+ 122  0128  36 28            CMP R1,R2
+ 123  012A  72 03            BEQ warm_fixed_ok
+ 124  012C  70 54 0A         JMP fail
+ 126  012F  11 00 01         LDI R0,1
+ 127  0132  21 00 01 F0      ST [0xF001],R0
+ 128  0136  20 20 00 10      LD R1,[0x1000]
+ 129  013A  11 40 11         LDI R2,0x11
+ 130  013D  36 28            CMP R1,R2
+ 131  013F  72 03            BEQ warm_program_ok
+ 132  0141  70 54 0A         JMP fail
+ 134  0144  20 20 FF 7F      LD R1,[0x7FFF]
+ 135  0148  11 40 43         LDI R2,0x43
+ 136  014B  36 28            CMP R1,R2
+ 137  014D  72 03            BEQ warm_upper_ok
+ 138  014F  70 54 0A         JMP fail
+ 140  0152  11 00 7F         LDI R0,0x7F
+ 141  0155  21 00 00 F0      ST [0xF000],R0
+ 142  0159  20 20 FF EF      LD R1,[0xEFFF]
+ 143  015D  11 40 DA         LDI R2,0xDA
+ 144  0160  36 28            CMP R1,R2
+ 145  0162  72 03            BEQ warm_bank_ok
+ 146  0164  70 54 0A         JMP fail
+ 148  0167  11 00 00         LDI R0,0
+ 149  016A  21 00 00 F0      ST [0xF000],R0
+ 150  016E  21 00 01 F0      ST [0xF001],R0
+ 151  0172  70 09 02         JMP start_tests
+ 154  0175  20 20 06 F1      LD R1,[0xF106]
+ 155  0179  11 40 00         LDI R2,0x00
+ 156  017C  36 28            CMP R1,R2
+ 157  017E  72 03            BEQ vdp_ok_15
+ 158  0180  70 54 0A         JMP fail
+ 160  0183  20 20 04 F1      LD R1,[0xF104]
+ 161  0187  11 40 01         LDI R2,0x01
+ 162  018A  36 28            CMP R1,R2
+ 163  018C  72 03            BEQ vdp_ok_16
+ 164  018E  70 54 0A         JMP fail
+ 166  0191  20 20 12 F1      LD R1,[0xF112]
+ 167  0195  11 40 00         LDI R2,0x00
+ 168  0198  36 28            CMP R1,R2
+ 169  019A  72 03            BEQ vdp_ok_17
+ 170  019C  70 54 0A         JMP fail
+ 172  019F  20 20 10 F1      LD R1,[0xF110]
+ 173  01A3  11 40 01         LDI R2,0x01
+ 174  01A6  36 28            CMP R1,R2
+ 175  01A8  72 03            BEQ vdp_ok_18
+ 176  01AA  70 54 0A         JMP fail
+ 178  01AD  11 00 FF         LDI R0,0xFF
+ 179  01B0  21 00 04 F1      ST [0xF104],R0
+ 180  01B4  11 00 FF         LDI R0,0xFF
+ 181  01B7  21 00 05 F1      ST [0xF105],R0
+ 182  01BB  20 20 06 F1      LD R1,[0xF106]
+ 183  01BF  11 40 00         LDI R2,0x00
+ 184  01C2  36 28            CMP R1,R2
+ 185  01C4  72 03            BEQ vdp_ok_19
+ 186  01C6  70 54 0A         JMP fail
+ 188  01C9  11 00 FF         LDI R0,0xFF
+ 189  01CC  21 00 10 F1      ST [0xF110],R0
+ 190  01D0  11 00 01         LDI R0,0x01
+ 191  01D3  21 00 11 F1      ST [0xF111],R0
+ 192  01D7  20 20 12 F1      LD R1,[0xF112]
+ 193  01DB  11 40 00         LDI R2,0x00
+ 194  01DE  36 28            CMP R1,R2
+ 195  01E0  72 03            BEQ vdp_ok_20
+ 196  01E2  70 54 0A         JMP fail
+ 199  01E5  11 00 01         LDI R0,1
+ 200  01E8  21 00 01 F0      ST [0xF001],R0
+ 201  01EC  20 20 00 10      LD R1,[0x1000]
+ 202  01F0  11 40 00         LDI R2,0
+ 203  01F3  36 28            CMP R1,R2
+ 204  01F5  72 03            BEQ cold_program_ok
+ 205  01F7  70 54 0A         JMP fail
+ 207  01FA  20 20 00 E0      LD R1,[0xE000]
+ 208  01FE  36 28            CMP R1,R2
+ 209  0200  72 03            BEQ cold_bank_ok
+ 210  0202  70 54 0A         JMP fail
+ 212  0205  21 40 01 F0      ST [0xF001],R2
+ 214  0209  20 20 00 00      LD R1,[0x0000]
+ 215  020D  11 40 10         LDI R2,0x10
+ 216  0210  36 28            CMP R1,R2
+ 217  0212  72 03            BEQ ok1
+ 218  0214  70 54 0A         JMP fail
+ 220  0217  11 00 A7         LDI R0,0xA7
+ 221  021A  21 00 00 00      ST [0x0000],R0
+ 222  021E  20 20 00 00      LD R1,[0x0000]
+ 223  0222  11 40 10         LDI R2,0x10
+ 224  0225  36 28            CMP R1,R2
+ 225  0227  72 03            BEQ ok2
+ 226  0229  70 54 0A         JMP fail
+ 228  022C  20 20 00 10      LD R1,[0x1000]
+ 229  0230  11 40 00         LDI R2,0x00
+ 230  0233  36 28            CMP R1,R2
+ 231  0235  72 03            BEQ ok3
+ 232  0237  70 54 0A         JMP fail
+ 234  023A  11 00 AB         LDI R0,0xAB
+ 235  023D  21 00 00 10      ST [0x1000],R0
+ 236  0241  20 20 00 10      LD R1,[0x1000]
+ 237  0245  11 40 00         LDI R2,0x00
+ 238  0248  36 28            CMP R1,R2
+ 239  024A  72 03            BEQ ok4
+ 240  024C  70 54 0A         JMP fail
+ 242  024F  20 20 02 F0      LD R1,[0xF002]
+ 243  0253  11 40 80         LDI R2,0x80
+ 244  0256  36 28            CMP R1,R2
+ 245  0258  72 03            BEQ ok5
+ 246  025A  70 54 0A         JMP fail
+ 248  025D  20 20 03 F0      LD R1,[0xF003]
+ 249  0261  11 40 00         LDI R2,0x00
+ 250  0264  36 28            CMP R1,R2
+ 251  0266  72 03            BEQ ok6
+ 252  0268  70 54 0A         JMP fail
+ 254  026B  11 00 00         LDI R0,0x00
+ 255  026E  21 00 02 F0      ST [0xF002],R0
+ 256  0272  20 20 02 F0      LD R1,[0xF002]
+ 257  0276  11 40 80         LDI R2,0x80
+ 258  0279  36 28            CMP R1,R2
+ 259  027B  72 03            BEQ ok7
+ 260  027D  70 54 0A         JMP fail
+ 262  0280  11 00 FF         LDI R0,0xFF
+ 263  0283  21 00 01 F0      ST [0xF001],R0
+ 264  0287  20 20 01 F0      LD R1,[0xF001]
+ 265  028B  11 40 01         LDI R2,0x01
+ 266  028E  36 28            CMP R1,R2
+ 267  0290  72 03            BEQ ok8
+ 268  0292  70 54 0A         JMP fail
+ 270  0295  11 00 11         LDI R0,0x11
+ 271  0298  21 00 00 10      ST [0x1000],R0
+ 272  029C  20 20 00 10      LD R1,[0x1000]
+ 273  02A0  11 40 11         LDI R2,0x11
+ 274  02A3  36 28            CMP R1,R2
+ 275  02A5  72 03            BEQ ok10
+ 276  02A7  70 54 0A         JMP fail
+ 278  02AA  11 00 00         LDI R0,0x00
+ 279  02AD  21 00 01 10      ST [0x1001],R0
+ 280  02B1  20 20 01 10      LD R1,[0x1001]
+ 281  02B5  11 40 00         LDI R2,0x00
+ 282  02B8  36 28            CMP R1,R2
+ 283  02BA  72 03            BEQ ok11
+ 284  02BC  70 54 0A         JMP fail
+ 286  02BF  11 00 55         LDI R0,0x55
+ 287  02C2  21 00 02 10      ST [0x1002],R0
+ 288  02C6  20 20 02 10      LD R1,[0x1002]
+ 289  02CA  11 40 55         LDI R2,0x55
+ 290  02CD  36 28            CMP R1,R2
+ 291  02CF  72 03            BEQ ok12
+ 292  02D1  70 54 0A         JMP fail
+ 294  02D4  11 00 04         LDI R0,0x04
+ 295  02D7  21 00 03 10      ST [0x1003],R0
+ 296  02DB  20 20 03 10      LD R1,[0x1003]
+ 297  02DF  11 40 04         LDI R2,0x04
+ 298  02E2  36 28            CMP R1,R2
+ 299  02E4  72 03            BEQ ok13
+ 300  02E6  70 54 0A         JMP fail
+ 302  02E9  11 00 21         LDI R0,0x21
+ 303  02EC  21 00 FF 1F      ST [0x1FFF],R0
+ 304  02F0  20 20 FF 1F      LD R1,[0x1FFF]
+ 305  02F4  11 40 21         LDI R2,0x21
+ 306  02F7  36 28            CMP R1,R2
+ 307  02F9  72 03            BEQ ok14
+ 308  02FB  70 54 0A         JMP fail
+ 310  02FE  11 00 32         LDI R0,0x32
+ 311  0301  21 00 00 20      ST [0x2000],R0
+ 312  0305  20 20 00 20      LD R1,[0x2000]
+ 313  0309  11 40 32         LDI R2,0x32
+ 314  030C  36 28            CMP R1,R2
+ 315  030E  72 03            BEQ ok15
+ 316  0310  70 54 0A         JMP fail
+ 318  0313  11 00 43         LDI R0,0x43
+ 319  0316  21 00 FF 7F      ST [0x7FFF],R0
+ 320  031A  20 20 FF 7F      LD R1,[0x7FFF]
+ 321  031E  11 40 43         LDI R2,0x43
+ 322  0321  36 28            CMP R1,R2
+ 323  0323  72 03            BEQ ok16
+ 324  0325  70 54 0A         JMP fail
+ 326  0328  90 00 10         CALL 0x1000
+ 327  032B  11 40 55         LDI R2,0x55
+ 328  032E  36 08            CMP R0,R2
+ 329  0330  72 03            BEQ ok17
+ 330  0332  70 54 0A         JMP fail
+ 332  0335  11 00 80         LDI R0,0x80
+ 333  0338  21 00 01 F0      ST [0xF001],R0
+ 334  033C  20 20 01 F0      LD R1,[0xF001]
+ 335  0340  11 40 00         LDI R2,0x00
+ 336  0343  36 28            CMP R1,R2
+ 337  0345  72 03            BEQ ok18
+ 338  0347  70 54 0A         JMP fail
+ 340  034A  20 20 00 10      LD R1,[0x1000]
+ 341  034E  11 40 00         LDI R2,0x00
+ 342  0351  36 28            CMP R1,R2
+ 343  0353  72 03            BEQ ok19
+ 344  0355  70 54 0A         JMP fail
+ 346  0358  11 00 01         LDI R0,0x01
+ 347  035B  21 00 01 F0      ST [0xF001],R0
+ 348  035F  20 20 00 10      LD R1,[0x1000]
+ 349  0363  11 40 11         LDI R2,0x11
+ 350  0366  36 28            CMP R1,R2
+ 351  0368  72 03            BEQ ok20
+ 352  036A  70 54 0A         JMP fail
+ 354  036D  20 20 FF 7F      LD R1,[0x7FFF]
+ 355  0371  11 40 43         LDI R2,0x43
+ 356  0374  36 28            CMP R1,R2
+ 357  0376  72 03            BEQ ok21
+ 358  0378  70 54 0A         JMP fail
+ 360  037B  11 00 12         LDI R0,0x12
+ 361  037E  21 00 00 80      ST [0x8000],R0
+ 362  0382  11 00 34         LDI R0,0x34
+ 363  0385  21 00 FF DF      ST [0xDFFF],R0
+ 364  0389  20 20 00 80      LD R1,[0x8000]
+ 365  038D  11 40 12         LDI R2,0x12
+ 366  0390  36 28            CMP R1,R2
+ 367  0392  72 03            BEQ ok22
+ 368  0394  70 54 0A         JMP fail
+ 370  0397  20 20 FF DF      LD R1,[0xDFFF]
+ 371  039B  11 40 34         LDI R2,0x34
+ 372  039E  36 28            CMP R1,R2
+ 373  03A0  72 03            BEQ ok23
+ 374  03A2  70 54 0A         JMP fail
+ 376  03A5  11 00 00         LDI R0,0x00
+ 377  03A8  21 00 00 F0      ST [0xF000],R0
+ 378  03AC  20 20 00 F0      LD R1,[0xF000]
+ 379  03B0  11 40 00         LDI R2,0x00
+ 380  03B3  36 28            CMP R1,R2
+ 381  03B5  72 03            BEQ ok24
+ 382  03B7  70 54 0A         JMP fail
+ 384  03BA  11 00 5A         LDI R0,0x5A
+ 385  03BD  21 00 00 E0      ST [0xE000],R0
+ 386  03C1  11 00 A5         LDI R0,0xA5
+ 387  03C4  21 00 FF EF      ST [0xEFFF],R0
+ 388  03C8  11 00 01         LDI R0,0x01
+ 389  03CB  21 00 00 F0      ST [0xF000],R0
+ 390  03CF  20 20 00 F0      LD R1,[0xF000]
+ 391  03D3  11 40 01         LDI R2,0x01
+ 392  03D6  36 28            CMP R1,R2
+ 393  03D8  72 03            BEQ ok26
+ 394  03DA  70 54 0A         JMP fail
+ 396  03DD  11 00 5B         LDI R0,0x5B
+ 397  03E0  21 00 00 E0      ST [0xE000],R0
+ 398  03E4  11 00 A4         LDI R0,0xA4
+ 399  03E7  21 00 FF EF      ST [0xEFFF],R0
+ 400  03EB  11 00 7F         LDI R0,0x7F
+ 401  03EE  21 00 00 F0      ST [0xF000],R0
+ 402  03F2  20 20 00 F0      LD R1,[0xF000]
+ 403  03F6  11 40 7F         LDI R2,0x7F
+ 404  03F9  36 28            CMP R1,R2
+ 405  03FB  72 03            BEQ ok28
+ 406  03FD  70 54 0A         JMP fail
+ 408  0400  11 00 25         LDI R0,0x25
+ 409  0403  21 00 00 E0      ST [0xE000],R0
+ 410  0407  11 00 DA         LDI R0,0xDA
+ 411  040A  21 00 FF EF      ST [0xEFFF],R0
+ 412  040E  11 00 7F         LDI R0,0x7F
+ 413  0411  21 00 00 F0      ST [0xF000],R0
+ 414  0415  20 20 00 E0      LD R1,[0xE000]
+ 415  0419  11 40 25         LDI R2,0x25
+ 416  041C  36 28            CMP R1,R2
+ 417  041E  72 03            BEQ ok30
+ 418  0420  70 54 0A         JMP fail
+ 420  0423  20 20 FF EF      LD R1,[0xEFFF]
+ 421  0427  11 40 DA         LDI R2,0xDA
+ 422  042A  36 28            CMP R1,R2
+ 423  042C  72 03            BEQ ok31
+ 424  042E  70 54 0A         JMP fail
+ 426  0431  11 00 01         LDI R0,0x01
+ 427  0434  21 00 00 F0      ST [0xF000],R0
+ 428  0438  20 20 00 E0      LD R1,[0xE000]
+ 429  043C  11 40 5B         LDI R2,0x5B
+ 430  043F  36 28            CMP R1,R2
+ 431  0441  72 03            BEQ ok32
+ 432  0443  70 54 0A         JMP fail
+ 434  0446  20 20 FF EF      LD R1,[0xEFFF]
+ 435  044A  11 40 A4         LDI R2,0xA4
+ 436  044D  36 28            CMP R1,R2
+ 437  044F  72 03            BEQ ok33
+ 438  0451  70 54 0A         JMP fail
+ 440  0454  11 00 00         LDI R0,0x00
+ 441  0457  21 00 00 F0      ST [0xF000],R0
+ 442  045B  20 20 00 E0      LD R1,[0xE000]
+ 443  045F  11 40 5A         LDI R2,0x5A
+ 444  0462  36 28            CMP R1,R2
+ 445  0464  72 03            BEQ ok34
+ 446  0466  70 54 0A         JMP fail
+ 448  0469  20 20 FF EF      LD R1,[0xEFFF]
+ 449  046D  11 40 A5         LDI R2,0xA5
+ 450  0470  36 28            CMP R1,R2
+ 451  0472  72 03            BEQ ok35
+ 452  0474  70 54 0A         JMP fail
+ 454  0477  11 00 80         LDI R0,0x80
+ 455  047A  21 00 00 F0      ST [0xF000],R0
+ 456  047E  20 20 00 F0      LD R1,[0xF000]
+ 457  0482  11 40 80         LDI R2,0x80
+ 458  0485  36 28            CMP R1,R2
+ 459  0487  72 03            BEQ ok36
+ 460  0489  70 54 0A         JMP fail
+ 462  048C  11 00 66         LDI R0,0x66
+ 463  048F  21 00 00 E0      ST [0xE000],R0
+ 464  0493  20 20 00 E0      LD R1,[0xE000]
+ 465  0497  11 40 FF         LDI R2,0xFF
+ 466  049A  36 28            CMP R1,R2
+ 467  049C  72 03            BEQ ok37
+ 468  049E  70 54 0A         JMP fail
+ 470  04A1  11 00 FF         LDI R0,0xFF
+ 471  04A4  21 00 00 F0      ST [0xF000],R0
+ 472  04A8  20 20 00 F0      LD R1,[0xF000]
+ 473  04AC  11 40 FF         LDI R2,0xFF
+ 474  04AF  36 28            CMP R1,R2
+ 475  04B1  72 03            BEQ ok38
+ 476  04B3  70 54 0A         JMP fail
+ 478  04B6  11 00 66         LDI R0,0x66
+ 479  04B9  21 00 00 E0      ST [0xE000],R0
+ 480  04BD  20 20 00 E0      LD R1,[0xE000]
+ 481  04C1  11 40 FF         LDI R2,0xFF
+ 482  04C4  36 28            CMP R1,R2
+ 483  04C6  72 03            BEQ ok39
+ 484  04C8  70 54 0A         JMP fail
+ 486  04CB  11 00 00         LDI R0,0x00
+ 487  04CE  21 00 00 F0      ST [0xF000],R0
+ 488  04D2  20 20 00 E0      LD R1,[0xE000]
+ 489  04D6  11 40 5A         LDI R2,0x5A
+ 490  04D9  36 28            CMP R1,R2
+ 491  04DB  72 03            BEQ ok40
+ 492  04DD  70 54 0A         JMP fail
+ 494  04E0  11 00 52         LDI R0,0x52
+ 495  04E3  21 00 01 FF      ST [0xFF01],R0
+ 496  04E7  20 20 01 FF      LD R1,[0xFF01]
+ 497  04EB  11 40 FF         LDI R2,0xFF
+ 498  04EE  36 28            CMP R1,R2
+ 499  04F0  72 03            BEQ ok41
+ 500  04F2  70 54 0A         JMP fail
+ 503  04F5  11 00 FF         LDI R0,0xFF
+ 504  04F8  21 00 00 F1      ST [0xF100],R0
+ 505  04FC  20 20 00 F1      LD R1,[0xF100]
+ 506  0500  11 40 07         LDI R2,0x07
+ 507  0503  36 28            CMP R1,R2
+ 508  0505  72 03            BEQ vdp_ok_21
+ 509  0507  70 54 0A         JMP fail
+ 511  050A  11 00 FF         LDI R0,0xFF
+ 512  050D  21 00 03 F1      ST [0xF103],R0
+ 513  0511  20 20 03 F1      LD R1,[0xF103]
+ 514  0515  11 40 07         LDI R2,0x07
+ 515  0518  36 28            CMP R1,R2
+ 516  051A  72 03            BEQ vdp_ok_22
+ 517  051C  70 54 0A         JMP fail
+ 519  051F  11 00 00         LDI R0,0x00
+ 520  0522  21 00 03 F1      ST [0xF103],R0
+ 521  0526  11 00 56         LDI R0,0x56
+ 522  0529  21 00 08 F1      ST [0xF108],R0
+ 523  052D  11 00 FF         LDI R0,0xFF
+ 524  0530  21 00 09 F1      ST [0xF109],R0
+ 525  0534  20 20 08 F1      LD R1,[0xF108]
+ 526  0538  11 40 56         LDI R2,0x56
+ 527  053B  36 28            CMP R1,R2
+ 528  053D  72 03            BEQ vdp_ok_23
+ 529  053F  70 54 0A         JMP fail
+ 531  0542  20 20 09 F1      LD R1,[0xF109]
+ 532  0546  11 40 01         LDI R2,0x01
+ 533  0549  36 28            CMP R1,R2
+ 534  054B  72 03            BEQ vdp_ok_24
+ 535  054D  70 54 0A         JMP fail
+ 537  0550  11 00 AB         LDI R0,0xAB
+ 538  0553  21 00 0A F1      ST [0xF10A],R0
+ 539  0557  11 00 FE         LDI R0,0xFE
+ 540  055A  21 00 0B F1      ST [0xF10B],R0
+ 541  055E  20 20 0A F1      LD R1,[0xF10A]
+ 542  0562  11 40 AB         LDI R2,0xAB
+ 543  0565  36 28            CMP R1,R2
+ 544  0567  72 03            BEQ vdp_ok_25
+ 545  0569  70 54 0A         JMP fail
+ 547  056C  20 20 0B F1      LD R1,[0xF10B]
+ 548  0570  11 40 00         LDI R2,0x00
+ 549  0573  36 28            CMP R1,R2
+ 550  0575  72 03            BEQ vdp_ok_26
+ 551  0577  70 54 0A         JMP fail
+ 553  057A  11 00 FA         LDI R0,0xFA
+ 554  057D  21 00 0C F1      ST [0xF10C],R0
+ 555  0581  20 20 0C F1      LD R1,[0xF10C]
+ 556  0585  11 40 0A         LDI R2,0x0A
+ 557  0588  36 28            CMP R1,R2
+ 558  058A  72 03            BEQ vdp_ok_27
+ 559  058C  70 54 0A         JMP fail
+ 561  058F  11 00 3F         LDI R0,0x3F
+ 562  0592  21 00 0E F1      ST [0xF10E],R0
+ 563  0596  20 20 0E F1      LD R1,[0xF10E]
+ 564  059A  11 40 3F         LDI R2,0x3F
+ 565  059D  36 28            CMP R1,R2
+ 566  059F  72 03            BEQ vdp_ok_28
+ 567  05A1  70 54 0A         JMP fail
+ 569  05A4  11 00 A5         LDI R0,0xA5
+ 570  05A7  21 00 0F F1      ST [0xF10F],R0
+ 571  05AB  20 20 0F F1      LD R1,[0xF10F]
+ 572  05AF  11 40 FF         LDI R2,0xFF
+ 573  05B2  36 28            CMP R1,R2
+ 574  05B4  72 03            BEQ vdp_ok_29
+ 575  05B6  70 54 0A         JMP fail
+ 577  05B9  11 00 00         LDI R0,0x00
+ 578  05BC  21 00 FF F1      ST [0xF1FF],R0
+ 579  05C0  20 20 FF F1      LD R1,[0xF1FF]
+ 580  05C4  11 40 FF         LDI R2,0xFF
+ 581  05C7  36 28            CMP R1,R2
+ 582  05C9  72 03            BEQ vdp_ok_30
+ 583  05CB  70 54 0A         JMP fail
+ 585  05CE  11 00 FE         LDI R0,0xFE
+ 586  05D1  21 00 07 F1      ST [0xF107],R0
+ 587  05D5  20 20 07 F1      LD R1,[0xF107]
+ 588  05D9  11 40 00         LDI R2,0x00
+ 589  05DC  36 28            CMP R1,R2
+ 590  05DE  72 03            BEQ vdp_ok_31
+ 591  05E0  70 54 0A         JMP fail
+ 593  05E3  11 00 FE         LDI R0,0xFE
+ 594  05E6  21 00 04 F1      ST [0xF104],R0
+ 595  05EA  11 00 FF         LDI R0,0xFF
+ 596  05ED  21 00 05 F1      ST [0xF105],R0
+ 597  05F1  11 00 59         LDI R0,0x59
+ 598  05F4  21 00 06 F1      ST [0xF106],R0
+ 599  05F8  20 20 06 F1      LD R1,[0xF106]
+ 600  05FC  11 40 59         LDI R2,0x59
+ 601  05FF  36 28            CMP R1,R2
+ 602  0601  72 03            BEQ vdp_ok_32
+ 603  0603  70 54 0A         JMP fail
+ 605  0606  20 20 04 F1      LD R1,[0xF104]
+ 606  060A  11 40 FE         LDI R2,0xFE
+ 607  060D  36 28            CMP R1,R2
+ 608  060F  72 03            BEQ vdp_ok_33
+ 609  0611  70 54 0A         JMP fail
+ 611  0614  20 20 05 F1      LD R1,[0xF105]
+ 612  0618  11 40 FF         LDI R2,0xFF
+ 613  061B  36 28            CMP R1,R2
+ 614  061D  72 03            BEQ vdp_ok_34
+ 615  061F  70 54 0A         JMP fail
+ 617  0622  11 00 02         LDI R0,0x02
+ 618  0625  21 00 07 F1      ST [0xF107],R0
+ 619  0629  11 00 59         LDI R0,0x59
+ 620  062C  21 00 06 F1      ST [0xF106],R0
+ 621  0630  20 20 04 F1      LD R1,[0xF104]
+ 622  0634  11 40 00         LDI R2,0x00
+ 623  0637  36 28            CMP R1,R2
+ 624  0639  72 03            BEQ vdp_ok_35
+ 625  063B  70 54 0A         JMP fail
+ 627  063E  20 20 05 F1      LD R1,[0xF105]
+ 628  0642  11 40 00         LDI R2,0x00
+ 629  0645  36 28            CMP R1,R2
+ 630  0647  72 03            BEQ vdp_ok_36
+ 631  0649  70 54 0A         JMP fail
+ 633  064C  11 00 03         LDI R0,0x03
+ 634  064F  21 00 07 F1      ST [0xF107],R0
+ 635  0653  11 00 3D         LDI R0,0x3D
+ 636  0656  21 00 06 F1      ST [0xF106],R0
+ 637  065A  20 20 04 F1      LD R1,[0xF104]
+ 638  065E  11 40 80         LDI R2,0x80
+ 639  0661  36 28            CMP R1,R2
+ 640  0663  72 03            BEQ vdp_ok_37
+ 641  0665  70 54 0A         JMP fail
+ 643  0668  20 20 05 F1      LD R1,[0xF105]
+ 644  066C  11 40 00         LDI R2,0x00
+ 645  066F  36 28            CMP R1,R2
+ 646  0671  72 03            BEQ vdp_ok_38
+ 647  0673  70 54 0A         JMP fail
+ 649  0676  11 00 04         LDI R0,0x04
+ 650  0679  21 00 07 F1      ST [0xF107],R0
+ 651  067D  20 20 06 F1      LD R1,[0xF106]
+ 652  0681  11 40 00         LDI R2,0x00
+ 653  0684  36 28            CMP R1,R2
+ 654  0686  72 03            BEQ vdp_ok_39
+ 655  0688  70 54 0A         JMP fail
+ 657  068B  20 20 04 F1      LD R1,[0xF104]
+ 658  068F  11 40 20         LDI R2,0x20
+ 659  0692  36 28            CMP R1,R2
+ 660  0694  72 03            BEQ vdp_ok_40
+ 661  0696  70 54 0A         JMP fail
+ 663  0699  20 20 05 F1      LD R1,[0xF105]
+ 664  069D  11 40 01         LDI R2,0x01
+ 665  06A0  36 28            CMP R1,R2
+ 666  06A2  72 03            BEQ vdp_ok_41
+ 667  06A4  70 54 0A         JMP fail
+ 669  06A7  11 00 01         LDI R0,0x01
+ 670  06AA  21 00 07 F1      ST [0xF107],R0
+ 671  06AE  11 00 FF         LDI R0,0xFF
+ 672  06B1  21 00 04 F1      ST [0xF104],R0
+ 673  06B5  11 00 FF         LDI R0,0xFF
+ 674  06B8  21 00 05 F1      ST [0xF105],R0
+ 675  06BC  11 00 A6         LDI R0,0xA6
+ 676  06BF  21 00 06 F1      ST [0xF106],R0
+ 677  06C3  20 20 04 F1      LD R1,[0xF104]
+ 678  06C7  11 40 00         LDI R2,0x00
+ 679  06CA  36 28            CMP R1,R2
+ 680  06CC  72 03            BEQ vdp_ok_42
+ 681  06CE  70 54 0A         JMP fail
+ 683  06D1  20 20 05 F1      LD R1,[0xF105]
+ 684  06D5  11 40 00         LDI R2,0x00
+ 685  06D8  36 28            CMP R1,R2
+ 686  06DA  72 03            BEQ vdp_ok_43
+ 687  06DC  70 54 0A         JMP fail
+ 689  06DF  11 00 3D         LDI R0,0x3D
+ 690  06E2  21 00 06 F1      ST [0xF106],R0
+ 691  06E6  20 20 04 F1      LD R1,[0xF104]
+ 692  06EA  11 40 01         LDI R2,0x01
+ 693  06ED  36 28            CMP R1,R2
+ 694  06EF  72 03            BEQ vdp_ok_44
+ 695  06F1  70 54 0A         JMP fail
+ 697  06F4  11 00 FF         LDI R0,0xFF
+ 698  06F7  21 00 04 F1      ST [0xF104],R0
+ 699  06FB  11 00 FF         LDI R0,0xFF
+ 700  06FE  21 00 05 F1      ST [0xF105],R0
+ 701  0702  20 20 06 F1      LD R1,[0xF106]
+ 702  0706  11 40 A6         LDI R2,0xA6
+ 703  0709  36 28            CMP R1,R2
+ 704  070B  72 03            BEQ vdp_ok_45
+ 705  070D  70 54 0A         JMP fail
+ 707  0710  20 20 06 F1      LD R1,[0xF106]
+ 708  0714  11 40 3D         LDI R2,0x3D
+ 709  0717  36 28            CMP R1,R2
+ 710  0719  72 03            BEQ vdp_ok_46
+ 711  071B  70 54 0A         JMP fail
+ 713  071E  11 00 FF         LDI R0,0xFF
+ 714  0721  21 00 10 F1      ST [0xF110],R0
+ 715  0725  11 00 FF         LDI R0,0xFF
+ 716  0728  21 00 11 F1      ST [0xF111],R0
+ 717  072C  20 20 11 F1      LD R1,[0xF111]
+ 718  0730  11 40 01         LDI R2,0x01
+ 719  0733  36 28            CMP R1,R2
+ 720  0735  72 03            BEQ vdp_ok_47
+ 721  0737  70 54 0A         JMP fail
+ 723  073A  11 00 FB         LDI R0,0xFB
+ 724  073D  21 00 12 F1      ST [0xF112],R0
+ 725  0741  20 20 10 F1      LD R1,[0xF110]
+ 726  0745  11 40 00         LDI R2,0x00
+ 727  0748  36 28            CMP R1,R2
+ 728  074A  72 03            BEQ vdp_ok_48
+ 729  074C  70 54 0A         JMP fail
+ 731  074F  20 20 11 F1      LD R1,[0xF111]
+ 732  0753  11 40 00         LDI R2,0x00
+ 733  0756  36 28            CMP R1,R2
+ 734  0758  72 03            BEQ vdp_ok_49
+ 735  075A  70 54 0A         JMP fail
+ 737  075D  11 00 C7         LDI R0,0xC7
+ 738  0760  21 00 12 F1      ST [0xF112],R0
+ 739  0764  11 00 FF         LDI R0,0xFF
+ 740  0767  21 00 10 F1      ST [0xF110],R0
+ 741  076B  11 00 01         LDI R0,0x01
+ 742  076E  21 00 11 F1      ST [0xF111],R0
+ 743  0772  20 20 12 F1      LD R1,[0xF112]
+ 744  0776  11 40 0B         LDI R2,0x0B
+ 745  0779  36 28            CMP R1,R2
+ 746  077B  72 03            BEQ vdp_ok_50
+ 747  077D  70 54 0A         JMP fail
+ 749  0780  20 20 12 F1      LD R1,[0xF112]
+ 750  0784  11 40 C7         LDI R2,0xC7
+ 751  0787  36 28            CMP R1,R2
+ 752  0789  72 03            BEQ vdp_ok_51
+ 753  078B  70 54 0A         JMP fail
+ 755  078E  11 00 C3         LDI R0,0xC3
+ 756  0791  21 00 07 80      ST [0x8007],R0
+ 758  0795  11 00 00         LDI R0,0
+ 759  0798  21 00 00 F1      ST [0xF100],R0
+ 760  079C  21 00 04 F1      ST [0xF104],R0
+ 761  07A0  21 00 05 F1      ST [0xF105],R0
+ 762  07A4  11 00 01         LDI R0,1
+ 763  07A7  21 00 07 F1      ST [0xF107],R0
+ 764  07AB  13 80 00 96      LDI16 RP2,38400
+ 765  07AF  11 00 12         LDI R0,0x12
+ 767  07B2  21 00 06 F1      ST [0xF106],R0
+ 768  07B6  45 80            DEC16 RP2
+ 769  07B8  73 F8            BNE sprite_bitmap_fill
+ 771  07BA  11 00 00         LDI R0,0
+ 772  07BD  21 00 04 F1      ST [0xF104],R0
+ 773  07C1  21 00 05 F1      ST [0xF105],R0
+ 774  07C5  11 00 3D         LDI R0,0x3D
+ 775  07C8  21 00 06 F1      ST [0xF106],R0
+ 776  07CC  11 00 80         LDI R0,0x80
+ 777  07CF  21 00 04 F1      ST [0xF104],R0
+ 778  07D3  11 00 00         LDI R0,0
+ 779  07D6  21 00 05 F1      ST [0xF105],R0
+ 780  07DA  21 00 06 F1      ST [0xF106],R0
+ 782  07DE  11 00 00         LDI R0,0
+ 783  07E1  21 00 00 F1      ST [0xF100],R0
+ 784  07E5  21 00 10 F1      ST [0xF110],R0
+ 785  07E9  21 00 11 F1      ST [0xF111],R0
+ 787  07ED  21 00 12 F1      ST [0xF112],R0
+ 788  07F1  21 00 12 F1      ST [0xF112],R0
+ 789  07F5  34 00            INC R0
+ 790  07F7  73 F4            BNE tile_palette_loop
+ 792  07F9  11 00 00         LDI R0,0
+ 793  07FC  21 00 10 F1      ST [0xF110],R0
+ 794  0800  21 00 11 F1      ST [0xF111],R0
+ 795  0804  11 00 C7         LDI R0,0xC7
+ 796  0807  21 00 12 F1      ST [0xF112],R0
+ 797  080B  11 00 FF         LDI R0,0xFF
+ 798  080E  21 00 10 F1      ST [0xF110],R0
+ 799  0812  11 00 01         LDI R0,1
+ 800  0815  21 00 11 F1      ST [0xF111],R0
+ 801  0819  11 00 0B         LDI R0,0x0B
+ 802  081C  21 00 12 F1      ST [0xF112],R0
+ 804  0820  11 00 00         LDI R0,0
+ 805  0823  21 00 04 F1      ST [0xF104],R0
+ 806  0827  11 00 96         LDI R0,0x96
+ 807  082A  21 00 05 F1      ST [0xF105],R0
+ 808  082E  11 00 01         LDI R0,1
+ 809  0831  21 00 07 F1      ST [0xF107],R0
+ 810  0835  11 60 02         LDI R3,2
+ 811  0838  11 20 00         LDI R1,0
+ 813  083B  11 40 00         LDI R2,0
+ 815  083E  10 04            MOV R0,R1
+ 816  0840  30 08            ADD R0,R2
+ 817  0842  11 80 20         LDI R4,32
+ 819  0845  21 00 06 F1      ST [0xF106],R0
+ 820  0849  34 00            INC R0
+ 821  084B  35 80            DEC R4
+ 822  084D  73 F6            BNE tile_pattern_byte
+ 823  084F  34 40            INC R2
+ 824  0851  73 EB            BNE tile_pattern
+ 825  0853  37 20 55         ADDI R1,0x55
+ 826  0856  35 60            DEC R3
+ 827  0858  73 E1            BNE tile_pattern_bank
+ 829  085A  11 00 00         LDI R0,0
+ 830  085D  11 20 00         LDI R1,0
+ 831  0860  11 60 40         LDI R3,64
+ 833  0863  11 80 40         LDI R4,64
+ 835  0866  21 00 06 F1      ST [0xF106],R0
+ 836  086A  21 20 06 F1      ST [0xF106],R1
+ 837  086E  34 00            INC R0
+ 838  0870  37 20 23         ADDI R1,0x23
+ 839  0873  35 80            DEC R4
+ 840  0875  73 EF            BNE tile_map_entry
+ 841  0877  35 60            DEC R3
+ 842  0879  73 E8            BNE tile_map_row
+ 844  087B  13 00 5C 0A      LDI16 RP0,sprite_table
+ 845  087F  13 80 00 02      LDI16 RP2,512
+ 847  0883  22 40            LDX R2,[RP0]
+ 848  0885  21 40 06 F1      ST [0xF106],R2
+ 849  0889  44 00            INC16 RP0
+ 850  088B  45 80            DEC16 RP2
+ 851  088D  73 F4            BNE sprite_table_copy
+ 853  088F  11 00 FD         LDI R0,0xFD
+ 854  0892  21 00 08 F1      ST [0xF108],R0
+ 855  0896  11 00 FB         LDI R0,0xFB
+ 856  0899  21 00 0A F1      ST [0xF10A],R0
+ 857  089D  11 00 01         LDI R0,1
+ 858  08A0  21 00 09 F1      ST [0xF109],R0
+ 859  08A4  21 00 0B F1      ST [0xF10B],R0
+ 860  08A8  11 00 04         LDI R0,4
+ 861  08AB  21 00 03 F1      ST [0xF103],R0
+ 862  08AF  11 00 05         LDI R0,5
+ 863  08B2  21 00 00 F1      ST [0xF100],R0
+ 865  08B6  20 00 02 F1      LD R0,[0xF102]
+ 866  08BA  54 00 04         ANDI R0,4
+ 867  08BD  72 F7            BEQ sprite_overflow_poll
+ 868  08BF  11 00 04         LDI R0,4
+ 869  08C2  21 00 02 F1      ST [0xF102],R0
+ 870  08C6  20 00 02 F1      LD R0,[0xF102]
+ 871  08CA  54 00 04         ANDI R0,4
+ 872  08CD  73 E7            BNE sprite_overflow_poll
+ 874  08CF  11 00 5A         LDI R0,0x5A
+ 875  08D2  21 00 01 F2      ST [0xF201],R0
+ 876  08D6  11 00 00         LDI R0,0x00
+ 877  08D9  21 00 02 F2      ST [0xF202],R0
+ 878  08DD  11 00 60         LDI R0,0x60
+ 879  08E0  21 00 10 F2      ST [0xF210],R0
+ 880  08E4  11 00 2C         LDI R0,0x2C
+ 881  08E7  21 00 11 F2      ST [0xF211],R0
+ 882  08EB  11 00 01         LDI R0,0x01
+ 883  08EE  21 00 12 F2      ST [0xF212],R0
+ 884  08F2  11 00 00         LDI R0,0x00
+ 885  08F5  21 00 14 F2      ST [0xF214],R0
+ 886  08F9  11 00 6E         LDI R0,0x6E
+ 887  08FC  21 00 15 F2      ST [0xF215],R0
+ 888  0900  11 00 30         LDI R0,0x30
+ 889  0903  21 00 16 F2      ST [0xF216],R0
+ 890  0907  11 00 20         LDI R0,0x20
+ 891  090A  21 00 17 F2      ST [0xF217],R0
+ 892  090E  11 00 26         LDI R0,0x26
+ 893  0911  21 00 18 F2      ST [0xF218],R0
+ 894  0915  11 00 02         LDI R0,0x02
+ 895  0918  21 00 1A F2      ST [0xF21A],R0
+ 896  091C  11 00 06         LDI R0,0x06
+ 897  091F  21 00 1B F2      ST [0xF21B],R0
+ 898  0923  11 00 64         LDI R0,0x64
+ 899  0926  21 00 1C F2      ST [0xF21C],R0
+ 900  092A  11 00 0A         LDI R0,0x0A
+ 901  092D  21 00 1D F2      ST [0xF21D],R0
+ 902  0931  11 00 03         LDI R0,0x03
+ 903  0934  21 00 1F F2      ST [0xF21F],R0
+ 904  0938  11 00 08         LDI R0,0x08
+ 905  093B  21 00 20 F2      ST [0xF220],R0
+ 906  093F  11 00 C0         LDI R0,0xC0
+ 907  0942  21 00 21 F2      ST [0xF221],R0
+ 908  0946  11 00 0C         LDI R0,0x0C
+ 909  0949  21 00 22 F2      ST [0xF222],R0
+ 910  094D  11 00 03         LDI R0,0x03
+ 911  0950  21 00 13 F2      ST [0xF213],R0
+ 912  0954  11 00 01         LDI R0,0x01
+ 913  0957  21 00 02 F2      ST [0xF202],R0
+ 914  095B  11 00 8F         LDI R0,0x8F
+ 915  095E  21 00 10 F2      ST [0xF210],R0
+ 916  0962  11 00 C2         LDI R0,0xC2
+ 917  0965  21 00 11 F2      ST [0xF211],R0
+ 918  0969  11 00 01         LDI R0,0x01
+ 919  096C  21 00 12 F2      ST [0xF212],R0
+ 920  0970  11 00 00         LDI R0,0x00
+ 921  0973  21 00 14 F2      ST [0xF214],R0
+ 922  0977  11 00 6E         LDI R0,0x6E
+ 923  097A  21 00 15 F2      ST [0xF215],R0
+ 924  097E  11 00 D0         LDI R0,0xD0
+ 925  0981  21 00 16 F2      ST [0xF216],R0
+ 926  0985  11 00 20         LDI R0,0x20
+ 927  0988  21 00 17 F2      ST [0xF217],R0
+ 928  098C  11 00 37         LDI R0,0x37
+ 929  098F  21 00 18 F2      ST [0xF218],R0
+ 930  0993  11 00 02         LDI R0,0x02
+ 931  0996  21 00 1A F2      ST [0xF21A],R0
+ 932  099A  11 00 06         LDI R0,0x06
+ 933  099D  21 00 1B F2      ST [0xF21B],R0
+ 934  09A1  11 00 64         LDI R0,0x64
+ 935  09A4  21 00 1C F2      ST [0xF21C],R0
+ 936  09A8  11 00 0A         LDI R0,0x0A
+ 937  09AB  21 00 1D F2      ST [0xF21D],R0
+ 938  09AF  11 00 03         LDI R0,0x03
+ 939  09B2  21 00 1F F2      ST [0xF21F],R0
+ 940  09B6  11 00 08         LDI R0,0x08
+ 941  09B9  21 00 20 F2      ST [0xF220],R0
+ 942  09BD  11 00 C0         LDI R0,0xC0
+ 943  09C0  21 00 21 F2      ST [0xF221],R0
+ 944  09C4  11 00 0C         LDI R0,0x0C
+ 945  09C7  21 00 22 F2      ST [0xF222],R0
+ 946  09CB  11 00 03         LDI R0,0x03
+ 947  09CE  21 00 13 F2      ST [0xF213],R0
+ 948  09D2  11 00 01         LDI R0,0x01
+ 949  09D5  21 00 00 F2      ST [0xF200],R0
+ 950  09D9  20 20 16 F2      LD R1,[0xF216]
+ 951  09DD  11 40 D0         LDI R2,208
+ 952  09E0  36 28            CMP R1,R2
+ 953  09E2  73 0E            BNE audio_fail
+ 955  09E4  20 20 03 F2      LD R1,[0xF203]
+ 956  09E8  11 40 03         LDI R2,3
+ 957  09EB  36 28            CMP R1,R2
+ 958  09ED  73 F5            BNE audio_gate_poll
+ 959  09EF  70 F5 09         JMP audio_pass
+ 961  09F2  70 54 0A         JMP fail
+ 963  09F5  11 00 2A         LDI R0,0x2A
+ 964  09F8  21 00 00 FF      ST [0xFF00],R0
+ 966  09FC  20 00 08 80      LD R0,[0x8008]
+ 967  0A00  11 20 A7         LDI R1,0xA7
+ 968  0A03  36 04            CMP R0,R1
+ 969  0A05  72 14            BEQ tile_scroll_zero
+ 970  0A07  11 20 B7         LDI R1,0xB7
+ 971  0A0A  36 04            CMP R0,R1
+ 972  0A0C  72 2E            BEQ sprite_bitmap_mode
+ 973  0A0E  20 00 01 80      LD R0,[0x8001]
+ 974  0A12  34 00            INC R0
+ 975  0A14  21 00 02 80      ST [0x8002],R0
+ 976  0A18  70 FC 09         JMP tile_cpu_traffic
+ 978  0A1B  11 00 00         LDI R0,0
+ 979  0A1E  21 00 08 80      ST [0x8008],R0
+ 980  0A22  21 00 08 F1      ST [0xF108],R0
+ 981  0A26  21 00 09 F1      ST [0xF109],R0
+ 982  0A2A  21 00 0A F1      ST [0xF10A],R0
+ 983  0A2E  21 00 0B F1      ST [0xF10B],R0
+ 984  0A32  11 00 2B         LDI R0,0x2B
+ 985  0A35  21 00 00 FF      ST [0xFF00],R0
+ 986  0A39  70 FC 09         JMP tile_cpu_traffic
+ 988  0A3C  11 00 00         LDI R0,0
+ 989  0A3F  21 00 08 80      ST [0x8008],R0
+ 990  0A43  11 00 07         LDI R0,7
+ 991  0A46  21 00 00 F1      ST [0xF100],R0
+ 992  0A4A  11 00 2C         LDI R0,0x2C
+ 993  0A4D  21 00 00 FF      ST [0xFF00],R0
+ 994  0A51  70 FC 09         JMP tile_cpu_traffic
+ 996  0A54  11 00 15         LDI R0,0x15
+ 997  0A57  21 00 00 FF      ST [0xFF00],R0
+ 998  0A5B  01               HALT
+1001  0A5C  F9 FF 20 00 03 06 03 A5 00 00 20 00 16 28 03 A5      .byte 0xF9,0xFF,0x20,0x00,0x03,0x06,0x03,0xA5,0x00,0x00,0x20,0x00,0x16,0x28,0x03,0xA5
+1002  0A6C  06 00 20 00 29 4A 03 A5 06 00 20 00 3C 6C 03 A5      .byte 0x06,0x00,0x20,0x00,0x29,0x4A,0x03,0xA5,0x06,0x00,0x20,0x00,0x3C,0x6C,0x03,0xA5
+1003  0A7C  18 00 20 00 4F 8E 03 A5 20 00 20 00 62 B0 03 A5      .byte 0x18,0x00,0x20,0x00,0x4F,0x8E,0x03,0xA5,0x20,0x00,0x20,0x00,0x62,0xB0,0x03,0xA5
+1004  0A8C  31 00 20 00 75 D2 03 A5 3C 00 20 00 88 F4 03 A5      .byte 0x31,0x00,0x20,0x00,0x75,0xD2,0x03,0xA5,0x3C,0x00,0x20,0x00,0x88,0xF4,0x03,0xA5
+1005  0A9C  4E 00 20 00 9B 16 03 A5 64 00 20 00 AE 38 03 A5      .byte 0x4E,0x00,0x20,0x00,0x9B,0x16,0x03,0xA5,0x64,0x00,0x20,0x00,0xAE,0x38,0x03,0xA5
+1006  0AAC  82 00 20 00 C1 5A 03 A5 A0 00 20 00 D4 7C 03 A5      .byte 0x82,0x00,0x20,0x00,0xC1,0x5A,0x03,0xA5,0xA0,0x00,0x20,0x00,0xD4,0x7C,0x03,0xA5
+1007  0ABC  BE 00 20 00 E7 9E 03 A5 E0 00 20 00 FA A0 03 A5      .byte 0xBE,0x00,0x20,0x00,0xE7,0x9E,0x03,0xA5,0xE0,0x00,0x20,0x00,0xFA,0xA0,0x03,0xA5
+1008  0ACC  20 01 20 00 0D C3 03 A5 39 01 20 00 20 E5 03 A5      .byte 0x20,0x01,0x20,0x00,0x0D,0xC3,0x03,0xA5,0x39,0x01,0x20,0x00,0x20,0xE5,0x03,0xA5
+1009  0ADC  90 01 20 00 FF 9F 03 A5 05 00 FB FF FF E1 03 A5      .byte 0x90,0x01,0x20,0x00,0xFF,0x9F,0x03,0xA5,0x05,0x00,0xFB,0xFF,0xFF,0xE1,0x03,0xA5
+1010  0AEC  3E 01 EA 00 07 3E 03 A5 00 80 50 00 01 80 01 A5      .byte 0x3E,0x01,0xEA,0x00,0x07,0x3E,0x03,0xA5,0x00,0x80,0x50,0x00,0x01,0x80,0x01,0xA5
+1011  0AFC  FF 7F 50 00 02 80 01 A5 14 00 00 80 03 80 03 A5      .byte 0xFF,0x7F,0x50,0x00,0x02,0x80,0x01,0xA5,0x14,0x00,0x00,0x80,0x03,0x80,0x03,0xA5
+1012  0B0C  14 00 FF 7F 04 80 03 A5 57 00 48 00 C9 EE 01 A5      .byte 0x14,0x00,0xFF,0x7F,0x04,0x80,0x03,0xA5,0x57,0x00,0x48,0x00,0xC9,0xEE,0x01,0xA5
+1013  0B1C  68 00 58 00 E8 10 03 A5 79 00 68 00 07 33 01 A5      .byte 0x68,0x00,0x58,0x00,0xE8,0x10,0x03,0xA5,0x79,0x00,0x68,0x00,0x07,0x33,0x01,0xA5
+1014  0B2C  8A 00 48 00 26 55 03 A5 9B 00 58 00 45 77 00 A5      .byte 0x8A,0x00,0x48,0x00,0x26,0x55,0x03,0xA5,0x9B,0x00,0x58,0x00,0x45,0x77,0x00,0xA5
+1015  0B3C  AC 00 68 00 64 99 03 A5 BD 00 48 00 83 BB 01 A5      .byte 0xAC,0x00,0x68,0x00,0x64,0x99,0x03,0xA5,0xBD,0x00,0x48,0x00,0x83,0xBB,0x01,0xA5
+1016  0B4C  CE 00 58 00 A2 DD 03 A5 DF 00 68 00 C1 FF 01 A5      .byte 0xCE,0x00,0x58,0x00,0xA2,0xDD,0x03,0xA5,0xDF,0x00,0x68,0x00,0xC1,0xFF,0x01,0xA5
+1017  0B5C  F0 00 48 00 E0 01 03 A5 01 01 58 00 FF 23 00 A5      .byte 0xF0,0x00,0x48,0x00,0xE0,0x01,0x03,0xA5,0x01,0x01,0x58,0x00,0xFF,0x23,0x00,0xA5
+1018  0B6C  12 01 68 00 1E 44 03 A5 23 01 48 00 3D 66 01 A5      .byte 0x12,0x01,0x68,0x00,0x1E,0x44,0x03,0xA5,0x23,0x01,0x48,0x00,0x3D,0x66,0x01,0xA5
+1019  0B7C  04 00 58 00 5C 88 03 A5 15 00 68 00 7B AA 01 A5      .byte 0x04,0x00,0x58,0x00,0x5C,0x88,0x03,0xA5,0x15,0x00,0x68,0x00,0x7B,0xAA,0x01,0xA5
+1020  0B8C  26 00 48 00 9A CC 03 A5 37 00 58 00 B9 EE 01 A5      .byte 0x26,0x00,0x48,0x00,0x9A,0xCC,0x03,0xA5,0x37,0x00,0x58,0x00,0xB9,0xEE,0x01,0xA5
+1021  0B9C  48 00 68 00 D8 10 03 A5 59 00 48 00 F7 32 01 A5      .byte 0x48,0x00,0x68,0x00,0xD8,0x10,0x03,0xA5,0x59,0x00,0x48,0x00,0xF7,0x32,0x01,0xA5
+1022  0BAC  6A 00 58 00 16 55 03 A5 7B 00 68 00 35 77 01 A5      .byte 0x6A,0x00,0x58,0x00,0x16,0x55,0x03,0xA5,0x7B,0x00,0x68,0x00,0x35,0x77,0x01,0xA5
+1023  0BBC  8C 00 48 00 54 99 03 A5 9D 00 58 00 73 BB 01 A5      .byte 0x8C,0x00,0x48,0x00,0x54,0x99,0x03,0xA5,0x9D,0x00,0x58,0x00,0x73,0xBB,0x01,0xA5
+1024  0BCC  AE 00 68 00 92 DD 03 A5 BF 00 48 00 B1 FF 01 A5      .byte 0xAE,0x00,0x68,0x00,0x92,0xDD,0x03,0xA5,0xBF,0x00,0x48,0x00,0xB1,0xFF,0x01,0xA5
+1025  0BDC  D0 00 80 00 D0 01 03 A5 E1 00 80 00 EF 23 03 A5      .byte 0xD0,0x00,0x80,0x00,0xD0,0x01,0x03,0xA5,0xE1,0x00,0x80,0x00,0xEF,0x23,0x03,0xA5
+1026  0BEC  F2 00 80 00 0E 44 03 A5 03 01 80 00 2D 66 03 A5      .byte 0xF2,0x00,0x80,0x00,0x0E,0x44,0x03,0xA5,0x03,0x01,0x80,0x00,0x2D,0x66,0x03,0xA5
+1027  0BFC  14 01 80 00 4C 88 03 A5 25 01 80 00 6B AA 03 A5      .byte 0x14,0x01,0x80,0x00,0x4C,0x88,0x03,0xA5,0x25,0x01,0x80,0x00,0x6B,0xAA,0x03,0xA5
+1028  0C0C  06 00 80 00 8A CC 03 A5 17 00 80 00 A9 EE 03 A5      .byte 0x06,0x00,0x80,0x00,0x8A,0xCC,0x03,0xA5,0x17,0x00,0x80,0x00,0xA9,0xEE,0x03,0xA5
+1029  0C1C  28 00 80 00 C8 10 03 A5 39 00 80 00 E7 32 03 A5      .byte 0x28,0x00,0x80,0x00,0xC8,0x10,0x03,0xA5,0x39,0x00,0x80,0x00,0xE7,0x32,0x03,0xA5
+1030  0C2C  4A 00 80 00 06 55 03 A5 5B 00 80 00 25 77 03 A5      .byte 0x4A,0x00,0x80,0x00,0x06,0x55,0x03,0xA5,0x5B,0x00,0x80,0x00,0x25,0x77,0x03,0xA5
+1031  0C3C  6C 00 80 00 44 99 03 A5 7D 00 80 00 63 BB 03 A5      .byte 0x6C,0x00,0x80,0x00,0x44,0x99,0x03,0xA5,0x7D,0x00,0x80,0x00,0x63,0xBB,0x03,0xA5
+1032  0C4C  8E 00 80 00 82 DD 03 A5 9F 00 80 00 A1 FF 03 A5      .byte 0x8E,0x00,0x80,0x00,0x82,0xDD,0x03,0xA5,0x9F,0x00,0x80,0x00,0xA1,0xFF,0x03,0xA5
+
+Symbols
+audio_fail = 0x09F2
+audio_gate_poll = 0x09E4
+audio_pass = 0x09F5
+cold_bank_ok = 0x0205
+cold_boot = 0x0175
+cold_program_ok = 0x01FA
+fail = 0x0A54
+ok1 = 0x0217
+ok10 = 0x02AA
+ok11 = 0x02BF
+ok12 = 0x02D4
+ok13 = 0x02E9
+ok14 = 0x02FE
+ok15 = 0x0313
+ok16 = 0x0328
+ok17 = 0x0335
+ok18 = 0x034A
+ok19 = 0x0358
+ok2 = 0x022C
+ok20 = 0x036D
+ok21 = 0x037B
+ok22 = 0x0397
+ok23 = 0x03A5
+ok24 = 0x03BA
+ok26 = 0x03DD
+ok28 = 0x0400
+ok3 = 0x023A
+ok30 = 0x0423
+ok31 = 0x0431
+ok32 = 0x0446
+ok33 = 0x0454
+ok34 = 0x0469
+ok35 = 0x0477
+ok36 = 0x048C
+ok37 = 0x04A1
+ok38 = 0x04B6
+ok39 = 0x04CB
+ok4 = 0x024F
+ok40 = 0x04E0
+ok41 = 0x04F5
+ok5 = 0x025D
+ok6 = 0x026B
+ok7 = 0x0280
+ok8 = 0x0295
+reset_bank_ok = 0x0021
+reset_not_cold = 0x0037
+reset_overlay_ok = 0x002C
+sprite_bitmap_fill = 0x07B2
+sprite_bitmap_mode = 0x0A3C
+sprite_overflow_poll = 0x08B6
+sprite_table = 0x0A5C
+sprite_table_copy = 0x0883
+start_tests = 0x0209
+tile_cpu_traffic = 0x09FC
+tile_map_entry = 0x0866
+tile_map_row = 0x0863
+tile_palette_loop = 0x07ED
+tile_pattern = 0x083E
+tile_pattern_bank = 0x083B
+tile_pattern_byte = 0x0845
+tile_scroll_zero = 0x0A1B
+vdp_ok_1 = 0x004F
+vdp_ok_10 = 0x00DB
+vdp_ok_11 = 0x00E9
+vdp_ok_12 = 0x00F7
+vdp_ok_13 = 0x0113
+vdp_ok_14 = 0x0121
+vdp_ok_15 = 0x0183
+vdp_ok_16 = 0x0191
+vdp_ok_17 = 0x019F
+vdp_ok_18 = 0x01AD
+vdp_ok_19 = 0x01C9
+vdp_ok_2 = 0x005D
+vdp_ok_20 = 0x01E5
+vdp_ok_21 = 0x050A
+vdp_ok_22 = 0x051F
+vdp_ok_23 = 0x0542
+vdp_ok_24 = 0x0550
+vdp_ok_25 = 0x056C
+vdp_ok_26 = 0x057A
+vdp_ok_27 = 0x058F
+vdp_ok_28 = 0x05A4
+vdp_ok_29 = 0x05B9
+vdp_ok_3 = 0x006B
+vdp_ok_30 = 0x05CE
+vdp_ok_31 = 0x05E3
+vdp_ok_32 = 0x0606
+vdp_ok_33 = 0x0614
+vdp_ok_34 = 0x0622
+vdp_ok_35 = 0x063E
+vdp_ok_36 = 0x064C
+vdp_ok_37 = 0x0668
+vdp_ok_38 = 0x0676
+vdp_ok_39 = 0x068B
+vdp_ok_4 = 0x0079
+vdp_ok_40 = 0x0699
+vdp_ok_41 = 0x06A7
+vdp_ok_42 = 0x06D1
+vdp_ok_43 = 0x06DF
+vdp_ok_44 = 0x06F4
+vdp_ok_45 = 0x0710
+vdp_ok_46 = 0x071E
+vdp_ok_47 = 0x073A
+vdp_ok_48 = 0x074F
+vdp_ok_49 = 0x075D
+vdp_ok_5 = 0x0087
+vdp_ok_50 = 0x0780
+vdp_ok_51 = 0x078E
+vdp_ok_6 = 0x0095
+vdp_ok_7 = 0x00A3
+vdp_ok_8 = 0x00B1
+vdp_ok_9 = 0x00CD
+warm_bank_ok = 0x0167
+warm_boot = 0x0041
+warm_fixed_ok = 0x012F
+warm_program_ok = 0x0144
+warm_upper_ok = 0x0152

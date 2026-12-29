@@ -1,0 +1,2 @@
+PASS 2048 exhaustive warm reset state/synchronizer/input combinations
+PASS reset and MMU signal connectivity, unchanged CPU reset distribution, reset default bank/overlay

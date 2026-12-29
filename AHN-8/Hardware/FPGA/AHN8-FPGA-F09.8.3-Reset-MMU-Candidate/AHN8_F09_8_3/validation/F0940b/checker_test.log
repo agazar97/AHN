@@ -1,0 +1,1 @@
+PASS synthetic checker fixtures: reject LW reset, accept PRIMARY reset with both HCLK routes, reject missing HCLK. Fixtures are NOT physical routing results.

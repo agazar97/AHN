@@ -1,0 +1,4 @@
+PASS sync, CRC, invalid reports, UART framing, timeout, RX enable, 26/27/28 clocks per bit, 32-byte wrap, overflow and stalled reads
+PASS IRQ5 priority over storage IRQ6, independent snapshots across 4 ms samples, gamepad W1C and disconnect
+PASS Pico C to FPGA UART, key make/break, modifiers, Print Screen, Pause, duplex commands, busy and 100 ms timeout
+PASS HID descriptors, report ID, signed X/Y, hat, nonaligned buttons and reannouncement after warm reset. 1413 checks in 4197294 clocks

@@ -1,0 +1,5 @@
+PASS F06.1.0 versus F06.0.0: 667792 cycles
+- sim/timer_pic_equivalence_tb.v:86: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 7ms; walltime 0.742 s; speed 9.002 ms/s
+- Verilator: cpu 0.741 s on 1 threads; allocated 2 MB

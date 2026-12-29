@@ -1,0 +1,19 @@
+F05.0 actual user Gowin build review — 19 December 2026
+Source: res_f05.zip (user-provided implementation reports)
+Synthesis, placement/routing and bitstream generation succeeded.
+Logic 7185/8640 (84%); CLS 4040/4320 (94%); FF 3487/6771 (52%);
+BSRAM 25/26 (97%); DSP 1/10; PLL 2/2.
+Ordinary setup is NOT closed:
+  clock_27m Fmax 20.579 MHz vs 27 MHz; worst setup -11.555 ns.
+  Critical path from audio DSP product through magnitude/gain arithmetic.
+  video_serial Fmax 100.572 MHz vs 126 MHz.
+  psram_user Fmax 48.096 MHz vs 40.501 MHz.
+  video_pixel Fmax 44.402 MHz vs 25.2 MHz.
+  41 system and 4 video serial setup endpoints violate timing.
+  Vendor PHY reset recovery remains unresolved.
+Hold: zero violating endpoints, minimum +0.049 ns.
+The previous initialization synchronizer hold issue is no longer reported.
+F05.1 adds staged product/magnitude arithmetic and simplifies the serial
+timing counter/decoder path; the actual post-route improvement is unknown.
+The resource constraint is serious, especially CLS.
+No physical hardware test or timing sign-off.

@@ -1,0 +1,2392 @@
+
+-- Running command `read_verilog stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v' --
+
+1. Executing Verilog-2005 frontend: stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v
+Parsing Verilog input from `stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_debug_uart'.
+Successfully finished Verilog frontend.
+
+-- Running command `synth_gowin -top ahn8_debug_uart -nowidelut' --
+
+2. Executing SYNTH_GOWIN pass.
+
+2.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF_HS'.
+Generating RTLIL representation for module `\MIPI_IBUF_LP'.
+Generating RTLIL representation for module `\MIPI_OBUF'.
+Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Generating RTLIL representation for module `\DLL'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\FLASH96K'.
+Generating RTLIL representation for module `\FLASH256K'.
+Generating RTLIL representation for module `\FLASH608K'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\DHCENC'.
+Generating RTLIL representation for module `\FLASH64K'.
+Generating RTLIL representation for module `\FLASH64KZ'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \ahn8_debug_uart
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \ahn8_debug_uart
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 27 switch rules as full_case in process $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176 in module ahn8_debug_uart.
+Marked 2 switch rules as full_case in process $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157 in module ahn8_debug_uart.
+Marked 11 switch rules as full_case in process $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100 in module ahn8_debug_uart.
+Marked 2 switch rules as full_case in process $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:68$proc$52 in module ahn8_debug_uart.
+Removed a total of 0 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 1 assignment to connection.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~62 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+     1/15: $0\step_start[0:0]
+     2/15: $0\step_seen[0:0]
+     3/15: $0\last_step_token[7:0]
+     4/15: $0\regs_valid[0:0]
+     5/15: $0\step_result_snapshot[1:0]
+     6/15: $0\control_error[1:0]
+     7/15: $0\mem_address[23:0]
+     8/15: $0\mem_state[1:0]
+     9/15: $0\reply[0:0]
+    10/15: $0\status_snapshot[7:0]
+    11/15: $0\sequence_id[7:0]
+    12/15: $0\command[7:0]
+    13/15: $0\age[6:0]
+    14/15: $0\pos[4:0]
+    15/15: $0\halt_request[0:0]
+Creating decoders for process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157'.
+     1/2: $0\crc_bits[3:0]
+     2/2: $0\crc[15:0]
+Creating decoders for process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+     1/6: $0\rx_sync[0:0]
+     2/6: $0\rx_meta[0:0]
+     3/6: $0\bit_phase[3:0]
+     4/6: $0\shift[7:0]
+     5/6: $0\divider[7:0]
+     6/6: $0\tx[0:0]
+Creating decoders for process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:68$proc$52'.
+     1/2: $2\outbyte[7:0]
+     2/2: $1\outbyte[7:0]
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\ahn8_debug_uart.\outbyte' from process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:68$proc$52'.
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahn8_debug_uart.\halt_request' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1257' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\step_start' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1258' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\pos' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1259' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\age' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1260' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\command' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1261' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\sequence_id' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1262' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\status_snapshot' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1263' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\reply' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1264' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\mem_state' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1265' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\mem_address' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1266' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\control_error' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1267' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\step_result_snapshot' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1268' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\regs_valid' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1269' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\last_step_token' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1270' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\step_seen' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+  created $dff cell `$procdff$1271' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\crc' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157'.
+  created $dff cell `$procdff$1272' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\crc_bits' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157'.
+  created $dff cell `$procdff$1273' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\tx' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1274' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\rx_meta' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1275' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\rx_sync' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1276' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\divider' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1277' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\shift' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1278' with positive edge clock.
+Creating register for signal `\ahn8_debug_uart.\bit_phase' using process `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+  created $dff cell `$procdff$1279' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 41 empty switches in `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+Removing empty process `ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:152$proc$176'.
+Found and cleaned up 3 empty switches in `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157'.
+Removing empty process `ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:142$proc$157'.
+Found and cleaned up 16 empty switches in `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+Removing empty process `ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:107$proc$100'.
+Found and cleaned up 2 empty switches in `\ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:68$proc$52'.
+Removing empty process `ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:68$proc$52'.
+Cleaned up 62 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~43 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_debug_uart...
+Found and reported 0 problems.
+
+2.6. Executing FLATTEN pass (flatten design).
+
+2.7. Executing TRIBUF pass.
+
+2.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~1 debug messages>
+
+2.10. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_debug_uart...
+Found and reported 0 problems.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 6 unused cells and 273 unused wires.
+<suppressed ~8 debug messages>
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 550 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 474 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 472 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 471 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+<suppressed ~237 debug messages>
+Removed a total of 79 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $procmux$954: \reply -> 1'1
+      Replacing known input bits on port A of cell $procmux$952: \reply -> 1'1
+      Replacing known input bits on port B of cell $procmux$940: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$937: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$932: \reply -> 1'0
+      Replacing known input bits on port B of cell $procmux$929: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$926: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$924: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$921: \reply -> 1'0
+      Replacing known input bits on port A of cell $procmux$919: \reply -> 1'0
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~278 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 471 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 77 unused wires.
+<suppressed ~1 debug messages>
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~278 debug messages>
+
+2.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 471 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing FSM pass (extract and optimize FSM).
+
+2.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register ahn8_debug_uart.control_error.
+Found FSM state register ahn8_debug_uart.mem_state.
+
+2.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\control_error' from module `\ahn8_debug_uart'.
+  found $dff cell for state register: $procdff$1267
+  root of input selection tree: $0\control_error[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: \reply
+  found ctrl input: $procmux$1013_CMP
+  found ctrl input: $procmux$1010_CMP
+  found ctrl input: \gap_expired
+  found ctrl input: \rx_stop
+  found ctrl input: \rx_sync
+  found ctrl input: $procmux$1060_CMP
+  found ctrl input: $procmux$1136_CMP
+  found ctrl input: \step
+  found ctrl input: \access_command
+  found ctrl input: \regs
+  found ctrl input: \control
+  found state code: 2'00
+  found ctrl input: $procmux$1123_CMP
+  found state code: 2'10
+  found ctrl input: $procmux$781_CMP
+  found ctrl input: \range_ok
+  found state code: 2'11
+  found ctrl input: \access_ok
+  found ctrl input: \step_duplicate
+  found ctrl input: $procmux$615_CMP
+  found ctrl input: $procmux$612_CMP
+  found state code: 2'01
+  found ctrl input: \mem_rsp_valid
+  found ctrl input: \mem_error
+  found ctrl input: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:184$logic_or$218_Y
+  found ctrl input: \reg_access
+  found ctrl input: \mem_ready
+  found ctrl output: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:55$eq$38_Y
+  found ctrl output: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$58_Y
+  found ctrl output: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$59_Y
+  ctrl inputs: { $procmux$1136_CMP $procmux$1123_CMP $procmux$1060_CMP $procmux$1013_CMP $procmux$1010_CMP $procmux$781_CMP $procmux$615_CMP $procmux$612_CMP $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:184$logic_or$218_Y \gap_expired \rx_stop \step_duplicate \access_command \range_ok \access_ok \reg_access \regs \step \control \reply \rx_sync \mem_error \mem_rsp_valid \mem_ready \rst }
+  ctrl outputs: { $0\control_error[1:0] $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$59_Y $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$58_Y $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:55$eq$38_Y }
+  transition:       2'00 25'---00----00--------0----0 ->       2'00 5'00001
+  transition:       2'00 25'---00----01--------00---0 ->       2'00 5'00001
+  transition:       2'00 25'--000----01--------01---0 ->       2'00 5'00001
+  transition:       2'00 25'0-100----01--------01---0 ->       2'00 5'00001
+  transition:       2'00 25'1-100----01-0---00001---0 ->       2'00 5'00001
+  transition:       2'00 25'10100----01-0---00101---0 ->       2'00 5'00001
+  transition:       2'00 25'11100----01-0---00101---0 ->       2'10 5'10001
+  transition:       2'00 25'1-1000---01-0---10-01---0 ->       2'00 5'00001
+  transition:       2'00 25'1-1001---01-0---10-01---0 ->       2'10 5'10001
+  transition:       2'00 25'1-100----01-10---0-01---0 ->       2'11 5'11001
+  transition:       2'00 25'1-100----01-110--0-01---0 ->       2'10 5'10001
+  transition:       2'00 25'1-100----01-111--0-01---0 ->       2'00 5'00001
+  transition:       2'00 25'1-100-00-010-----1-01---0 ->       2'00 5'00001
+  transition:       2'00 25'1-100-01-010-----1-01---0 ->       2'10 5'10001
+  transition:       2'00 25'1-100-1--010-----1-01---0 ->       2'01 5'01001
+  transition:       2'00 25'1-100----011-----1-01---0 ->       2'00 5'00001
+  transition:       2'00 25'---00----1---------0----0 ->       2'00 5'00001
+  transition:       2'00 25'---01--------------0--0-0 ->       2'00 5'00001
+  transition:       2'00 25'---01---0----------0-01-0 ->       2'00 5'00001
+  transition:       2'00 25'---01---1----------0-01-0 ->       2'10 5'10001
+  transition:       2'00 25'---01--------------0-11-0 ->       2'11 5'11001
+  transition:       2'00 25'---1----------0----0----0 ->       2'10 5'10001
+  transition:       2'00 25'---1-----0----10---0---00 ->       2'00 5'00001
+  transition:       2'00 25'---1-----1----10---0---00 ->       2'11 5'11001
+  transition:       2'00 25'---1----------10---0---10 ->       2'00 5'00001
+  transition:       2'00 25'---1----------11---0----0 ->       2'00 5'00001
+  transition:       2'00 25'-------------------1----0 ->       2'00 5'00001
+  transition:       2'00 25'------------------------1 ->       2'00 5'00001
+  transition:       2'10 25'---00----00--------0----0 ->       2'10 5'10100
+  transition:       2'10 25'---00----01--------00---0 ->       2'10 5'10100
+  transition:       2'10 25'--000----01--------01---0 ->       2'10 5'10100
+  transition:       2'10 25'0-100----01--------01---0 ->       2'10 5'10100
+  transition:       2'10 25'1-100----01-0---00001---0 ->       2'00 5'00100
+  transition:       2'10 25'10100----01-0---00101---0 ->       2'00 5'00100
+  transition:       2'10 25'11100----01-0---00101---0 ->       2'10 5'10100
+  transition:       2'10 25'1-1000---01-0---10-01---0 ->       2'00 5'00100
+  transition:       2'10 25'1-1001---01-0---10-01---0 ->       2'10 5'10100
+  transition:       2'10 25'1-100----01-10---0-01---0 ->       2'11 5'11100
+  transition:       2'10 25'1-100----01-110--0-01---0 ->       2'10 5'10100
+  transition:       2'10 25'1-100----01-111--0-01---0 ->       2'00 5'00100
+  transition:       2'10 25'1-100-00-010-----1-01---0 ->       2'00 5'00100
+  transition:       2'10 25'1-100-01-010-----1-01---0 ->       2'10 5'10100
+  transition:       2'10 25'1-100-1--010-----1-01---0 ->       2'01 5'01100
+  transition:       2'10 25'1-100----011-----1-01---0 ->       2'00 5'00100
+  transition:       2'10 25'---00----1---------0----0 ->       2'10 5'10100
+  transition:       2'10 25'---01--------------0--0-0 ->       2'10 5'10100
+  transition:       2'10 25'---01---0----------0-01-0 ->       2'00 5'00100
+  transition:       2'10 25'---01---1----------0-01-0 ->       2'10 5'10100
+  transition:       2'10 25'---01--------------0-11-0 ->       2'11 5'11100
+  transition:       2'10 25'---1----------0----0----0 ->       2'10 5'10100
+  transition:       2'10 25'---1-----0----10---0---00 ->       2'10 5'10100
+  transition:       2'10 25'---1-----1----10---0---00 ->       2'11 5'11100
+  transition:       2'10 25'---1----------10---0---10 ->       2'10 5'10100
+  transition:       2'10 25'---1----------11---0----0 ->       2'10 5'10100
+  transition:       2'10 25'-------------------1----0 ->       2'10 5'10100
+  transition:       2'10 25'------------------------1 ->       2'00 5'00100
+  transition:       2'01 25'---00----00--------0----0 ->       2'01 5'01010
+  transition:       2'01 25'---00----01--------00---0 ->       2'01 5'01010
+  transition:       2'01 25'--000----01--------01---0 ->       2'01 5'01010
+  transition:       2'01 25'0-100----01--------01---0 ->       2'01 5'01010
+  transition:       2'01 25'1-100----01-0---00001---0 ->       2'00 5'00010
+  transition:       2'01 25'10100----01-0---00101---0 ->       2'00 5'00010
+  transition:       2'01 25'11100----01-0---00101---0 ->       2'10 5'10010
+  transition:       2'01 25'1-1000---01-0---10-01---0 ->       2'00 5'00010
+  transition:       2'01 25'1-1001---01-0---10-01---0 ->       2'10 5'10010
+  transition:       2'01 25'1-100----01-10---0-01---0 ->       2'11 5'11010
+  transition:       2'01 25'1-100----01-110--0-01---0 ->       2'10 5'10010
+  transition:       2'01 25'1-100----01-111--0-01---0 ->       2'00 5'00010
+  transition:       2'01 25'1-100-00-010-----1-01---0 ->       2'00 5'00010
+  transition:       2'01 25'1-100-01-010-----1-01---0 ->       2'10 5'10010
+  transition:       2'01 25'1-100-1--010-----1-01---0 ->       2'01 5'01010
+  transition:       2'01 25'1-100----011-----1-01---0 ->       2'00 5'00010
+  transition:       2'01 25'---00----1---------0----0 ->       2'01 5'01010
+  transition:       2'01 25'---01--------------0--0-0 ->       2'01 5'01010
+  transition:       2'01 25'---01---0----------0-01-0 ->       2'00 5'00010
+  transition:       2'01 25'---01---1----------0-01-0 ->       2'10 5'10010
+  transition:       2'01 25'---01--------------0-11-0 ->       2'11 5'11010
+  transition:       2'01 25'---1----------0----0----0 ->       2'10 5'10010
+  transition:       2'01 25'---1-----0----10---0---00 ->       2'01 5'01010
+  transition:       2'01 25'---1-----1----10---0---00 ->       2'11 5'11010
+  transition:       2'01 25'---1----------10---0---10 ->       2'01 5'01010
+  transition:       2'01 25'---1----------11---0----0 ->       2'01 5'01010
+  transition:       2'01 25'-------------------1----0 ->       2'01 5'01010
+  transition:       2'01 25'------------------------1 ->       2'00 5'00010
+  transition:       2'11 25'---00----00--------0----0 ->       2'11 5'11000
+  transition:       2'11 25'---00----01--------00---0 ->       2'11 5'11000
+  transition:       2'11 25'--000----01--------01---0 ->       2'11 5'11000
+  transition:       2'11 25'0-100----01--------01---0 ->       2'11 5'11000
+  transition:       2'11 25'1-100----01-0---00001---0 ->       2'00 5'00000
+  transition:       2'11 25'10100----01-0---00101---0 ->       2'00 5'00000
+  transition:       2'11 25'11100----01-0---00101---0 ->       2'10 5'10000
+  transition:       2'11 25'1-1000---01-0---10-01---0 ->       2'00 5'00000
+  transition:       2'11 25'1-1001---01-0---10-01---0 ->       2'10 5'10000
+  transition:       2'11 25'1-100----01-10---0-01---0 ->       2'11 5'11000
+  transition:       2'11 25'1-100----01-110--0-01---0 ->       2'10 5'10000
+  transition:       2'11 25'1-100----01-111--0-01---0 ->       2'00 5'00000
+  transition:       2'11 25'1-100-00-010-----1-01---0 ->       2'00 5'00000
+  transition:       2'11 25'1-100-01-010-----1-01---0 ->       2'10 5'10000
+  transition:       2'11 25'1-100-1--010-----1-01---0 ->       2'01 5'01000
+  transition:       2'11 25'1-100----011-----1-01---0 ->       2'00 5'00000
+  transition:       2'11 25'---00----1---------0----0 ->       2'11 5'11000
+  transition:       2'11 25'---01--------------0--0-0 ->       2'11 5'11000
+  transition:       2'11 25'---01---0----------0-01-0 ->       2'00 5'00000
+  transition:       2'11 25'---01---1----------0-01-0 ->       2'10 5'10000
+  transition:       2'11 25'---01--------------0-11-0 ->       2'11 5'11000
+  transition:       2'11 25'---1----------0----0----0 ->       2'10 5'10000
+  transition:       2'11 25'---1-----0----10---0---00 ->       2'11 5'11000
+  transition:       2'11 25'---1-----1----10---0---00 ->       2'11 5'11000
+  transition:       2'11 25'---1----------10---0---10 ->       2'11 5'11000
+  transition:       2'11 25'---1----------11---0----0 ->       2'11 5'11000
+  transition:       2'11 25'-------------------1----0 ->       2'11 5'11000
+  transition:       2'11 25'------------------------1 ->       2'00 5'00000
+Extracting FSM `\mem_state' from module `\ahn8_debug_uart'.
+  found $dff cell for state register: $procdff$1265
+  root of input selection tree: $0\mem_state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: \reply
+  found ctrl input: $procmux$1013_CMP
+  found ctrl input: $procmux$1010_CMP
+  found ctrl input: \gap_expired
+  found ctrl input: \rx_stop
+  found ctrl input: \rx_sync
+  found ctrl input: $procmux$1060_CMP
+  found ctrl input: $procmux$1136_CMP
+  found ctrl input: \step
+  found ctrl input: \access_command
+  found ctrl input: \range_ok
+  found ctrl input: \access_ok
+  found state code: 2'01
+  found ctrl input: \mem_rsp_valid
+  found state code: 2'00
+  found ctrl input: \reg_access
+  found ctrl input: \mem_ready
+  found state code: 2'10
+  found ctrl output: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:100$eq$74_Y
+  found ctrl output: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:160$ne$181_Y
+  found ctrl output: $procmux$1013_CMP
+  found ctrl output: $procmux$1010_CMP
+  ctrl inputs: { $procmux$1136_CMP $procmux$1060_CMP \gap_expired \rx_stop \access_command \range_ok \access_ok \reg_access \step \reply \rx_sync \mem_rsp_valid \mem_ready \rst }
+  ctrl outputs: { $procmux$1013_CMP $procmux$1010_CMP $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:160$ne$181_Y $0\mem_state[1:0] $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:100$eq$74_Y }
+  transition:       2'00 14'--00-----0---0 ->       2'00 6'001001
+  transition:       2'00 14'--01-----00--0 ->       2'00 6'001001
+  transition:       2'00 14'-001-----01--0 ->       2'00 6'001001
+  transition:       2'00 14'0101-----01--0 ->       2'00 6'001001
+  transition:       2'00 14'11010---001--0 ->       2'00 6'001001
+  transition:       2'00 14'110110--001--0 ->       2'00 6'001001
+  transition:       2'00 14'1101110-001--0 ->       2'00 6'001001
+  transition:       2'00 14'1101111-001--0 ->       2'01 6'001011
+  transition:       2'00 14'1101----101--0 ->       2'00 6'001001
+  transition:       2'00 14'--1------0---0 ->       2'00 6'001001
+  transition:       2'00 14'---------1---0 ->       2'00 6'001001
+  transition:       2'00 14'-------------1 ->       2'00 6'001001
+  transition:       2'10 14'---------0-0-0 ->       2'10 6'011100
+  transition:       2'10 14'---------0-1-0 ->       2'00 6'011000
+  transition:       2'10 14'---------1---0 ->       2'10 6'011100
+  transition:       2'10 14'-------------1 ->       2'00 6'011000
+  transition:       2'01 14'------0--0---0 ->       2'00 6'100000
+  transition:       2'01 14'--0---10-0--00 ->       2'01 6'100010
+  transition:       2'01 14'--1---10-0--00 ->       2'00 6'100000
+  transition:       2'01 14'------10-0--10 ->       2'10 6'100100
+  transition:       2'01 14'------11-0---0 ->       2'00 6'100000
+  transition:       2'01 14'---------1---0 ->       2'01 6'100010
+  transition:       2'01 14'-------------1 ->       2'00 6'100000
+
+2.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\mem_state$1285' from module `\ahn8_debug_uart'.
+Optimizing FSM `$fsm$\control_error$1280' from module `\ahn8_debug_uart'.
+  Merging pattern 25'---1-----0----10---0---00 and 25'---1-----1----10---0---00 from group (3 3 5'11000).
+  Merging pattern 25'---1-----1----10---0---00 and 25'---1-----0----10---0---00 from group (3 3 5'11000).
+  Merging pattern 25'---1----------10---0---00 and 25'---1----------10---0---10 from group (3 3 5'11000).
+  Merging pattern 25'---1----------10---0---10 and 25'---1----------10---0---00 from group (3 3 5'11000).
+  Merging pattern 25'---1----------10---0----0 and 25'---1----------11---0----0 from group (3 3 5'11000).
+  Merging pattern 25'---1----------11---0----0 and 25'---1----------10---0----0 from group (3 3 5'11000).
+
+2.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 54 unused cells and 54 unused wires.
+<suppressed ~55 debug messages>
+
+2.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\control_error$1280' from module `\ahn8_debug_uart'.
+  Removing unused output signal $0\control_error[1:0] [0].
+  Removing unused output signal $0\control_error[1:0] [1].
+Optimizing FSM `$fsm$\mem_state$1285' from module `\ahn8_debug_uart'.
+  Removing unused output signal $0\mem_state[1:0] [0].
+  Removing unused output signal $0\mem_state[1:0] [1].
+
+2.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\control_error$1280' from module `\ahn8_debug_uart' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+Recoding FSM `$fsm$\mem_state$1285' from module `\ahn8_debug_uart' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> --1
+  10 -> -1-
+  01 -> 1--
+
+2.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\control_error$1280' from module `ahn8_debug_uart':
+-------------------------------------
+
+  Information on FSM $fsm$\control_error$1280 (\control_error):
+
+  Number of input signals:   25
+  Number of output signals:   3
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: \mem_ready
+    2: \mem_rsp_valid
+    3: \mem_error
+    4: \rx_sync
+    5: \reply
+    6: \control
+    7: \step
+    8: \regs
+    9: \reg_access
+   10: \access_ok
+   11: \range_ok
+   12: \access_command
+   13: \step_duplicate
+   14: \rx_stop
+   15: \gap_expired
+   16: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:184$logic_or$218_Y
+   17: $procmux$612_CMP
+   18: $procmux$615_CMP
+   19: $procmux$781_CMP
+   20: $procmux$1010_CMP
+   21: $procmux$1013_CMP
+   22: $procmux$1060_CMP
+   23: $procmux$1123_CMP
+   24: $procmux$1136_CMP
+
+  Output signals:
+    0: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:55$eq$38_Y
+    1: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$58_Y
+    2: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$eq$59_Y
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 25'---1-----0----10---0---00   ->     0 3'001
+      1:     0 25'---1----------10---0---10   ->     0 3'001
+      2:     0 25'---01--------------0--0-0   ->     0 3'001
+      3:     0 25'---01---0----------0-01-0   ->     0 3'001
+      4:     0 25'---00----01--------00---0   ->     0 3'001
+      5:     0 25'1-100----01-0---00001---0   ->     0 3'001
+      6:     0 25'10100----01-0---00101---0   ->     0 3'001
+      7:     0 25'1-1000---01-0---10-01---0   ->     0 3'001
+      8:     0 25'1-100----01-111--0-01---0   ->     0 3'001
+      9:     0 25'1-100-00-010-----1-01---0   ->     0 3'001
+     10:     0 25'1-100----011-----1-01---0   ->     0 3'001
+     11:     0 25'--000----01--------01---0   ->     0 3'001
+     12:     0 25'0-100----01--------01---0   ->     0 3'001
+     13:     0 25'---1----------11---0----0   ->     0 3'001
+     14:     0 25'---00----00--------0----0   ->     0 3'001
+     15:     0 25'---00----1---------0----0   ->     0 3'001
+     16:     0 25'-------------------1----0   ->     0 3'001
+     17:     0 25'------------------------1   ->     0 3'001
+     18:     0 25'---01---1----------0-01-0   ->     1 3'001
+     19:     0 25'11100----01-0---00101---0   ->     1 3'001
+     20:     0 25'1-1001---01-0---10-01---0   ->     1 3'001
+     21:     0 25'1-100----01-110--0-01---0   ->     1 3'001
+     22:     0 25'1-100-01-010-----1-01---0   ->     1 3'001
+     23:     0 25'---1----------0----0----0   ->     1 3'001
+     24:     0 25'1-100-1--010-----1-01---0   ->     2 3'001
+     25:     0 25'---1-----1----10---0---00   ->     3 3'001
+     26:     0 25'---01--------------0-11-0   ->     3 3'001
+     27:     0 25'1-100----01-10---0-01---0   ->     3 3'001
+     28:     1 25'---01---0----------0-01-0   ->     0 3'100
+     29:     1 25'1-100----01-0---00001---0   ->     0 3'100
+     30:     1 25'10100----01-0---00101---0   ->     0 3'100
+     31:     1 25'1-1000---01-0---10-01---0   ->     0 3'100
+     32:     1 25'1-100----01-111--0-01---0   ->     0 3'100
+     33:     1 25'1-100-00-010-----1-01---0   ->     0 3'100
+     34:     1 25'1-100----011-----1-01---0   ->     0 3'100
+     35:     1 25'------------------------1   ->     0 3'100
+     36:     1 25'---1-----0----10---0---00   ->     1 3'100
+     37:     1 25'---1----------10---0---10   ->     1 3'100
+     38:     1 25'---01--------------0--0-0   ->     1 3'100
+     39:     1 25'---01---1----------0-01-0   ->     1 3'100
+     40:     1 25'---00----01--------00---0   ->     1 3'100
+     41:     1 25'11100----01-0---00101---0   ->     1 3'100
+     42:     1 25'1-1001---01-0---10-01---0   ->     1 3'100
+     43:     1 25'1-100----01-110--0-01---0   ->     1 3'100
+     44:     1 25'1-100-01-010-----1-01---0   ->     1 3'100
+     45:     1 25'--000----01--------01---0   ->     1 3'100
+     46:     1 25'0-100----01--------01---0   ->     1 3'100
+     47:     1 25'---1----------11---0----0   ->     1 3'100
+     48:     1 25'---1----------0----0----0   ->     1 3'100
+     49:     1 25'---00----00--------0----0   ->     1 3'100
+     50:     1 25'---00----1---------0----0   ->     1 3'100
+     51:     1 25'-------------------1----0   ->     1 3'100
+     52:     1 25'1-100-1--010-----1-01---0   ->     2 3'100
+     53:     1 25'---1-----1----10---0---00   ->     3 3'100
+     54:     1 25'---01--------------0-11-0   ->     3 3'100
+     55:     1 25'1-100----01-10---0-01---0   ->     3 3'100
+     56:     2 25'---01---0----------0-01-0   ->     0 3'010
+     57:     2 25'1-100----01-0---00001---0   ->     0 3'010
+     58:     2 25'10100----01-0---00101---0   ->     0 3'010
+     59:     2 25'1-1000---01-0---10-01---0   ->     0 3'010
+     60:     2 25'1-100----01-111--0-01---0   ->     0 3'010
+     61:     2 25'1-100-00-010-----1-01---0   ->     0 3'010
+     62:     2 25'1-100----011-----1-01---0   ->     0 3'010
+     63:     2 25'------------------------1   ->     0 3'010
+     64:     2 25'---01---1----------0-01-0   ->     1 3'010
+     65:     2 25'11100----01-0---00101---0   ->     1 3'010
+     66:     2 25'1-1001---01-0---10-01---0   ->     1 3'010
+     67:     2 25'1-100----01-110--0-01---0   ->     1 3'010
+     68:     2 25'1-100-01-010-----1-01---0   ->     1 3'010
+     69:     2 25'---1----------0----0----0   ->     1 3'010
+     70:     2 25'---1-----0----10---0---00   ->     2 3'010
+     71:     2 25'---1----------10---0---10   ->     2 3'010
+     72:     2 25'---01--------------0--0-0   ->     2 3'010
+     73:     2 25'---00----01--------00---0   ->     2 3'010
+     74:     2 25'1-100-1--010-----1-01---0   ->     2 3'010
+     75:     2 25'--000----01--------01---0   ->     2 3'010
+     76:     2 25'0-100----01--------01---0   ->     2 3'010
+     77:     2 25'---1----------11---0----0   ->     2 3'010
+     78:     2 25'---00----00--------0----0   ->     2 3'010
+     79:     2 25'---00----1---------0----0   ->     2 3'010
+     80:     2 25'-------------------1----0   ->     2 3'010
+     81:     2 25'---1-----1----10---0---00   ->     3 3'010
+     82:     2 25'---01--------------0-11-0   ->     3 3'010
+     83:     2 25'1-100----01-10---0-01---0   ->     3 3'010
+     84:     3 25'---01---0----------0-01-0   ->     0 3'000
+     85:     3 25'1-100----01-0---00001---0   ->     0 3'000
+     86:     3 25'10100----01-0---00101---0   ->     0 3'000
+     87:     3 25'1-1000---01-0---10-01---0   ->     0 3'000
+     88:     3 25'1-100----01-111--0-01---0   ->     0 3'000
+     89:     3 25'1-100-00-010-----1-01---0   ->     0 3'000
+     90:     3 25'1-100----011-----1-01---0   ->     0 3'000
+     91:     3 25'------------------------1   ->     0 3'000
+     92:     3 25'---01---1----------0-01-0   ->     1 3'000
+     93:     3 25'11100----01-0---00101---0   ->     1 3'000
+     94:     3 25'1-1001---01-0---10-01---0   ->     1 3'000
+     95:     3 25'1-100----01-110--0-01---0   ->     1 3'000
+     96:     3 25'1-100-01-010-----1-01---0   ->     1 3'000
+     97:     3 25'---1----------0----0----0   ->     1 3'000
+     98:     3 25'1-100-1--010-----1-01---0   ->     2 3'000
+     99:     3 25'---01--------------0--0-0   ->     3 3'000
+    100:     3 25'---01--------------0-11-0   ->     3 3'000
+    101:     3 25'---00----01--------00---0   ->     3 3'000
+    102:     3 25'1-100----01-10---0-01---0   ->     3 3'000
+    103:     3 25'--000----01--------01---0   ->     3 3'000
+    104:     3 25'0-100----01--------01---0   ->     3 3'000
+    105:     3 25'---1----------1----0----0   ->     3 3'000
+    106:     3 25'---00----00--------0----0   ->     3 3'000
+    107:     3 25'---00----1---------0----0   ->     3 3'000
+    108:     3 25'-------------------1----0   ->     3 3'000
+
+-------------------------------------
+
+FSM `$fsm$\mem_state$1285' from module `ahn8_debug_uart':
+-------------------------------------
+
+  Information on FSM $fsm$\mem_state$1285 (\mem_state):
+
+  Number of input signals:   14
+  Number of output signals:   4
+  Number of state bits:       3
+
+  Input signals:
+    0: \rst
+    1: \mem_ready
+    2: \mem_rsp_valid
+    3: \rx_sync
+    4: \reply
+    5: \step
+    6: \reg_access
+    7: \access_ok
+    8: \range_ok
+    9: \access_command
+   10: \rx_stop
+   11: \gap_expired
+   12: $procmux$1060_CMP
+   13: $procmux$1136_CMP
+
+  Output signals:
+    0: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:100$eq$74_Y
+    1: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:160$ne$181_Y
+    2: $procmux$1010_CMP
+    3: $procmux$1013_CMP
+
+  State encoding:
+    0:      3'--1  <RESET STATE>
+    1:      3'-1-
+    2:      3'1--
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 14'--01-----00--0   ->     0 4'0011
+      1:     0 14'1101110-001--0   ->     0 4'0011
+      2:     0 14'110110--001--0   ->     0 4'0011
+      3:     0 14'11010---001--0   ->     0 4'0011
+      4:     0 14'1101----101--0   ->     0 4'0011
+      5:     0 14'-001-----01--0   ->     0 4'0011
+      6:     0 14'0101-----01--0   ->     0 4'0011
+      7:     0 14'--00-----0---0   ->     0 4'0011
+      8:     0 14'--1------0---0   ->     0 4'0011
+      9:     0 14'---------1---0   ->     0 4'0011
+     10:     0 14'-------------1   ->     0 4'0011
+     11:     0 14'1101111-001--0   ->     2 4'0011
+     12:     1 14'---------0-1-0   ->     0 4'0110
+     13:     1 14'-------------1   ->     0 4'0110
+     14:     1 14'---------0-0-0   ->     1 4'0110
+     15:     1 14'---------1---0   ->     1 4'0110
+     16:     2 14'--1---10-0--00   ->     0 4'1000
+     17:     2 14'------11-0---0   ->     0 4'1000
+     18:     2 14'------0--0---0   ->     0 4'1000
+     19:     2 14'-------------1   ->     0 4'1000
+     20:     2 14'------10-0--10   ->     1 4'1000
+     21:     2 14'--0---10-0--00   ->     2 4'1000
+     22:     2 14'---------1---0   ->     2 4'1000
+
+-------------------------------------
+
+2.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\control_error$1280' from module `\ahn8_debug_uart'.
+Mapping FSM `$fsm$\mem_state$1285' from module `\ahn8_debug_uart'.
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~9 debug messages>
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 560 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 530 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~231 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 530 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1271 ($dff) from module ahn8_debug_uart (D = $procmux$677_Y, Q = \step_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1577 ($sdff) from module ahn8_debug_uart (D = 1'1, Q = \step_seen).
+Adding EN signal on $procdff$1278 ($dff) from module ahn8_debug_uart (D = $0\shift[7:0], Q = \shift).
+Adding SRST signal on $procdff$1279 ($dff) from module ahn8_debug_uart (D = $procmux$1195_Y [0], Q = \bit_phase [0], rval = 1'0).
+Adding SRST signal on $procdff$1279 ($dff) from module ahn8_debug_uart (D = $procmux$1192_Y [3:1], Q = \bit_phase [3:1], rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$1599 ($sdff) from module ahn8_debug_uart (D = $procmux$1192_Y [3:1], Q = \bit_phase [3:1]).
+Adding EN signal on $auto$ff.cc:337:slice$1598 ($sdff) from module ahn8_debug_uart (D = $procmux$1195_Y [0], Q = \bit_phase [0]).
+Adding SRST signal on $procdff$1277 ($dff) from module ahn8_debug_uart (D = { $procmux$1214_Y [6:4] $procmux$1214_Y [2] }, Q = { \divider [6:4] \divider [2] }, rval = 4'0000).
+Adding SRST signal on $procdff$1277 ($dff) from module ahn8_debug_uart (D = { $procmux$1211_Y [7] $procmux$1211_Y [3] $procmux$1211_Y [0] }, Q = { \divider [7] \divider [3] \divider [0] }, rval = 3'000).
+Adding SRST signal on $procdff$1277 ($dff) from module ahn8_debug_uart (D = $procmux$1208_Y [1], Q = \divider [1], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1620 ($sdff) from module ahn8_debug_uart (D = $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:113$sub$102_Y [1], Q = \divider [1]).
+Adding EN signal on $auto$ff.cc:337:slice$1617 ($sdff) from module ahn8_debug_uart (D = { $procmux$1211_Y [7] $procmux$1211_Y [3] $procmux$1211_Y [0] }, Q = { \divider [7] \divider [3] \divider [0] }).
+Adding EN signal on $auto$ff.cc:337:slice$1616 ($sdff) from module ahn8_debug_uart (D = { $procmux$1214_Y [6:4] $procmux$1214_Y [2] }, Q = { \divider [6:4] \divider [2] }).
+Adding SRST signal on $procdff$1276 ($dff) from module ahn8_debug_uart (D = \rx_meta, Q = \rx_sync, rval = 1'1).
+Adding SRST signal on $procdff$1275 ($dff) from module ahn8_debug_uart (D = \rx, Q = \rx_meta, rval = 1'1).
+Adding SRST signal on $procdff$1274 ($dff) from module ahn8_debug_uart (D = $procmux$1225_Y, Q = \tx, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$1632 ($sdff) from module ahn8_debug_uart (D = $procmux$1225_Y, Q = \tx).
+Adding SRST signal on $procdff$1273 ($dff) from module ahn8_debug_uart (D = $procmux$1159_Y [2:0], Q = \crc_bits [2:0], rval = 3'000).
+Adding SRST signal on $procdff$1273 ($dff) from module ahn8_debug_uart (D = $procmux$1162_Y [3], Q = \crc_bits [3], rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1639 ($sdff) from module ahn8_debug_uart (D = $procmux$1162_Y [3], Q = \crc_bits [3]).
+Adding EN signal on $auto$ff.cc:337:slice$1636 ($sdff) from module ahn8_debug_uart (D = $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:147$sub$162_Y [2:0], Q = \crc_bits [2:0]).
+Adding SRST signal on $procdff$1272 ($dff) from module ahn8_debug_uart (D = $procmux$1170_Y, Q = \crc, rval = 16'1111111111111111).
+Adding EN signal on $auto$ff.cc:337:slice$1644 ($sdff) from module ahn8_debug_uart (D = $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:146$xor$161_Y, Q = \crc).
+Adding SRST signal on $procdff$1270 ($dff) from module ahn8_debug_uart (D = $procmux$714_Y, Q = \last_step_token, rval = 8'11111111).
+Adding EN signal on $auto$ff.cc:337:slice$1650 ($sdff) from module ahn8_debug_uart (D = \sequence_id, Q = \last_step_token).
+Adding SRST signal on $procdff$1269 ($dff) from module ahn8_debug_uart (D = $procmux$743_Y, Q = \regs_valid, rval = 1'0).
+Adding SRST signal on $procdff$1268 ($dff) from module ahn8_debug_uart (D = $procmux$768_Y, Q = \step_result_snapshot, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$1669 ($sdff) from module ahn8_debug_uart (D = \step_result, Q = \step_result_snapshot).
+Adding SRST signal on $procdff$1266 ($dff) from module ahn8_debug_uart (D = $procmux$863_Y, Q = \mem_address, rval = 24'000000000000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$1681 ($sdff) from module ahn8_debug_uart (D = { \shift \mem_address [23:8] }, Q = \mem_address).
+Adding SRST signal on $procdff$1264 ($dff) from module ahn8_debug_uart (D = $procmux$956_Y, Q = \reply, rval = 1'0).
+Adding SRST signal on $procdff$1263 ($dff) from module ahn8_debug_uart (D = $procmux$986_Y, Q = \status_snapshot, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1694 ($sdff) from module ahn8_debug_uart (D = $procmux$980_Y, Q = \status_snapshot).
+Adding SRST signal on $procdff$1262 ($dff) from module ahn8_debug_uart (D = $procmux$1015_Y, Q = \sequence_id, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1716 ($sdff) from module ahn8_debug_uart (D = \shift, Q = \sequence_id).
+Adding SRST signal on $procdff$1261 ($dff) from module ahn8_debug_uart (D = $procmux$1045_Y, Q = \command, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$1728 ($sdff) from module ahn8_debug_uart (D = \shift, Q = \command).
+Adding SRST signal on $procdff$1260 ($dff) from module ahn8_debug_uart (D = $procmux$1050_Y, Q = \age, rval = 7'0000000).
+Adding EN signal on $auto$ff.cc:337:slice$1740 ($sdff) from module ahn8_debug_uart (D = $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:161$add$185_Y, Q = \age).
+Adding SRST signal on $procdff$1259 ($dff) from module ahn8_debug_uart (D = $procmux$1115_Y, Q = \pos, rval = 5'00000).
+Adding EN signal on $auto$ff.cc:337:slice$1744 ($sdff) from module ahn8_debug_uart (D = $procmux$1115_Y, Q = \pos).
+Adding SRST signal on $procdff$1258 ($dff) from module ahn8_debug_uart (D = $procmux$611_Y, Q = \step_start, rval = 1'0).
+Adding SRST signal on $procdff$1257 ($dff) from module ahn8_debug_uart (D = $procmux$1154_Y, Q = \halt_request, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$1775 ($sdff) from module ahn8_debug_uart (D = $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:228$logic_not$255_Y, Q = \halt_request).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 103 unused cells and 147 unused wires.
+<suppressed ~104 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~12 debug messages>
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 518 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 488 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 487 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+2.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 487 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 7 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:26$eq$1 ($eq).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:27$eq$2 ($eq).
+Removed top 6 bits (of 7) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:28$eq$3 ($eq).
+Removed top 5 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:29$eq$4 ($eq).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:30$eq$5 ($eq).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:31$eq$6 ($eq).
+Removed top 4 bits (of 7) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:32$eq$7 ($eq).
+Removed top 3 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:33$eq$8 ($eq).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:45$le$12 ($le).
+Removed top 28 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:46$ge$13 ($ge).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:47$ne$17 ($ne).
+Removed top 25 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:61$shiftx$43 ($shiftx).
+Removed top 7 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:64$add$44 ($add).
+Removed top 3 bits (of 5) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$48 ($mux).
+Removed top 3 bits (of 5) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$49 ($mux).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$50 ($mux).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$51 ($mux).
+Removed top 7 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$60 ($mux).
+Removed top 4 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$61 ($mux).
+Removed top 4 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$62 ($mux).
+Removed top 5 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:78$ternary$65 ($mux).
+Removed top 4 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$66 ($mux).
+Removed top 1 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:80$ternary$68 ($mux).
+Removed top 1 bits (of 2) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:97$eq$71 ($eq).
+Removed top 30 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$ge$95 ($ge).
+Removed top 28 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$le$96 ($le).
+Removed top 3 bits (of 4) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:118$eq$111 ($eq).
+Removed top 28 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:122$le$116 ($le).
+Removed top 30 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$ge$137 ($ge).
+Removed top 27 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$le$139 ($le).
+Removed top 29 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$ge$148 ($ge).
+Removed top 28 bits (of 32) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$le$149 ($le).
+Removed top 3 bits (of 16) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:146$ternary$160 ($mux).
+Removed top 3 bits (of 16) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:146$xor$161 ($xor).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:190$ne$222 ($ne).
+Removed top 1 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:192$eq$223 ($eq).
+Removed top 1 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:194$ne$225 ($ne).
+Removed top 7 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:195$eq$226 ($eq).
+Removed top 5 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$227 ($mux).
+Removed top 5 bits (of 8) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$228 ($mux).
+Removed top 5 bits (of 8) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$eq$229 ($eq).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:199$ternary$231 ($mux).
+Removed top 1 bits (of 2) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:227$eq$253 ($eq).
+Removed top 1 bits (of 2) from port B of cell ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:232$ne$260 ($ne).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$procmux$1062 ($mux).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$procmux$1068 ($mux).
+Removed top 2 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1070_CMP0 ($eq).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$procmux$1072 ($mux).
+Removed top 1 bits (of 5) from mux cell ahn8_debug_uart.$procmux$1078 ($mux).
+Removed top 3 bits (of 4) from mux cell ahn8_debug_uart.$procmux$1195 ($mux).
+Removed top 1 bits (of 8) from mux cell ahn8_debug_uart.$procmux$1214 ($mux).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1243_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1244_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1245_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1246_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1247_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1248_CMP0 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1249_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1250_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1251_CMP0 ($eq).
+Removed top 2 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1252_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1253_CMP0 ($eq).
+Removed top 3 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1254_CMP0 ($eq).
+Removed top 4 bits (of 5) from port B of cell ahn8_debug_uart.$procmux$1255_CMP0 ($eq).
+Removed top 1 bits (of 7) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1308 ($eq).
+Removed top 1 bits (of 7) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1365 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1451 ($eq).
+Removed top 1 bits (of 6) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1455 ($eq).
+Removed top 3 bits (of 7) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1457 ($eq).
+Removed top 4 bits (of 8) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1463 ($eq).
+Removed top 1 bits (of 9) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1467 ($eq).
+Removed top 2 bits (of 5) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1479 ($eq).
+Removed top 1 bits (of 3) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1496 ($eq).
+Removed top 1 bits (of 5) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1500 ($eq).
+Removed top 2 bits (of 6) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1520 ($eq).
+Removed top 1 bits (of 7) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1524 ($eq).
+Removed top 1 bits (of 6) from port B of cell ahn8_debug_uart.$auto$fsm_map.cc:77:implement_pattern_cache$1564 ($eq).
+Removed top 1 bits (of 3) from port B of cell ahn8_debug_uart.$auto$simple.cc:214:make_patterns_logic$1611 ($ne).
+Removed top 1 bits (of 3) from port B of cell ahn8_debug_uart.$auto$simple.cc:214:make_patterns_logic$1709 ($ne).
+Removed top 1 bits (of 2) from port B of cell ahn8_debug_uart.$auto$simple.cc:214:make_patterns_logic$1759 ($ne).
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$procmux$1078_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$procmux$1072_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:199$ternary$231_Y.
+Removed top 5 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$228_Y.
+Removed top 5 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$227_Y.
+Removed top 3 bits (of 4) from wire ahn8_debug_uart.$procmux$1195_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$procmux$1068_Y.
+Removed top 3 bits (of 16) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:146$ternary$160_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$procmux$1062_Y.
+Removed top 1 bits (of 8) from wire ahn8_debug_uart.$procmux$1214_Y.
+Removed top 1 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:80$ternary$68_Y.
+Removed top 4 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$66_Y.
+Removed top 5 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:78$ternary$65_Y.
+Removed top 4 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$62_Y.
+Removed top 4 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$61_Y.
+Removed top 7 bits (of 8) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$60_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$50_Y.
+Removed top 3 bits (of 5) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$49_Y.
+Removed top 3 bits (of 5) from wire ahn8_debug_uart.$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$48_Y.
+Removed top 1 bits (of 5) from wire ahn8_debug_uart.payload_len.
+
+2.16. Executing PEEPOPT pass (run peephole optimizers).
+shiftpow2 pattern in ahn8_debug_uart: shift=$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:61$shiftx$43, index=\pos [2:0], stride=8, width=8, ways=8
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 20 unused wires.
+<suppressed ~1 debug messages>
+
+2.18. Executing SHARE pass (SAT-based resource sharing).
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.23. Executing TECHMAP pass (map to technology primitives).
+
+2.23.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+2.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+2.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ahn8_debug_uart:
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:200$add$234 ($add).
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:161$add$185 ($add).
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:147$sub$162 ($sub).
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:119$add$114 ($add).
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:113$sub$102 ($sub).
+  creating $macc model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:64$add$44 ($add).
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:64$add$44.
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:113$sub$102.
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:119$add$114.
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:147$sub$162.
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:161$add$185.
+  creating $alu model for $macc $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:200$add$234.
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$le$149 ($le): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$ge$148 ($ge): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$le$139 ($le): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$ge$137 ($ge): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:122$le$116 ($le): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$le$96 ($le): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$ge$95 ($ge): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:46$ge$13 ($ge): new $alu
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:45$le$12 ($le): new $alu
+  creating $alu model for $procmux$1254_CMP0 ($eq): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$ge$137.
+  creating $alu model for $procmux$1251_CMP0 ($eq): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$ge$148.
+  creating $alu model for $procmux$1248_CMP0 ($eq): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$le$149.
+  creating $alu model for $procmux$1237_CMP0 ($eq): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$le$139.
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:123$eq$119 ($eq): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$le$96.
+  creating $alu model for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:47$ne$17 ($ne): merged with $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:45$le$12.
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:45$le$12, $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:47$ne$17: $auto$alumacc.cc:578:replace_alu$1825
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:46$ge$13: $auto$alumacc.cc:578:replace_alu$1836
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$ge$95: $auto$alumacc.cc:578:replace_alu$1849
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:106$le$96, $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:123$eq$119: $auto$alumacc.cc:578:replace_alu$1862
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:122$le$116: $auto$alumacc.cc:578:replace_alu$1871
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$ge$137, $procmux$1254_CMP0: $auto$alumacc.cc:578:replace_alu$1880
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:138$le$139, $procmux$1237_CMP0: $auto$alumacc.cc:578:replace_alu$1893
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$ge$148, $procmux$1251_CMP0: $auto$alumacc.cc:578:replace_alu$1902
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:140$le$149, $procmux$1248_CMP0: $auto$alumacc.cc:578:replace_alu$1915
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:200$add$234: $auto$alumacc.cc:578:replace_alu$1924
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:161$add$185: $auto$alumacc.cc:578:replace_alu$1927
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:147$sub$162: $auto$alumacc.cc:578:replace_alu$1930
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:119$add$114: $auto$alumacc.cc:578:replace_alu$1933
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:113$sub$102: $auto$alumacc.cc:578:replace_alu$1936
+  creating $alu cell for $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:64$add$44: $auto$alumacc.cc:578:replace_alu$1939
+  created 15 $alu and 0 $macc cells.
+
+2.25. Executing OPT pass (performing simple optimizations).
+
+2.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 517 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+2.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 517 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~1 debug messages>
+
+2.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.25.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.25.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~119 debug messages>
+
+2.25.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.25.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 517 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.25.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.25.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.25.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.26. Executing MEMORY pass.
+
+2.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+2.29. Executing TECHMAP pass (map to technology primitives).
+
+2.29.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+2.29.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/brams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+2.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+2.30. Executing OPT pass (performing simple optimizations).
+
+2.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~28 debug messages>
+
+2.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 507 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 505 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+2.30.5. Finished fast OPT passes.
+
+2.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.32. Executing OPT pass (performing simple optimizations).
+
+2.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 505 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~100 debug messages>
+
+2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+    Consolidated identical input bits for $mux cell $procmux$1062:
+      Old ports: A=4'0000, B=4'1011, Y=$auto$wreduce.cc:514:run$1803 [3:0]
+      New ports: A=1'0, B=1'1, Y=$auto$wreduce.cc:514:run$1803 [0]
+      New connections: $auto$wreduce.cc:514:run$1803 [3:1] = { $auto$wreduce.cc:514:run$1803 [0] 1'0 $auto$wreduce.cc:514:run$1803 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1072:
+      Old ports: A=4'1100, B=4'0110, Y=$auto$wreduce.cc:514:run$1796 [3:0]
+      New ports: A=2'10, B=2'01, Y={ $auto$wreduce.cc:514:run$1796 [3] $auto$wreduce.cc:514:run$1796 [1] }
+      New connections: { $auto$wreduce.cc:514:run$1796 [2] $auto$wreduce.cc:514:run$1796 [0] } = 2'10
+    Consolidated identical input bits for $mux cell $procmux$1078:
+      Old ports: A=4'1100, B=4'0011, Y=$auto$wreduce.cc:514:run$1795 [3:0]
+      New ports: A=2'10, B=2'01, Y={ $auto$wreduce.cc:514:run$1795 [2] $auto$wreduce.cc:514:run$1795 [0] }
+      New connections: { $auto$wreduce.cc:514:run$1795 [3] $auto$wreduce.cc:514:run$1795 [1] } = { $auto$wreduce.cc:514:run$1795 [2] $auto$wreduce.cc:514:run$1795 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1084:
+      Old ports: A=5'00000, B=5'00010, Y=$procmux$1084_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1084_Y [1]
+      New connections: { $procmux$1084_Y [4:2] $procmux$1084_Y [0] } = 4'0000
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:199$ternary$231:
+      Old ports: A=4'1010, B=4'0111, Y=$auto$wreduce.cc:514:run$1797 [3:0]
+      New ports: A=2'10, B=2'01, Y={ $auto$wreduce.cc:514:run$1797 [3] $auto$wreduce.cc:514:run$1797 [0] }
+      New connections: $auto$wreduce.cc:514:run$1797 [2:1] = { $auto$wreduce.cc:514:run$1797 [0] 1'1 }
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$227:
+      Old ports: A=3'011, B=3'100, Y=$auto$wreduce.cc:514:run$1799 [2:0]
+      New ports: A=2'01, B=2'10, Y={ $auto$wreduce.cc:514:run$1799 [2] $auto$wreduce.cc:514:run$1799 [0] }
+      New connections: $auto$wreduce.cc:514:run$1799 [1] = $auto$wreduce.cc:514:run$1799 [0]
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:146$ternary$160:
+      Old ports: A=13'0000000000000, B=13'1000000100001, Y={ $auto$wreduce.cc:514:run$1802 [12:1] $auto$opt_expr.cc:232:group_cell_inputs$1962 [3] }
+      New ports: A=1'0, B=1'1, Y=$auto$opt_expr.cc:232:group_cell_inputs$1962 [3]
+      New connections: $auto$wreduce.cc:514:run$1802 [12:1] = { $auto$opt_expr.cc:232:group_cell_inputs$1962 [3] 6'000000 $auto$opt_expr.cc:232:group_cell_inputs$1962 [3] 4'0000 }
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109:
+      Old ports: A=4'0000, B=4'1011, Y=$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109_Y
+      New ports: A=1'0, B=1'1, Y=$stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109_Y [0]
+      New connections: $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109_Y [3:1] = { $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109_Y [0] 1'0 $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:117$ternary$109_Y [0] }
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:80$ternary$68:
+      Old ports: A=7'1001000, B={ 5'00000 \step_result_snapshot }, Y=$auto$wreduce.cc:514:run$1805 [6:0]
+      New ports: A=3'100, B={ 1'0 \step_result_snapshot }, Y={ $auto$wreduce.cc:514:run$1805 [3] $auto$wreduce.cc:514:run$1805 [1:0] }
+      New connections: { $auto$wreduce.cc:514:run$1805 [6:4] $auto$wreduce.cc:514:run$1805 [2] } = { $auto$wreduce.cc:514:run$1805 [3] 3'000 }
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:78$ternary$65:
+      Old ports: A=3'110, B=3'000, Y=$auto$wreduce.cc:514:run$1807 [2:0]
+      New ports: A=1'1, B=1'0, Y=$auto$wreduce.cc:514:run$1807 [1]
+      New connections: { $auto$wreduce.cc:514:run$1807 [2] $auto$wreduce.cc:514:run$1807 [0] } = { $auto$wreduce.cc:514:run$1807 [1] 1'0 }
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$61:
+      Old ports: A={ 3'100 $auto$wreduce.cc:514:run$1810 [0] }, B=4'0111, Y=$auto$wreduce.cc:514:run$1809 [3:0]
+      New ports: A={ 2'10 $auto$wreduce.cc:514:run$1810 [0] }, B=3'011, Y={ $auto$wreduce.cc:514:run$1809 [3] $auto$wreduce.cc:514:run$1809 [1:0] }
+      New connections: $auto$wreduce.cc:514:run$1809 [2] = $auto$wreduce.cc:514:run$1809 [1]
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:66$ternary$50:
+      Old ports: A={ 2'00 $auto$wreduce.cc:514:run$1812 [1:0] }, B=4'1010, Y=$auto$wreduce.cc:514:run$1811 [3:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1812 [1:0] }, B=3'110, Y={ $auto$wreduce.cc:514:run$1811 [3] $auto$wreduce.cc:514:run$1811 [1:0] }
+      New connections: $auto$wreduce.cc:514:run$1811 [2] = 1'0
+  Optimizing cells in module \ahn8_debug_uart.
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:198$ternary$228:
+      Old ports: A=3'000, B=$auto$wreduce.cc:514:run$1799 [2:0], Y=$auto$wreduce.cc:514:run$1798 [2:0]
+      New ports: A=2'00, B={ $auto$wreduce.cc:514:run$1799 [2] $auto$wreduce.cc:514:run$1799 [0] }, Y={ $auto$wreduce.cc:514:run$1798 [2] $auto$wreduce.cc:514:run$1798 [0] }
+      New connections: $auto$wreduce.cc:514:run$1798 [1] = $auto$wreduce.cc:514:run$1798 [0]
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$62:
+      Old ports: A=$auto$wreduce.cc:514:run$1809 [3:0], B=4'0000, Y=$auto$wreduce.cc:514:run$1808 [3:0]
+      New ports: A={ $auto$wreduce.cc:514:run$1809 [3] $auto$wreduce.cc:514:run$1809 [1:0] }, B=3'000, Y={ $auto$wreduce.cc:514:run$1808 [3] $auto$wreduce.cc:514:run$1808 [1:0] }
+      New connections: $auto$wreduce.cc:514:run$1808 [2] = $auto$wreduce.cc:514:run$1808 [1]
+  Optimizing cells in module \ahn8_debug_uart.
+    Consolidated identical input bits for $mux cell $stage/AHN8_F09_5_0/rtl/ahn8_debug_uart.v:77$ternary$66:
+      Old ports: A={ 1'0 $auto$wreduce.cc:514:run$1807 [2:0] }, B=$auto$wreduce.cc:514:run$1808 [3:0], Y=$auto$wreduce.cc:514:run$1806 [3:0]
+      New ports: A={ 1'0 $auto$wreduce.cc:514:run$1807 [1] 1'0 }, B={ $auto$wreduce.cc:514:run$1808 [3] $auto$wreduce.cc:514:run$1808 [1:0] }, Y={ $auto$wreduce.cc:514:run$1806 [3] $auto$wreduce.cc:514:run$1806 [1:0] }
+      New connections: $auto$wreduce.cc:514:run$1806 [2] = $auto$wreduce.cc:514:run$1806 [1]
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 15 changes.
+
+2.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 505 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~3 debug messages>
+
+2.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~100 debug messages>
+
+2.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 505 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+2.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~100 debug messages>
+
+2.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 505 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.32.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.33.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/arith_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+2.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $dffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $bmux.
+Using template $paramod$df9553132937e7736c5a38f2f1f29abeed1637af\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$dc04b7d98e503a7bab16fce2df70e6e2c5ca34d6\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$b18e16801adf491a64caa0542270798e5d4ac6b6\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$8b1a36ab2238111d2a0f4cb4ef2e14f2a55fc1f9\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$dad13a281fa6a9ffd6dd427a87dc9a952e80e9ea\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$672a140277c71df8314410f22acc08d55222c3c7\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$103b4016182df467cceab67bcf3e18e6361ec0fd\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$32a7b7b86c07519b7537abc18e96f0331f97914d\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$403a3c2fa431a154c52a6a5429d7a6260b5d144f\_80_gw1n_alu for cells of type $alu.
+Using template $paramod$c3cd1564c35d873179656addd6052d7ea8b6d991\_80_gw1n_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1075 debug messages>
+
+2.34. Executing OPT pass (performing simple optimizations).
+
+2.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~1169 debug messages>
+
+2.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 2157 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 1810 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 1692 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 1650 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Computing hashes of 1643 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+<suppressed ~1542 debug messages>
+Removed a total of 514 cells.
+
+2.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 58 unused cells and 1135 unused wires.
+<suppressed ~59 debug messages>
+
+2.34.5. Finished fast OPT passes.
+
+2.35. Executing IOPADMAP pass (mapping inputs/outputs to IO-PAD cells).
+Mapping port ahn8_debug_uart.mem_wdata using OBUF.
+Mapping port ahn8_debug_uart.mem_addr using OBUF.
+Mapping port ahn8_debug_uart.mem_write using OBUF.
+Mapping port ahn8_debug_uart.mem_valid using OBUF.
+Mapping port ahn8_debug_uart.reg_write using OBUF.
+Mapping port ahn8_debug_uart.mem_rdata using IBUF.
+Mapping port ahn8_debug_uart.mem_error using IBUF.
+Mapping port ahn8_debug_uart.mem_rsp_valid using IBUF.
+Mapping port ahn8_debug_uart.mem_ready using IBUF.
+Mapping port ahn8_debug_uart.mem_allowed using IBUF.
+Mapping port ahn8_debug_uart.flags using IBUF.
+Mapping port ahn8_debug_uart.sp using IBUF.
+Mapping port ahn8_debug_uart.pc using IBUF.
+Mapping port ahn8_debug_uart.registers using IBUF.
+Mapping port ahn8_debug_uart.step_start using OBUF.
+Mapping port ahn8_debug_uart.step_result using IBUF.
+Mapping port ahn8_debug_uart.step_ready using IBUF.
+Mapping port ahn8_debug_uart.halt_request using OBUF.
+Mapping port ahn8_debug_uart.live_status using IBUF.
+Mapping port ahn8_debug_uart.tx using OBUF.
+Mapping port ahn8_debug_uart.ms_tick using IBUF.
+Mapping port ahn8_debug_uart.rx using IBUF.
+Mapping port ahn8_debug_uart.rst using IBUF.
+Mapping port ahn8_debug_uart.clk using IBUF.
+
+2.36. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+2.37. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+2.38. Executing TECHMAP pass (map to technology primitives).
+
+2.38.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.38.2. Continuing TECHMAP pass.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_DFFE_PP_ for cells of type $_DFFE_PP_.
+Using template $_SDFF_PP1_ for cells of type $_SDFF_PP1_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+No more expansions possible.
+<suppressed ~147 debug messages>
+
+2.39. Executing TECHMAP pass (map to technology primitives).
+
+2.39.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Successfully finished Verilog frontend.
+
+2.39.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~8 debug messages>
+
+2.40. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+<suppressed ~8 debug messages>
+
+2.41. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+2.42. Executing SORT pass.
+
+2.43. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.44. Executing ABC9 pass.
+
+2.44.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.3. Executing PROC pass (convert processes to netlists).
+
+2.44.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$6880'.
+Cleaned up 1 empty switch.
+
+2.44.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+2.44.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+2.44.3.4. Executing PROC_INIT pass (extract init attributes).
+
+2.44.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.44.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+2.44.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$6880'.
+
+2.44.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\C' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$6880'.
+No latch inferred for signal `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.\S' from process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$6880'.
+
+2.44.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.44.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.44.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.$/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v:1136$proc$6880'.
+Cleaned up 0 empty switches.
+
+2.44.4. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module ahn8_debug_uart.
+Found 0 SCCs.
+
+2.44.5. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.6. Executing TECHMAP pass (map to technology primitives).
+
+2.44.6.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.44.6.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~232 debug messages>
+
+2.44.7. Executing OPT pass (performing simple optimizations).
+
+2.44.7.1. Executing OPT_EXPR pass (perform const folding).
+
+2.44.7.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.44.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+2.44.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+2.44.7.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.44.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.44.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+2.44.7.8. Executing OPT_EXPR pass (perform const folding).
+
+2.44.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.44.8. Executing TECHMAP pass (map to technology primitives).
+
+2.44.8.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /tmp/ahn_hdl/pyosys/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+2.44.8.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+2.44.9. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Replacing existing blackbox module `$__ABC9_DELAY' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:2.1-9.10.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Replacing existing blackbox module `$__ABC9_BARRIER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:12.1-18.10.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Replacing existing blackbox module `$__ABC9_SCC_BREAKER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:20.1-22.10.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Replacing existing module `$__DFF_N__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:25.1-33.10.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Replacing existing module `$__DFF_P__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:36.1-44.10.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.44.10. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~349 debug messages>
+
+2.44.11. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.12. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.44.13. Executing TECHMAP pass (map to technology primitives).
+
+2.44.13.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.44.13.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~241 debug messages>
+
+2.44.14. Executing OPT pass (performing simple optimizations).
+
+2.44.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.44.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 14 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.44.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.44.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.44.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 14 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.44.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.44.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~1 debug messages>
+
+2.44.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.44.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.44.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_debug_uart..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.44.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_debug_uart.
+Performed a total of 0 changes.
+
+2.44.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_debug_uart'.
+Computing hashes of 14 cells of `\ahn8_debug_uart'.
+Finding duplicate cells in `\ahn8_debug_uart'.
+Removed a total of 0 cells.
+
+2.44.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.44.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_debug_uart..
+
+2.44.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_debug_uart.
+
+2.44.14.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.44.15. Executing AIGMAP pass (map logic to AIG).
+Module ahn8_debug_uart: replaced 904 cells with 4435 new cells, skipped 1184 cells.
+  replaced 3 cell types:
+     236 $_MUX_
+     631 $_OR_
+      37 $_XOR_
+  not replaced 13 cell types:
+     309 $_AND_
+     166 $_NOT_
+       6 DFF
+     127 IBUF
+       8 DFFE
+       2 DFFS
+      25 DFFSE
+       3 DFFR
+      80 DFFRE
+      37 OBUF
+      74 $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010
+     124 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+     223 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
+
+2.44.15.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.44.15.3. Executing XAIGER2 backend.
+<suppressed ~719 debug messages>
+Extracted 2487 AND gates and 0 wires from module `ahn8_debug_uart' to a netlist network with 910 inputs and 1315 outputs.
+
+2.44.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.44.15.5. Executing ABC9.
+Running ABC command: "/tmp/ahn_hdl/pyosys/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    415/    672  and =    1554  lev =   23 (1.60)  mem = 0.05 MB  box = 421  bb = 347
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    415/    672  and =    2017  lev =   16 (1.50)  mem = 0.06 MB  ch =  264  box = 417  bb = 347
+ABC: cst =       0  cls =    225  lit =     264  unused =    2430  proof =     0
+ABC: + &if -W 500 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   64. Obj =  144. Set =  672. CutMin = no
+ABC: Node =    2017.  Ch =   225.  Total mem =    0.64 MB. Peak cut mem =    0.07 MB.
+ABC: P:  Del = 11635.00.  Ar =     641.0.  Edge =     2350.  Cut =    11925.  T =     0.00 sec
+ABC: P:  Del = 11635.00.  Ar =     625.0.  Edge =     2327.  Cut =    11390.  T =     0.00 sec
+ABC: P:  Del = 11635.00.  Ar =     592.0.  Edge =     1985.  Cut =    12330.  T =     0.00 sec
+ABC: F:  Del = 11635.00.  Ar =     532.0.  Edge =     1833.  Cut =    10178.  T =     0.00 sec
+ABC: A:  Del = 11635.00.  Ar =     522.0.  Edge =     1718.  Cut =     9328.  T =     0.00 sec
+ABC: A:  Del = 11635.00.  Ar =     515.0.  Edge =     1709.  Cut =     9370.  T =     0.00 sec
+ABC: Total time =     0.02 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    415/    672  and =    1241  lev =   15 (1.48)  mem = 0.05 MB  box = 409  bb = 347
+ABC: Mapping (K=4)  :  lut =    498  edge =    1635  lev =    8 (0.90)  levB =   15  mem = 0.02 MB
+ABC: LUT = 498 : 2=119 23.9 %  3=119 23.9 %  4=260 52.2 %  Ave = 3.28
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.05 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.38 seconds, total: 0.38 seconds
+
+2.44.15.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 1484 unused cells and 3316 unused wires.
+
+2.44.15.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:      501
+ABC RESULTS:   $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 cells:       62
+ABC RESULTS:           input signals:      197
+ABC RESULTS:          output signals:        8
+<suppressed ~1099 debug messages>
+Removing temp directory.
+
+2.44.16. Executing TECHMAP pass (map to technology primitives).
+
+2.44.16.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_unmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+2.44.16.2. Continuing TECHMAP pass.
+Using template $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010 for cells of type $paramod\ALU\ALU_MODE=s32'00000000000000000000000000000010.
+No more expansions possible.
+<suppressed ~69 debug messages>
+Removed 54 unused cells and 2178 unused wires.
+
+2.45. Executing TECHMAP pass (map to technology primitives).
+
+2.45.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.45.2. Continuing TECHMAP pass.
+Using template $paramod$658b9ed803f0d3d335616d3858b53e0a2522f1e8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00100000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01001100 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001000 for cells of type $lut.
+Using template $paramod$6e238df02989b317f10820a22773676e71120644$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$1780bd352ec1af971e2f8a4e64b861091a94595b$lut for cells of type $lut.
+Using template $paramod$f9813472aa48e533b3838c6f2316dc2e78c66111$lut for cells of type $lut.
+Using template $paramod$272652f6c6fbe9a75eff76e45cc7e2788835518b$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0100 for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$9c431b511c06506f9a1ef92ce73352313a62b2bd$lut for cells of type $lut.
+Using template $paramod$d6ca727e39f31d51d29072e0f33aa09c65e37336$lut for cells of type $lut.
+Using template $paramod$f8f63b209b7230e81958663ff24fef1613156af7$lut for cells of type $lut.
+Using template $paramod$bba54c1ef87367812b4c15f4aed5ac70773df775$lut for cells of type $lut.
+Using template $paramod$873c285bdccf0ac2b60d2304ea5cd14bf211d2a6$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01110000 for cells of type $lut.
+Using template $paramod$eaea85d27cc0950ed001348e061727a194f5cf9c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000111 for cells of type $lut.
+Using template $paramod$6d6beead1425af15cf78b27fd9b11b41b5d4bce8$lut for cells of type $lut.
+Using template $paramod$571404c0889eaf57f492cb5e37f8acb5df5852f9$lut for cells of type $lut.
+Using template $paramod$6b0849254d6c87461fb93e37cc18f089f61eb912$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001100 for cells of type $lut.
+Using template $paramod$865395c0228487a64a8e4011cecafc2c64b79f2b$lut for cells of type $lut.
+Using template $paramod$db08fd84fb3c4d6a41eaec6adfffe445fb7eb17f$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000001 for cells of type $lut.
+Using template $paramod$f85f1073c412d406200a6a72283f918c8b751314$lut for cells of type $lut.
+Using template $paramod$179512a187da069f3b79ef6612a41e494e7d54b6$lut for cells of type $lut.
+Using template $paramod$9cc51547ab44a72dd506ee5bb84a864365a103da$lut for cells of type $lut.
+Using template $paramod$4beade702c2f387a77c3f89db4f631e06b3ae32d$lut for cells of type $lut.
+Using template $paramod$024f437069ede126a08cbaf2540201977a378569$lut for cells of type $lut.
+Using template $paramod$8d7a8d6e3356de09670738ba85f2c6b874f6b06d$lut for cells of type $lut.
+Using template $paramod$ba7c22fadfbf9ee7abcb895a21403114111dd201$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$b26fbfdb68e98cf016d61a8611b449e9f4a30f3c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001101 for cells of type $lut.
+Using template $paramod$234fd643079033ba0cbc98ff572df9b7b7a0dc86$lut for cells of type $lut.
+Using template $paramod$19451f719aa4a75f15cb977ed4212a1c1a1550e9$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010101 for cells of type $lut.
+Using template $paramod$859bbf20189511d5622298a363e8f136876f0d6c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000010 for cells of type $lut.
+Using template $paramod$1632c1c0242796acfc963a05742c4acd2f475c4e$lut for cells of type $lut.
+Using template $paramod$78b4324556f6321a85bd440441a5392f271ea218$lut for cells of type $lut.
+Using template $paramod$09452af5ff446506ce6933e409a1fd44c0b602cf$lut for cells of type $lut.
+Using template $paramod$f610396a8c1614f373f4d73e3d1e988bc93e396c$lut for cells of type $lut.
+Using template $paramod$1bc034942ebd22978b9f4f8a1580b3a53caa03e2$lut for cells of type $lut.
+Using template $paramod$a670b08a47dd8a34f954c50cd06e9996d77e8467$lut for cells of type $lut.
+Using template $paramod$eb7bb633ed8eb984781a3f3ba6e03dfcf4a76b7e$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110101 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00010000 for cells of type $lut.
+Using template $paramod$e51a8a571bee774247b38f52d6e85fd62ae52cea$lut for cells of type $lut.
+Using template $paramod$d53578aacfd93124244778d88be0e90eb09c1b1b$lut for cells of type $lut.
+Using template $paramod$16894c241be5ea1f024e9339dea788b4dbe184ae$lut for cells of type $lut.
+Using template $paramod$3ccc23db184ad4ca7ed34ebe2511de41d5d97e78$lut for cells of type $lut.
+Using template $paramod$a50be0e6fa3a01511bb234559cb74fb8bd3e2061$lut for cells of type $lut.
+Using template $paramod$06af8e98b1ee32760d0eff675cf4988d49cbfdfa$lut for cells of type $lut.
+Using template $paramod$3a0a392069bc969f34c65c546a8c56fbbb67e282$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001010 for cells of type $lut.
+Using template $paramod$c28a8b7ce0535d090c4cfb52e9c74affd52b110c$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$0392318cefd9d15f572622bd5a88290120220d9c$lut for cells of type $lut.
+Using template $paramod$5c36a508e8885449eeca65fa0c02b7154f6a3130$lut for cells of type $lut.
+Using template $paramod$c958b3a888f937f082b94811ff62d71e32a2b4eb$lut for cells of type $lut.
+Using template $paramod$11ec7271d8e6e5aeaace08c13e4c601f10e31038$lut for cells of type $lut.
+Using template $paramod$a5516fc31d1e552de2435200bb732b4d4ad63a9c$lut for cells of type $lut.
+Using template $paramod$8384e66d408d22ab39dfb451efb7879731befeb8$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00101010 for cells of type $lut.
+Using template $paramod$91d6743ceb0f093b57d242b538f7f23d2346d4c9$lut for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
+Using template $paramod$1c8aea8d15a8caa53bcd106d813c48ea86657836$lut for cells of type $lut.
+Using template $paramod$72d04cda0ad63fcea17225ad4256bc664683b513$lut for cells of type $lut.
+Using template $paramod$9e354de8d358bf081aa0c089488ea3bc5b7c2fd9$lut for cells of type $lut.
+Using template $paramod$df23d368a6ae8908771963811f5ab56f622887ca$lut for cells of type $lut.
+Using template $paramod$66658cbed86a8310f9b7ba1190d35eff90ee749b$lut for cells of type $lut.
+Using template $paramod$097592bb16245531f0716c5ddb18d7090f9c7d9d$lut for cells of type $lut.
+Using template $paramod$fbed19fb84ee7c8a884778d28a96daea96245184$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10101000 for cells of type $lut.
+Using template $paramod$a2d691ba21e093558f2a36669ee489fbccffbcd3$lut for cells of type $lut.
+Using template $paramod$a8847829ff0e1bf2c56cdb7291bde00742757bed$lut for cells of type $lut.
+Using template $paramod$973818279bc95792902f3c09371fd2407d04a2a5$lut for cells of type $lut.
+Using template $paramod$e49f6e3576ef1a6d2f58c54414dbb786af8cc869$lut for cells of type $lut.
+Using template $paramod$df196ed0a1da5c4a58c5e08a1dac304fd3fccaab$lut for cells of type $lut.
+Using template $paramod$2ea69c779d6c1b79ac5a87b0d1523c67d5628dba$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10100010 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11001000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01010001 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10010000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100000 for cells of type $lut.
+Using template $paramod$332a399730bfc61adea04021a76b1c4e4030f37d$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000101 for cells of type $lut.
+Using template $paramod$8d3ce9be81cff69f90f3cfd65305257300b4cb85$lut for cells of type $lut.
+Using template $paramod$1be3a10aca64bc8b3d140a9dcfb9bac7a6744be9$lut for cells of type $lut.
+Using template $paramod$37c9af120c85145419565a9ccf4ceb7397fbbe92$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11010000 for cells of type $lut.
+Using template $paramod$3f83809cb0f84defec716c206740c2596b07425e$lut for cells of type $lut.
+Using template $paramod$c97e738df958f490eb8461efe944668c310ecac5$lut for cells of type $lut.
+Using template $paramod$aaf2ef5cf75121bbc717334d538c8a2de3e26e03$lut for cells of type $lut.
+Using template $paramod$de3406006c16cf7256a0a2fdcbb1597ad8f6cb54$lut for cells of type $lut.
+Using template $paramod$a1cfe99817bd6d57a83efd5e1c3fc26a743b692f$lut for cells of type $lut.
+Using template $paramod$f3e1547c4b47e64c590e75cf09078b2507c8cc75$lut for cells of type $lut.
+Using template $paramod$f5f41ee5d60dede31a2b59f58ec46b167939d713$lut for cells of type $lut.
+Using template $paramod$183ec76ed3429a430a8be24b57f3de734985f568$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00110001 for cells of type $lut.
+Using template $paramod$a4640096cbef09c4ef8613155a589c40164ac034$lut for cells of type $lut.
+Using template $paramod$c217e185eb8e6463ca272982ba8c5940fa90d81f$lut for cells of type $lut.
+Using template $paramod$a82a699dba54b8465366aeb90aba90d3d29adde0$lut for cells of type $lut.
+Using template $paramod$82b4a585d1edcb5c6e755dc9bd3392228a1c1304$lut for cells of type $lut.
+Using template $paramod$779a912c2e61b008e2ba6da235f91f694eb7e6d7$lut for cells of type $lut.
+Using template $paramod$20798777255c214e32de3304ce8faa1fdfa2f474$lut for cells of type $lut.
+Using template $paramod$3fd3cd243a8b2f71b0ffe04bdaebf6ad83bcc78e$lut for cells of type $lut.
+Using template $paramod$5e96c51e862795fcf5123ad90ed33b3bddf109cb$lut for cells of type $lut.
+Using template $paramod$4fd3428c4b8b1accf8f8fb4bb88555a2b5fa688d$lut for cells of type $lut.
+Using template $paramod$526e4703e3f9e5bf75da836fd3d4410dd76747a6$lut for cells of type $lut.
+Using template $paramod$5e9374f44a27c3f8a1c38af244ec43ceb4fb8d4f$lut for cells of type $lut.
+Using template $paramod$2af7fd5c408581c2b6e80048f54948ce05a232f8$lut for cells of type $lut.
+Using template $paramod$1578333f1a5078051b84dbcbad362e8087bf5284$lut for cells of type $lut.
+Using template $paramod$20235ca863361fbc253329cfc7eeea38c77404dc$lut for cells of type $lut.
+Using template $paramod$359fe4e746656bf9c72aecaff84fc7bdea9f55a5$lut for cells of type $lut.
+Using template $paramod$891d17c049ef97ffbed57a5d4edf3f9e83d4f776$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00000100 for cells of type $lut.
+Using template $paramod$4a0b7d2a2849f16773696ba19d68aee3da2f49f1$lut for cells of type $lut.
+Using template $paramod$e46703b423a661cd7d311c41833ea655969702cc$lut for cells of type $lut.
+Using template $paramod$81d8a60fd95b1a9f9ef71c12a774ae6988cb9fd5$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$5d91ae8bf13f169f64fe2e993cae12295d19d8d3$lut for cells of type $lut.
+Using template $paramod$849d013d096d73269ca4beb768f8e399745d37f2$lut for cells of type $lut.
+Using template $paramod$b12c06dcea4e94212d81ae51560e40391ac83400$lut for cells of type $lut.
+Using template $paramod$432f26b811c14bf54c5e87c8670ec65cbcaf38ac$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11101100 for cells of type $lut.
+Using template $paramod$61c4cbf8581170b67138b98e32863cf2de767f72$lut for cells of type $lut.
+Using template $paramod$bd6c69bc5b35ecaebc852c0e33740c86577e69c5$lut for cells of type $lut.
+Using template $paramod$9238b4f918408168668f80b2f347ff8fe515d0e4$lut for cells of type $lut.
+Using template $paramod$f9862fc384130049aba0daf01b573a025832014a$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111110 for cells of type $lut.
+Using template $paramod$d76a082ac65b735f66c3b6bca13712f41180defa$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$46df0bdce53054d48e1bf3b89777e624402baad3$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10001111 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1011 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0111 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11111101 for cells of type $lut.
+Using template $paramod$d017bb1379dfae5c49537b3fbd1cdc27d426859f$lut for cells of type $lut.
+Using template $paramod$df18ce4400bd5e34c48ef3e0d6f3bee1ca991cf1$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1101 for cells of type $lut.
+Using template $paramod$027b71830bd0fbfb04ad11206c5a0de76ed9d3f5$lut for cells of type $lut.
+Using template $paramod$c1e4179198d86bbaf8ac5c0cd5967e4052e49ffe$lut for cells of type $lut.
+Using template $paramod$abdfe362b820bff93cdae6634bf4b8cc07f658ef$lut for cells of type $lut.
+Using template $paramod$a15fd389a2f54cb7b94707b25934d226e68d9e2e$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~2229 debug messages>
+
+2.46. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in ahn8_debug_uart.
+
+2.47. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 1274 unused wires.
+
+2.48. Executing AUTONAME pass.
+Renamed 1338 objects in module ahn8_debug_uart.
+<suppressed ~1338 debug messages>
+
+2.49. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `ahn8_debug_uart'. Setting top module to ahn8_debug_uart.
+
+2.49.1. Analyzing design hierarchy..
+Top module:  \ahn8_debug_uart
+
+2.49.2. Analyzing design hierarchy..
+Top module:  \ahn8_debug_uart
+Removed 0 unused modules.
+
+2.50. Printing statistics.
+
+=== ahn8_debug_uart ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      529 wires
+     1513 wire bits
+      529 public wires
+     1513 public wire bits
+       24 ports
+      164 port bits
+      667 cells
+        1   GND
+      127   IBUF
+        3   LUT1
+      119   LUT2
+      119   LUT3
+      260   LUT4
+       37   OBUF
+        1   VCC
+      186 submodules
+       62   ALU
+        6   DFF
+        8   DFFE
+        3   DFFR
+       80   DFFRE
+        2   DFFS
+       25   DFFSE
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      667 ahn8_debug_uart
+
+        +----------Count including submodules.
+        | 
+      529 wires
+     1513 wire bits
+      529 public wires
+     1513 public wire bits
+       24 ports
+      164 port bits
+        - memories
+        - memory bits
+        - processes
+      667 cells
+        1   GND
+      127   IBUF
+        3   LUT1
+      119   LUT2
+      119   LUT3
+      260   LUT4
+       37   OBUF
+        1   VCC
+      186 submodules
+       62   ALU
+        6   DFF
+        8   DFFE
+        3   DFFR
+       80   DFFRE
+        2   DFFS
+       25   DFFSE
+
+2.51. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_debug_uart...
+Found and reported 0 problems.
+
+-- Running command `write_json experiments/old_uart.json' --
+
+3. Executing JSON backend.

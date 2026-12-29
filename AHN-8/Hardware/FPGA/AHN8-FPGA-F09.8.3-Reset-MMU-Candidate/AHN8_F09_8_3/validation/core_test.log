@@ -1,0 +1,40 @@
+Clock half-periods 10:7, phase 1
+PASS debugger masked writes, cached read-back, adjacent byte preservation on both channels and VRAM mirrors
+PASS 16 byte lanes and PSRAM boundary addresses, physical client data
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 615137 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 3:2, phase 0
+PASS debugger masked writes, cached read-back, adjacent byte preservation on both channels and VRAM mirrors
+PASS 16 byte lanes and PSRAM boundary addresses, physical client data
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 589870 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 3:2, phase 1
+PASS debugger masked writes, cached read-back, adjacent byte preservation on both channels and VRAM mirrors
+PASS 16 byte lanes and PSRAM boundary addresses, physical client data
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 589863 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 7:10, phase 3
+PASS debugger masked writes, cached read-back, adjacent byte preservation on both channels and VRAM mirrors
+PASS 16 byte lanes and PSRAM boundary addresses, physical client data
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 1171842 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands

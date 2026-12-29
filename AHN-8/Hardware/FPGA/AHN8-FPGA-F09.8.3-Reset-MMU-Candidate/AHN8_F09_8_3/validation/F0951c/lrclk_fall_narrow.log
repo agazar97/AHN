@@ -1,0 +1,1435 @@
+
+-- Running command `read_verilog experiments/F0951c/lrclk_fall.v' --
+
+1. Executing Verilog-2005 frontend: experiments/F0951c/lrclk_fall.v
+Parsing Verilog input from `experiments/F0951c/lrclk_fall.v' to AST representation.
+Generating RTLIL representation for module `\ahn8_i2s_link'.
+Successfully finished Verilog frontend.
+
+-- Running command `synth_gowin -top ahn8_i2s_link -noiopads -nowidelut' --
+
+2. Executing SYNTH_GOWIN pass.
+
+2.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\__APICULA_LUT5'.
+Generating RTLIL representation for module `\__APICULA_LUT6'.
+Generating RTLIL representation for module `\__APICULA_LUT7'.
+Generating RTLIL representation for module `\__APICULA_LUT8'.
+Generating RTLIL representation for module `\MUX2'.
+Generating RTLIL representation for module `\MUX2_LUT5'.
+Generating RTLIL representation for module `\MUX2_LUT6'.
+Generating RTLIL representation for module `\MUX2_LUT7'.
+Generating RTLIL representation for module `\MUX2_LUT8'.
+Generating RTLIL representation for module `\DFF'.
+Generating RTLIL representation for module `\DFFE'.
+Generating RTLIL representation for module `\DFFS'.
+Generating RTLIL representation for module `\DFFSE'.
+Generating RTLIL representation for module `\DFFR'.
+Generating RTLIL representation for module `\DFFRE'.
+Generating RTLIL representation for module `\DFFP'.
+Generating RTLIL representation for module `\DFFPE'.
+Generating RTLIL representation for module `\DFFC'.
+Generating RTLIL representation for module `\DFFCE'.
+Generating RTLIL representation for module `\DFFN'.
+Generating RTLIL representation for module `\DFFNE'.
+Generating RTLIL representation for module `\DFFNS'.
+Generating RTLIL representation for module `\DFFNSE'.
+Generating RTLIL representation for module `\DFFNR'.
+Generating RTLIL representation for module `\DFFNRE'.
+Generating RTLIL representation for module `\DFFNP'.
+Generating RTLIL representation for module `\DFFNPE'.
+Generating RTLIL representation for module `\DFFNC'.
+Generating RTLIL representation for module `\DFFNCE'.
+Generating RTLIL representation for module `\DL'.
+Generating RTLIL representation for module `\DLN'.
+Generating RTLIL representation for module `\DLE'.
+Generating RTLIL representation for module `\DLNE'.
+Generating RTLIL representation for module `\DLC'.
+Generating RTLIL representation for module `\DLCE'.
+Generating RTLIL representation for module `\DLNC'.
+Generating RTLIL representation for module `\DLNCE'.
+Generating RTLIL representation for module `\DLP'.
+Generating RTLIL representation for module `\DLPE'.
+Generating RTLIL representation for module `\DLNP'.
+Generating RTLIL representation for module `\DLNPE'.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\TBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\ELVDS_OBUF'.
+Generating RTLIL representation for module `\TLVDS_OBUF'.
+Generating RTLIL representation for module `\OSER4'.
+Generating RTLIL representation for module `\OSER4_MEM'.
+Generating RTLIL representation for module `\OSER8'.
+Generating RTLIL representation for module `\OSER10'.
+Generating RTLIL representation for module `\OVIDEO'.
+Generating RTLIL representation for module `\OSER16'.
+Generating RTLIL representation for module `\IDES4'.
+Generating RTLIL representation for module `\IDES4_MEM'.
+Generating RTLIL representation for module `\IDES8'.
+Generating RTLIL representation for module `\IDES10'.
+Generating RTLIL representation for module `\IVIDEO'.
+Generating RTLIL representation for module `\IDES16'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDRC'.
+Generating RTLIL representation for module `\DQS'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\ODDRC'.
+Generating RTLIL representation for module `\GSR'.
+Generating RTLIL representation for module `\BANDGAP'.
+Generating RTLIL representation for module `\ALU'.
+Generating RTLIL representation for module `\RAM16S1'.
+Generating RTLIL representation for module `\RAM16S2'.
+Generating RTLIL representation for module `\RAM16S4'.
+Generating RTLIL representation for module `\RAM16SDP1'.
+Generating RTLIL representation for module `\RAM16SDP2'.
+Generating RTLIL representation for module `\RAM16SDP4'.
+Generating RTLIL representation for module `\SP'.
+Generating RTLIL representation for module `\SPX9'.
+Generating RTLIL representation for module `\SDP'.
+Generating RTLIL representation for module `\SDPX9'.
+Generating RTLIL representation for module `\DP'.
+Generating RTLIL representation for module `\DPX9'.
+Generating RTLIL representation for module `\rPLL'.
+Generating RTLIL representation for module `\PLLVR'.
+Generating RTLIL representation for module `\OSC'.
+Generating RTLIL representation for module `\OSCZ'.
+Generating RTLIL representation for module `\OSCF'.
+Generating RTLIL representation for module `\OSCH'.
+Generating RTLIL representation for module `\OSCW'.
+Generating RTLIL representation for module `\OSCO'.
+Generating RTLIL representation for module `\EMCU'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_xtra_gw1n.v' to AST representation.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT7'.
+Generating RTLIL representation for module `\LUT8'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\IEM'.
+Generating RTLIL representation for module `\ROM16'.
+Generating RTLIL representation for module `\ROM'.
+Generating RTLIL representation for module `\ROMX9'.
+Generating RTLIL representation for module `\pROM'.
+Generating RTLIL representation for module `\pROMX9'.
+Generating RTLIL representation for module `\SDPB'.
+Generating RTLIL representation for module `\SDPX9B'.
+Generating RTLIL representation for module `\DPB'.
+Generating RTLIL representation for module `\DPX9B'.
+Generating RTLIL representation for module `\PADD18'.
+Generating RTLIL representation for module `\PADD9'.
+Generating RTLIL representation for module `\MULT9X9'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT36X36'.
+Generating RTLIL representation for module `\MULTALU36X18'.
+Generating RTLIL representation for module `\MULTADDALU18X18'.
+Generating RTLIL representation for module `\MULTALU18X18'.
+Generating RTLIL representation for module `\ALU54D'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFS'.
+Generating RTLIL representation for module `\PLL'.
+Generating RTLIL representation for module `\TLVDS_IBUF'.
+Generating RTLIL representation for module `\TLVDS_TBUF'.
+Generating RTLIL representation for module `\TLVDS_IOBUF'.
+Generating RTLIL representation for module `\ELVDS_IBUF'.
+Generating RTLIL representation for module `\ELVDS_TBUF'.
+Generating RTLIL representation for module `\ELVDS_IOBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF'.
+Generating RTLIL representation for module `\MIPI_IBUF_HS'.
+Generating RTLIL representation for module `\MIPI_IBUF_LP'.
+Generating RTLIL representation for module `\MIPI_OBUF'.
+Generating RTLIL representation for module `\MIPI_OBUF_A'.
+Generating RTLIL representation for module `\ELVDS_IBUF_MIPI'.
+Generating RTLIL representation for module `\I3C_IOBUF'.
+Generating RTLIL representation for module `\DLL'.
+Generating RTLIL representation for module `\CLKDIV'.
+Generating RTLIL representation for module `\DHCEN'.
+Generating RTLIL representation for module `\DLLDLY'.
+Generating RTLIL representation for module `\FLASH96K'.
+Generating RTLIL representation for module `\FLASH256K'.
+Generating RTLIL representation for module `\FLASH608K'.
+Generating RTLIL representation for module `\DCS'.
+Generating RTLIL representation for module `\DQCE'.
+Generating RTLIL representation for module `\CLKDIV2'.
+Generating RTLIL representation for module `\DHCENC'.
+Generating RTLIL representation for module `\FLASH64K'.
+Generating RTLIL representation for module `\FLASH64KZ'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \ahn8_i2s_link
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \ahn8_i2s_link
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $experiments/F0951c/lrclk_fall.v:45$proc$6 in module ahn8_i2s_link.
+Marked 1 switch rules as full_case in process $experiments/F0951c/lrclk_fall.v:21$proc$1 in module ahn8_i2s_link.
+Removed a total of 0 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 11 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:31$proc$42'.
+  Set init value: \rsp_sync = 2'00
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:20$proc$41'.
+  Set init value: \reset_sync = 2'11
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:18$proc$40'.
+  Set init value: \pending = 1'0
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:17$proc$39'.
+  Set init value: \pcm_tag = 1'0
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:16$proc$38'.
+  Set init value: \pcm_payload = 0
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$37'.
+  Set init value: \response_toggle = 1'0
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$36'.
+  Set init value: \req_seen = 1'0
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:14$proc$35'.
+  Set init value: \req_sync = 2'00
+Found init rule in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:13$proc$34'.
+  Set init value: \request_toggle = 1'0
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~13 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:31$proc$42'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:20$proc$41'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:18$proc$40'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:17$proc$39'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:16$proc$38'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$37'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$36'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:14$proc$35'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:13$proc$34'.
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+     1/20: $0\lrclk_next[0:0]
+     2/20: $0\at_frame_last[0:0]
+     3/20: $0\fall_due[0:0]
+     4/20: $0\prepare_shift[0:0]
+     5/20: $0\half_due[0:0]
+     6/20: $0\half_lfsr[5:0]
+     7/20: $0\rsp_sync[1:0]
+     8/20: $0\started[0:0]
+     9/20: $0\shift[31:0]
+    10/20: $0\right_slot[0:0]
+    11/20: $0\bit_high[3:0]
+    12/20: $0\bit_low[3:0]
+    13/20: $0\accept_pcm[0:0]
+    14/20: $0\fresh[0:0]
+    15/20: $0\rsp_seen[0:0]
+    16/20: $0\request_toggle[0:0]
+    17/20: $0\underrun[0:0]
+    18/20: $0\data[0:0]
+    19/20: $0\lrclk[0:0]
+    20/20: $0\bclk[0:0]
+Creating decoders for process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+     1/6: $0\sample_tick[0:0]
+     2/6: $0\pending[0:0]
+     3/6: $0\pcm_tag[0:0]
+     4/6: $0\pcm_payload[31:0]
+     5/6: $0\response_toggle[0:0]
+     6/6: $0\req_seen[0:0]
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ahn8_i2s_link.\bclk' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$530' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\lrclk' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$531' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\data' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$532' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\underrun' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$533' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\request_toggle' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$534' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\rsp_sync' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$535' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\rsp_seen' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$536' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\fresh' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$537' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\half_lfsr' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$538' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\half_due' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$539' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\prepare_shift' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$540' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\fall_due' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$541' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\at_frame_last' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$542' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\lrclk_next' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$543' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\accept_pcm' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$544' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\bit_low' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$545' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\bit_high' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$546' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\right_slot' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$547' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\shift' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$548' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\started' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+  created $dff cell `$procdff$549' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\sample_tick' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$550' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\req_sync' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$551' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\req_seen' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$552' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\response_toggle' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$553' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\pcm_payload' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$554' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\pcm_tag' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$555' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\pending' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$556' with positive edge clock.
+Creating register for signal `\ahn8_i2s_link.\reset_sync' using process `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+  created $dff cell `$procdff$557' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:31$proc$42'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:20$proc$41'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:18$proc$40'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:17$proc$39'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:16$proc$38'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$37'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:15$proc$36'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:14$proc$35'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:13$proc$34'.
+Found and cleaned up 10 empty switches in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:45$proc$6'.
+Found and cleaned up 3 empty switches in `\ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+Removing empty process `ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:21$proc$1'.
+Cleaned up 13 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+<suppressed ~3 debug messages>
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_i2s_link...
+Found and reported 0 problems.
+
+2.6. Executing FLATTEN pass (flatten design).
+
+2.7. Executing TRIBUF pass.
+
+2.8. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.10. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_i2s_link...
+Found and reported 0 problems.
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 1 unused cells and 97 unused wires.
+<suppressed ~2 debug messages>
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 117 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Computing hashes of 116 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~89 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 116 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~89 debug messages>
+
+2.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 116 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing FSM pass (extract and optimize FSM).
+
+2.13.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.13.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.13.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.13.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.13.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.13.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.13.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.14. Executing OPT pass (performing simple optimizations).
+
+2.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 116 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~89 debug messages>
+
+2.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 116 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$556 ($dff) from module ahn8_i2s_link (D = $procmux$503_Y, Q = \pending, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$558 ($sdff) from module ahn8_i2s_link (D = 1'1, Q = \pending).
+Adding SRST signal on $procdff$530 ($dff) from module ahn8_i2s_link (D = $procmux$493_Y, Q = \bclk, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$562 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:81$not$25_Y, Q = \bclk).
+Adding SRST signal on $procdff$531 ($dff) from module ahn8_i2s_link (D = $procmux$487_Y, Q = \lrclk, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$564 ($sdff) from module ahn8_i2s_link (D = \lrclk_next, Q = \lrclk).
+Adding SRST signal on $procdff$532 ($dff) from module ahn8_i2s_link (D = $procmux$482_Y, Q = \data, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$566 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:95$logic_and$30_Y, Q = \data).
+Adding SRST signal on $procdff$533 ($dff) from module ahn8_i2s_link (D = $procmux$477_Y, Q = \underrun, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$568 ($sdff) from module ahn8_i2s_link (D = 1'1, Q = \underrun).
+Adding SRST signal on $procdff$534 ($dff) from module ahn8_i2s_link (D = $procmux$468_Y, Q = \request_toggle, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$572 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:97$not$31_Y, Q = \request_toggle).
+Adding SRST signal on $procdff$535 ($dff) from module ahn8_i2s_link (D = { \rsp_sync [0] \response_toggle }, Q = \rsp_sync, rval = 2'00).
+Adding SRST signal on $procdff$536 ($dff) from module ahn8_i2s_link (D = $procmux$461_Y, Q = \rsp_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$577 ($sdff) from module ahn8_i2s_link (D = \rsp_sync [1], Q = \rsp_seen).
+Adding SRST signal on $procdff$537 ($dff) from module ahn8_i2s_link (D = $procmux$456_Y, Q = \fresh, rval = 1'0).
+Adding SRST signal on $procdff$538 ($dff) from module ahn8_i2s_link (D = $procmux$400_Y, Q = \half_lfsr, rval = 6'000001).
+Adding SRST signal on $procdff$539 ($dff) from module ahn8_i2s_link (D = $procmux$394_Y, Q = \half_due, rval = 1'1).
+Adding SRST signal on $procdff$540 ($dff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:67$logic_and$14_Y, Q = \prepare_shift, rval = 1'0).
+Adding SRST signal on $procdff$541 ($dff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:70$logic_and$18_Y, Q = \fall_due, rval = 1'1).
+Adding SRST signal on $procdff$542 ($dff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:56$logic_and$9_Y, Q = \at_frame_last, rval = 1'1).
+Adding SRST signal on $procdff$543 ($dff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:60$xor$12_Y, Q = \lrclk_next, rval = 1'0).
+Adding SRST signal on $procdff$544 ($dff) from module ahn8_i2s_link (D = $procmux$447_Y, Q = \accept_pcm, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$586 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:74$logic_and$21_Y, Q = \accept_pcm).
+Adding SRST signal on $procdff$545 ($dff) from module ahn8_i2s_link (D = $procmux$439_Y, Q = \bit_low, rval = 4'1000).
+Adding EN signal on $auto$ff.cc:337:slice$590 ($sdff) from module ahn8_i2s_link (D = { \bit_low [2:0] \bit_low [3] }, Q = \bit_low).
+Adding SRST signal on $procdff$546 ($dff) from module ahn8_i2s_link (D = $procmux$434_Y, Q = \bit_high, rval = 4'1000).
+Adding EN signal on $auto$ff.cc:337:slice$592 ($sdff) from module ahn8_i2s_link (D = { \bit_high [2:0] \bit_high [3] }, Q = \bit_high).
+Adding SRST signal on $procdff$547 ($dff) from module ahn8_i2s_link (D = $procmux$427_Y, Q = \right_slot, rval = 1'1).
+Adding EN signal on $auto$ff.cc:337:slice$596 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:90$logic_not$29_Y, Q = \right_slot).
+Adding SRST signal on $procdff$548 ($dff) from module ahn8_i2s_link (D = $procmux$418_Y, Q = \shift, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$600 ($sdff) from module ahn8_i2s_link (D = $procmux$416_Y, Q = \shift).
+Adding SRST signal on $procdff$549 ($dff) from module ahn8_i2s_link (D = $procmux$410_Y, Q = \started, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$602 ($sdff) from module ahn8_i2s_link (D = 1'1, Q = \started).
+Adding SRST signal on $procdff$550 ($dff) from module ahn8_i2s_link (D = $procmux$498_Y, Q = \sample_tick, rval = 1'0).
+Adding SRST signal on $procdff$552 ($dff) from module ahn8_i2s_link (D = $procmux$525_Y, Q = \req_seen, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$607 ($sdff) from module ahn8_i2s_link (D = \req_sync [1], Q = \req_seen).
+Adding SRST signal on $procdff$553 ($dff) from module ahn8_i2s_link (D = $procmux$520_Y, Q = \response_toggle, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$609 ($sdff) from module ahn8_i2s_link (D = $experiments/F0951c/lrclk_fall.v:28$not$5_Y, Q = \response_toggle).
+Adding SRST signal on $procdff$554 ($dff) from module ahn8_i2s_link (D = $procmux$515_Y, Q = \pcm_payload, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$611 ($sdff) from module ahn8_i2s_link (D = { \left \right }, Q = \pcm_payload).
+Adding SRST signal on $procdff$555 ($dff) from module ahn8_i2s_link (D = $procmux$510_Y, Q = \pcm_tag, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$613 ($sdff) from module ahn8_i2s_link (D = \req_seen, Q = \pcm_tag).
+
+2.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 52 unused cells and 52 unused wires.
+<suppressed ~53 debug messages>
+
+2.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 71 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Computing hashes of 70 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 70 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.14.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.15. Executing WREDUCE pass (reducing word size of cells).
+Removed top 5 bits (of 6) from port B of cell ahn8_i2s_link.$experiments/F0951c/lrclk_fall.v:79$eq$24 ($eq).
+
+2.16. Executing PEEPOPT pass (run peephole optimizers).
+
+2.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.18. Executing SHARE pass (SAT-based resource sharing).
+
+2.19. Executing TECHMAP pass (map to technology primitives).
+
+2.19.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.19.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.20. Executing TECHMAP pass (map to technology primitives).
+
+2.20.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.20.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.21. Executing TECHMAP pass (map to technology primitives).
+
+2.21.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.21.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/mul2dsp.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.23. Executing TECHMAP pass (map to technology primitives).
+
+2.23.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL9X9'.
+Generating RTLIL representation for module `$__MUL18X18'.
+Generating RTLIL representation for module `$__MUL36X36'.
+Successfully finished Verilog frontend.
+
+2.23.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+2.24. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module ahn8_i2s_link:
+  created 0 $alu and 0 $macc cells.
+
+2.25. Executing OPT pass (performing simple optimizations).
+
+2.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 70 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.25.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+2.25.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.25.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 70 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.25.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.25.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.25.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.25.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.26. Executing MEMORY pass.
+
+2.26.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+2.26.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+2.26.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.26.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.26.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.26.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.26.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+2.26.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.26.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.26.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.27. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.28. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+
+2.29. Executing TECHMAP pass (map to technology primitives).
+
+2.29.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/lutrams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_LUTRAM_'.
+Successfully finished Verilog frontend.
+
+2.29.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/brams_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/brams_map.v' to AST representation.
+Generating RTLIL representation for module `$__GOWIN_SP_'.
+Generating RTLIL representation for module `$__GOWIN_DP_'.
+Generating RTLIL representation for module `$__GOWIN_SDP_'.
+Successfully finished Verilog frontend.
+
+2.29.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+
+2.30. Executing OPT pass (performing simple optimizations).
+
+2.30.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+<suppressed ~1 debug messages>
+
+2.30.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 69 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.30.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.30.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.30.5. Finished fast OPT passes.
+
+2.31. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.32. Executing OPT pass (performing simple optimizations).
+
+2.32.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.32.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 69 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.32.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+2.32.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+    Consolidated identical input bits for $mux cell $experiments/F0951c/lrclk_fall.v:84$ternary$28:
+      Old ports: A=6'010001, B=6'101000, Y=$experiments/F0951c/lrclk_fall.v:84$ternary$28_Y
+      New ports: A=2'01, B=2'10, Y={ $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [3] $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [0] }
+      New connections: { $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [5:4] $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [2:1] } = { $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [3] $experiments/F0951c/lrclk_fall.v:84$ternary$28_Y [0] 2'00 }
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 1 changes.
+
+2.32.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 69 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.32.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.32.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.32.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+2.32.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.32.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 69 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.32.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$580 ($sdff) from module ahn8_i2s_link (D = \half_lfsr [1:0], Q = \half_lfsr [2:1], rval = 2'00).
+
+2.32.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.32.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.32.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.32.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+2.32.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.32.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 71 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.32.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.32.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.32.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.32.23. Finished fast OPT passes. (There is nothing left to do.)
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.33.2. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/arith_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_gw1n_alu'.
+Successfully finished Verilog frontend.
+
+2.33.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $sdff.
+No more expansions possible.
+<suppressed ~148 debug messages>
+
+2.34. Executing OPT pass (performing simple optimizations).
+
+2.34.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+<suppressed ~13 debug messages>
+
+2.34.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 197 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Computing hashes of 193 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+2.34.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.34.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+Removed 2 unused cells and 17 unused wires.
+<suppressed ~3 debug messages>
+
+2.34.5. Finished fast OPT passes.
+
+2.35. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.36. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+2.37. Executing TECHMAP pass (map to technology primitives).
+
+2.37.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.37.2. Continuing TECHMAP pass.
+Using template $_SDFFE_PP0P_ for cells of type $_SDFFE_PP0P_.
+Using template $_DFF_P_ for cells of type $_DFF_P_.
+Using template $_SDFF_PP1_ for cells of type $_SDFF_PP1_.
+Using template $_SDFFE_PP1P_ for cells of type $_SDFFE_PP1P_.
+Using template $_SDFF_PP0_ for cells of type $_SDFF_PP0_.
+No more expansions possible.
+<suppressed ~127 debug messages>
+
+2.38. Executing TECHMAP pass (map to technology primitives).
+
+2.38.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_latch.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Successfully finished Verilog frontend.
+
+2.38.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~8 debug messages>
+
+2.39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.40. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+2.41. Executing SORT pass.
+
+2.42. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.43. Executing ABC9 pass.
+
+2.43.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.3. Executing SCC pass (detecting logic loops).
+Found 0 SCCs in module ahn8_i2s_link.
+Found 0 SCCs.
+
+2.43.4. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.5. Executing TECHMAP pass (map to technology primitives).
+
+2.43.5.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.43.5.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~231 debug messages>
+
+2.43.6. Executing OPT pass (performing simple optimizations).
+
+2.43.6.1. Executing OPT_EXPR pass (perform const folding).
+
+2.43.6.2. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.43.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Removed 0 multiplexer ports.
+
+2.43.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+Performed a total of 0 changes.
+
+2.43.6.5. Executing OPT_MERGE pass (detect identical cells).
+Removed a total of 0 cells.
+
+2.43.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.43.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+
+2.43.6.8. Executing OPT_EXPR pass (perform const folding).
+
+2.43.6.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.43.7. Executing TECHMAP pass (map to technology primitives).
+
+2.43.7.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_map.v' to AST representation.
+Lexer warning: The SystemVerilog keyword `bit' (at /tmp/ahn_hdl/pyosys/share/abc9_map.v:35) is not recognized unless read_verilog is called with -sv!
+Generating RTLIL representation for module `$__ABC9_BARRIER_MAP'.
+Successfully finished Verilog frontend.
+
+2.43.7.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+2.43.8. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_model.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_model.v' to AST representation.
+Replacing existing blackbox module `$__ABC9_DELAY' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:2.1-9.10.
+Generating RTLIL representation for module `$__ABC9_DELAY'.
+Replacing existing blackbox module `$__ABC9_BARRIER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:12.1-18.10.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Replacing existing blackbox module `$__ABC9_SCC_BREAKER' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:20.1-22.10.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Replacing existing module `$__DFF_N__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:25.1-33.10.
+Generating RTLIL representation for module `$__DFF_N__$abc9_flop'.
+Replacing existing module `$__DFF_P__$abc9_flop' at /tmp/ahn_hdl/pyosys/share/abc9_model.v:36.1-44.10.
+Generating RTLIL representation for module `$__DFF_P__$abc9_flop'.
+Successfully finished Verilog frontend.
+
+2.43.9. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~293 debug messages>
+
+2.43.10. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.11. Executing ABC9_OPS pass (helper functions for ABC9).
+<suppressed ~2 debug messages>
+
+2.43.12. Executing TECHMAP pass (map to technology primitives).
+
+2.43.12.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/techmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.43.12.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~233 debug messages>
+
+2.43.13. Executing OPT pass (performing simple optimizations).
+
+2.43.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.43.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 0 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.43.13.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ahn8_i2s_link..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+2.43.13.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ahn8_i2s_link.
+Performed a total of 0 changes.
+
+2.43.13.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ahn8_i2s_link'.
+Computing hashes of 0 cells of `\ahn8_i2s_link'.
+Finding duplicate cells in `\ahn8_i2s_link'.
+Removed a total of 0 cells.
+
+2.43.13.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.43.13.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ahn8_i2s_link..
+
+2.43.13.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ahn8_i2s_link.
+
+2.43.13.9. Finished fast OPT passes. (There is nothing left to do.)
+
+2.43.14. Executing AIGMAP pass (map logic to AIG).
+Module ahn8_i2s_link: replaced 58 cells with 367 new cells, skipped 424 cells.
+  replaced 3 cell types:
+      40 $_MUX_
+      13 $_OR_
+       5 $_XOR_
+  not replaced 9 cell types:
+      17 $_AND_
+      12 $_NOT_
+       2 DFF
+       6 DFFS
+       4 DFFSE
+      11 DFFR
+      81 DFFRE
+     104 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000001001000000
+     187 $paramod$__ABC9_DELAY\DELAY=32'00000000000000000000000000111111
+
+2.43.14.1. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.14.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.43.14.3. Executing XAIGER2 backend.
+<suppressed ~405 debug messages>
+Extracted 591 AND gates and 0 wires from module `ahn8_i2s_link' to a netlist network with 432 inputs and 691 outputs.
+
+2.43.14.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.43.14.5. Executing ABC9.
+Running ABC command: "/tmp/ahn_hdl/pyosys/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_lut <abc-temp-dir>/input.lut 
+ABC: + read_box <abc-temp-dir>/input.box 
+ABC: + &read <abc-temp-dir>/input.xaig 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    141/    400  and =     155  lev =    7 (0.29)  mem = 0.02 MB  box = 291  bb = 291
+ABC: + &scorr 
+ABC: Warning: The network is combinational.
+ABC: + &sweep 
+ABC: + &dc2 
+ABC: + &dch -f -r 
+ABC: + &ps 
+ABC: <abc-temp-dir>/input : i/o =    141/    400  and =     283  lev =    4 (0.28)  mem = 0.02 MB  ch =   47  box = 291  bb = 291
+ABC: cst =       0  cls =     46  lit =      47  unused =     622  proof =     0
+ABC: + &if -W 500 -v 
+ABC: K = 4. Memory (bytes): Truth =    0. Cut =   64. Obj =  144. Set =  672. CutMin = no
+ABC: Node =     283.  Ch =    46.  Total mem =    0.21 MB. Peak cut mem =    0.01 MB.
+ABC: P:  Del = 4061.00.  Ar =      61.0.  Edge =      182.  Cut =      679.  T =     0.00 sec
+ABC: P:  Del = 4061.00.  Ar =      61.0.  Edge =      182.  Cut =      679.  T =     0.00 sec
+ABC: P:  Del = 4061.00.  Ar =      59.0.  Edge =      180.  Cut =      679.  T =     0.00 sec
+ABC: F:  Del = 4061.00.  Ar =      59.0.  Edge =      179.  Cut =      651.  T =     0.00 sec
+ABC: A:  Del = 4061.00.  Ar =      59.0.  Edge =      172.  Cut =      653.  T =     0.00 sec
+ABC: A:  Del = 4061.00.  Ar =      59.0.  Edge =      172.  Cut =      649.  T =     0.00 sec
+ABC: Total time =     0.00 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &mfs 
+ABC: The network is not changed by "&mfs".
+ABC: + &ps -l 
+ABC: <abc-temp-dir>/input : i/o =    141/    400  and =     158  lev =    4 (0.28)  mem = 0.02 MB  box = 291  bb = 291
+ABC: Mapping (K=4)  :  lut =     59  edge =     172  lev =    2 (0.20)  levB =    3  mem = 0.01 MB
+ABC: LUT = 59 : 2=14 23.7 %  3=36 61.0 %  4=9 15.3 %  Ave = 2.92
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + &verify -y 
+ABC: Networks are equivalent.  Time =     0.01 sec
+ABC: + &write -n <abc-temp-dir>/output.aig 
+ABC: + time 
+ABC: elapse: 0.02 seconds, total: 0.02 seconds
+
+2.43.14.6. Executing AIGER frontend.
+<suppressed ~10 debug messages>
+Removed 207 unused cells and 1222 unused wires.
+
+2.43.14.7. Executing ABC_OPS_REINTEGRATE pass (reintegrate ABC mapped design into module).
+ABC RESULTS:              $lut cells:       63
+ABC RESULTS:           input signals:       30
+ABC RESULTS:          output signals:        5
+<suppressed ~541 debug messages>
+Removing temp directory.
+
+2.43.15. Executing TECHMAP pass (map to technology primitives).
+
+2.43.15.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/abc9_unmap.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/abc9_unmap.v' to AST representation.
+Generating RTLIL representation for module `$__DFF_x__$abc9_flop'.
+Generating RTLIL representation for module `$__ABC9_SCC_BREAKER'.
+Generating RTLIL representation for module `$__ABC9_BARRIER'.
+Successfully finished Verilog frontend.
+
+2.43.15.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~6 debug messages>
+Removed 38 unused cells and 966 unused wires.
+
+2.44. Executing TECHMAP pass (map to technology primitives).
+
+2.44.1. Executing Verilog-2005 frontend: /tmp/ahn_hdl/pyosys/share/gowin/cells_map.v
+Parsing Verilog input from `/tmp/ahn_hdl/pyosys/share/gowin/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFF_N_'.
+Generating RTLIL representation for module `$_DFF_P_'.
+Generating RTLIL representation for module `$_DFFE_PP_'.
+Generating RTLIL representation for module `$_DFFE_NP_'.
+Generating RTLIL representation for module `$_SDFF_PP0_'.
+Generating RTLIL representation for module `$_SDFF_NP0_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFF_PP1_'.
+Generating RTLIL representation for module `$_SDFF_NP1_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFF_PP1_'.
+Generating RTLIL representation for module `$_DFF_NP1_'.
+Generating RTLIL representation for module `$_DFF_PP0_'.
+Generating RTLIL representation for module `$_DFF_NP0_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$lut'.
+Successfully finished Verilog frontend.
+
+2.44.2. Continuing TECHMAP pass.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'01000000 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'00001110 for cells of type $lut.
+Using template $paramod$47a8214374025465e226fa66bee690ff33268a25$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'0001 for cells of type $lut.
+Using template $paramod$101238f3d8d49ab12a9b49a2f01cd503b26e9c61$lut for cells of type $lut.
+Using template $paramod$364c9ffbffac467d60dfec81bba4e18476c15602$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'10000000 for cells of type $lut.
+Using template $paramod$6ad1063397984b2b09aa574378f44b9f2ae1c5b3$lut for cells of type $lut.
+Using template $paramod$b058f043223f367483fccc310d27705643ee6eb4$lut for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000001\LUT=2'01 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000010\LUT=4'1110 for cells of type $lut.
+Using template $paramod$lut\WIDTH=32'00000000000000000000000000000011\LUT=8'11100100 for cells of type $lut.
+Using template $paramod$09e47bac4a372b3f1872607fbb89d1f53789de83$lut for cells of type $lut.
+Using template $paramod$bd52683f5d7d773e55760c18e3bff8f6a3bc6c6d$lut for cells of type $lut.
+No more expansions possible.
+<suppressed ~262 debug messages>
+
+2.45. Executing OPT_LUT_INS pass (discard unused LUT inputs).
+Optimizing LUTs in ahn8_i2s_link.
+
+2.46. Executing HILOMAP pass (mapping to constant drivers).
+Removed 0 unused cells and 128 unused wires.
+
+2.47. Executing AUTONAME pass.
+Renamed 232 objects in module ahn8_i2s_link.
+<suppressed ~232 debug messages>
+
+2.48. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `ahn8_i2s_link'. Setting top module to ahn8_i2s_link.
+
+2.48.1. Analyzing design hierarchy..
+Top module:  \ahn8_i2s_link
+
+2.48.2. Analyzing design hierarchy..
+Top module:  \ahn8_i2s_link
+Removed 0 unused modules.
+
+2.49. Printing statistics.
+
+=== ahn8_i2s_link ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       98 wires
+      218 wire bits
+       98 public wires
+      218 public wire bits
+       12 ports
+       42 port bits
+       65 cells
+        1   GND
+        4   LUT1
+       14   LUT2
+       36   LUT3
+        9   LUT4
+        1   VCC
+      104 submodules
+        2   DFF
+       11   DFFR
+       81   DFFRE
+        6   DFFS
+        4   DFFSE
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       65 ahn8_i2s_link
+
+        +----------Count including submodules.
+        | 
+       98 wires
+      218 wire bits
+       98 public wires
+      218 public wire bits
+       12 ports
+       42 port bits
+        - memories
+        - memory bits
+        - processes
+       65 cells
+        1   GND
+        4   LUT1
+       14   LUT2
+       36   LUT3
+        9   LUT4
+        1   VCC
+      104 submodules
+        2   DFF
+       11   DFFR
+       81   DFFRE
+        6   DFFS
+        4   DFFSE
+
+2.50. Executing CHECK pass (checking for obvious problems).
+Checking module ahn8_i2s_link...
+Found and reported 0 problems.
+
+-- Running command `write_json experiments/F0951c/lrclk_fall_narrow.json' --
+
+3. Executing JSON backend.
+RESULT 63 0 104 0

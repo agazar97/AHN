@@ -1,0 +1,11 @@
+PASS 4096 idle ACMD41 replies, bounded timeout after 36848112 test clocks
+PASS 22 failure cases including absent card, R1/R7/OCR faults, CMD9 token timeout and CRC corruption
+PASS capacity boundaries and byte order, last allowed R1 and data token, 32 GiB carry and oversize rejection
+PASS CMD17 zero, adjacent, mixed-byte and final SDHC LBAs, 5 range errors, WRITE inhibited
+PASS 8 CMD17 failure injections, atomic buffer preservation, delayed response/token limits and recovery
+PASS 6 READ resets spanning command through trailer, post-reset reads and all 512 bytes verified
+PASS write enable, CSD permanent and temporary locks, range and readiness priority, reads on protected media
+PASS CMD59/24/13 and CMD17 readback, both RAM banks, 5 writes including overwrite, 32 GiB boundary and delayed ACK/busy
+PASS 14 WRITE fault cases including CRC rejection, lost response, full busy timeout and status failure without replay
+PASS 7 warm WRITE aborts, reset clears write enable, subsequent write/read recovery
+PASS SD/MMU 95791356 checks in 95601594 clocks, 69 INIT starts, stalled I/O, busy masking and 10 INIT reset tests

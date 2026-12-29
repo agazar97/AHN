@@ -1,0 +1,4 @@
+PASS 4096 idle ACMD41 replies, bounded timeout after 36848112 test clocks
+PASS 22 failure cases including absent card, R1/R7/OCR faults, CMD9 token timeout and CRC corruption
+PASS capacity boundaries and byte order, last allowed R1 and data token, 32 GiB carry and oversize rejection
+PASS SD/MMU 48027374 checks in 48007726 clocks, 43 starts, all 512 bytes, stalled I/O, busy masking, 10 warm aborts and successful retry

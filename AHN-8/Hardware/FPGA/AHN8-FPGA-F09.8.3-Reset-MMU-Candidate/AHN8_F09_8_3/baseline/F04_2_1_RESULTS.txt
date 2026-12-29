@@ -1,0 +1,37 @@
+F04.2.1 validation, 19 Dec 2026
+Verilator 5.054, C++20, exact released Studio v2.3.1 assembler and VideoDevice.
+PASS guest diagnostics and 16384 pattern + 8192 map bytes generated via CPU MMIO.
+PASS 307200 active physical pixels, 112799 blanking control periods and exact
+TMDS decode for complete scrolled frame. 3324 guest instructions and 3781
+debug completions during that frame. No dropped lines; max render 1359/1600
+system cycles (241 remaining); max accepted burst response 27 sys cycles.
+PASS guest-driven scroll update: unchanged current frame; full next completed
+aligned frame matches emulator, 3473 CPU retirements, 4266 debug completions,
+max 1359 cycles. Both logical RGB frames (320x240) exactly match frozen
+Studio v2.3.1 VideoDevice. Ahn8.Core.dll SHA256:
+e64fb54aaca0d48598c82be562ad9ee4cfc068187cc63897bdda9af59d309baf
+Scrolled logical RGB SHA256:
+ba63b86e2e936dfc9f0de435e18423a7372ac380701c30bc35c38f6b621bc32c
+Aligned logical RGB SHA256:
+28a9ae26d3625f22cc796ded80789591a41c44fd48c61940475d80b4ec156fa3
+PASS forced deadline miss, 1280 black physical pixels and recovery on next row.
+PASS warm reset drains memory reservation; guest diagnostics reinitialize.
+PASS +3 user-clock read delay: nominal metrics unchanged.
+PASS +10 user-clock read delay: 1462/1600 cycles max (138 remaining), response
+31 sys cycles max; 2816 guest retirements, 3100 debug completions for scrolled
+frame; 2824 guest retirements and 3624 debug completions aligned; all pixels
+match, no dropped lines during normal frames; forced deadline and reset pass.
+PASS bitmap regression: 38400 guest framebuffer bytes, 307200 active pixels,
+112799 control periods and exact TMDS; 8153 CPU retirements; 10337 debug
+completions; max 1016/1600 cycles, no dropped lines in normal frame.
+PASS full 8MiB PSRAM engine BIST (2097152 bursts), 518 masked-write cases,
+cache and line reads, bad access, timeout/no replay, injected BIST corruption.
+PASS four CPU/MMU schedules, 128KiB BIST including 64KiB VRAM clear, coherent
+ownership, warm reset, lock-loss.
+PASS 24647 frozen emulator MMIO ops, 256 palette collision tests, directed
+frame/IRQ/W1C tests; 1050 ordered raster events x3; two full legacy video
+frames, 1843200 data and 676800 control symbols. PASS top syntax/port lint
+with vendor stubs; Verilog-2001 scanout lint.
+Independent standalone Yosys mapping: see renderer_mapping_check.txt.
+Actual F04.2.1 Gowin synthesis/P&R, timing, bitstream and physical verification
+not yet performed. Last actual F04.2.0a result in F04_2_0a_Gowin_review.txt.

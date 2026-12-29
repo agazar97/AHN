@@ -1,0 +1,11 @@
+Stable PLL lock. Cycle 0 is the reset state. Cycle 1 is the first enabled 27 MHz edge.
+cycle dll_rsti cs_memsync[3] ddr_rsti stop O_psram_reset_n[0]
+0 1 0 1 0 0
+1 0 0 0 0 0
+16417 0 0 0 1 0
+16421 0 1 1 1 0
+16425 0 0 0 1 0
+16429 0 0 0 0 0
+16441 0 0 0 0 1
+DDR reset release cycles [1, 16425]
+PASS reset sequence in the supplied zero-delay controller model

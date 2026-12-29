@@ -1,0 +1,29 @@
+%Warning-PINMISSING: rtl/ahn8_tang9k_psram_top.v:70:16: Instance has missing pin: 'audio_tick'
+   70 |  ahn8_f03_core core(.sys_clk(clk_27m),.sys_rst(sys_rst),.mem_clk(mem_clk),.mem_rst(mem_rst),
+      |                ^~~~
+                     rtl/ahn8_f03_core.v:9:13: ... Location of port declaration
+    9 |  input wire audio_tick, output wire audio_sample_valid, output wire [15:0] audio_left,audio_right,
+      |             ^~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING?v=5.054
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: rtl/ahn8_tang9k_psram_top.v:70:16: Instance has missing pin: 'audio_sample_valid'
+   70 |  ahn8_f03_core core(.sys_clk(clk_27m),.sys_rst(sys_rst),.mem_clk(mem_clk),.mem_rst(mem_rst),
+      |                ^~~~
+                     rtl/ahn8_f03_core.v:9:37: ... Location of port declaration
+    9 |  input wire audio_tick, output wire audio_sample_valid, output wire [15:0] audio_left,audio_right,
+      |                                     ^~~~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/ahn8_tang9k_psram_top.v:70:16: Instance has missing pin: 'audio_left'
+   70 |  ahn8_f03_core core(.sys_clk(clk_27m),.sys_rst(sys_rst),.mem_clk(mem_clk),.mem_rst(mem_rst),
+      |                ^~~~
+                     rtl/ahn8_f03_core.v:9:76: ... Location of port declaration
+    9 |  input wire audio_tick, output wire audio_sample_valid, output wire [15:0] audio_left,audio_right,
+      |                                                                            ^~~~~~~~~~
+%Warning-PINMISSING: rtl/ahn8_tang9k_psram_top.v:70:16: Instance has missing pin: 'audio_right'
+   70 |  ahn8_f03_core core(.sys_clk(clk_27m),.sys_rst(sys_rst),.mem_clk(mem_clk),.mem_rst(mem_rst),
+      |                ^~~~
+                     rtl/ahn8_f03_core.v:9:87: ... Location of port declaration
+    9 |  input wire audio_tick, output wire audio_sample_valid, output wire [15:0] audio_left,audio_right,
+      |                                                                                       ^~~~~~~~~~~
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 13.335 MB sources in 42 modules, into 2.174 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 0.935 s (elab=0.267, cvt=0.317, bld=0.000); cpu 0.932 s on 1 threads; allocated 73.914 MB

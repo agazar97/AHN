@@ -1,0 +1,10 @@
+Build AHN8_F08_0_0
+Logic      8109/8640    531 free     +0 saved vs F08.0.0
+CLS        4233/4320     87 free     +0 saved vs F08.0.0
+Register   3612/6771   3159 free     +0 saved vs F08.0.0
+BSRAM        25/  26      1 free     +0 saved vs F08.0.0
+Setup      worst reported slack +1.106 ns
+Hold       worst reported slack +0.490 ns
+Recovery   worst reported slack +0.491 ns
+Removal    worst reported slack +1.670 ns
+PASS selected report checks. Inspect clock coverage and exceptions in Gowin.

@@ -1,0 +1,6 @@
+# Optional standalone GW1N memory mapping. Stop before LUT placement.
+read_verilog rtl/ahn8_sd_spi.v rtl/ahn8_sd.v
+synth_gowin -family gw1n -top ahn8_sd -noiopads -run begin:map_luts
+stat
+select -assert-count 1 t:SPX9
+select -assert-none t:$mem_v2

@@ -1,0 +1,10 @@
+Standalone renderer independent Yosys Gowin-family mapping comparison
+(counts obtained from generated mapped Verilog; includes instrumentation):
+                         F04.2.0a bitmap    F04.2.1 tile+bitmap
+LUT1-4                   342                 675
+ALU                      140                 184
+DFFR/DFFRE               259                 448
+DPX9B                    1                   1
+This is not a full-device synthesis, utilization prediction, timing report
+or Gowin placement result. It indicates additional logic and unchanged
+renderer block RAM count. Full-device fit is still a gate.

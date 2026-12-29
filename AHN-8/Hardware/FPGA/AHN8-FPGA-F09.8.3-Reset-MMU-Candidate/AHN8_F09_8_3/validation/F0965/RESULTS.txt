@@ -1,0 +1,48 @@
+F09.6.5 local verification, 2026-12-28
+-------------------------------------
+PASS SAT read mux: all 16 region codes and arbitrary register/source bytes.
+PASS SAT program offset: all seven resident-page counts in their PRG range.
+PASS cycle-by-cycle F09.6.3 MMU differential: 1,899,757 clocks, 181,820
+     transactions; full 64 KiB reads with overlay off/on, valid/invalid bank,
+     4 KiB exact RAM pattern readback and overlay write protection,
+     11,289 timer/PIC writes, 1,304 during APU busy, 3,736 unused
+     reservations, 123,026 IRQ-high clocks, max pending age 3,
+     readiness loss/cold restart and 16 CRC+CPU-pop coincidences.
+PASS GPIO/MMU 256 output/direction patterns; I2C digital transaction,
+     repeated START, ACK/NACK, read, stretch, warm/cold reset release.
+PASS production-top HDMI/audio reset 27,844 checks; PSRAM reset wrapper
+     162 scenarios, 926,295 samples, stopped clocks/sticky relock.
+PASS strict production MMU/SoC no-implicit-net and driver check.
+PASS declaration, clock and physical pin binding checks.
+PASS full 8 MiB PSRAM, four core scenarios (expansion enabled), VDP,
+     debugger step/halt, warm reset and clock loss.
+
+Isolated MMU proxy, matched filenames and settings:
+                         F09.6.3   F09.6.5  delta
+narrow LUT                  259       242    -17
+narrow ALU/carry             32        26     -6
+narrow LUT+ALU              291       268    -23
+narrow FF                   126       120     -6
+wide LUT                    304       296     -8
+wide ALU/carry               32        26     -6
+wide MUX                     77        74     -3
+wide FF                     126       120     -6
+Read the methodology in F09_6_5_CANDIDATE.md. No claim of whole-chip
+Gowin area or timing improvement until measured.
+PASS end-to-end serial WRITE_REG / READ_REGS for all eleven selectors,
+     CRC/range/hold rejection, exact state restoration, no extra retirement.
+PASS end-to-end serial WRITE_MEM / READ_MEM through monitor/arbiter/CDC/
+     PSRAM on both channels, CRC/bounds/halt/neighbors (6,472,835 clocks).
+PASS SD/MMU full regression: 99,121,158 checks in 97,284,796 clocks,
+     72 INIT starts, stalled I/O, busy masking, reset, read/write CRC,
+     IRQ6 priority/acknowledgment/abort and no premature completion.
+PASS isolated estimates reproduced with both narrow and wide modes.
+PASS 416,807 bit-exact emulator stereo samples and 160 I2S frames.
+PASS two integrated audio/video/SD/input CPU demo clock configurations,
+     exact TMDS streams, SD CRC rejection, CPU IRQ6/RETI, keyboard and
+     gamepad reception, warm reset, 48,314 + 48,271 concurrent APU samples.
+PASS reciprocal correction across 16,711,680 numerator/duration pairs.
+PASS end-to-end APU to I2S 1,600 stereo frames with no underruns.
+PASS source comparison: only MMU production RTL changed; project file
+     contents, constraints, IP, other RTL and vendor sources identical.
+Gowin placement, routing, timing and physical hardware testing pending.

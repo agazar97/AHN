@@ -1,0 +1,9 @@
+module, mapping, version, LUT1–4, ALU, FF, wide mux
+debug_uart, -nowidelut, F09.4.0, 470, 49, 124, 0
+debug_uart, -nowidelut, F09.4.0a, 460, 49, 124, 0
+debug_uart, default, F09.4.0, 786, 49, 124, 412
+debug_uart, default, F09.4.0a, 723, 49, 124, 329
+mem_arbiter, -nowidelut, F09.4.0, 91, 5, 43, 0
+mem_arbiter, -nowidelut, F09.4.0a, 91, 5, 43, 0
+mem_arbiter, default, F09.4.0, 94, 5, 43, 38
+mem_arbiter, default, F09.4.0a, 94, 5, 43, 38

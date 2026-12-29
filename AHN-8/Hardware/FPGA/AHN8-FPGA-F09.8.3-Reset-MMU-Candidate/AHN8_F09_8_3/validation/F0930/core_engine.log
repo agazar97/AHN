@@ -1,0 +1,38 @@
+PASS full 8 MiB: 2097152 bursts; 48384306 user cycles
+PASS cross-channel retention, invalidation and zero response payloads
+PASS 518 masked writes, cached reads, line reads; invalid requests
+PASS interrupted refill after two beats, zero payload
+PASS missing-read timeout and no retry
+PASS injected BIST corruption
+Clock half-periods 10:7, phase 1
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 604681 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 3:2, phase 0
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 579481 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 3:2, phase 1
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 579481 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands
+Clock half-periods 7:10, phase 3
+PASS 12 single-instruction steps, stable boundary after each
+PASS boundary HALT, stable CPU, live peripheral tick and physical client, RESUME
+PASS 64 KiB VRAM cold clear, CPU VDP MMIO diagnostic, PSRAM mapping, increment and palette wrap
+PASS asynchronous CPU/MMU/PSRAM diagnostic, 465 retired, 1156310 sys cycles
+PASS coherent VDP line read after CPU VRAM write, concurrent debug ownership and second PSRAM channel
+PASS warm reset: reset MMU, retained local/physical RAM, second diagnostic pass
+PASS clock-lock loss halts guest; no further commands

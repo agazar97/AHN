@@ -1,0 +1,17 @@
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_5_0/build_debug'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_debug_uart.h>"   -std=c++20   -Os  -c -o debug_uart_check.o ../sim/debug_uart_check.cpp
+c++    debug_uart_check.o verilated.o verilated_threads.o Vahn8_debug_uart__ALL.a       -o Vahn8_debug_uart
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_5_0/build_debug'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 2.912 s (elab=0.000, cvt=0.000, bld=2.912); cpu 0.001 s on 2 threads; allocated 5.230 MB
+PASS 12 INFO baud/sequence cases, 64 STATUS snapshots, 118 unsupported commands, 257 STEP tokens with wrap and duplicate rejection, HALT/RESUME/retry/invalid-control cases, READ_REGS byte order, held modes, reset invalidation and denial, READ_MEM all 256 data bytes, address bounds, grant, fault, lost halt and timeouts, WRITE_MEM all 256 values, bounds, grant gating, no early dispatch, error, qualification loss and reset; WRITE_REG all 11 selectors, invalid values and lengths, hold and STEP gating, CRC and memory isolation; CRC, direction, resync, timeout, break and reset; 178813836 clocks
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_5_0/build_debug_cpu'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=0 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vahn8_cpu.h>"   -std=c++20   -Os  -c -o debug_cpu_boundary.o ../sim/debug_cpu_boundary.cpp
+c++    debug_cpu_boundary.o verilated.o verilated_threads.o Vahn8_cpu__ALL.a       -o Vahn8_cpu
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_5_0/build_debug_cpu'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.000 MB sources in 0 modules, into 0.000 MB in 0 C++ files needing 0.000 MB
+- Verilator: Walltime 1.795 s (elab=0.000, cvt=0.000, bld=1.794); cpu 0.001 s on 2 threads; allocated 5.234 MB
+PASS register edits all 2048 RF values, PC/SP/flags, invalid values, reset priority, mode preservation, denial outside boundary and execution at edited PC
+PASS one-edge STEP for stalled two-byte store, NMI entry, RETI and IRQ entry; no extra fetch, resume and guest HALT preservation; 2826 cycles

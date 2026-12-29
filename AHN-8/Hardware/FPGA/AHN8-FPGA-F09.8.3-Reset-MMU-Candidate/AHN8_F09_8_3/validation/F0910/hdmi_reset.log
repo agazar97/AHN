@@ -1,0 +1,26 @@
+%Warning-WIDTHTRUNC: rtl/ahn8_mmu.v:46:31: Operator VAR 'CLEAR_LAST' expects 12 bits on the Initial value, but Initial value's SUB generates 32 or 13 bits.
+                                         : ... note: In instance 'hdmi_reset_probe.dut.core.system_core.mmu'
+   46 |  localparam [CLEAR_WIDTH-1:0] CLEAR_LAST=(PROGRAM_PAGES*4096)-1;
+      |                               ^~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-CASEINCOMPLETE: rtl/ahn8_timer_pic.v:116:4: Case values incompletely covered (example pattern 0x0)
+  116 |    case(addr)
+      |    ^~~~
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE?v=5.054
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+make: Entering directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_1_0/build_hdmi_reset'
+c++ --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vhdmi_reset_probe.h>"   -std=c++20    -Os  -c -o hdmi_reset_check.o ../sim/hdmi_reset_check.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vhdmi_reset_probe.h>"   -std=c++20    -c -o verilated.o /tmp/ahn_hdl/verilator/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vhdmi_reset_probe.h>"   -std=c++20    -c -o verilated_timing.o /tmp/ahn_hdl/verilator/include/verilated_timing.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vhdmi_reset_probe.h>"   -std=c++20    -c -o verilated_threads.o /tmp/ahn_hdl/verilator/include/verilated_threads.cpp
+python /tmp/ahn_hdl/verilator/bin/verilator_includer -DVL_INCLUDE_OPT=include Vhdmi_reset_probe.cpp Vhdmi_reset_probe___024root__0.cpp Vhdmi_reset_probe_std__03a__03aprocess__Vclpkg__0.cpp Vhdmi_reset_probe_std__03a__03asemaphore__Vclpkg__0.cpp Vhdmi_reset_probe___024root__Slow.cpp Vhdmi_reset_probe___024root__0__Slow.cpp Vhdmi_reset_probe_std__Slow.cpp Vhdmi_reset_probe_std__03a__03aprocess__Vclpkg__Slow.cpp Vhdmi_reset_probe_std__03a__03asemaphore__Vclpkg__Slow.cpp Vhdmi_reset_probe__Syms__Slow.cpp > Vhdmi_reset_probe__ALL.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I/tmp/ahn_hdl/verilator/include -I/tmp/ahn_hdl/verilator/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vhdmi_reset_probe.h>"   -std=c++20    -c -o Vhdmi_reset_probe__ALL.o Vhdmi_reset_probe__ALL.cpp
+c++    hdmi_reset_check.o verilated.o verilated_timing.o verilated_threads.o Vhdmi_reset_probe__ALL.a       -o Vhdmi_reset_probe
+rm Vhdmi_reset_probe__ALL.verilator_deplist.tmp
+make: Leaving directory '/workspace/scratch/dfbed4d5befe/stage/AHN8_F09_1_0/build_hdmi_reset'
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 12.793 MB sources in 47 modules, into 0.075 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 18.356 s (elab=0.794, cvt=1.318, bld=15.299); cpu 2.747 s on 3 threads; allocated 77.531 MB
+PASS 27844 checks across five divider start phases, 232 shared releases and 504 asynchronous lock-loss/reset checks, including stopped clocks
+PASS PSRAM reset wrapper, 162 scenarios, 36 completed releases before loss, 926295 samples, stopped clocks and sticky relock

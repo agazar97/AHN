@@ -1,0 +1,16 @@
+F09.7.6 local verification
+Baseline F09.7.5: user Gowin reports pass; 4287/4320 CLS, 25/26 BSRAM, 3.5/10 DSP.
+Candidate production changes limited to ahn8_cpu.v and ahn8_alu.v.
+PASS source-derived CPU combinational arithmetic:
+104,236,160 ALU/relative/stack vectors; 2,262,400 address vectors;
+106,498,560 total vectors; 632,204,160 individual result comparisons.
+All ALU opcode and byte pairs with C and I, full word X domain with ten
+corner Y patterns, all relative signed displacements at every base address,
+both stack directions at all SPs, all PC/word-address increments, all
+software INT vectors and randomized lane data. No mismatches.
+PASS unchanged F09.7.5 APU packed arithmetic: 4,366,796 vectors,
+21,833,980 individual result comparisons.
+PASS static clock, pin, project and MMU declaration checks.
+NOT RUN: full CPU RTL regression (Verilator unavailable); vendor ALU54D
+simulation (vendor model and Icarus unavailable); Gowin synthesis/P&R.
+Behavioral arithmetic tests are not full RTL or vendor simulation.

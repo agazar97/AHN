@@ -1,0 +1,24 @@
+F09.8.3 local validation — not a Gowin report
+
+PASS supplied F09.8.2 routed baseline, 41 free CLS, 40 active SDC
+commands, setup +0.400 ns, hold +0.565 ns. See baseline_route.log.
+PASS production debugger source-derived serial test: 233289979 clocks.
+All 512 combinations of raw MMU bank and overlay with snapshot changes;
+remote reset gating (mode, CRC, length, halt, SD active, STEP), pulse
+count, pending command denial, observed reset, stale-boundary guard,
+completion, fault abort and explicit resume. Existing 257 STEP tokens,
+register and memory read/write, breakpoint and parser regressions pass.
+PASS 2048 exhaustive combinations of warm-reset state, button
+synchronizer, and inputs; source connectivity and MMU reset defaults.
+PASS 32768 existing breakpoint/core boundary equation combinations.
+PASS 13 host CLI unit tests (including reset/MMU/no retry).
+PASS five unchanged diagnostic ROM instruction-model scenarios.
+PASS project/static pin and clock checks. See clocks.log.
+PASS source delta: no CPU/MMU implementation, diagnostic ROM,
+peripheral, vendor IP or constraint changes. See delta.log.
+
+The source-derived models use a restricted two-state RTL-to-C++
+translation, not a general HDL simulator. A full SoC remote-reset
+scenario (fresh vector, breakpoint clear, PSRAM sentinel, resume) was
+added but not executed. Verilator/Icarus/Yosys/Gowin unavailable here.
+No F09.8.3 synthesis, placement/routing, STA, or board test claimed.

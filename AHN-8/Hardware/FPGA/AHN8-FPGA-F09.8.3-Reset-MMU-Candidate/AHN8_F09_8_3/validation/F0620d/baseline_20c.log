@@ -1,0 +1,30 @@
+Report pnr/AHN8_F06_2_0c_tr_content.html
+Violated endpoints {'Setup': 4, 'Hold': 0}
+Clock psram_phy Generated 12.346 81.000 0.000 6.173 clk_27m clk_27m pll/rpll_inst/CLKOUT
+Clock psram_init Generated 37.037 27.000 6.173 24.691 pll/rpll_inst/CLKOUT psram_phy pll/rpll_inst/CLKOUTD3
+Clock video_serial Generated 7.937 126.000 0.000 3.968 clk_27m clk_27m video_pll/rpll_inst/CLKOUT
+Clock video_pixel Generated 39.683 25.200 0.000 19.841 video_pll/rpll_inst/CLKOUT video_serial video_div/CLKOUT
+Clock psram_user Generated 24.691 40.500 0.000 12.346 pll/rpll_inst/CLKOUT psram_phy psram_instance/clkdiv/CLKOUT
+TMDS reset tile R2C18
+Setup 25 listed, worst 2.142 ns video_div_pipe_7_s0/Q -> audio_link/data_s0/RESET
+Hold 25 listed, worst 0.570 ns scanout/elo_1_s0/Q -> scanout/spr_entry_1_s0/D
+Recovery 25 listed, worst -0.158 ns tmds_reset_s0/Q -> vc/ser/RESET
+  HDMI serializer RESET pins listed 4 of 4
+  vb/ser/RESET slack (ns) -0.158 video_pixel:[F] -> video_serial:[R] data (ns) 3.909
+  vc/ser/RESET slack (ns) -0.158 video_pixel:[F] -> video_serial:[R] data (ns) 3.909
+  vg/ser/RESET slack (ns) -0.158 video_pixel:[F] -> video_serial:[R] data (ns) 3.909
+  vr/ser/RESET slack (ns) -0.158 video_pixel:[F] -> video_serial:[R] data (ns) 3.909
+  PHY RESET destinations listed 0 paths by source {}
+Removal 25 listed, worst 1.579 ns init_release_2_s0/Q -> psram_instance/u_psram_sync/lock_cnt_15_s4/CLEAR
+  HDMI serializer RESET pins listed 0 of 4
+  Not listed in this table vb/ser/RESET vc/ser/RESET vg/ser/RESET vr/ser/RESET
+  PHY RESET destinations listed 0 paths by source {}
+Setup category, distinct negative destination pins listed 4 of 4 reported endpoints
+Hold category, distinct negative destination pins listed 0 of 0 reported endpoints
+cs_memsync_3_s0 location absent from listed paths
+dll_rst_s0 R18C3[0][B]
+ddr_rsti_s0 R18C3[0][A]
+REVIEW Shared TMDS reset outside R2C40
+REVIEW Negative Recovery slack
+REVIEW Setup category violations
+Check path coverage, both reset sources, all DDR and HDMI resets and constraint warnings in Gowin.

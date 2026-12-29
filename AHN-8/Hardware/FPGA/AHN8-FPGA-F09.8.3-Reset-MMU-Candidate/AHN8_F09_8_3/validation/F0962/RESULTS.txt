@@ -1,0 +1,45 @@
+AHN-8 F09.6.2 — FRESH LOCAL VALIDATION (2026-12-28)
+Baseline: supplied F09.6.1 Gowin reports (routed, zero violations).
+Candidate: regional MMU commit, registered APU initialization, FIFO deficit.
+Tools: Verilator 5.054, pyosys synth_gowin, C++20 and Python.
+All listed commands completed successfully.
+Board and vendor implementation have not been run for this candidate.
+
+PASS run_mmu0962.sh: exact F09.6.1 comparison, 620,072 clocks,
+ 40,496 transactions, 11,347 timer/PIC writes, 832 during APU busy,
+ 3,718 unused reservations, 109,950 IRQ-high clocks, max pending age 3,
+ readiness loss/cold restart, 16 simultaneous valid CRC + CPU FIFO pops.
+ Compared side-effect strobes, pointers and status, IRQ, bus/audio/video,
+ serial output and SD pins; candidate receives pre-ready intent.
+PASS prove_commit_fifo0962.py: SAT proof of exact saturation/overflow
+ for all legal FIFO pointers/count/length/pop operands, plus all
+ regional commit qualification inputs.
+PASS run_input_tests.sh: 1,413 checks in 4,197,294 clocks; Pico C
+ bridge, keyboard/gamepad, full/empty/wrap, CRC, stalled reads, IRQ5,
+ command and timeout handling, HID reports and reannouncement.
+PASS run_mmu17.sh: 373,005 clocks, 40,014 transactions, 16,343 timer
+ writes, 1,234 during APU busy, bounded pending window, fault and reset.
+PASS run_sd_tests.sh: 99,121,158 checks in 97,284,796 clocks, 72 INIT
+ starts, CMD17/24/13, CRC, capacity/range, write protection, resets,
+ IRQ6, simultaneous timer/VDP/storage priorities and W1C.
+PASS run_snapshot0960.sh: 1,397,800 clocks, 55,296 MMIO reads,
+ 10,240 exact APU samples, persistent RAM at ready boundaries;
+ TMDS 189 transitions and 1,401 paired PSRAM transactions per ratio.
+PASS run_tests.sh: full 8 MiB PSRAM BIST, 2,097,152 bursts, fault handling;
+ asynchronous CPU/MMU/VDP and debugger integration on four clock setups.
+PASS run_debug_memory_integration.sh: serial WRITE_REG/READ_REGS (11
+ selectors), WRITE_MEM/READ_MEM on both channels, validation/rejection,
+ neighbor protection, no unwanted retirement; 6,472,835 clocks.
+PASS run_audio_tests.sh: 416,807 bit-exact emulator stereo samples,
+ max render 528/562 clocks; integrated guest sprite/SD/input/IRQ/audio
+ at 0 and 10 user-cycle read delay, 48,314 and 48,271 concurrent samples;
+ 16,711,680 envelope division cases; 1,600 APU->I2S stereo frames,
+ no underruns, max 503/562 clocks.
+PASS run_hdmi_reset.sh: 27,844 HDMI/audio reset checks, PSRAM 162 scenarios.
+PASS run_i2s0961.sh: 16,797,024 event checks, 28 clock offsets,
+ exact I2S and internal timing comparison against F09.6.0.
+PASS check_clock_binding.py: 37 active sources, unchanged bindings/SDC.
+PASS compare_area0962.py: input bridge LUT and FF neutral, 5/13 fewer
+ ALU in no-wide/default, 0/+3 wide MUX, structural dependency removed.
+PASS check_route.py and check_reset_routing.py on BASELINE reports only.
+See corresponding logs here. Older validation folders are historical.

@@ -1,0 +1,34 @@
+AHN-8 F09.6.1 — FRESH LOCAL VALIDATION (2026-12-28)
+Baseline: supplied F09.6.0 Gowin reports (routed, zero violations).
+Candidate: I2S registered interval select and edge-control pipeline.
+Tools: Verilator 5.054, pyosys synth_gowin, C++20 and Python.
+All commands listed below exited zero. Board and vendor implementation
+have not been run for this candidate.
+
+PASS run_i2s0961.sh: exact F09.6.0 reference at 28 clock offsets,
+ 16,797,024 event checks, 2,800 requests, 56 underrun assertions and
+ 21,105 data rises; internal timer and phase invariants also checked.
+PASS run_i2s_reset_stress_0961.sh: exact F09.6.0 reference,
+ 2,999,880 stress ticks, 378 serial reset pulses, independently stopped
+ system/serial clocks, arbitrary sample validity/data, timer invariants.
+PASS run_i2s_phase_reset_0961.sh: one-cycle reset at EVERY one of 2,625
+ frame clock phases; 24,244,500 serial clocks, 55,224,375 event comparisons,
+ 11,435 requests, two recovered frames per case; internal timer invariants.
+PASS run_i2s15.sh: historical F06.1.4 reference at 28 clock offsets,
+ 16,797,024 event checks; 160 exact stereo frames, 10,239 checked BCLK
+ half periods, 2625 clocks/frame and correct LRCK lead; APU->I2S
+ 1,600 stereo frames (1,385 nonzero), max latency 503/562, no underruns.
+PASS run_snapshot0960.sh: unchanged APU vs F09.5.1c: 1,397,800 clocks,
+ 55,296 MMIO reads, 10,240 samples; all persistent RAM at ready boundaries;
+ TMDS 189 transitions and 1,401 paired PSRAM transactions at each clock ratio.
+PASS run_tests.sh: full 8 MiB PSRAM BIST, 2,097,152 bursts, fault handling;
+ asynchronous CPU/MMU/VDP and debugger integration on four clock setups.
+PASS run_debug_memory_integration.sh: serial WRITE_REG/READ_REGS (11
+ selectors), WRITE_MEM/READ_MEM on both channels, validation/rejection,
+ neighbor protection, no unwanted retirement; 6,472,835 clocks.
+PASS run_hdmi_reset.sh: 27,844 HDMI/audio reset checks, PSRAM 162 scenarios.
+PASS check_clock_binding.py: 37 active sources, unchanged bindings/SDC.
+PASS compare_area0961.py: no-wide LUT-neutral, default 6 fewer LUT and
+ 7 fewer wide MUX, 3 more FF in both; combinational cone check passes.
+PASS check_route.py and check_reset_routing.py on BASELINE reports only.
+See corresponding logs here. Older validation folders are historical.

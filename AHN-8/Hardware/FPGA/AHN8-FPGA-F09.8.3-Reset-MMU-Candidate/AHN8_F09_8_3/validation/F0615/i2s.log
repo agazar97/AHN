@@ -1,0 +1,3 @@
+PASS F06.1.4 comparison over 28 clock offsets, 16797024 event checks, 2800 requests, 56 underrun assertions and 21105 data rises
+I2S: 160 exact stereo frames, 10239 checked BCLK half periods; 2625 serial clocks/frame; LRCK one-bit lead; injected dropout silence and recovery
+End-to-end APU -> I2S: 1600 stereo frames, 1385 nonzero; 1600 generated samples; max 503/562 system clocks from request; no underruns

@@ -1,0 +1,7 @@
+PASS exact CPU DSP configuration and timer parent control/wiring check
+PASS exhaustive phase domain with both decrements: 65536 vectors
+PASS full 16-bit count and visible domains, including zero/borrow: 524288 vectors
+PASS randomized countdown lanes: 2000000 vectors
+PASS exhaustive divider/phase and millis rollover/carry cases: 491520 vectors
+PASS randomized timebase lanes: 2000000 vectors
+TOTAL 2589824 countdown vectors; 2491520 timebase vectors; 22718592 model result comparisons

@@ -1,0 +1,1 @@
+PASS 65536 opcode/second-byte combinations: 8644 legal, 43520 reserved, 13372 selector faults. Nested NMI/IRQ/INT/RETI and HALT, 2720 branch cases and stack wrap passed. 3538785 cycles, 1012104 stalled request cycles, 2177 bus writes.

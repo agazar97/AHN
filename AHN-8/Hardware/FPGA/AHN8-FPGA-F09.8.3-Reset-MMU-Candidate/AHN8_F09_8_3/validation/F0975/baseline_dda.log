@@ -1,0 +1,5 @@
+PASS exhaustive error domain: 6291456
+PASS exhaustive amplitude/quotient/carry/direction: 67108864
+PASS randomized envelopes (including inactive and terminal update bypass): 2000000
+PASS unaffected shared-adder state comparisons: 499712
+TOTAL 75400320 envelope DDA update comparisons

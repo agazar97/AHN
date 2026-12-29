@@ -1,0 +1,10 @@
+PRIMARY 7 8
+LW 8 8
+psram_instance/ddr_rsti LW -
+clk_27m_d PRIMARY TR TL BR BL
+video_pixel_clk PRIMARY TR TL BL
+psram_init_clk PRIMARY TL BL
+mem_clk PRIMARY TL BL
+video_serial_clk PRIMARY TR TL BL
+video_serial_clk HCLK BANK0_BANK1_HCLK0
+BASELINE ONLY: not a candidate result

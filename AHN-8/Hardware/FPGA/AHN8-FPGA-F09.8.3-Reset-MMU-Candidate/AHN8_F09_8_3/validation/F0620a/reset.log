@@ -1,0 +1,1 @@
+PASS 27754 checks across five divider start phases, 225 shared releases and 502 asynchronous lock-loss/reset checks, including stopped clocks

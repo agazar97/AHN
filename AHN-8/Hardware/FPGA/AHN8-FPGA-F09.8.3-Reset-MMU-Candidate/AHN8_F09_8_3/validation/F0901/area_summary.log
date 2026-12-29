@@ -1,0 +1,13 @@
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+debug_uart   -nowidelut  F09.0.0 LUT  262 ALU  38 FF  81 MUX5-8    0
+debug_uart   -nowidelut  F09.0.1 LUT  211 ALU  32 FF  78 MUX5-8    0
+debug_uart   default     F09.0.0 LUT  567 ALU  38 FF  81 MUX5-8  372
+debug_uart   default     F09.0.1 LUT  431 ALU  32 FF  78 MUX5-8  271
+vdp_local    -nowidelut  F09.0.0 LUT  116 ALU  76 FF  58 MUX5-8    0
+vdp_local    -nowidelut  F09.0.1 LUT  110 ALU  76 FF  26 MUX5-8    0
+vdp_local    default     F09.0.0 LUT  174 ALU  76 FF  58 MUX5-8   66
+vdp_local    default     F09.0.1 LUT  170 ALU  76 FF  26 MUX5-8   66
+vdp_mmio     -nowidelut  F09.0.0 LUT  275 ALU  50 FF 127 MUX5-8    0
+vdp_mmio     -nowidelut  F09.0.1 LUT  296 ALU  50 FF 123 MUX5-8    0
+vdp_mmio     default     F09.0.0 LUT  371 ALU  50 FF 127 MUX5-8  163
+vdp_mmio     default     F09.0.1 LUT  337 ALU  50 FF 123 MUX5-8  125

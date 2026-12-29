@@ -1,0 +1,1 @@
+PASS production comparison: only rtl/ahn8_alu.v, rtl/ahn8_cpu.v; project XML unchanged; frozen references exact
